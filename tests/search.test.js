@@ -21,6 +21,22 @@ require('./mock').run(async (open, ok) => {
   ok(true, 'a filter reloads the page with its value');
   ok(!page.errors.length, 'no errors' + (page.errors.length ? ': ' + page.errors.join(' | ') : ''));
 
+  // ImageFap's own search button is named "submit", which hides the form's submit() method.
+  await page.fill('.ife-search input', 'red & blue');
+  await page.press('.ife-search input', 'Enter');
+  await page.waitForURL('**/gallery.php?search=red%20%26%20blue');
+  await page.fill('.ife-search input', 'boats');
+  await page.click('.ife-search button');
+  await page.waitForURL('**/gallery.php?search=boats');
+  ok(true, 'the search bar searches with Enter and with its button');
+
+  const home = await open({ url: '/', viewport: { width: 1400, height: 900 } });
+  await home.keyboard.press('Shift+Space');
+  await home.keyboard.type('red & blue');
+  await home.keyboard.press('Enter');
+  await home.waitForURL('**/gallery.php?search=red%20%26%20blue');
+  ok(!page.errors.length && !home.errors.length, 'the palette searches from another page');
+
   const phone = await open({ url: '/gallery.php?search=film', viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   await phone.shot('phone-search');
   ok(!phone.errors.length, 'no errors on a phone');

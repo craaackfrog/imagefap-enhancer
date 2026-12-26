@@ -1,5 +1,5 @@
 // ===================== [PAGE HEADER] =====================
-// Replaces ImageFap's header table. The table stays in the page, hidden: the menu, the account links and the search form are read from it.
+// Replaces ImageFap's header table. The table stays in the page, hidden: the menu and the account links are read from it.
 
 // Profiles use the same class for their own menu, .blk_header.
 const HEADER_TABLE = 'table.no-popunder:not(.blk_header, .blk_header *)';

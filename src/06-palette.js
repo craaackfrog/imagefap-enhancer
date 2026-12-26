@@ -17,13 +17,7 @@ function goTo(url) {
 }
 
 function searchImageFap(query) {
-  var input = document.querySelector(HEADER_TABLE + ' form input[name="search"]');
-  if (input) {
-    input.value = query;
-    input.form.submit();
-  } else {
-    goTo('https://www.imagefap.com/gallery.php?search=' + encodeURIComponent(query));
-  }
+  goTo('https://www.imagefap.com/gallery.php?search=' + encodeURIComponent(query));
 }
 
 function resetPreferences() {

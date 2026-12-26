@@ -8263,13 +8263,7 @@ function goTo(url) {
 }
 
 function searchImageFap(query) {
-  var input = document.querySelector(HEADER_TABLE + ' form input[name="search"]');
-  if (input) {
-    input.value = query;
-    input.form.submit();
-  } else {
-    goTo('https://www.imagefap.com/gallery.php?search=' + encodeURIComponent(query));
-  }
+  goTo('https://www.imagefap.com/gallery.php?search=' + encodeURIComponent(query));
 }
 
 function resetPreferences() {
@@ -15238,7 +15232,7 @@ function cleanBlogDirectoryDOM() {
   }
 }
 // ===================== [PAGE HEADER] =====================
-// Replaces ImageFap's header table. The table stays in the page, hidden: the menu, the account links and the search form are read from it.
+// Replaces ImageFap's header table. The table stays in the page, hidden: the menu and the account links are read from it.
 
 // Profiles use the same class for their own menu, .blk_header.
 const HEADER_TABLE = 'table.no-popunder:not(.blk_header, .blk_header *)';
