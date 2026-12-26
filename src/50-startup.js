@@ -93,10 +93,10 @@ function cleanSinglePhotoPageDOM() {
       </div>
 
       <!-- Row 2: Profile Navigation Tabs -->
-      <div class="pf-profile-nav-row">
+      <div class="ife-tabs">
         ${subnavLinks
           .map(function (l) {
-            return `<a class="pf-profile-nav-btn pf-profile-nav-tab" href="${l.href}">${l.text}</a>`;
+            return `<a href="${l.href}">${l.text}</a>`;
           })
           .join('')}
       </div>
@@ -525,7 +525,7 @@ function toAbsoluteUrl(url) {
 
     // 1. Main Picture Galleries Directory & Niche Pages (/gallery.php without gid, /pics/*, niche.php, tag searches)
     var isMainGalleryCatalogOrNiche =
-      (path.includes('gallery.php') && !window.location.search.includes('gid=')) ||
+      (path.endsWith('/gallery.php') && !window.location.search.includes('gid=')) ||
       path.includes('maingallerypage.html') ||
       path.includes('/pics/') ||
       path.includes('picture.niches.html') ||
@@ -1299,7 +1299,7 @@ function readFavoritesProfileName(favorites) {
   }
 
   var wrapper = favorites.closest('#gallery');
-  var profileLink = wrapper?.querySelector(':scope > .pf-profile-nav-row a[href*="profile.php?user="]');
+  var profileLink = wrapper?.querySelector(':scope > .ife-tabs a[href*="profile.php?user="]');
   var owner = new URLSearchParams(profileLink?.search).get('user') ||
     new URLSearchParams(window.location.search).get('user');
   if (owner) return owner.trim();

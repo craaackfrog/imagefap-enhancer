@@ -94,9 +94,7 @@ div.blk_header td:has(a) {
     box-sizing: border-box !important;
 }
 
-div.blk_header a.blk_header,
-.pf-profile-nav-btn,
-.pf-profile-nav-tab {
+div.blk_header a.blk_header {
     display: flex !important;
     flex: 1 1 0px !important;
     width: 100% !important;
@@ -119,9 +117,7 @@ div.blk_header a.blk_header,
     box-sizing: border-box !important;
 }
 
-div.blk_header a.blk_header:hover,
-.pf-profile-nav-btn:hover,
-.pf-profile-nav-tab:hover {
+div.blk_header a.blk_header:hover {
     background: var(--if-color-primary) !important;
     color: var(--if-bg-base) !important;
     border-color: var(--if-color-primary) !important;
@@ -130,10 +126,7 @@ div.blk_header a.blk_header:hover,
 }
 
 div.blk_header a.blk_header:has(u),
-div.blk_header a.blk_header.active,
-.pf-profile-nav-btn.pf-nav-active,
-.pf-profile-nav-tab.active,
-.pf-profile-nav-tab.pf-nav-active {
+div.blk_header a.blk_header.active {
     background: var(--if-color-primary) !important;
     color: var(--if-bg-base) !important;
     border-color: var(--if-color-primary) !important;
@@ -145,17 +138,6 @@ div.blk_header a.blk_header u {
     text-decoration: none !important;
 }
 /* Safe to remove? ends here */
-.pf-profile-nav-row {
-    display: flex !important;
-    width: 100% !important;
-    margin: 0 auto 20px auto !important;
-    gap: 8px !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    background: transparent !important;
-    box-sizing: border-box !important;
-    flex-wrap: nowrap !important;
-}
 
 /* =========================================================
    TABLE.MAINOUTER FULL-WIDTH & SECONDARY CELL COLLAPSE
@@ -165,7 +147,6 @@ body.pf-newsfeed-active table.mainouter,
 body.pf-comments-active table.mainouter,
 body.pf-clubs-active table.mainouter,
 body.pf-fanbase-active table.mainouter,
-body.pf-profile-active table.mainouter,
 body.pf-videos-active table.mainouter,
 table.mainouter {
     width: 100% !important;
@@ -178,7 +159,6 @@ body.pf-newsfeed-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-comments-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-clubs-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-fanbase-active table.mainouter > tbody > tr > td:not(:first-child),
-body.pf-profile-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-videos-active table.mainouter > tbody > tr > td:not(:first-child),
 td.outer table.mainouter > tbody > tr > td:last-child:not(:first-child) {
     display: none !important;
@@ -193,7 +173,6 @@ body.pf-newsfeed-active table.mainouter > tbody > tr > td:first-child,
 body.pf-comments-active table.mainouter > tbody > tr > td:first-child,
 body.pf-clubs-active table.mainouter > tbody > tr > td:first-child,
 body.pf-fanbase-active table.mainouter > tbody > tr > td:first-child,
-body.pf-profile-active table.mainouter > tbody > tr > td:first-child,
 body.pf-videos-active table.mainouter > tbody > tr > td:first-child,
 td.outer table.mainouter > tbody > tr > td:first-child {
     width: 100% !important;
@@ -263,11 +242,6 @@ td.outer table.mainouter > tbody > tr > td:first-child {
     gap: 20px 0px;
 }
 .cnt_description{ display: none !important; }
-#gallery.profilegallery > .pf-profile-nav-row {
-    width: 100% !important;
-    max-width: 80vw !important;
-    margin: 0 auto 8px auto !important;
-}
 
 /* Hide ad-provider divs (task 4) */
 div:has(> script[src*="a.magsrv.com/ad-provider.js"]) {
@@ -624,8 +598,6 @@ table[cellpadding="20"]:not(:has(#gallery)) {
 }
 
 /* Gallery Bottom Utility Bar (BBCode / Share / Report) */
-
-
 
 table[width="745"],
 table.mainouter {
