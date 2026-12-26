@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.12.1
+// @version      0.12.2
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -8660,12 +8660,14 @@ img.pf-gulaboo-fallback {
 /* Profiles use the same class for their own menu, .blk_header. */
 table.no-popunder:not(.blk_header, .blk_header *) { display: none !important; }
 body { margin: 0 !important; }
+/* The site gives the body the height of the window. A sticky header would leave with it, so this one is fixed. */
+body:has(> #ife-header) { height: auto !important; padding-top: 60px !important; }
 
 /* The header, the search bar and the content share one left and one right edge. */
 #ife-header {
   --edge: max(20px, calc(50% - 920px));
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 400;
   display: flex;
   align-items: center;
@@ -8941,6 +8943,7 @@ body { margin: 0 !important; }
    The sidebar turns into rows of chips. A person or gallery card keeps its place on top.
    ========================================================= */
 @media (max-width: 860px) {
+  body:has(> #ife-header) { padding-top: 54px !important; }
   #ife-header { --edge: 12px; height: 54px; }
   .ife-header-tools { gap: 6px; }
   .ife-keys, #ife-header-favorites, #ife-header .ife-icon-btn[data-ife-tip="Profile"] { display: none; }
@@ -16842,46 +16845,41 @@ function toAbsoluteUrl(url) {
     if (!document.body || document.body.dataset.pfGodModeInit === '1') return;
     document.body.dataset.pfGodModeInit = '1';
 
-    try {
-      if (!document.getElementById('overlay')) document.body.insertAdjacentHTML('beforeend', body_inject);
-
-      applySiteTheme();
-      applyDensity();
-      applyGutterGap();
-      applyProfileWallpaperMaskPreference();
+    if (!document.getElementById('overlay')) document.body.insertAdjacentHTML('beforeend', body_inject);
+    // Each step runs alone: a page that ImageFap changed must not take the header or the palette away.
+    [
+      applySiteTheme, applyDensity, applyGutterGap, applyProfileWallpaperMaskPreference,
       // Base64 fallbacks are local, so this never requests an external fallback asset.
-      initPFGulabooImageFallbacks();
-      dispatchPageCleaners();
-      initGalleryListeners();
-      setupMenuCommands();
-      buildGridModalDOM();
-      setupDownloadDialog();
-      setupPalette();
-      setupGridDownloadEvents();
-      restoreDownloadRecovery();
-      document.getElementById('pf-dl-history-search')?.addEventListener('input', function () {
-        shownDownloadHistoryCount = downloadHistoryPageSize;
-        renderDownloadHistory();
-      });
-      window.addEventListener('focus', function () {
-        if (activeBatchDownload) return;
-        restorePersistentDownloadHistory();
-        updateGridDownloadBar();
-      });
-      initDOMDeduplicator();
-      buildHeader();
-      updateGalleryColspan();
-      cleanGalleryTitles();
-      rearrangeGalleryLayout();
-    } catch (err) {
-      console.warn('[GOD Mode] DOM initialization warning:', err);
-    }
+      initPFGulabooImageFallbacks,
+      dispatchPageCleaners, buildHeader, initGalleryListeners, setupMenuCommands, buildGridModalDOM, setupDownloadDialog, setupPalette,
+      setupGridDownloadEvents, restoreDownloadRecovery, watchDownloadHistory, initDOMDeduplicator, updateGalleryColspan,
+      cleanGalleryTitles, rearrangeGalleryLayout,
+    ].forEach(function (step) {
+      try {
+        step();
+      } catch (err) {
+        console.warn('[Imagefap Enhancer] ' + step.name + ' failed:', err);
+      }
+    });
+  }
+
+  function watchDownloadHistory() {
+    document.getElementById('pf-dl-history-search')?.addEventListener('input', function () {
+      shownDownloadHistoryCount = downloadHistoryPageSize;
+      renderDownloadHistory();
+    });
+    window.addEventListener('focus', function () {
+      if (activeBatchDownload) return;
+      restorePersistentDownloadHistory();
+      updateGridDownloadBar();
+    });
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initGODModeDOM);
   } else {
-    initGODModeDOM();
+    // Going back can start the script on a page that is already loaded. The files after this one must run first.
+    queueMicrotask(initGODModeDOM);
   }
 
   // Update colspan in gallery list

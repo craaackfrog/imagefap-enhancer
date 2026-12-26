@@ -851,46 +851,41 @@ function toAbsoluteUrl(url) {
     if (!document.body || document.body.dataset.pfGodModeInit === '1') return;
     document.body.dataset.pfGodModeInit = '1';
 
-    try {
-      if (!document.getElementById('overlay')) document.body.insertAdjacentHTML('beforeend', body_inject);
-
-      applySiteTheme();
-      applyDensity();
-      applyGutterGap();
-      applyProfileWallpaperMaskPreference();
+    if (!document.getElementById('overlay')) document.body.insertAdjacentHTML('beforeend', body_inject);
+    // Each step runs alone: a page that ImageFap changed must not take the header or the palette away.
+    [
+      applySiteTheme, applyDensity, applyGutterGap, applyProfileWallpaperMaskPreference,
       // Base64 fallbacks are local, so this never requests an external fallback asset.
-      initPFGulabooImageFallbacks();
-      dispatchPageCleaners();
-      initGalleryListeners();
-      setupMenuCommands();
-      buildGridModalDOM();
-      setupDownloadDialog();
-      setupPalette();
-      setupGridDownloadEvents();
-      restoreDownloadRecovery();
-      document.getElementById('pf-dl-history-search')?.addEventListener('input', function () {
-        shownDownloadHistoryCount = downloadHistoryPageSize;
-        renderDownloadHistory();
-      });
-      window.addEventListener('focus', function () {
-        if (activeBatchDownload) return;
-        restorePersistentDownloadHistory();
-        updateGridDownloadBar();
-      });
-      initDOMDeduplicator();
-      buildHeader();
-      updateGalleryColspan();
-      cleanGalleryTitles();
-      rearrangeGalleryLayout();
-    } catch (err) {
-      console.warn('[GOD Mode] DOM initialization warning:', err);
-    }
+      initPFGulabooImageFallbacks,
+      dispatchPageCleaners, buildHeader, initGalleryListeners, setupMenuCommands, buildGridModalDOM, setupDownloadDialog, setupPalette,
+      setupGridDownloadEvents, restoreDownloadRecovery, watchDownloadHistory, initDOMDeduplicator, updateGalleryColspan,
+      cleanGalleryTitles, rearrangeGalleryLayout,
+    ].forEach(function (step) {
+      try {
+        step();
+      } catch (err) {
+        console.warn('[Imagefap Enhancer] ' + step.name + ' failed:', err);
+      }
+    });
+  }
+
+  function watchDownloadHistory() {
+    document.getElementById('pf-dl-history-search')?.addEventListener('input', function () {
+      shownDownloadHistoryCount = downloadHistoryPageSize;
+      renderDownloadHistory();
+    });
+    window.addEventListener('focus', function () {
+      if (activeBatchDownload) return;
+      restorePersistentDownloadHistory();
+      updateGridDownloadBar();
+    });
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initGODModeDOM);
   } else {
-    initGODModeDOM();
+    // Going back can start the script on a page that is already loaded. The files after this one must run first.
+    queueMicrotask(initGODModeDOM);
   }
 
   // Update colspan in gallery list

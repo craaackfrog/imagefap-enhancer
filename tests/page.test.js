@@ -24,6 +24,12 @@ require('./mock').run(async (open, ok) => {
   await page.evaluate(() => window.scrollTo(0, 500));
   await page.waitForTimeout(200);
   ok(await page.$eval('#ife-header', (n) => n.getBoundingClientRect().top) === 0, 'the header stays at the top');
+  await page.setViewportSize({ width: 1400, height: 300 });
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(200);
+  ok(await page.$eval('#ife-header', (n) => scrollY > innerHeight && n.getBoundingClientRect().top === 0), 'the header is still there at the end of a long page');
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.evaluate(() => window.scrollTo(0, 500));
   await page.shot('home-scrolled');
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.click('#ife-menu-button');
@@ -204,4 +210,18 @@ require('./mock').run(async (open, ok) => {
   await phone.shot('phone-palette');
   ok(!phone.errors.length, 'no errors on a phone' + (phone.errors.length ? ': ' + phone.errors.join(' | ') : ''));
 
+
+  const late = await open({ viewport: { width: 1400, height: 900 }, late: true, url: '/newsfeed.php' });
+  const works = async () => {
+    await late.waitForSelector('#pf-grid-modal', { state: 'attached' });
+    await late.keyboard.press('Shift+Space');
+    const shown = await late.evaluate(() => Boolean(document.getElementById('ife-header') && document.getElementById('pf-grid-modal'))) && await late.waitForSelector('#ife-palette input', { timeout: 1500 }).then(() => true, () => false);
+    await late.keyboard.press('Escape');
+    return shown;
+  };
+  ok(await works(), 'the header and the palette work when the script starts late');
+  await late.goto('https://www.imagefap.com/pictures/900/x');
+  await late.goBack();
+  ok(await works(), 'the header and the palette work after going back');
+  ok(!late.errors.length, 'no errors after a late start: ' + late.errors.join(' | '));
 });
