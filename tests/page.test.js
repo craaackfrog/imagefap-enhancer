@@ -59,6 +59,13 @@ require('./mock').run(async (open, ok) => {
   await page.click('#pf-tb-filmstrip');
   await page.waitForTimeout(300);
   await page.shot('viewer-menu');
+  const slider = 'button[data-filmstrip-view="scrubber"]', shown = () => page.$eval('#pf-lightbox-modal', (n) => n.dataset.filmstripView);
+  await page.click(slider);
+  const isSlider = await shown() === 'scrubber';
+  await page.click('#pf-tb-filmstrip');
+  await page.click(slider);
+  ok(isSlider && await shown() === 'expanded', 'Slider only turns on and off again');
+  await page.click('#pf-tb-filmstrip');
   for (const side of ['left', 'top']) {
     if (await page.$eval('#pf-filmstrip-menu', (n) => n.hidden)) await page.click('#pf-tb-filmstrip');
     await page.click(`[data-position="${side}"]`);

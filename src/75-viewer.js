@@ -62,7 +62,6 @@ function buildNativeLightboxDOM() {
               <button type="button" class="ife-menu-row" id="pf-filmstrip-spotlight-toggle" aria-pressed="false">Preview on hover<span class="ife-switch" aria-hidden="true"><i></i></span></button>
               <button type="button" class="ife-menu-row" id="pf-filmstrip-sheet-toggle" aria-controls="pf-lightbox-glider" aria-pressed="false">Contact sheet<span class="ife-switch" aria-hidden="true"><i></i></span></button>
               <button type="button" class="ife-menu-row" data-filmstrip-view="scrubber" aria-pressed="false">Slider only<span class="ife-switch" aria-hidden="true"><i></i></span></button>
-              <button type="button" class="ife-menu-row" data-filmstrip-view="expanded" aria-controls="pf-lightbox-glider" hidden>Back to thumbnails</button>
             </div>
             <span class="ife-eyebrow" id="pf-filmstrip-sheet-count-label">Rows</span>
             <div class="ife-seg" style="--n:3"><i></i><button type="button" data-sheet-lanes="2" aria-pressed="false">2</button><button type="button" data-sheet-lanes="3" aria-pressed="false">3</button><button type="button" data-sheet-lanes="4" aria-pressed="false">4</button></div>
@@ -159,7 +158,8 @@ function buildNativeLightboxDOM() {
     }
     var view = e.target.closest('button[data-filmstrip-view]');
     if (view) {
-      setLightboxFilmstripView(modal, view.dataset.filmstripView);
+      // The row is a switch: press it again to get the thumbnails back.
+      setLightboxFilmstripView(modal, pfLightboxFilmstripView === 'scrubber' ? 'expanded' : 'scrubber');
       setFilmstripMenuOpen(false, true);
       return;
     }
@@ -676,8 +676,7 @@ function applyLightboxFilmstripView(modal) {
   scrubber.hidden = hidden || view !== 'scrubber';
   applyLightboxContactSheet(modal);
   modal.querySelectorAll('#pf-filmstrip-menu [data-filmstrip-view]').forEach(function (button) {
-    if (button.dataset.filmstripView === 'expanded') button.hidden = view === 'expanded';
-    else button.setAttribute('aria-pressed', String(view === button.dataset.filmstripView));
+    button.setAttribute('aria-pressed', String(view === button.dataset.filmstripView));
   });
   clearFilmstripScrubberPreview();
 
