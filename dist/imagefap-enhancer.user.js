@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.4.0
+// @version      0.5.0
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -1863,16 +1863,6 @@ form#comments,
 /* =========================================================
    5J. PROFILE HEADER & SUB-NAVIGATION (.blk_header)
    ========================================================= */
-
-table.blk_header.no-popunder,
-.blk_header table.no-popunder {
-    position: static !important;
-    box-shadow: none !important;
-    top: auto !important;
-    padding: 0 !important;
-    width: 100% !important;
-    background: transparent !important;
-}
 
 .blk_header_hdr {
     background: transparent !important;
@@ -4116,14 +4106,12 @@ td[valign="top"] table tbody tr td[align="center"]{
 }
 
 .pf-members-search-input:not(:placeholder-shown) ~ .pf-search-dots,
-.pf-clubs-search-input:not(:placeholder-shown) ~ .pf-search-dots,
-.pf-niche-search-input:not(:placeholder-shown) ~ .pf-search-dots {
+.pf-clubs-search-input:not(:placeholder-shown) ~ .pf-search-dots {
     opacity: 1 !important;
 }
 
 .pf-members-search-wrap:hover .pf-search-dots,
-.pf-clubs-search-wrap:hover .pf-search-dots,
-.pf-niche-search-wrap:hover .pf-search-dots {
+.pf-clubs-search-wrap:hover .pf-search-dots {
     opacity: 0 !important;
 }
 
@@ -4151,8 +4139,7 @@ td[valign="top"] table tbody tr td[align="center"]{
 }
 
 .pf-members-search-wrap:hover .pf-members-search-input:not(:placeholder-shown) ~ .pf-search-clear,
-.pf-clubs-search-wrap:hover .pf-clubs-search-input:not(:placeholder-shown) ~ .pf-search-clear,
-.pf-niche-search-wrap:hover .pf-niche-search-input:not(:placeholder-shown) ~ .pf-search-clear {
+.pf-clubs-search-wrap:hover .pf-clubs-search-input:not(:placeholder-shown) ~ .pf-search-clear {
     opacity: 1 !important;
 }
 .pf-members-select {
@@ -9083,34 +9070,8 @@ body.pf-density-cozy .pf-club-index-gallery-preview-link,
    #25 Galleries R2-R5 — Search HUD + Cards + Pagination
    URL: https://www.imagefap.com/gallery.php
    ========================================================= */
-.pf-niche-pics-container {
-    width: 100% !important;
-    max-width: 90vw !important;
-    margin: 0 auto 40px auto !important;
-    box-sizing: border-box !important;
-}
 
 /* 1. Dynamic Hero Banner */
-.pf-niche-hero-banner {
-    border-top: 2px solid var(--if-color-primary) !important;
-    border-bottom: 2px solid var(--if-color-primary) !important;
-    padding: 36px 16px !important;
-    margin: 2rem 0 3rem 0 !important;
-    text-align: center !important;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--if-color-primary) 5%, transparent) 0%, transparent 100%) !important;
-    display: none !important;
-}
-
-.pf-niche-hero-title {
-    font-size: var(--fs-2xl) !important;
-    font-weight: 800 !important;
-    color: var(--if-text-main) !important;
-    text-shadow: 2px 2px 4px color-mix(in srgb, var(--if-color-900) 60%, transparent) !important;
-    letter-spacing: 5px !important;
-    text-transform: uppercase !important;
-    margin: 0 !important;
-    line-height: 1.2 !important;
-}
 
 /* 2. Consolidated Control HUD — Command Deck (Linear/Raycast Style) */
 .pf-niche-hud {
@@ -9126,204 +9087,9 @@ body.pf-density-cozy .pf-club-index-gallery-preview-link,
     min-height: 48px !important;
 }
 
-.pf-niche-deck-left {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    flex: 1 1 320px !important;
-    min-width: 0 !important;
-}
-
-.pf-niche-telemetry-badge {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    background: color-mix(in srgb, var(--if-color-primary) 12%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-    color: var(--if-color-primary) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 4px 10px !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.6px !important;
-    text-transform: uppercase !important;
-    white-space: nowrap !important;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--if-color-primary) 20%, transparent) !important;
-    flex-shrink: 0 !important;
-    user-select: none !important;
-}
-
-.pf-telemetry-spark {
-    color: var(--if-color-primary) !important;
-    font-size: 11px !important;
-}
-
-.pf-niche-search-wrap {
-    flex: 1 1 auto !important;
-    position: relative !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    background: rgba(255, 255, 255, 0.04) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 0 6px 0 8px !important;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    min-width: 140px !important;
-}
-
-.pf-niche-search-wrap:focus-within {
-    border-color: var(--if-color-primary) !important;
-    background: rgba(255, 255, 255, 0.08) !important;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--if-color-primary) 20%, transparent), 0 0 14px color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
-}
-
-.pf-niche-search-input {
-    width: 100% !important;
-    flex: 1 !important;
-    background: transparent !important;
-    border: none !important;
-    color: var(--if-text-main) !important;
-    font-size: 13px !important;
-    padding: 6px 4px !important;
-    outline: none !important;
-    box-sizing: border-box !important;
-    text-transform: none !important;
-    font-family: inherit !important;
-    letter-spacing: normal !important;
-}
-
-.pf-niche-search-input::placeholder {
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-}
-
-.pf-niche-search-btn {
-    background: transparent !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    border: none !important;
-    padding: 4px 6px !important;
-    cursor: pointer !important;
-    display: flex !important;
-    align-items: center !important;
-    transition: color 0.15s var(--ife-ease) !important;
-    flex-shrink: 0 !important;
-}
-
-.pf-niche-search-btn:hover {
-    color: var(--if-color-primary) !important;
-}
-
-.pf-niche-deck-divider {
-    width: 1px !important;
-    height: 24px !important;
-    background: rgba(255, 255, 255, 0.1) !important;
-    flex-shrink: 0 !important;
-    margin: 0 4px !important;
-}
-
-.pf-niche-deck-filters {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex-shrink: 0 !important;
-}
-
 /* Tactile Filter Chips */
-.pf-niche-chip {
-    position: relative !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    background: rgba(255, 255, 255, 0.05) !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 5px 10px !important;
-    cursor: pointer !important;
-    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    user-select: none !important;
-}
-
-.pf-niche-chip:hover {
-    background: rgba(255, 255, 255, 0.09) !important;
-    border-color: color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
-}
-
-.pf-niche-chip-label {
-    font-size: 10.5px !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.6px !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    margin-right: 6px !important;
-    pointer-events: none !important;
-}
-
-.pf-niche-chip-val {
-    font-size: 12.5px !important;
-    font-weight: 600 !important;
-    color: var(--if-text-main) !important;
-    pointer-events: none !important;
-}
-
-.pf-niche-chip-arrow {
-    font-size: 9.5px !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    margin-left: 6px !important;
-    pointer-events: none !important;
-    transition: color 0.15s var(--ife-ease), transform 0.15s var(--ife-ease) !important;
-}
-
-.pf-niche-chip:hover .pf-niche-chip-arrow {
-    color: var(--if-color-primary) !important;
-}
-
-.pf-niche-native-select {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    opacity: 0 !important;
-    cursor: pointer !important;
-    -webkit-appearance: none !important;
-    appearance: none !important;
-    border: none !important;
-    background: transparent !important;
-}
-
-.pf-niche-native-select option {
-    background: #1e2430 !important;
-    color: var(--if-text-main) !important;
-    font-size: 13px !important;
-}
 
 /* Tactile Segmented Sort Deck */
-.pf-niche-deck-sort {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex-shrink: 0 !important;
-}
-
-.pf-niche-sort-label {
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.8px !important;
-    font-family: inherit !important;
-    user-select: none !important;
-}
-
-.pf-niche-sort-group {
-    display: inline-flex !important;
-    align-items: center !important;
-    border-left: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent);
-    border-right: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent);
-    border-radius: var(--ife-r-sm) !important;
-    padding: 3px !important;
-    gap: 3px !important;
-}
 
 /* Gallery button prototype rollback: previous sort-button styling.
 .pf-niche-sort-btn {
@@ -9492,442 +9258,18 @@ Gallery discovery button prototype — adapted from the backup's two control fam
         flex-wrap: wrap !important;
         padding: 10px 12px !important;
     }
-    .pf-niche-deck-left {
-        flex: 1 1 100% !important;
-    }
-    .pf-niche-deck-divider {
-        display: none !important;
-    }
-    .pf-niche-deck-filters,
-    .pf-niche-deck-sort {
-        margin-top: 4px !important;
-    }
+    
+    
+    
 }
 
 /* 3. Niche Gallery Cards Feed */
-.pf-niche-cards-feed {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 18px !important;
-    margin-bottom: 30px !important;
-}
-
-.pf-niche-gallery-card {
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 20%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 16px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 12px !important;
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-    transition: transform 0.2s var(--ife-ease), border-color 0.2s var(--ife-ease), box-shadow 0.2s var(--ife-ease) !important;
-}
-
-.pf-niche-gallery-card:hover {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 6px 20px color-mix(in srgb, var(--if-color-900) 40%, transparent), 0 0 12px color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-    transform: translateY(-2px) !important;
-}
-
-.pf-niche-card-header {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-}
-
-@media (max-width: 900px) {
-    .pf-niche-card-header {
-        flex-wrap: wrap !important;
-    }
-}
-
-.pf-niche-card-header-left {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    overflow: hidden !important;
-}
-
-.pf-niche-creator-inline {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    flex-shrink: 0 !important;
-}
-
-.pf-niche-creator-avatar-link {
-    display: inline-flex !important;
-    align-items: center !important;
-    text-decoration: none !important;
-    flex-shrink: 0 !important;
-}
-
-.pf-niche-creator-avatar {
-    width: 22px !important;
-    height: 22px !important;
-    border-radius: 50% !important;
-    object-fit: cover !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    display: block !important;
-    transition: transform 0.2s var(--ife-ease), border-color 0.2s var(--ife-ease) !important;
-}
-
-.pf-niche-creator-avatar:hover {
-    transform: scale(1.1) !important;
-    border-color: var(--if-color-primary) !important;
-}
-
-.pf-niche-creator-name {
-    font-size: var(--fs-base) !important;
-    font-weight: 600 !important;
-    color: var(--if-text-main) !important;
-    text-decoration: none !important;
-    white-space: nowrap !important;
-    transition: color 0.15s var(--ife-ease) !important;
-}
-
-.pf-niche-creator-name:hover {
-    color: var(--if-color-primary) !important;
-}
-
-.pf-niche-inline-msg-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: color-mix(in oklch, var(--if-text-main) 56%, var(--if-bg-base)) !important;
-    text-decoration: none !important;
-    padding: 3px 5px !important;
-    border-radius: var(--ife-r-sm) !important;
-    background: color-mix(in srgb, var(--if-color-primary) 8%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 20%, transparent) !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    line-height: 1 !important;
-}
-
-.pf-niche-inline-msg-btn:hover {
-    color: var(--if-color-primary) !important;
-    background: color-mix(in srgb, var(--if-color-primary) 22%, transparent) !important;
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 6px color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-}
-
-.pf-niche-inline-msg-btn svg {
-    stroke: currentColor !important;
-}
-
-.pf-niche-header-divider {
-    display: inline-block !important;
-    width: 1px !important;
-    height: 14px !important;
-    background: color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-    flex-shrink: 0 !important;
-    margin: 0 4px !important;
-}
-
-.pf-niche-card-title {
-    font-size: var(--fs-lg) !important;
-    font-weight: 700 !important;
-    color: var(--if-text-main) !important;
-    text-decoration: none !important;
-    line-height: 1.3 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    transition: color 0.2s var(--ife-ease) !important;
-    text-transform: capitalize !important;
-    letter-spacing: 0.5px !important;
-}
-
-.pf-niche-card-title:hover {
-    color: var(--if-color-primary) !important;
-    text-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-}
-
-.pf-niche-card-meta {
-    display: flex !important;
-    align-items: center !important;
-    gap: 7px !important;
-    flex-shrink: 0 !important;
-    flex-wrap: nowrap !important;
-}
-
-.pf-niche-meta-badge {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 4px !important;
-    background: color-mix(in srgb, var(--if-color-primary) 9%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 5px 8px !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    color: var(--if-color-primary) !important;
-    opacity: 1 !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
-    transition: all 0.2s var(--ife-ease) !important;
-    white-space: nowrap !important;
-}
-
-.pf-niche-meta-badge svg {
-    color: var(--if-color-primary) !important;
-    stroke: var(--if-color-primary) !important;
-}
-
-.pf-niche-meta-badge:hover {
-    background: color-mix(in srgb, var(--if-color-primary) 18%, transparent) !important;
-    border-color: color-mix(in srgb, var(--if-color-primary) 45%, transparent) !important;
-    box-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-}
-
-.pf-niche-hd-badge {
-    background: color-mix(in srgb, var(--if-color-primary) 14.00%, transparent) !important;
-    color: var(--if-color-secondary) !important;
-    border-color: color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-    letter-spacing: 0.8px !important;
-}
-
-.pf-niche-open-btn {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 6px 11px !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    text-decoration: none !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 4px !important;
-    transition: all 0.2s var(--ife-ease) !important;
-    white-space: nowrap !important;
-}
-
-.pf-niche-open-btn:hover {
-    background: var(--if-color-secondary) !important;
-    box-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-}
-
-.pf-niche-grid-btn {
-    background: var(--if-bg-surface) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-}
-
-.pf-niche-grid-btn:hover {
-    background: color-mix(in srgb, var(--if-color-primary) 18%, transparent) !important;
-    color: var(--if-color-primary) !important;
-    border-color: var(--if-color-primary) !important;
-}
 
 /* 4. 4-Thumbnail Interactive Preview Strip */
-.pf-niche-preview-strip {
-    display: grid !important;
-    grid-template-columns: repeat(4, 1fr) !important;
-    gap: 12px !important;
-    align-items: start !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-}
-
-.pf-niche-thumb-wrap {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: auto !important;
-    max-width: 100% !important;
-    justify-self: center !important;
-    margin: 0 auto !important;
-    height: auto !important;
-    min-height: 220px !important;
-    max-height: 320px !important;
-    aspect-ratio: auto !important;
-    background: var(--if-bg-surface) !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    transition: all 0.2s var(--ife-ease) !important;
-    position: relative !important;
-}
-
-.pf-niche-thumb-wrap:hover {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-}
-
-.pf-niche-thumb-img {
-    min-height: 220px !important;
-    width: auto !important;
-    height: auto !important;
-    max-height: 320px !important;
-    aspect-ratio: auto !important;
-    object-fit: contain !important;
-    display: block !important;
-    image-rendering: auto !important;
-    filter: contrast(103%) brightness(101%) !important;
-    transform: translateZ(0) !important;
-    backface-visibility: hidden !important;
-    opacity: 0 !important;
-    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s var(--ife-ease) !important;
-}
-
-.pf-niche-thumb-img.pf-loaded {
-    opacity: 1 !important;
-}
-
-.pf-niche-thumb-wrap:hover .pf-niche-thumb-img {
-    transform: scale(1.04) translateZ(0) !important;
-}
 
 /* 5. Dedicated Creator Footer with Divider */
 
-.pf-niche-creator-avatar-link {
-    display: block !important;
-    text-decoration: none !important;
-    flex-shrink: 0 !important;
-}
-
-.pf-niche-creator-avatar {
-    width: 40px !important;
-    height: 40px !important;
-    border-radius: var(--ife-r-sm) !important;
-    object-fit: cover !important;
-    border: 1px solid var(--if-color-primary) !important;
-    display: block !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
-    image-rendering: -webkit-optimize-contrast !important;
-    image-rendering: crisp-edges !important;
-    filter: contrast(106%) saturate(106%) brightness(102%) !important;
-    transform: translateZ(0) !important;
-    backface-visibility: hidden !important;
-    transition: transform 0.2s var(--ife-ease), border-color 0.2s var(--ife-ease), filter 0.2s var(--ife-ease) !important;
-}
-
-.pf-niche-creator-avatar:hover {
-    transform: scale(1.06) translateZ(0) !important;
-    border-color: var(--if-color-secondary) !important;
-    filter: contrast(110%) saturate(110%) brightness(105%) !important;
-}
-
-.pf-niche-creator-name {
-    font-size: var(--fs-base) !important;
-    font-weight: 700 !important;
-    color: var(--if-text-main) !important;
-    text-decoration: none !important;
-    letter-spacing: 1.2px !important;
-    transition: color 0.15s var(--ife-ease) !important;
-}
-
-.pf-niche-creator-name:hover {
-    color: var(--if-color-primary) !important;
-}
-
-.pf-niche-creator-flag {
-    vertical-align: middle !important;
-    border-radius: 2px !important;
-    height: 12px !important;
-    width: auto !important;
-    object-fit: contain !important;
-}
-
-.pf-niche-gender-badge {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    font-size: var(--fs-md) !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-}
-
-.pf-niche-gender-badge.female {
-    color: var(--if-color-primary) !important;
-    text-shadow: 0 0 6px color-mix(in srgb, var(--if-color-primary) 60%, transparent) !important;
-}
-
-.pf-niche-gender-badge.male {
-    color: var(--if-color-secondary) !important;
-    text-shadow: 0 0 6px color-mix(in srgb, var(--if-color-primary) 60%, transparent) !important;
-}
-
-.pf-niche-gender-badge.couple {
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    text-shadow: 0 0 6px color-mix(in srgb, var(--if-color-primary) 60%, transparent) !important;
-}
-
-.pf-niche-gender-badge.trans {
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    text-shadow: 0 0 6px color-mix(in srgb, var(--if-color-primary) 60%, transparent) !important;
-}
-
-.pf-niche-creator-fans {
-    font-size: var(--fs-sm) !important;
-    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 20%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 2px 6px !important;
-    font-weight: 500 !important;
-    white-space: nowrap !important;
-    letter-spacing: 0.8px !important;
-}
-
-@media (max-width: 768px) {
-    .pf-niche-preview-strip {
-        grid-template-columns: repeat(2, 1fr) !important;
-        max-width: 100% !important;
-    }
-}
-
-.pf-niche-thumb-wrap {
-    overflow: hidden !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    background: var(--if-bg-surface) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: auto !important;
-    max-width: 100% !important;
-    justify-self: center !important;
-    margin: 0 auto !important;
-    height: auto !important;
-    min-height: 220px !important;
-    max-height: 320px !important;
-    aspect-ratio: auto !important;
-    transition: border-color 0.2s var(--ife-ease), box-shadow 0.2s var(--ife-ease) !important;
-}
-
-.pf-niche-thumb-wrap:hover {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-}
-
-.pf-niche-thumb-img.pf-loaded {
-    opacity: 1 !important;
-}
-
-.pf-niche-thumb-wrap:hover .pf-niche-thumb-img {
-    transform: scale(1.04) !important;
-}
-
 /* 5. Pagination Bar */
-.pf-niche-pagination {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    margin: 24px 0 !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-niche-pagination.pf-niche-pagination-top {
-    margin: 14px 0 20px 0 !important;
-    width: fit-content;
-}
 
 /* Gallery button prototype rollback: previous pagination-button styling.
 .pf-niche-page-btn {
@@ -9957,35 +9299,6 @@ Gallery discovery button prototype — adapted from the backup's two control fam
 }
 */
 
-.pf-niche-no-results {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 10px !important;
-    padding: 48px 24px !important;
-    margin: 24px 0 !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    text-align: center !important;
-    animation: pf-no-res-fade 220ms ease !important;
-}
-.pf-niche-no-results h2 {
-    font-size: var(--fs-xl) !important;
-    font-weight: 700 !important;
-    color: var(--if-color-primary) !important;
-    width: 75% !important;
-    letter-spacing: 6.3px !important;
-    padding: 20px !important;
-}
-.pf-niche-no-results p {
-    font-size: var(--fs-base) !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    margin: 0 !important;
-    max-width: 520px !important;
-    line-height: 1.5 !important;
-}
 @keyframes pf-no-res-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
 /* Gallery button prototype rollback: previous related-video action styling.
@@ -10015,99 +9328,7 @@ Gallery discovery button prototype — adapted from the backup's two control fam
 */
 
 /* 7. Narrow Selection / Category Facets Bar (Option A) */
-.pf-niche-facets-bar {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 10px 14px !important;
-    margin: -6px 0 16px 0 !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    animation: pf-no-res-fade 180ms ease !important;
-}
-.pf-niche-facets-label {
-    font-size: var(--fs-xs) !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 1px !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    margin-right: 4px !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-}
-.pf-niche-facet-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    padding: 4px 10px !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 20%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: 500 !important;
-    text-decoration: none !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    white-space: nowrap !important;
-}
-.pf-niche-facet-pill:hover {
-    color: var(--if-color-primary) !important;
-    border-color: var(--if-color-primary) !important;
-    background: color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
-    transform: translateY(-1px) !important;
-}
-.pf-niche-facet-pill.pf-niche-facet-selected {
-    gap: 6px !important;
-    padding: 3px 5px 3px 10px !important;
-    background: color-mix(in srgb, var(--if-color-primary) 16%, transparent) !important;
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--if-color-primary) 22%, transparent) !important;
-    color: var(--if-color-primary) !important;
-    font-weight: 700 !important;
-}
-.pf-niche-facet-selected-link {
-    color: inherit !important;
-    font: inherit !important;
-    text-decoration: none !important;
-}
-.pf-niche-facet-remove {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 18px !important;
-    height: 18px !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    background: var(--if-bg-base) !important;
-    font-size: 16px !important;
-    line-height: 1 !important;
-    text-decoration: none !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-.pf-niche-facet-remove:hover {
-    color: #fff !important;
-    background: #f43f5e !important;
-    transform: scale(1.08) !important;
-}
-body.pf-density-compact .pf-niche-facets-bar,
-:root[data-density="compact"] .pf-niche-facets-bar {
-    gap: 6px !important;
-    padding: 8px 10px !important;
-}
-body.pf-density-compact .pf-niche-facet-pill.pf-niche-facet-selected,
-:root[data-density="compact"] .pf-niche-facet-pill.pf-niche-facet-selected {
-    padding: 2px 4px 2px 8px !important;
-}
-body.pf-density-cozy .pf-niche-facets-bar,
-:root[data-density="cozy"] .pf-niche-facets-bar {
-    gap: 5px !important;
-    padding: 6px 8px !important;
-}
-body.pf-density-cozy .pf-niche-facet-pill.pf-niche-facet-selected,
-:root[data-density="cozy"] .pf-niche-facet-pill.pf-niche-facet-selected {
-    padding: 1px 4px 1px 7px !important;
-}
+
 /* Gallery button prototype rollback: previous facet-expansion button styling.
 .pf-niche-facet-more-btn {
     display: inline-flex !important;
@@ -10128,35 +9349,8 @@ body.pf-density-cozy .pf-niche-facet-pill.pf-niche-facet-selected,
     background: color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
 }
 */
-.pf-facet-hidden {
-    display: none !important;
-}
 
 /* 8. Gallery Description / Caption Note */
-.pf-niche-card-desc {
-    display: flex !important;
-    align-items: flex-start !important;
-    gap: 8px !important;
-    margin-top: 10px !important;
-    padding: 8px 12px !important;
-    background: var(--if-bg-base) !important;
-    border-left: 3px solid var(--if-color-primary) !important;
-    border-radius: 0 6px 6px 0 !important;
-    font-size: var(--fs-sm) !important;
-    line-height: 1.45 !important;
-}
-.pf-niche-desc-icon {
-    font-size: 13px !important;
-    line-height: 1 !important;
-    opacity: 0.8 !important;
-    flex-shrink: 0 !important;
-    margin-top: 2px !important;
-}
-.pf-niche-desc-text {
-    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
-    font-style: italic !important;
-    word-break: break-word !important;
-}
 
 /* =========================================================
    #30-B Single Gallery Owner Controls & Editor Panels
@@ -14081,71 +13275,6 @@ body.pf-density-cozy .pf-fan-avatar,
 /* --- 4. NICHES & PREVIEW STRIPS --- */
 /* Compact */
 
-body.pf-density-compact .pf-niche-creator-avatar,
-:root[data-density="compact"] .pf-niche-creator-avatar {
-    width: 32px !important;
-    height: 32px !important;
-}
-body.pf-density-compact .pf-niche-creator-name,
-:root[data-density="compact"] .pf-niche-creator-name {
-    font-size: 12px !important;
-}
-body.pf-density-compact .pf-niche-gallery-card,
-:root[data-density="compact"] .pf-niche-gallery-card {
-    padding: 14px 16px !important;
-    gap: 9px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-niche-card-title,
-:root[data-density="compact"] .pf-niche-card-title {
-    font-size: 14px !important;
-}
-body.pf-density-compact .pf-niche-meta-badge,
-:root[data-density="compact"] .pf-niche-meta-badge {
-    padding: 3px 6px !important;
-    font-size: 12px !important;
-}
-body.pf-density-compact .pf-niche-open-btn,
-:root[data-density="compact"] .pf-niche-open-btn {
-    padding: 4px 8px !important;
-    font-size: 12px !important;
-}
-body.pf-density-compact .pf-niche-preview-strip,
-:root[data-density="compact"] .pf-niche-preview-strip {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    width: 100% !important;
-    max-width: 82% !important;
-}
-body.pf-density-compact .pf-niche-thumb-wrap,
-:root[data-density="compact"] .pf-niche-thumb-wrap {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: auto !important;
-    max-width: 100% !important;
-    justify-self: center !important;
-    margin: 0 auto !important;
-    min-height: 160px !important;
-    max-height: 260px !important;
-    height: auto !important;
-    aspect-ratio: auto !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-}
-body.pf-density-compact .pf-niche-thumb-img,
-:root[data-density="compact"] .pf-niche-thumb-img {
-    display: block !important;
-    min-height: 160px !important;
-    width: auto !important;
-    height: auto !important;
-    max-height: 260px !important;
-    aspect-ratio: auto !important;
-    object-fit: contain !important;
-    image-rendering: auto !important;
-}
-
 body.pf-density-compact .pf-niche-hud,
 :root[data-density="compact"] .pf-niche-hud {
     padding: 5px 10px !important;
@@ -14153,116 +13282,15 @@ body.pf-density-compact .pf-niche-hud,
     gap: 8px !important;
     margin: 12px 0 18px 0 !important;
 }
-body.pf-density-compact .pf-niche-telemetry-badge,
-:root[data-density="compact"] .pf-niche-telemetry-badge {
-    padding: 3px 8px !important;
-    font-size: 11.5px !important;
-}
-body.pf-density-compact .pf-niche-chip,
-:root[data-density="compact"] .pf-niche-chip {
-    padding: 3px 8px !important;
-}
-body.pf-density-compact .pf-niche-sort-btn,
-:root[data-density="compact"] .pf-niche-sort-btn {
-    padding: 3px 8px !important;
-    font-size: 12px !important;
-}
-body.pf-density-compact .pf-niche-cards-feed,
-:root[data-density="compact"] .pf-niche-cards-feed {
-    gap: var(--pf-gutter-gap, 12px) !important;
-}
 
 /* Cozy */
 
-body.pf-density-cozy .pf-niche-gallery-card,
-:root[data-density="cozy"] .pf-niche-gallery-card {
-    padding: 10px 12px !important;
-    gap: 7px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-niche-card-title,
-:root[data-density="cozy"] .pf-niche-card-title {
-    font-size: 12.5px !important;
-}
-body.pf-density-cozy .pf-niche-meta-badge,
-:root[data-density="cozy"] .pf-niche-meta-badge {
-    padding: 2px 4px !important;
-    font-size: 12px !important;
-}
-body.pf-density-cozy .pf-niche-open-btn,
-:root[data-density="cozy"] .pf-niche-open-btn {
-    padding: 3px 6px !important;
-    font-size: 12px !important;
-}
-body.pf-density-cozy .pf-niche-preview-strip,
-:root[data-density="cozy"] .pf-niche-preview-strip {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 7px !important;
-    width: 100% !important;
-    max-width: 65% !important;
-}
-body.pf-density-cozy .pf-niche-thumb-wrap,
-:root[data-density="cozy"] .pf-niche-thumb-wrap {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: auto !important;
-    max-width: 100% !important;
-    justify-self: center !important;
-    margin: 0 auto !important;
-    min-height: 140px !important;
-    max-height: 220px !important;
-    height: auto !important;
-    aspect-ratio: auto !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-}
-body.pf-density-cozy .pf-niche-thumb-img,
-:root[data-density="cozy"] .pf-niche-thumb-img {
-    display: block !important;
-    min-height: 140px !important;
-    width: auto !important;
-    height: auto !important;
-    max-height: 220px !important;
-    aspect-ratio: auto !important;
-    object-fit: contain !important;
-    image-rendering: auto !important;
-}
-
-body.pf-density-cozy .pf-niche-creator-avatar,
-:root[data-density="cozy"] .pf-niche-creator-avatar {
-    width: 20px !important;
-    height: 20px !important;
-}
-body.pf-density-cozy .pf-niche-creator-name,
-:root[data-density="cozy"] .pf-niche-creator-name {
-    font-size: 12px !important;
-}
 body.pf-density-cozy .pf-niche-hud,
 :root[data-density="cozy"] .pf-niche-hud {
     padding: 4px 8px !important;
     min-height: 36px !important;
     gap: 6px !important;
     margin: 8px 0 14px 0 !important;
-}
-body.pf-density-cozy .pf-niche-telemetry-badge,
-:root[data-density="cozy"] .pf-niche-telemetry-badge {
-    padding: 2px 6px !important;
-    font-size: 11px !important;
-}
-body.pf-density-cozy .pf-niche-chip,
-:root[data-density="cozy"] .pf-niche-chip {
-    padding: 2px 6px !important;
-}
-body.pf-density-cozy .pf-niche-sort-btn,
-:root[data-density="cozy"] .pf-niche-sort-btn {
-    padding: 2px 6px !important;
-    font-size: 11.5px !important;
-}
-body.pf-density-cozy .pf-niche-cards-feed,
-:root[data-density="cozy"] .pf-niche-cards-feed {
-    gap: var(--pf-gutter-gap, 8px) !important;
 }
 
 /* --- 5. DIRECTORIES, CLUBS & CATEGORIES --- */
@@ -14583,260 +13611,12 @@ img.pf-gulaboo-fallback {
 /* Niche dual-tone button: source label on base, measurable value on primary. */
 
 /* Primary: preserve the existing filled-primary and inverted active treatment. */
-.pf-niche-page-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset), 0 3px 10px color-mix(in srgb, var(--if-color-900) 36%, transparent) !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-    text-decoration: none !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-niche-page-btn:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset), 0 2px 8px color-mix(in srgb, var(--if-color-900) 26%, transparent) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
-.pf-niche-page-btn:focus-visible {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset), 0 2px 8px color-mix(in srgb, var(--if-color-900) 26%, transparent) !important;
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
-.pf-niche-page-btn.active {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset), 0 2px 8px color-mix(in srgb, var(--if-color-900) 26%, transparent) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-.pf-niche-page-btn[aria-current="page"] {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset), 0 2px 8px color-mix(in srgb, var(--if-color-900) 26%, transparent) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-.pf-niche-page-btn[aria-current="true"] {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset), 0 2px 8px color-mix(in srgb, var(--if-color-900) 26%, transparent) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-.pf-niche-page-btn:active {
-    box-shadow: 1px 1px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(1px, 1px) !important;
-}
 
 /* Sort: unselected controls stay in the inverted Primary state; selected is filled Primary. */
-.pf-niche-sort-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-primary-active-bg) !important;
-    border: 1px solid var(--if-button-primary-active-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    line-height: 1 !important;
-    text-decoration: none !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition) !important;
-}
-
-.pf-niche-sort-btn.active {
-    background: var(--if-button-primary-bg) !important;
-    border-color: var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-}
-
-.pf-niche-sort-btn[aria-current="page"] {
-    background: var(--if-button-primary-bg) !important;
-    border-color: var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-}
-
-.pf-niche-sort-btn[aria-current="true"] {
-    background: var(--if-button-primary-bg) !important;
-    border-color: var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-}
-
-.pf-niche-sort-btn:not(.active):not([aria-current="page"]):not([aria-current="true"]):hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: none !important;
-}
-
-.pf-niche-sort-btn.active:hover {
-    background: var(--if-button-primary-bg) !important;
-    border-color: var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transform: none !important;
-}
-
-.pf-niche-sort-btn[aria-current="page"]:hover {
-    background: var(--if-button-primary-bg) !important;
-    border-color: var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transform: none !important;
-}
-
-.pf-niche-sort-btn[aria-current="true"]:hover {
-    background: var(--if-button-primary-bg) !important;
-    border-color: var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transform: none !important;
-}
-
-.pf-niche-sort-btn:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-}
 
 /* Secondary utilities retain a quiet normal state and a color-only active state. */
-.pf-niche-video-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    box-shadow: none !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    line-height: 1 !important;
-    text-decoration: none !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-niche-video-pill:hover {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-video-pill:focus-visible {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-facet-more-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    box-shadow: none !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    line-height: 1 !important;
-    text-decoration: none !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-niche-facet-more-btn:hover {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-facet-more-btn:focus-visible {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-facet-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    box-shadow: none !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    line-height: 1 !important;
-    text-decoration: none !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-niche-facet-pill:hover {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-facet-pill:focus-visible {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-facet-pill.pf-niche-facet-selected {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-}
-
-.pf-niche-facet-selected-link { color: inherit !important; }
 
 /* Dropdown: quiet black glass with a primary top-edge state signal. */
-.pf-niche-chip {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-dropdown-bg) !important;
-    border: 1px solid transparent !important;
-    border-top-color: var(--if-button-dropdown-top-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    box-shadow: none !important;
-    transition: border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-niche-chip:hover {
-    background: var(--if-button-dropdown-bg) !important;
-    border-color: transparent !important;
-    border-top-color: var(--if-button-dropdown-active-top-border) !important;
-    box-shadow: none !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-.pf-niche-chip:focus-within {
-    background: var(--if-button-dropdown-bg) !important;
-    border-color: transparent !important;
-    border-top-color: var(--if-button-dropdown-active-top-border) !important;
-    box-shadow: none !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
 
 /* Padding resolves through --if-button-padding-* density tokens; no fixed dimensions. */
 
@@ -14916,156 +13696,8 @@ img.pf-gulaboo-fallback {
 }
 
 /* Gallery-card actions: Grid is an optional utility; Gallery is the destination action. */
-.pf-niche-gallery-card .pf-niche-open-btn.pf-niche-grid-btn {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    box-shadow: none !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-niche-gallery-card .pf-niche-open-btn.pf-niche-grid-btn:hover {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-open-btn.pf-niche-grid-btn:focus-visible {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-open-btn:not(.pf-niche-grid-btn) {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-niche-gallery-card .pf-niche-open-btn:not(.pf-niche-grid-btn):hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-open-btn:not(.pf-niche-grid-btn):focus-visible {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
 
 /* Gallery-card information: all source-backed metadata uses Secondary, with Primary icons at rest. */
-.pf-niche-gallery-card .pf-niche-creator-fans {
-    display: inline-flex !important;
-    align-items: center !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    line-height: 1 !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-creator-fans:hover {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-inline-msg-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: var(--if-button-padding-y) !important;
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    line-height: 1 !important;
-    box-shadow: none !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-inline-msg-btn svg {
-    color: var(--if-color-primary) !important;
-    stroke: var(--if-color-primary) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-inline-msg-btn:hover {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-inline-msg-btn:hover svg {
-    color: currentColor !important;
-    stroke: currentColor !important;
-}
-
-.pf-niche-gallery-card .pf-niche-inline-msg-btn:focus-visible {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-inline-msg-btn:focus-visible svg {
-    color: currentColor !important;
-    stroke: currentColor !important;
-}
-
-.pf-niche-gallery-card .pf-niche-meta-badge {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 4px !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    line-height: 1 !important;
-    text-shadow: none !important;
-    box-shadow: none !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-meta-badge svg {
-    color: var(--if-color-primary) !important;
-    stroke: var(--if-color-primary) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-meta-badge:hover {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    box-shadow: none !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-niche-gallery-card .pf-niche-meta-badge:hover svg {
-    color: currentColor !important;
-    stroke: currentColor !important;
-}
 
 /* Native Favorites form: its source markup is moved into the gallery header at runtime. */
 .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > .pf-fav-open-launcher {
@@ -16239,6 +14871,21 @@ body { margin: 0 !important; }
 .ife-icon-btn.has-new::after { content: ''; position: absolute; top: 0; right: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--ife-accent); }
 
 /* =========================================================
+   SEARCH RESULTS
+   ========================================================= */
+.ife-results { padding: 24px 10px; font-family: var(--ife-font); text-align: left; }
+.ife-results > h1 { margin: 0; color: var(--ife-text-0) !important; font: 700 20px/1.2 var(--ife-font); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ife-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.ife-results > .ife-chip-row { padding: 12px 0 0; }
+.ife-select { position: relative; color: var(--ife-text-4) !important; }
+.ife-select > select { height: 100%; margin: 0 -8px 0 0; padding: 0; border: 0; outline: 0; background: transparent !important; color: var(--ife-text-1) !important; font: 500 12px/1 var(--ife-font); }
+.ife-select > select option { background: var(--ife-bg-2); }
+.ife-select:focus-within { border-color: var(--ife-accent); }
+.ife-chip[aria-current] { border-color: var(--ife-accent-line); background: var(--ife-accent-sel) !important; color: var(--ife-text-0) !important; }
+.ife-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.ife-empty { margin: 80px 0; color: var(--ife-text-3); font-size: 14px; text-align: center; }
+
+/* =========================================================
    TILES, CHIPS AND LISTS
    ========================================================= */
 /* ImageFap lays its pages out in fixed-width tables with white cells. */
@@ -16249,12 +14896,16 @@ td:has(> .ife-home-grid) + td[valign="top"] { display: none !important; }
 .ife-tile::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); pointer-events: none; transition: box-shadow var(--ife-t-hover); }
 .ife-tile:hover::after { box-shadow: inset 0 0 0 1px var(--ife-accent-line); }
 .ife-tile img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover; border: 0; border-radius: 0; }
+.ife-tile-empty > svg { position: absolute; inset: 0; margin: auto; color: var(--ife-text-5); }
 .ife-shot { position: absolute; inset: 0; visibility: hidden; }
 .ife-shot.on { visibility: visible; }
 .ife-shot-bar { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; gap: 3px; opacity: 0; pointer-events: none; transition: opacity var(--ife-t-hover); }
 .ife-shot-bar i { flex: 1; height: 3px; border-radius: var(--ife-r-pill); background: rgba(255, 255, 255, .35); }
 .ife-shot-bar i.on { background: var(--ife-accent); }
 .ife-tile:hover .ife-shot-bar { opacity: 1; }
+.ife-tile > .ife-icon-btn { position: absolute; top: 18px; right: 8px; opacity: 0; transition: opacity var(--ife-t-hover), color var(--ife-t-hover), border-color var(--ife-t-hover); }
+.ife-tile:hover > .ife-icon-btn, .ife-tile > .ife-icon-btn:focus-visible { opacity: 1; }
+@media (hover: none) { .ife-tile > .ife-icon-btn { top: 8px; width: 36px; height: 36px; opacity: 1; } }
 .ife-badge {
   position: absolute;
   top: 8px;
@@ -16275,6 +14926,7 @@ td:has(> .ife-home-grid) + td[valign="top"] { display: none !important; }
 }
 .ife-tile:hover .ife-shot-bar ~ .ife-badge, .ife-tile:hover .ife-badge:has(~ .ife-shot-bar) { opacity: 0; }
 .ife-caption { position: absolute; inset: auto 0 0; display: grid; gap: 2px; padding: 36px 10px 10px; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); font: 400 12px/1.3 var(--ife-font); pointer-events: none; }
+.ife-caption .ife-tile-author { color: inherit !important; text-decoration: none; }
 .ife-caption > * { min-width: 0; overflow: hidden; color: var(--ife-text-2) !important; white-space: nowrap; text-overflow: ellipsis; }
 .ife-caption > :first-child { color: var(--ife-text-0) !important; font-size: 13px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
 .ife-caption a { pointer-events: auto; }
@@ -18759,8 +17411,6 @@ var pfThumbEnhancer = (function () {
   var IMG_SELECTOR = [
     '.pf-gallery-photo-img',
     '.pf-gallery-avatar-1x1',
-    '.pf-niche-creator-avatar',
-    '.pf-niche-thumb-img',
     '.pf-gallery-thumb-img',
     '.pf-fav-gallery-thumb-img',
     '.pf-fav-cover-img',
@@ -18785,7 +17435,7 @@ var pfThumbEnhancer = (function () {
     '.pf-gallery-thumb-wrap',
     '.pf-gallery-avatar-link-1x1',
     '.pf-gallery-thumb-item',
-    '.pf-niche-thumb-wrap',
+    '.ife-tile',
     '.pf-fav-gallery-thumb-link',
     '.pf-fav-cover-wrap',
     '.pf-fav-hero-thumb-wrap',
@@ -20227,15 +18877,16 @@ function cleanHottestGalleriesDOM() {
         }
 
         if (thumbRow) {
-          var tile = createGalleryTile({
+          tiles.push(createGalleryTile({
             title: titleText,
             url: galleryUrl,
             author: authorText,
-            date: dateText,
+            date: formatRelativeDate(dateText),
             isHD: isHD,
-            photos: Array.from(thumbRow.querySelectorAll('a[href*="/photo/"]')).filter(function (a) { return a.querySelector('img[src]'); }),
-          });
-          if (tile) tiles.push(tile);
+            photos: Array.from(thumbRow.querySelectorAll('a[href*="/photo/"]:has(img[src])')).map(function (a) {
+              return { url: a.href, src: a.querySelector('img').getAttribute('src') };
+            }),
+          }));
         }
         continue;
       }
@@ -20445,17 +19096,18 @@ function createTileCaption(title, sub) {
 
 // One tile per gallery. Moving the pointer across it goes through the preview photos; each photo opens the viewer, the title opens the gallery.
 function createGalleryTile(gallery) {
-  if (!gallery.photos.length) return null;
   var tile = document.createElement('div');
-  tile.className = 'ife-tile';
+  tile.className = 'ife-tile ife-gallery';
+  var id = (gallery.url || '').match(/(?:gid=|\/(?:gallery|pictures)\/)(\d+)/)?.[1] || '';
+  tile.dataset.galleryId = id;
+  tile.dataset.imageCount = gallery.count || '';
   var shots = gallery.photos.map(function (photo, index) {
-    var native = photo.querySelector('img');
     var shot = document.createElement('a');
     shot.className = 'ife-shot';
-    shot.href = photo.href;
+    shot.href = photo.url;
     shot.setAttribute('aria-label', gallery.title + ', photo ' + (index + 1));
     var img = document.createElement('img');
-    img.src = native.getAttribute('src');
+    img.src = photo.src;
     img.alt = '';
     img.loading = 'lazy';
     shot.appendChild(img);
@@ -20463,19 +19115,40 @@ function createGalleryTile(gallery) {
     return shot;
   });
 
-  var caption = createTileCaption('', [gallery.author, gallery.date].filter(Boolean).join(' · '));
+  var caption = createTileCaption('', '');
+  var sub = document.createElement('span');
+  if (gallery.author) {
+    var author = document.createElement('a');
+    author.className = 'ife-tile-author';
+    author.href = gallery.authorUrl || 'https://www.imagefap.com/profile.php?user=' + encodeURIComponent(gallery.author);
+    author.textContent = gallery.author;
+    sub.appendChild(author);
+  }
+  if (gallery.date) sub.append((gallery.author ? ' · ' : '') + gallery.date);
+  if (sub.textContent) caption.appendChild(sub);
   var title = document.createElement('a');
   title.className = 'ife-tile-title';
-  title.href = gallery.url || gallery.photos[0].href;
+  title.href = gallery.url;
   title.textContent = gallery.title;
+  if (gallery.note) title.dataset.ifeTip = gallery.note;
   caption.prepend(title);
   tile.appendChild(caption);
 
-  if (gallery.isHD) {
+  if (gallery.isHD || gallery.count) {
     var badge = document.createElement('span');
     badge.className = 'ife-badge';
-    badge.textContent = 'HD';
+    badge.textContent = [gallery.count, gallery.isHD && 'HD'].filter(Boolean).join(' ');
+    badge.setAttribute('aria-label', [gallery.count && gallery.count + ' photos', gallery.isHD && 'high quality'].filter(Boolean).join(', '));
     tile.appendChild(badge);
+  }
+
+  if (id) {
+    var grid = document.createElement('button');
+    grid.type = 'button';
+    grid.className = 'ife-icon-btn sm';
+    setIfeButton(grid, 'Grid', 'grid');
+    grid.addEventListener('click', function () { openGalleryGrid(id, gallery.title, readCatalogDownloadAlbum(tile)); });
+    tile.appendChild(grid);
   }
 
   var bar = document.createElement('div');
@@ -20488,6 +19161,10 @@ function createGalleryTile(gallery) {
       list.forEach(function (node, i) { node.classList.toggle('on', i === index); });
     });
   }
+  if (!shots.length) {
+    tile.classList.add('ife-tile-empty');
+    tile.insertAdjacentHTML('afterbegin', ifeIcon('images', 24));
+  }
   show(0);
   tile.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse') return;
@@ -20496,6 +19173,64 @@ function createGalleryTile(gallery) {
   });
   tile.addEventListener('pointerleave', function () { show(0); });
   return tile;
+}
+
+// ===================== [FILTERS] =====================
+
+function createSortSegment(links) {
+  var segment = document.createElement('div');
+  segment.className = 'ife-seg';
+  segment.setAttribute('role', 'group');
+  segment.setAttribute('aria-label', 'Sort by');
+  segment.style.setProperty('--n', links.length);
+  segment.innerHTML = '<i></i>';
+  links.forEach(function (link) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = link.text;
+    button.setAttribute('aria-pressed', String(link.isActive));
+    button.addEventListener('click', function () { goTo(link.href); });
+    segment.appendChild(button);
+  });
+  return segment;
+}
+
+function createFilterSelect(label, param, options) {
+  var chip = document.createElement('label');
+  chip.className = 'ife-chip ife-select';
+  chip.textContent = label;
+  var select = document.createElement('select');
+  options.forEach(function (item) {
+    select.add(new Option(item.text, item.value, item.selected, item.selected));
+  });
+  select.addEventListener('change', function () {
+    var url = new URL(location.href);
+    url.searchParams.set(param, select.value);
+    url.searchParams.delete('page');
+    goTo(url.href);
+  });
+  chip.appendChild(select);
+  return chip;
+}
+
+function createFacetRow(facets) {
+  var row = document.createElement('div');
+  row.className = 'ife-chip-row';
+  facets.slice().sort(function (a, b) { return b.isSelected - a.isSelected; }).forEach(function (facet) {
+    var chip = document.createElement('a');
+    chip.className = 'ife-chip';
+    chip.textContent = facet.text;
+    chip.href = facet.isSelected && facet.removeHref ? facet.removeHref : facet.href;
+    if (facet.isSelected) {
+      chip.setAttribute('aria-current', 'true');
+      if (facet.removeHref) {
+        chip.insertAdjacentHTML('beforeend', ifeIcon('x', 12));
+        chip.dataset.ifeTip = 'Remove filter';
+      }
+    }
+    row.appendChild(chip);
+  });
+  return row;
 }
 function cleanUserProfileDOM() {
   var path = window.location.pathname.toLowerCase();
@@ -27367,7 +26102,7 @@ function cleanNichePicturesDOM() {
     window.location.search.includes('tagid=') ||
     window.location.search.includes('search=');
   if (!isGalleryCatalog) return;
-  if (document.querySelector('.pf-niche-cards-feed')) return;
+  if (document.querySelector('.ife-results')) return;
 
   var contentContainer = document.querySelector(
     '.gallerylist.expp-container, .gallerylist, form[name="form"], table[width="745"], table:has(a.gal_title), table:has(a[href*="gallery.php?gid="])',
@@ -27398,20 +26133,16 @@ function cleanNichePicturesDOM() {
   }
 
   if (searchVal && searchVal.toLowerCase().startsWith('tag:')) {
-    rawTitle = 'TAG: ' + searchVal.replace(/^tag:\s*/i, '').toUpperCase();
+    rawTitle = 'Tag: ' + searchVal.replace(/^tag:\s*/i, '');
   } else if (!rawTitle || rawTitle.toLowerCase().includes('free porn pictures')) {
     if (searchVal) {
-      rawTitle = 'SEARCH: ' + searchVal;
+      rawTitle = searchVal;
     } else if (window.location.search.includes('tagid=')) {
-      rawTitle = 'TAG GALLERIES';
+      rawTitle = 'Tag';
     } else {
-      rawTitle = 'PICTURE GALLERIES';
+      rawTitle = 'Galleries';
     }
   }
-
-  var genVal = '';
-  var genInput = document.querySelector('input[name="gen"]');
-  if (genInput) genVal = genInput.value || '';
 
   var sizeOptions = [];
   var currentSize = '';
@@ -27443,7 +26174,7 @@ function cleanNichePicturesDOM() {
     });
   }
 
-  // 3. Extract Category Facets ("Narrow selection") & Related Video Link
+  // 3. Extract Category Facets ("Narrow selection")
   var facets = [];
   var facetItems = document.querySelectorAll('ul#facets li');
   facetItems.forEach(function (item) {
@@ -27466,12 +26197,6 @@ function cleanNichePicturesDOM() {
     }
   });
 
-  var videoUrl = '';
-  var videoA = document.querySelector('a[href*="wankspider.com"], a[href*="moviefap.com"]');
-  if (videoA) {
-    videoUrl = videoA.getAttribute('href') || '';
-  }
-
   // 4. Extract Sort Options (Strictly actual sort parameters, exclude niches & pagination)
   var sortLinks = [];
   var currentSortParam = '';
@@ -27491,7 +26216,7 @@ function cleanNichePicturesDOM() {
       // Never treat pagination numbers/prev-next as sort pills (fixes Quality sort leak into .pf-niche-hud-bottom)
       if (/^\d+$/.test(txt) || txt.includes('::') || /prev|next/i.test(txt)) return;
       if (href.includes('page=') && (/^\d+$/.test(txt) || txt.includes('::'))) return;
-      if (a.closest && (a.closest('.pf-niche-pagination') || a.closest('.pagination_area'))) return;
+      if (a.closest('.pagination_area')) return;
       if (txt && txt.length < 25 && !txt.toLowerCase().includes('search')) {
         var linkSort = '';
         var sortMatch = href.match(/[?&]sort=([^&]+)/i);
@@ -27521,7 +26246,6 @@ function cleanNichePicturesDOM() {
       href.includes('/user/') ||
       a.closest('.avatar') ||
       a.closest('div.avatar') ||
-      a.closest('.pf-niche-pics-container') ||
       a.closest('.pf-gallery-hud')
     ) {
       return false;
@@ -27622,92 +26346,8 @@ function cleanNichePicturesDOM() {
       );
       if (avatarContainer) {
         var uLink = avatarContainer.querySelector('a[href*="/profile/"], a[href*="profile.php"], a.gal_title');
-        // Look specifically for avatar in a.link3 img, img[alt*="profile"], or img[src*="/thumb/"]
-        var uImg = avatarContainer.querySelector(
-          'a.link3 img, img[alt*="profile"], img[src*="/images/thumb/"], img[src*="/thumb/"]',
-        );
-        if (!uImg) {
-          uImg = avatarContainer.querySelector(
-            'img:not([src*="online"]):not([src*="pm"]):not([src*="flag"]):not([src*="country"]):not([src*="gender"]):not([src*="blank"])',
-          );
-        }
-
-        var uAvatarSrc = uImg ? uImg.getAttribute('src') || '' : '';
-        if (uAvatarSrc) uAvatarSrc = upgradeThumbUrl(uAvatarSrc);
-
-        // Country flag (from style background or img)
-        var countryEl = avatarContainer.querySelector('.country, [class*="iconCountry"], [style*="country"]');
-        var countryFlagUrl = '';
-        if (countryEl) {
-          var bgMatch = (countryEl.getAttribute('style') || '').match(/url\(['"]?([^'")]+)['"]?\)/i);
-          if (bgMatch) countryFlagUrl = bgMatch[1];
-        }
-        if (!countryFlagUrl) {
-          var flagImg = avatarContainer.querySelector('img[src*="country"], img[src*="flag"], img[src*="flags"]');
-          if (flagImg) countryFlagUrl = flagImg.getAttribute('src') || '';
-        }
-
-        // Gender indicator
-        var genderEl = avatarContainer.querySelector('.sex, [class*="iconSex"]');
-        var genderClass = '';
-        var genderSymbol = '';
-        var genderTitle = '';
-        if (genderEl) {
-          var gCls = genderEl.className || '';
-          if (gCls.includes('sexW')) {
-            genderClass = 'female';
-            genderSymbol = '♀';
-            genderTitle = 'Female';
-          } else if (gCls.includes('sexM')) {
-            genderClass = 'male';
-            genderSymbol = '♂';
-            genderTitle = 'Male';
-          } else if (gCls.includes('sexC')) {
-            genderClass = 'couple';
-            genderSymbol = '⚥';
-            genderTitle = 'Couple';
-          } else if (gCls.includes('sexT')) {
-            genderClass = 'trans';
-            genderSymbol = '⚧';
-            genderTitle = 'Trans';
-          }
-        }
-
-        // Fans count
-        var fansEl = avatarContainer.querySelector('.fans, [class*="fans"]');
-        var fansCount = fansEl ? fansEl.textContent.trim() : '';
-
-        // Message URL
-        var pmLink = avatarContainer.querySelector('.sendmail a, a[href*="message.php"], a[href*="inbox.php"]');
-        var pmUrl = pmLink ? pmLink.getAttribute('href') : '';
-        if (!pmUrl && uLink && uLink.textContent.trim()) {
-          pmUrl =
-            'https://www.imagefap.com/inbox.php?action=compose&to=' + encodeURIComponent(uLink.textContent.trim());
-        }
-
-        // Subscribers / Fan count
-        var fansEl = avatarContainer.querySelector('.subscribers');
-        var fansText = fansEl ? fansEl.textContent.trim() : '';
-        if (!fansText) {
-          var fansMatch =
-            avatarContainer.textContent.match(/<([\d,]+\s*fans)>/i) ||
-            avatarContainer.textContent.match(/([\d,]+\s*fans)/i);
-          if (fansMatch) fansText = fansMatch[1];
-        }
-        fansText = fansText.replace(/[<>]/g, '').trim();
-
         if (uLink && uLink.textContent.trim()) {
-          galObj.uploader = {
-            name: uLink.textContent.trim(),
-            url: uLink.getAttribute('href') || '#',
-            avatar: uImg ? uImg.getAttribute('src') || '' : '',
-            flag: countryFlagUrl,
-            genderClass: genderClass,
-            genderSymbol: genderSymbol,
-            genderTitle: genderTitle,
-            pmUrl: pmUrl,
-            fans: fansText,
-          };
+          galObj.uploader = { name: uLink.textContent.trim(), url: uLink.getAttribute('href') || '#' };
         }
       }
 
@@ -27740,8 +26380,8 @@ function cleanNichePicturesDOM() {
       } else if (node.nodeType === 1) {
         // element
         var txt = node.textContent.replace(/\s+/g, ' ').replace(/^::\s*/, '').replace(/\s*::$/, '').trim();
-        if (/^next$/i.test(txt)) txt = 'Next →';
-        if (/^prev(ious)?$/i.test(txt)) txt = '← Prev';
+        if (/^next$/i.test(txt)) txt = 'Next';
+        if (/^prev(ious)?$/i.test(txt)) txt = 'Previous';
         if (node.tagName === 'B') {
           pageItems.push({ text: txt, href: '#', isCurrent: true });
         } else if (node.tagName === 'A') {
@@ -27755,556 +26395,60 @@ function cleanNichePicturesDOM() {
     });
   }
 
-  // 6. Build Modern Container
+  // 6. Build the page
   var container = document.createElement('div');
-  container.className = 'pf-niche-pics-container';
+  container.className = 'ife-results';
 
-  // Hero Banner
-  var banner = document.createElement('div');
-  banner.className = 'pf-niche-hero-banner';
-  var hTitle = document.createElement('h1');
-  hTitle.className = 'pf-niche-hero-title';
-  hTitle.textContent = rawTitle.toUpperCase();
-  banner.appendChild(hTitle);
-  container.appendChild(banner);
+  var heading = document.createElement('h1');
+  heading.textContent = rawTitle === rawTitle.toUpperCase() ? rawTitle.charAt(0) + rawTitle.slice(1).toLowerCase() : rawTitle;
+  container.appendChild(heading);
 
-  // Control HUD — Command Deck (Concept 1)
-  var hud = document.createElement('div');
-  hud.className = 'pf-niche-hud';
-
-  // Zone 1: Left Deck (Telemetry badge + Search input)
-  var deckLeft = document.createElement('div');
-  deckLeft.className = 'pf-niche-deck-left';
-
-  var telemetryBadge = document.createElement('div');
-  telemetryBadge.className = 'pf-niche-telemetry-badge';
-  var displayCount = galleries.length > 0 ? galleries.length : (currentPerPage || '25');
-  telemetryBadge.innerHTML = '<span class="pf-telemetry-spark">✦</span> <span>' + displayCount + ' GALLERIES</span>';
-  deckLeft.appendChild(telemetryBadge);
-
-  var searchWrap = document.createElement('form');
-  searchWrap.action = '/gallery.php';
-  searchWrap.method = 'GET';
-  searchWrap.className = 'pf-niche-search-wrap';
-
-  var searchInputEl = document.createElement('input');
-  searchInputEl.type = 'text';
-  searchInputEl.name = 'search';
-  searchInputEl.value = searchVal;
-  searchInputEl.placeholder = 'Search galleries...';
-  searchInputEl.className = 'pf-niche-search-input';
-  searchInputEl.setAttribute('autocomplete', 'off');
-
-  var searchField = document.createElement('div');
-  searchField.className = 'pf-search-field';
-  searchField.appendChild(searchInputEl);
-
-  var dotsEl = document.createElement('span');
-  dotsEl.className = 'pf-search-dots';
-  dotsEl.innerHTML = '<span></span><span></span><span></span>';
-  var clearEl = document.createElement('button');
-  clearEl.type = 'button';
-  clearEl.className = 'pf-search-clear';
-  clearEl.setAttribute('aria-label', 'Clear search');
-  clearEl.innerHTML = '✕';
-  clearEl.addEventListener('click', function () {
-    searchInputEl.value = '';
-    searchInputEl.focus();
+  var filters = document.createElement('div');
+  filters.className = 'ife-filters';
+  if (sortLinks.length > 1) filters.appendChild(createSortSegment(sortLinks.slice(0, 6)));
+  [['Size', 'filter_size', sizeOptions], ['Date', 'filter_date', dateOptions], ['Per page', 'perpage', perPageOptions]].forEach(function (filter) {
+    if (filter[2].length) filters.appendChild(createFilterSelect(filter[0], filter[1], filter[2]));
   });
-  searchField.appendChild(dotsEl);
-  searchField.appendChild(clearEl);
+  if (filters.childElementCount) container.appendChild(filters);
+  if (facets.length) container.appendChild(createFacetRow(facets));
 
-  var genHidden = document.createElement('input');
-  genHidden.type = 'hidden';
-  genHidden.name = 'gen';
-  genHidden.value = genVal;
-
-  var searchSubmit = document.createElement('button');
-  searchSubmit.type = 'submit';
-  searchSubmit.className = 'pf-niche-search-btn';
-  searchSubmit.setAttribute('aria-label', 'Search');
-  searchSubmit.innerHTML =
-    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
-
-  searchWrap.appendChild(searchField);
-  searchWrap.appendChild(genHidden);
-  searchWrap.appendChild(searchSubmit);
-  deckLeft.appendChild(searchWrap);
-
-  if (videoUrl) {
-    var vidLink = document.createElement('a');
-    vidLink.href = videoUrl;
-    vidLink.target = '_blank';
-    vidLink.rel = 'noopener noreferrer';
-    vidLink.className = 'pf-niche-video-pill';
-    vidLink.title = 'View related videos on WankSpider';
-    vidLink.innerHTML = '<span>🎬</span> <span>Videos ↗</span>';
-    deckLeft.appendChild(vidLink);
-  }
-
-  hud.appendChild(deckLeft);
-
-  // Hairline Divider 1
-  var div1 = document.createElement('div');
-  div1.className = 'pf-niche-deck-divider';
-  hud.appendChild(div1);
-
-  // Zone 2: Middle Deck (Filter Chips with Differentiated Labels & Values)
-  var filterGroup = document.createElement('div');
-  filterGroup.className = 'pf-niche-deck-filters';
-
-  if (sizeOptions.length > 0) {
-    var sizeChip = document.createElement('div');
-    sizeChip.className = 'pf-niche-chip';
-    var activeSizeText = 'Any size';
-    sizeOptions.forEach(function (opt) {
-      if (opt.selected) activeSizeText = opt.text;
+  if (galleries.length) {
+    var feed = document.createElement('div');
+    feed.className = 'ife-grid';
+    galleries.forEach(function (gal) {
+      feed.appendChild(createGalleryTile({
+        title: gal.title,
+        url: gal.url,
+        author: gal.uploader?.name,
+        authorUrl: gal.uploader?.url,
+        date: gal.date ? formatRelativeDate(gal.date) : '',
+        count: gal.imageCount,
+        isHD: /high/i.test(gal.quality),
+        note: gal.description,
+        photos: gal.thumbs.map(function (thumb) { return { url: thumb.photoUrl, src: thumb.thumbSrc }; }),
+      }));
     });
-    sizeChip.innerHTML =
-      '<span class="pf-niche-chip-label">SIZE</span><span class="pf-niche-chip-val">' +
-      activeSizeText +
-      '</span><span class="pf-niche-chip-arrow">▾</span>';
-
-    var sizeSel = document.createElement('select');
-    sizeSel.className = 'pf-niche-native-select';
-    sizeOptions.forEach(function (opt) {
-      var optEl = document.createElement('option');
-      optEl.value = opt.value;
-      optEl.textContent = 'Size: ' + opt.text;
-      if (opt.selected) optEl.selected = true;
-      sizeSel.appendChild(optEl);
-    });
-    sizeSel.addEventListener('change', function () {
-      var url = new URL(window.location.href);
-      url.searchParams.set('filter_size', sizeSel.value);
-      window.location.href = url.toString();
-    });
-    sizeChip.appendChild(sizeSel);
-    filterGroup.appendChild(sizeChip);
-  }
-
-  if (dateOptions.length > 0) {
-    var dateChip = document.createElement('div');
-    dateChip.className = 'pf-niche-chip';
-    var activeDateText = 'Anytime';
-    dateOptions.forEach(function (opt) {
-      if (opt.selected) activeDateText = opt.text;
-    });
-    dateChip.innerHTML =
-      '<span class="pf-niche-chip-label">DATE</span><span class="pf-niche-chip-val">' +
-      activeDateText +
-      '</span><span class="pf-niche-chip-arrow">▾</span>';
-
-    var dateSel = document.createElement('select');
-    dateSel.className = 'pf-niche-native-select';
-    dateOptions.forEach(function (opt) {
-      var optEl = document.createElement('option');
-      optEl.value = opt.value;
-      optEl.textContent = 'Date: ' + opt.text;
-      if (opt.selected) optEl.selected = true;
-      dateSel.appendChild(optEl);
-    });
-    dateSel.addEventListener('change', function () {
-      var url = new URL(window.location.href);
-      url.searchParams.set('filter_date', dateSel.value);
-      window.location.href = url.toString();
-    });
-    dateChip.appendChild(dateSel);
-    filterGroup.appendChild(dateChip);
-  }
-
-  if (perPageOptions.length > 0) {
-    var perChip = document.createElement('div');
-    perChip.className = 'pf-niche-chip';
-    var activePerText = '25';
-    perPageOptions.forEach(function (opt) {
-      if (opt.selected) activePerText = opt.text;
-    });
-    perChip.innerHTML =
-      '<span class="pf-niche-chip-label">PER PAGE</span><span class="pf-niche-chip-val">' +
-      activePerText +
-      '</span><span class="pf-niche-chip-arrow">▾</span>';
-
-    var perSel = document.createElement('select');
-    perSel.className = 'pf-niche-native-select';
-    perPageOptions.forEach(function (opt) {
-      var optEl = document.createElement('option');
-      optEl.value = opt.value;
-      optEl.textContent = opt.text + ' / page';
-      if (opt.selected) optEl.selected = true;
-      perSel.appendChild(optEl);
-    });
-    perSel.addEventListener('change', function () {
-      var url = new URL(window.location.href);
-      url.searchParams.set('perpage', perSel.value);
-      window.location.href = url.toString();
-    });
-    perChip.appendChild(perSel);
-    filterGroup.appendChild(perChip);
-  }
-
-  hud.appendChild(filterGroup);
-
-  // Hairline Divider 2 & Zone 3: Right Deck (Segmented Sort Deck)
-  if (sortLinks.length > 0) {
-    var div2 = document.createElement('div');
-    div2.className = 'pf-niche-deck-divider';
-    hud.appendChild(div2);
-
-    var sortDeck = document.createElement('div');
-    sortDeck.className = 'pf-niche-deck-sort';
-
-    var sortLabel = document.createElement('span');
-    sortLabel.className = 'pf-niche-sort-label';
-    sortLabel.textContent = 'Sort:';
-    sortDeck.appendChild(sortLabel);
-
-    var sortGroup = document.createElement('div');
-    sortGroup.className = 'pf-niche-sort-group';
-
-    sortLinks.forEach(function (sl) {
-      // Defensive: never render pagination inside sort deck
-      if (/^\d+$/.test(sl.text) || sl.text.includes('::') || /prev|next/i.test(sl.text)) return;
-      if (sl.href && sl.href.includes('page=') && (/^\d+$/.test(sl.text) || sl.text.includes('::'))) return;
-      var btn = document.createElement('a');
-      btn.href = sl.href;
-      btn.className = 'pf-niche-sort-btn' + (sl.isActive ? ' active' : '');
-      btn.textContent = sl.text;
-      sortGroup.appendChild(btn);
-    });
-
-    sortDeck.appendChild(sortGroup);
-    hud.appendChild(sortDeck);
-  }
-
-  container.appendChild(hud);
-
-  // Narrow Selection / Category Facets Strip (Option A)
-  if (facets.length > 0) {
-    var facetsBar = document.createElement('div');
-    facetsBar.className = 'pf-niche-facets-bar';
-
-    var fLabel = document.createElement('span');
-    fLabel.className = 'pf-niche-facets-label';
-    fLabel.textContent = 'Narrow Selection:';
-    facetsBar.appendChild(fLabel);
-
-    var INITIAL_FACETS = 14;
-    facets.forEach(function (f, idx) {
-      var pill = document.createElement(f.isSelected ? 'div' : 'a');
-      pill.className =
-        'pf-niche-facet-pill' +
-        (f.isSelected ? ' pf-niche-facet-selected' : '') +
-        (idx >= INITIAL_FACETS ? ' pf-facet-hidden' : '');
-      if (f.isSelected) {
-        pill.setAttribute('aria-current', 'true');
-        var selectedLink = document.createElement('a');
-        selectedLink.href = f.href;
-        selectedLink.className = 'pf-niche-facet-selected-link';
-        selectedLink.textContent = f.text;
-        pill.appendChild(selectedLink);
-        if (f.removeHref) {
-          var removeFacet = document.createElement('a');
-          removeFacet.href = f.removeHref;
-          removeFacet.className = 'pf-niche-facet-remove';
-          removeFacet.setAttribute('aria-label', 'Remove ' + f.text + ' filter');
-          removeFacet.title = 'Remove filter';
-          removeFacet.textContent = '×';
-          pill.appendChild(removeFacet);
-        }
-      } else {
-        pill.href = f.href;
-        pill.textContent = f.text;
-      }
-      facetsBar.appendChild(pill);
-    });
-
-    if (facets.length > INITIAL_FACETS) {
-      var moreBtn = document.createElement('button');
-      moreBtn.type = 'button';
-      moreBtn.className = 'pf-niche-facet-more-btn';
-      var remaining = facets.length - INITIAL_FACETS;
-      moreBtn.textContent = '+ ' + remaining + ' more ▾';
-      moreBtn.addEventListener('click', function () {
-        var isExpanded = moreBtn.getAttribute('data-expanded') === 'true';
-        if (isExpanded) {
-          facetsBar.querySelectorAll('.pf-niche-facet-pill').forEach(function (p, idx) {
-            if (idx >= INITIAL_FACETS) p.classList.add('pf-facet-hidden');
-          });
-          moreBtn.textContent = '+ ' + remaining + ' more ▾';
-          moreBtn.setAttribute('data-expanded', 'false');
-        } else {
-          facetsBar.querySelectorAll('.pf-niche-facet-pill.pf-facet-hidden').forEach(function (p) {
-            p.classList.remove('pf-facet-hidden');
-          });
-          moreBtn.textContent = '− Show less ▴';
-          moreBtn.setAttribute('data-expanded', 'true');
-        }
-      });
-      facetsBar.appendChild(moreBtn);
-    }
-
-    container.appendChild(facetsBar);
-  }
-
-  // Duplicate Top Pagination — never inside .pf-niche-hud / .pf-niche-hud-bottom (pagination stays outside hud)
-  if (pageItems.length > 0) {
-    var topPNav = document.createElement('div');
-    topPNav.className = 'pf-niche-pagination pf-niche-pagination-top';
-    pageItems.forEach(function (pi) {
-      var pBtn = document.createElement('a');
-      pBtn.href = pi.href;
-      pBtn.className = 'pf-niche-page-btn' + (pi.isCurrent ? ' active' : '');
-      pBtn.textContent = pi.text;
-      topPNav.appendChild(pBtn);
-    });
-    container.appendChild(topPNav);
-  }
-
-  // Feed of Gallery Cards
-  var feed = document.createElement('div');
-  feed.className = 'pf-niche-cards-feed';
-
-  if (galleries.length === 0) {
-    var legacyNoRes = document.querySelector('.gallerylist.expp-container h2, table[width="745"] h2, center h2');
-    var noResText = legacyNoRes ? legacyNoRes.textContent.trim() : '';
-    if (!noResText || !/no results/i.test(noResText)) noResText = 'No results';
-    var noRes = document.createElement('div');
-    noRes.className = 'pf-niche-no-results';
-    noRes.innerHTML =
-      '<h2>' +
-      noResText +
-      '</h2><p>Try adjusting Size, Date, or Search in the filters above — or clear the search to see all galleries.</p>';
-    feed.appendChild(noRes);
+    container.appendChild(feed);
   } else {
-    galleries.forEach(function (gal, cardIndex) {
-      var card = document.createElement('div');
-      card.className = 'pf-niche-gallery-card';
-      card.dataset.galleryId = gal.gid;
-      card.dataset.imageCount = gal.imageCount || '';
-
-      var cardHeader = document.createElement('div');
-      cardHeader.className = 'pf-niche-card-header';
-
-      // Left Zone: Creator Cluster (Avatar, Name, Gender, Flag, Message Icon) + Divider + Gallery Title
-      var headerLeft = document.createElement('div');
-      headerLeft.className = 'pf-niche-card-header-left';
-
-      if (gal.uploader) {
-        var uploaderGroup = document.createElement('div');
-        uploaderGroup.className = 'pf-niche-creator-inline';
-
-        // Creator Avatar
-        if (gal.uploader.avatar) {
-          var avLink = document.createElement('a');
-          avLink.href = gal.uploader.url || '#';
-          avLink.className = 'pf-niche-creator-avatar-link';
-          avLink.title = gal.uploader.name || 'View Profile';
-          var avImg = document.createElement('img');
-          avImg.src = gal.uploader.avatar;
-          avImg.alt = gal.uploader.name || '';
-          avImg.className = 'pf-niche-creator-avatar';
-          avImg.onerror = function () {
-            this.style.display = 'none';
-          };
-          avLink.appendChild(avImg);
-          uploaderGroup.appendChild(avLink);
-        }
-
-        // Creator Name
-        var nameLink = document.createElement('a');
-        nameLink.href = gal.uploader.url || '#';
-        nameLink.className = 'pf-niche-creator-name';
-        nameLink.textContent = gal.uploader.name;
-        uploaderGroup.appendChild(nameLink);
-
-        // Gender Symbol
-        if (gal.uploader.genderSymbol) {
-          var gSpan = document.createElement('span');
-          gSpan.className = 'pf-niche-gender-badge ' + (gal.uploader.genderClass || '');
-          gSpan.title = gal.uploader.genderTitle || '';
-          gSpan.textContent = gal.uploader.genderSymbol;
-          uploaderGroup.appendChild(gSpan);
-        }
-
-        // Country Flag
-        if (gal.uploader.flag) {
-          var flagImg = document.createElement('img');
-          flagImg.src = gal.uploader.flag;
-          flagImg.alt = 'flag';
-          flagImg.className = 'pf-niche-creator-flag';
-          uploaderGroup.appendChild(flagImg);
-        }
-
-        // Fans Count Badge
-        if (gal.uploader.fans) {
-          var fansBadge = document.createElement('span');
-          fansBadge.className = 'pf-niche-creator-fans';
-          fansBadge.title = gal.uploader.fans;
-          fansBadge.textContent = gal.uploader.fans;
-          uploaderGroup.appendChild(fansBadge);
-        }
-
-        // Message Icon Button (placed directly with country flag and name)
-        if (gal.uploader.pmUrl) {
-          var msgBtn = document.createElement('a');
-          msgBtn.href = gal.uploader.pmUrl;
-          msgBtn.className = 'pf-niche-inline-msg-btn';
-          msgBtn.title = 'Send Message to ' + (gal.uploader.name || 'user');
-          msgBtn.innerHTML =
-            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>';
-          uploaderGroup.appendChild(msgBtn);
-        }
-
-        headerLeft.appendChild(uploaderGroup);
-
-        var divider = document.createElement('span');
-        divider.className = 'pf-niche-header-divider';
-        headerLeft.appendChild(divider);
-      }
-
-      // Gallery Title Link
-      var tLink = document.createElement('a');
-      tLink.href = gal.url;
-      tLink.className = 'pf-niche-card-title';
-      tLink.textContent = gal.title;
-      headerLeft.appendChild(tLink);
-
-      cardHeader.appendChild(headerLeft);
-
-      // Right Zone: Micro-Badges + Actions
-      var metaWrap = document.createElement('div');
-      metaWrap.className = 'pf-niche-card-meta';
-
-      if (gal.imageCount) {
-        var imgBadge = document.createElement('span');
-        imgBadge.className = 'pf-niche-meta-badge';
-        imgBadge.title = gal.imageCount + ' Images';
-        imgBadge.innerHTML =
-          '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg> ' +
-          gal.imageCount;
-        metaWrap.appendChild(imgBadge);
-      }
-
-      if (gal.quality) {
-        var qBadge = document.createElement('span');
-        qBadge.className = 'pf-niche-meta-badge pf-niche-hd-badge';
-        qBadge.title = gal.quality;
-        var qText = /high/i.test(gal.quality) ? 'HD' : gal.quality;
-        qBadge.innerHTML =
-          '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> ' +
-          qText;
-        metaWrap.appendChild(qBadge);
-      }
-
-      if (gal.date) {
-        var dateBadge = document.createElement('span');
-        dateBadge.className = 'pf-niche-meta-badge';
-        dateBadge.title = gal.date;
-        dateBadge.innerHTML =
-          '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> ' +
-          formatRelativeDate(gal.date);
-        metaWrap.appendChild(dateBadge);
-      }
-
-      // [ Grid → ] Button
-      var gridBtn = document.createElement('a');
-      gridBtn.href = 'javascript:void(0)';
-      gridBtn.className = 'pf-niche-open-btn pf-niche-grid-btn';
-      gridBtn.innerHTML = '<span>Grid →</span>';
-      gridBtn.title = 'Open Grid view';
-      gridBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        openGalleryGrid(gal.gid, gal.title, readCatalogDownloadAlbum(card));
-      });
-
-      // [ Gallery ➔ ] Button
-      var openBtn = document.createElement('a');
-      openBtn.href = gal.url;
-      openBtn.className = 'pf-niche-open-btn';
-      openBtn.innerHTML = '<span>Gallery ➔</span>';
-      openBtn.title = 'Open Gallery';
-
-      metaWrap.appendChild(gridBtn);
-      metaWrap.appendChild(openBtn);
-
-      cardHeader.appendChild(metaWrap);
-      card.appendChild(cardHeader);
-
-      // 2. 4-Thumbnail Preview Strip
-      if (gal.thumbs.length > 0) {
-        var strip = document.createElement('div');
-        strip.className = 'pf-niche-preview-strip';
-        gal.thumbs.forEach(function (th) {
-          var tWrap = document.createElement('a');
-          tWrap.href = th.photoUrl;
-          tWrap.className = 'pf-niche-thumb-wrap';
-          var tImg = document.createElement('img');
-          tImg.src = th.thumbSrc;
-          tImg.alt = th.alt || gal.title;
-          tImg.className = 'pf-niche-thumb-img';
-
-          // Eager Priority for 4-5 Above-the-Fold Cards
-          if (cardIndex < 5) {
-            tImg.loading = 'eager';
-            tImg.setAttribute('fetchpriority', 'high');
-          } else {
-            tImg.loading = 'lazy';
-            tImg.setAttribute('fetchpriority', 'auto');
-          }
-
-          // Smooth Fade-in on load (prevents progressive JPEG blur flash)
-          if (tImg.complete) {
-            tImg.classList.add('pf-loaded');
-          } else {
-            tImg.addEventListener('load', function () {
-              tImg.classList.add('pf-loaded');
-            });
-            tImg.addEventListener('error', function () {
-              tImg.classList.add('pf-loaded');
-            });
-          }
-
-          tWrap.appendChild(tImg);
-          strip.appendChild(tWrap);
-        });
-        card.appendChild(strip);
-      }
-
-      // 3. Gallery Description Note (if present)
-      if (gal.description) {
-        var descWrap = document.createElement('div');
-        descWrap.className = 'pf-niche-card-desc';
-        var dIcon = document.createElement('span');
-        dIcon.className = 'pf-niche-desc-icon';
-        dIcon.textContent = '💬';
-        var dText = document.createElement('span');
-        dText.className = 'pf-niche-desc-text';
-        dText.textContent = gal.description;
-        descWrap.appendChild(dIcon);
-        descWrap.appendChild(dText);
-        card.appendChild(descWrap);
-      }
-
-      feed.appendChild(card);
-    });
+    var empty = document.createElement('p');
+    empty.className = 'ife-empty';
+    empty.textContent = 'No galleries found. Change the filters or search for something else.';
+    container.appendChild(empty);
   }
 
-  container.appendChild(feed);
-
-  // Pagination
-  if (pageItems.length > 0) {
-    var pNav = document.createElement('div');
-    pNav.className = 'pf-niche-pagination';
-    pageItems.forEach(function (pi) {
-      var pBtn = document.createElement('a');
-      pBtn.href = pi.href;
-      pBtn.className = 'pf-niche-page-btn' + (pi.isCurrent ? ' active' : '');
-      pBtn.textContent = pi.text;
-      pNav.appendChild(pBtn);
+  if (pageItems.length > 1) {
+    var pages = document.createElement('nav');
+    pages.className = 'ife-pages';
+    pages.setAttribute('aria-label', 'Pages');
+    pageItems.forEach(function (item) {
+      var page = document.createElement(item.isCurrent ? 'span' : 'a');
+      page.className = 'ife-chip';
+      page.textContent = item.text;
+      if (item.isCurrent) page.setAttribute('aria-current', 'page');
+      else page.href = item.href;
+      pages.appendChild(page);
     });
-    container.appendChild(pNav);
+    container.appendChild(pages);
   }
 
   // Hide legacy content and mount container
@@ -30193,7 +28337,7 @@ function toAbsoluteUrl(url) {
   }
 
   function extractGalId(el, a, href) {
-    var card = el && el.closest ? el.closest('.pf-niche-gallery-card') : null;
+    var card = el && el.closest ? el.closest('.ife-gallery') : null;
     var cardGalleryId = card ? card.dataset.galleryId : '';
     if (cardGalleryId && /^\d+$/.test(cardGalleryId) && cardGalleryId !== '0') return cardGalleryId;
     if (href) {
@@ -30247,7 +28391,7 @@ function toAbsoluteUrl(url) {
       var a = link || (galThumb ? galThumb.closest('a') : null);
       if (a?.closest('#pf-dl-history-list')) return;
       var href = a ? a.getAttribute('href') || '' : '';
-      var galleryCard = target.closest && target.closest('.pf-niche-gallery-card');
+      var galleryCard = target.closest && target.closest('.ife-gallery');
       // Creator avatars also use image URLs. Keep their native profile links.
       if (galleryCard && !link) return;
 
@@ -30256,9 +28400,7 @@ function toAbsoluteUrl(url) {
 
       // 3. Enforce user-selected triggerMode
       if (triggerMode === 'thumb_only') {
-        var isImageClick = galThumb || (a && a.querySelector('img:not(.pf-niche-creator-avatar)'));
-        // Avatar inside title (pf-niche-card-title at 16999) must not count as image click
-        if (a && a.classList.contains('pf-niche-card-title')) return;
+        var isImageClick = galThumb || (a && a.querySelector('img'));
         if (!isImageClick) return;
       } else if (triggerMode === 'thumb_title') {
         var isImage = galThumb || (a && a.querySelector('img'));
@@ -30336,13 +28478,13 @@ function toAbsoluteUrl(url) {
 
 function readCatalogDownloadAlbum(card) {
   var title = card.matches('.pf-fav-subitem') ? card.textContent.trim()
-    : card.querySelector('.pf-fav-gallery-title, .pf-niche-card-title, .pf-organizer-gallery-name')?.textContent.trim() || '';
+    : card.querySelector('.pf-fav-gallery-title, .ife-tile-title, .pf-organizer-gallery-name')?.textContent.trim() || '';
   var favorites = card.closest('.pf-fav-container.pf-favorites');
   if (favorites) {
     return { title: title, owner: readFavoritesProfileName(favorites), fromFavorites: true };
   }
 
-  var owner = card.querySelector('.pf-niche-creator-name')?.textContent.trim() || '';
+  var owner = card.querySelector('.ife-tile-author')?.textContent.trim() || '';
   if (!owner && card.classList.contains('pf-fav-gallery-card')) {
     var profile = window.location.pathname.match(/^\/profile\/([^/]+)\/galleries\/?$/i);
     if (profile) {

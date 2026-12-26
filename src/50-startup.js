@@ -1135,7 +1135,7 @@ function toAbsoluteUrl(url) {
   }
 
   function extractGalId(el, a, href) {
-    var card = el && el.closest ? el.closest('.pf-niche-gallery-card') : null;
+    var card = el && el.closest ? el.closest('.ife-gallery') : null;
     var cardGalleryId = card ? card.dataset.galleryId : '';
     if (cardGalleryId && /^\d+$/.test(cardGalleryId) && cardGalleryId !== '0') return cardGalleryId;
     if (href) {
@@ -1189,7 +1189,7 @@ function toAbsoluteUrl(url) {
       var a = link || (galThumb ? galThumb.closest('a') : null);
       if (a?.closest('#pf-dl-history-list')) return;
       var href = a ? a.getAttribute('href') || '' : '';
-      var galleryCard = target.closest && target.closest('.pf-niche-gallery-card');
+      var galleryCard = target.closest && target.closest('.ife-gallery');
       // Creator avatars also use image URLs. Keep their native profile links.
       if (galleryCard && !link) return;
 
@@ -1198,9 +1198,7 @@ function toAbsoluteUrl(url) {
 
       // 3. Enforce user-selected triggerMode
       if (triggerMode === 'thumb_only') {
-        var isImageClick = galThumb || (a && a.querySelector('img:not(.pf-niche-creator-avatar)'));
-        // Avatar inside title (pf-niche-card-title at 16999) must not count as image click
-        if (a && a.classList.contains('pf-niche-card-title')) return;
+        var isImageClick = galThumb || (a && a.querySelector('img'));
         if (!isImageClick) return;
       } else if (triggerMode === 'thumb_title') {
         var isImage = galThumb || (a && a.querySelector('img'));
@@ -1278,13 +1276,13 @@ function toAbsoluteUrl(url) {
 
 function readCatalogDownloadAlbum(card) {
   var title = card.matches('.pf-fav-subitem') ? card.textContent.trim()
-    : card.querySelector('.pf-fav-gallery-title, .pf-niche-card-title, .pf-organizer-gallery-name')?.textContent.trim() || '';
+    : card.querySelector('.pf-fav-gallery-title, .ife-tile-title, .pf-organizer-gallery-name')?.textContent.trim() || '';
   var favorites = card.closest('.pf-fav-container.pf-favorites');
   if (favorites) {
     return { title: title, owner: readFavoritesProfileName(favorites), fromFavorites: true };
   }
 
-  var owner = card.querySelector('.pf-niche-creator-name')?.textContent.trim() || '';
+  var owner = card.querySelector('.ife-tile-author')?.textContent.trim() || '';
   if (!owner && card.classList.contains('pf-fav-gallery-card')) {
     var profile = window.location.pathname.match(/^\/profile\/([^/]+)\/galleries\/?$/i);
     if (profile) {

@@ -1536,8 +1536,6 @@ var pfThumbEnhancer = (function () {
   var IMG_SELECTOR = [
     '.pf-gallery-photo-img',
     '.pf-gallery-avatar-1x1',
-    '.pf-niche-creator-avatar',
-    '.pf-niche-thumb-img',
     '.pf-gallery-thumb-img',
     '.pf-fav-gallery-thumb-img',
     '.pf-fav-cover-img',
@@ -1562,7 +1560,7 @@ var pfThumbEnhancer = (function () {
     '.pf-gallery-thumb-wrap',
     '.pf-gallery-avatar-link-1x1',
     '.pf-gallery-thumb-item',
-    '.pf-niche-thumb-wrap',
+    '.ife-tile',
     '.pf-fav-gallery-thumb-link',
     '.pf-fav-cover-wrap',
     '.pf-fav-hero-thumb-wrap',
@@ -3004,15 +3002,16 @@ function cleanHottestGalleriesDOM() {
         }
 
         if (thumbRow) {
-          var tile = createGalleryTile({
+          tiles.push(createGalleryTile({
             title: titleText,
             url: galleryUrl,
             author: authorText,
-            date: dateText,
+            date: formatRelativeDate(dateText),
             isHD: isHD,
-            photos: Array.from(thumbRow.querySelectorAll('a[href*="/photo/"]')).filter(function (a) { return a.querySelector('img[src]'); }),
-          });
-          if (tile) tiles.push(tile);
+            photos: Array.from(thumbRow.querySelectorAll('a[href*="/photo/"]:has(img[src])')).map(function (a) {
+              return { url: a.href, src: a.querySelector('img').getAttribute('src') };
+            }),
+          }));
         }
         continue;
       }

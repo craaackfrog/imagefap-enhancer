@@ -2,16 +2,6 @@
    5J. PROFILE HEADER & SUB-NAVIGATION (.blk_header)
    ========================================================= */
 
-table.blk_header.no-popunder,
-.blk_header table.no-popunder {
-    position: static !important;
-    box-shadow: none !important;
-    top: auto !important;
-    padding: 0 !important;
-    width: 100% !important;
-    background: transparent !important;
-}
-
 .blk_header_hdr {
     background: transparent !important;
     border: none !important;
@@ -2254,14 +2244,12 @@ td[valign="top"] table tbody tr td[align="center"]{
 }
 
 .pf-members-search-input:not(:placeholder-shown) ~ .pf-search-dots,
-.pf-clubs-search-input:not(:placeholder-shown) ~ .pf-search-dots,
-.pf-niche-search-input:not(:placeholder-shown) ~ .pf-search-dots {
+.pf-clubs-search-input:not(:placeholder-shown) ~ .pf-search-dots {
     opacity: 1 !important;
 }
 
 .pf-members-search-wrap:hover .pf-search-dots,
-.pf-clubs-search-wrap:hover .pf-search-dots,
-.pf-niche-search-wrap:hover .pf-search-dots {
+.pf-clubs-search-wrap:hover .pf-search-dots {
     opacity: 0 !important;
 }
 
@@ -2289,8 +2277,7 @@ td[valign="top"] table tbody tr td[align="center"]{
 }
 
 .pf-members-search-wrap:hover .pf-members-search-input:not(:placeholder-shown) ~ .pf-search-clear,
-.pf-clubs-search-wrap:hover .pf-clubs-search-input:not(:placeholder-shown) ~ .pf-search-clear,
-.pf-niche-search-wrap:hover .pf-niche-search-input:not(:placeholder-shown) ~ .pf-search-clear {
+.pf-clubs-search-wrap:hover .pf-clubs-search-input:not(:placeholder-shown) ~ .pf-search-clear {
     opacity: 1 !important;
 }
 .pf-members-select {
