@@ -19,7 +19,7 @@ Tampermonkey checks the same address for updates.
 
 ## Endless lists
 
-A gallery loads all of its photos by itself. Search, members and clubs load more as you scroll, and going back returns you to the same place.
+A gallery loads all of its photos by itself. Search, members, clubs and folders load more as you scroll, and going back returns you to the same place.
 
 ## Command palette
 

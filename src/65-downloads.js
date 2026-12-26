@@ -820,20 +820,24 @@ function makeDownloadReview(title) {
 }
 
 // Lets the person pick several gallery tiles and send them to the download queue.
+// Returns a function that adds the tiles that load later.
 function setupGallerySelection(row, grid) {
-  var entries = Array.from(grid.querySelectorAll(':scope > .ife-gallery')).flatMap(function (tile) {
-    var title = tile.querySelector('.ife-tile-title').textContent.trim();
-    if (!tile.dataset.galleryId || !title) return [];
+  var entries = [];
+  var isSelecting = false;
+  function add(tile) {
+    var title = tile.querySelector('.ife-tile-title')?.textContent.trim();
+    if (!tile.dataset.galleryId || !title) return;
     var pick = document.createElement('label');
     pick.className = 'ife-pick';
-    pick.hidden = true;
+    pick.hidden = !isSelecting;
     var input = document.createElement('input');
     input.type = 'checkbox';
     input.setAttribute('aria-label', 'Select ' + title);
     pick.appendChild(input);
     tile.appendChild(pick);
-    return [{ galId: tile.dataset.galleryId, tile: tile, pick: pick, input: input }];
-  });
+    entries.push({ galId: tile.dataset.galleryId, tile: tile, pick: pick, input: input });
+  }
+  Array.from(grid.children).forEach(add);
   if (!entries.length) return;
 
   var getSelected = function () { return entries.filter(function (entry) { return entry.input.checked; }); };
@@ -847,7 +851,7 @@ function setupGallerySelection(row, grid) {
     review.disabled = !count;
   }
   var toggle = createActionChip('Select', function () {
-    var isSelecting = toggle.getAttribute('aria-pressed') === 'false';
+    isSelecting = !isSelecting;
     toggle.setAttribute('aria-pressed', String(isSelecting));
     review.hidden = !isSelecting;
     entries.forEach(function (entry) {
@@ -864,6 +868,7 @@ function setupGallerySelection(row, grid) {
     }), update);
   });
   row.append(toggle, review);
+  return function (tiles) { tiles.forEach(add); };
 }
 
 async function reviewCatalogDownloads(entries, onQueued) {
