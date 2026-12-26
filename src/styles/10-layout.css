@@ -995,8 +995,8 @@ body:has(.video-js) #main > center {
 
 /* Video Page Unified Header Card */
 .fap-video-header-card,
-body:not(.pf-photo-view-active) #main center > table:has(.fap-video-card-inner),
-body:not(.pf-photo-view-active):not([class*="pf-"]) #main center > table[height="60"]{
+#main center > table:has(.fap-video-card-inner),
+body:not([class*="pf-"]) #main center > table[height="60"]{
     display: block !important;
     width: 100% !important;
     max-width: 90vw !important;

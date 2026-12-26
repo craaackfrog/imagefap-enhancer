@@ -721,11 +721,3 @@ function cleanBlogDirectoryDOM() {
     mainEl.appendChild(container);
   }
 }
-
-// =========================================================
-
-/* =========================================================
-   #49 JS: cleanSinglePhotoPageDOM() — #8 R1-R4
-   URL: https://www.imagefap.com/photo/{photoID}/
-   ========================================================= */
-// ===================== [SINGLE PHOTO VIEWER CLEANER] =====================

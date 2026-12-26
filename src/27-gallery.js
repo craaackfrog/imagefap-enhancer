@@ -341,7 +341,7 @@ function setupGalleryFans(list) {
 // The uploader's photo and other galleries come from the profile page.
 function loadMoreFromAuthor(frame, info, section) {
   fetchProfile(info.author).then(function (profile) {
-    if (profile.src) frame.side.querySelector('.ife-side-by > .ife-face').replaceWith(createFace(profile.src));
+    if (profile.src) frame.side.querySelector('.ife-side-by > .ife-face')?.replaceWith(createFace(profile.src));
     var galleries = profile.galleries.filter(function (gallery) { return !gallery.url.includes(info.id); });
     if (!galleries.length) return;
     addShelf(section, galleries.map(createGalleryTile));

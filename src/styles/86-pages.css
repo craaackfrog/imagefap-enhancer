@@ -4,12 +4,14 @@
 /* Profiles use the same class for their own menu, .blk_header. */
 table.no-popunder:not(.blk_header, .blk_header *) { display: none !important; }
 body { margin: 0 !important; }
+/* The site gives the body the height of the window. A sticky header would leave with it, so this one is fixed. */
+body:has(> #ife-header) { height: auto !important; padding-top: 60px !important; }
 
 /* The header, the search bar and the content share one left and one right edge. */
 #ife-header {
   --edge: max(20px, calc(50% - 920px));
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 400;
   display: flex;
   align-items: center;
@@ -76,6 +78,8 @@ body { margin: 0 !important; }
    ========================================================= */
 .ife-old-page { display: none !important; }
 .ife-page { display: block; max-width: 1880px; margin: 0 auto; padding: 0 20px 120px; box-sizing: border-box; color: var(--ife-text-1); font: 400 13px/1.45 var(--ife-font); text-align: left; }
+/* The content fades out before it reaches the search bar. */
+.ife-page::before { content: ""; position: fixed; inset: 60px 0 auto; z-index: 299; height: 84px; background: linear-gradient(var(--ife-bg-0) 45%, transparent); pointer-events: none; }
 .ife-page [hidden] { display: none !important; }
 .ife-page a { text-decoration: none; }
 .ife-page :is(h1, h2, h3, p, dl, dd) { margin: 0; padding: 0; }
@@ -108,7 +112,7 @@ body { margin: 0 !important; }
 .ife-side-by > .ife-face { width: 32px; height: 32px; }
 .ife-side-by:hover > span:last-child { text-decoration: underline; }
 .ife-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
-.ife-side-card > .ife-facts { margin-top: 14px; }
+.ife-side-card > .ife-facts, .ife-side-card > div > .ife-facts { margin-top: 14px; }
 .ife-facts dt { color: var(--ife-text-4); }
 .ife-facts dd { color: var(--ife-text-1); text-align: right; font-variant-numeric: tabular-nums; }
 .ife-side-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -215,11 +219,12 @@ body { margin: 0 !important; }
    NEWSFEED
    ========================================================= */
 /* A post is as wide as four tiles, so its photos line up with every other page. */
-.ife-feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(700px, 100%), 1fr)); gap: 28px 6px; grid-auto-flow: dense; }
-.ife-post > header { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; margin-bottom: 10px; padding-right: 14px; }
-.ife-page .ife-post h2 { overflow: hidden; color: var(--ife-text-0) !important; font: 600 15px/1.35 var(--ife-font); white-space: nowrap; text-overflow: ellipsis; }
+.ife-feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(700px, 100%), 1fr)); gap: 48px 40px; grid-auto-flow: dense; }
+.ife-newsfeed-page .ife-page-head { margin-bottom: 24px; }
+.ife-post > header { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 0 14px; margin-bottom: 14px; }
+.ife-page .ife-post h2 { overflow: hidden; color: var(--ife-text-0) !important; font: 600 17px/1.35 var(--ife-font); white-space: nowrap; text-overflow: ellipsis; }
 .ife-post h2 a { color: inherit !important; }
-.ife-post header p { overflow: hidden; color: var(--ife-text-3); white-space: nowrap; text-overflow: ellipsis; }
+.ife-post header p { margin-top: 2px; overflow: hidden; color: var(--ife-text-3); white-space: nowrap; text-overflow: ellipsis; }
 .ife-post header p a { color: var(--ife-text-1) !important; font-weight: 600; }
 .ife-post header :is(h2, p) a:hover { text-decoration: underline; }
 .ife-post-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
@@ -228,7 +233,7 @@ body { margin: 0 !important; }
 .ife-post:has(> .ife-post-text) > header { margin: 0; padding: 0; }
 .ife-post header > .ife-tile { width: 44px; border-radius: var(--ife-r-sm); }
 .ife-post header > .ife-tile > .ife-caption { display: none; }
-.ife-page .ife-post-text { margin: 8px 0 0 52px; color: var(--ife-text-1); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.ife-page .ife-post-text { margin: 8px 0 0 58px; color: var(--ife-text-1); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
 #ife-favorite-menu { position: fixed; inset: auto; width: 280px; max-height: min(420px, calc(100vh - 24px)); margin: 0; padding: 8px; overflow-y: auto; font-family: var(--ife-font); }
 #ife-favorite-menu > form { display: flex; gap: 8px; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--ife-line-glass); }
 #ife-favorite-menu > form > input { flex: 1; min-width: 0; }
@@ -284,8 +289,73 @@ body { margin: 0 !important; }
    PHONES
    The sidebar turns into rows of chips. A person or gallery card keeps its place on top.
    ========================================================= */
+/* The photo page. The slideshow, the thumbnails and the stars are ImageFap's own nodes. */
+.ife-stage { position: relative; height: calc(100vh - 270px); min-height: 378px; overflow: hidden; border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-box); background: var(--ife-veil-1); }
+.ife-stage :is(#slideshow, #slideshow > *, .image-wrapper, .advance-link) { display: flex !important; align-items: center; justify-content: center; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; opacity: 1 !important; }
+.ife-stage :is(br, .image-description) { display: none; }
+.ife-stage .image-wrapper { cursor: zoom-in; }
+.ife-stage .image-wrapper img { width: auto !important; height: auto !important; max-width: 100% !important; max-height: 100% !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; object-fit: contain; }
+.ife-stage > .ife-icon-btn { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; background: var(--ife-glass-card) !important; }
+.ife-stage > .prev { left: 12px; }
+.ife-stage > .next { right: 12px; }
+.ife-photo-page #_navi_cavi { width: auto !important; max-width: none !important; height: auto !important; margin: 12px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+.ife-photo-page #_navi_cavi .pagination { display: none; }
+.ife-photo-page #_navi_cavi ul.thumbs { display: flex !important; justify-content: center; gap: 6px; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; list-style: none; }
+.ife-photo-page #_navi_cavi li { flex: 0 1 56px; min-width: 0; float: none; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; list-style: none; }
+.ife-photo-page #_navi_cavi li a { position: static !important; display: block; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; aspect-ratio: 4 / 5; overflow: hidden; border: 0 !important; border-radius: var(--ife-r-sm); opacity: .55; transition: opacity var(--ife-t-hover); }
+.ife-photo-page #_navi_cavi li a:is(:hover, :focus-visible), .ife-photo-page #_navi_cavi li.selected a { opacity: 1; }
+.ife-photo-page #_navi_cavi li.selected a { outline: 2px solid var(--ife-accent); outline-offset: -2px; }
+.ife-photo-page #_navi_cavi li img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; object-fit: cover; }
+.ife-gallery-title > a { color: inherit !important; }
+.ife-gallery-title > a:hover { text-decoration: underline; }
+.ife-rating { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--ife-text-3); font-size: 12px; }
+.ife-rating > :is(#img_votes, #img_voted) { margin: 0; line-height: 24px; }
+.ife-rating .star-rating-control { display: flex; margin-left: -3px; }
+.ife-rating .star-rating { float: none; width: auto; height: auto; overflow: visible; background: none !important; text-indent: 0; }
+.ife-rating .star-rating a { display: block; width: 22px !important; height: 24px; margin: 0 !important; background: none !important; color: var(--ife-text-4) !important; font-size: 0; line-height: 24px; text-align: center; text-decoration: none; cursor: pointer; }
+.ife-rating .star-rating a::before { content: "★"; font-size: 18px; }
+.ife-rating :is(.star-rating-on, .star-rating-hover) a { color: var(--ife-accent) !important; }
+.ife-photo-page .ife-side { order: 1; display: flex; flex-direction: column; width: 380px; height: calc(100vh - 188px); min-height: 460px; max-height: none; padding: 0; overflow: hidden; }
+.ife-photo-page .ife-side > * { margin: 0; }
+.ife-photo-head { flex: none; padding: 18px 20px 14px; }
+.ife-photo-head p { margin-top: 6px; color: var(--ife-text-3); font-size: 13px; }
+.ife-photo-head a:hover { text-decoration: underline; }
+.ife-photo-head p a { color: var(--ife-text-0) !important; font-weight: 600; }
+.ife-photo-page .ife-side > .ife-photo-body { flex: 1; min-height: 0; padding: 18px 20px 20px; overflow-y: auto; scrollbar-width: thin; }
+.ife-photo-body > .ife-side-actions { flex-wrap: nowrap; margin: 0; }
+.ife-photo-body .ife-btn.quiet { flex: 1 1 auto; }
+.ife-photo-body .ife-btn { padding-inline: 14px; }
+.ife-photo-body > div > .ife-facts { margin-top: 18px; }
+.ife-photo-body > .ife-chips { margin-top: 14px; }
+.ife-photo-comments { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--ife-line-glass); }
+.ife-photo-comments > header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ife-page .ife-photo-comments h2 { color: var(--ife-accent) !important; font: 700 12px/1.4 var(--ife-font); letter-spacing: .06em; text-transform: uppercase; }
+.ife-photo-comments small { min-width: 26px; padding: 2px 8px; box-sizing: border-box; border-radius: var(--ife-r-pill); background: var(--ife-veil-1); color: var(--ife-text-2) !important; font-size: 12px; font-weight: 600; text-align: center; }
+.ife-photo-comments > div { display: grid; gap: 10px; }
+.ife-photo-comments > div:not(:empty) + * { margin-top: 14px; }
+.ife-photo-comments > p { color: var(--ife-text-3); }
+.ife-photo-comments > p a { color: var(--ife-text-0) !important; text-decoration: underline; }
+.ife-photo-comment { padding: 12px 14px; border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-md); background: var(--ife-veil-1); }
+.ife-photo-comment > p:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--ife-text-4); font-size: 12px; }
+.ife-photo-comment > p > a { overflow: hidden; color: var(--ife-accent) !important; font-size: 14px; font-weight: 600; text-overflow: ellipsis; }
+.ife-photo-comment > p > a:hover { text-decoration: underline; }
+.ife-photo-comment > p > span { flex: none; }
+.ife-photo-comment button { padding: 0; border: 0; background: none; color: var(--ife-text-1); font: 600 12px var(--ife-font); cursor: pointer; }
+.ife-photo-comment .ife-comment-text { margin-top: 6px; color: var(--ife-text-1); font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.ife-photo-comments > form.ife-comment-form { display: grid !important; gap: 10px; }
+.ife-comment-form :is(br, #comments_first, #comments_many) { display: none !important; }
+.ife-comment-form :is(textarea, input[type="text"]) { box-sizing: border-box; border: 1px solid var(--ife-line-3) !important; border-radius: var(--ife-r-md); background: var(--ife-bg-input) !important; color: var(--ife-text-0) !important; font: 400 14px/20px var(--ife-font); }
+.ife-comment-form textarea { width: 100%; min-height: 84px; padding: 11px 14px; resize: vertical; }
+.ife-comment-form input[type="text"] { width: 96px; height: 36px; padding: 0 12px; }
+.ife-comment-form :is(textarea, input[type="text"]):focus { border-color: var(--ife-accent) !important; outline: none; }
+.ife-comment-form #cf.cntCommentControls { display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ife-comment-form #cf :is(ul, li) { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ife-comment-form :is(input[type="button"], input[type="submit"]) { height: 36px; padding: 0 16px; border: 0; border-radius: var(--ife-r-pill); background: var(--ife-accent) !important; color: var(--ife-on-accent) !important; font: 600 13px var(--ife-font); cursor: pointer; }
+
 @media (max-width: 860px) {
+  body:has(> #ife-header) { padding-top: 54px !important; }
   #ife-header { --edge: 12px; height: 54px; }
+  .ife-page::before { inset: 54px 0 auto; height: 64px; }
   .ife-header-tools { gap: 6px; }
   .ife-keys, #ife-header-favorites, #ife-header .ife-icon-btn[data-ife-tip="Profile"] { display: none; }
   #ife-header :is(.ife-icon-btn, .ife-btn) { height: 44px; }
@@ -324,8 +394,15 @@ body { margin: 0 !important; }
   .ife-shelf-arrows { display: none; }
   .ife-tile { aspect-ratio: 3 / 4; }
   .ife-day > a { height: 44px; }
-  .ife-post > header { padding-right: 0; }
+  .ife-feed { gap: 36px; }
   .ife-post-photos { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 42%; gap: 4px; margin: 0 -12px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
   .ife-post header .ife-icon-btn { width: 44px; height: 44px; }
   .ife-hero { padding-top: 20px; }
+  /* The photo comes first, then what the sidebar says about it. */
+  .ife-photo-page > .ife-layout { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .ife-photo-page > .ife-layout > main { display: contents; }
+  .ife-photo-page .ife-side { display: block; width: auto; height: auto; min-height: 0; margin: 16px 0 0; }
+  .ife-photo-head, .ife-photo-page .ife-side > .ife-photo-body { padding-inline: 0; }
+  .ife-photo-page main > .ife-block { order: 2; }
+  .ife-stage { height: 62vh; min-height: 0; margin-inline: -12px; border-width: 1px 0; border-radius: 0; }
 }

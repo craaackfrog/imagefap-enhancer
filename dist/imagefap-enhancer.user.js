@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.12.1
+// @version      0.13.0
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -1570,8 +1570,8 @@ body:has(.video-js) #main > center {
 
 /* Video Page Unified Header Card */
 .fap-video-header-card,
-body:not(.pf-photo-view-active) #main center > table:has(.fap-video-card-inner),
-body:not(.pf-photo-view-active):not([class*="pf-"]) #main center > table[height="60"]{
+#main center > table:has(.fap-video-card-inner),
+body:not([class*="pf-"]) #main center > table[height="60"]{
     display: block !important;
     width: 100% !important;
     max-width: 90vw !important;
@@ -6382,987 +6382,6 @@ body.pf-blog-directory-active .pf-blog-read-btn:focus-visible {
 }
 
 /* =========================================================
-   #27 #8 Single Photo View R1-R4 — Header + Filmstrip + Stage + Meta
-   URL: https://www.imagefap.com/photo/{photoID}/
-   ========================================================= */
-body.pf-photo-view-active table.mainouter,
-body.pf-photo-view-active td.outer,
-body.pf-photo-view-active td[valign="top"] {
-    width: 100% !important;
-    max-width: 100% !important;
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-}
-
-body.pf-photo-view-active #main,
-body.pf-photo-view-active #main center {
-    background: transparent !important;
-    background-color: transparent !important;
-    padding: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
-
-body.pf-photo-view-active #main center > table:not(.pf-photo-master-wrapper) {
-    display: none !important;
-}
-
-.pf-photo-master-wrapper {
-    width: 100% !important;
-    max-width: 1200px !important;
-    margin: 20px 60px auto !important;
-    padding: 0 16px !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    flex-direction: column !important;
-    gap: 16px !important;
-}
-
-.pf-photo-master-wrapper * {
-    visibility: visible !important;
-}
-
-/* Card 1: Unified Header & Uploader Hub (3 Rows) */
-.pf-photo-header-card {
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 18px 24px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
-    box-sizing: border-box !important;
-    width: 100% !important;
-}
-
-/* Row 1: Album Name in div.album-name-title > h2 */
-.album-name-title {
-    width: 100% !important;
-    text-align: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-.album-name-title h2 {
-    font-size: 18px !important;
-}
-.album-name-title h2 a {
-    color: var(--if-text-main) !important;
-    text-decoration: none !important;
-    transition: color 0.2s var(--ife-ease) !important;
-    font-family: var(--if-font-mono) !important;
-}
-.album-name-title h2 a:hover {
-    color: var(--if-color-primary) !important;
-}
-
-/* Row 2: Profile Navigation Tabs Row */
-
-/* Row 3: 3-Item Action Bar (Back to Gallery, Album Cover, Full Res) */
-.pf-photo-action-bar-row {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    width: 100% !important;
-    padding-top: 12px !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    gap: 16px !important;
-}
-
-.pf-photo-back-btn,
-.pf-photo-action-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    border-radius: var(--if-button-radius) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    text-decoration: none !important;
-    transition: transform 0.15s var(--ife-ease), background 0.15s var(--ife-ease), color 0.15s var(--ife-ease), border-color 0.15s var(--ife-ease), box-shadow 0.15s var(--ife-ease) !important;
-    white-space: nowrap !important;
-}
-
-.pf-photo-back-btn:hover,
-.pf-photo-action-btn:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    color: var(--if-button-primary-active-text) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-}
-
-.pf-photo-album-cover {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 10px !important;
-    color: var(--if-text-main) !important;
-    text-decoration: none !important;
-    min-width: 0 !important;
-}
-
-.pf-photo-album-cover-img {
-    width: 48px !important;
-    height: 48px !important;
-    border-radius: 50% !important;
-    object-fit: cover !important;
-    object-position: center !important;
-    border: 2px solid var(--if-color-primary) !important;
-}
-
-.pf-photo-album-cover-label {
-    font-size: var(--fs-sm) !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    display: inline-flex !important;
-    flex-direction: column !important;
-    gap: 1px !important;
-    line-height: 1.15 !important;
-}
-
-.pf-photo-album-cover-label strong {
-    color: var(--if-color-primary) !important;
-    font-weight: 700 !important;
-}
-
-.pf-photo-album-cover:hover .pf-photo-album-cover-label strong {
-    text-decoration: underline !important;
-}
-
-/* Card 2: Filmstrip Glider Card (2 Rows) */
-.pf-photo-filmstrip-card {
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 14px 18px !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 12px !important;
-}
-
-.pf-photo-filmstrip-glider-row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-    gap: 14px !important;
-}
-
-.pf-glider-arrow {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border-radius: var(--ife-r-sm) !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    padding: var(--if-button-padding-y) !important;
-    cursor: pointer !important;
-    text-decoration: none !important;
-    flex-shrink: 0 !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: transform 0.15s var(--ife-ease), background 0.15s var(--ife-ease), color 0.15s var(--ife-ease), border-color 0.15s var(--ife-ease), box-shadow 0.15s var(--ife-ease) !important;
-}
-
-.pf-glider-arrow:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-}
-
-.pf-photo-filmstrip-card #pf-slot-filmstrip {
-    flex: 1 1 auto !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    overflow-x: auto !important;
-    width: 100% !important;
-}
-
-.pf-photo-counter-badge {
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    color: var(--if-button-secondary-text) !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    border-radius: var(--if-button-radius) !important;
-    font-size: 13px !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    letter-spacing: 0.5px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-sizing: border-box !important;
-    transition: transform var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition) !important;
-}
-
-.pf-photo-counter-badge:hover {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-photo-filmstrip-card .pagination,
-.pf-photo-filmstrip-card .caption,
-.pf-photo-filmstrip-card ul.thumbs .caption,
-.pf-photo-filmstrip-card ul.thumbs span.caption,
-.pf-photo-filmstrip-card ul.thumbs div.caption {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    height: 0 !important;
-    width: 0 !important;
-}
-
-.pf-photo-filmstrip-card #_navi_cavi,
-.pf-photo-filmstrip-card ._navi_cavi,
-body.pf-photo-view-active #_navi_cavi,
-body.pf-photo-view-active ._navi_cavi {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 84px !important;
-    position: relative !important;
-    justify-content: center !important;
-    align-items: center !important;
-    overflow-x: auto !important;
-}
-
-.pf-photo-filmstrip-card #_navi_cavi .thumbs,
-.pf-photo-filmstrip-card #_navi_cavi ul.thumbs,
-body.pf-photo-view-active #_navi_cavi .thumbs,
-body.pf-photo-view-active #_navi_cavi ul.thumbs,
-.pf-photo-filmstrip-card ul.thumbs,
-#_navi_cavi .thumbs,
-#_navi_cavi ul.thumbs {
-    position: static !important;
-    width: auto !important;
-    max-width: 100% !important;
-    height: auto !important;
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 10px !important;
-    list-style: none !important;
-    padding: 6px 0 !important;
-    margin: 0 auto !important;
-    clear: none !important;
-    left: auto !important;
-    top: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    float: none !important;
-    overflow-x: auto !important;
-    scrollbar-width: thin !important;
-    scrollbar-color: var(--if-color-primary) transparent !important;
-}
-
-.pf-photo-filmstrip-card ul.thumbs li,
-.pf-photo-filmstrip-card #_navi_cavi ul.thumbs li,
-#_navi_cavi .thumbs li {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: static !important;
-    float: none !important;
-    flex: 0 0 auto !important;
-    width: auto !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-
-.pf-photo-filmstrip-card ul.thumbs li a,
-.pf-photo-filmstrip-card #_navi_cavi ul.thumbs li a,
-#_navi_cavi .thumbs li a {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: static !important;
-    float: none !important;
-    width: auto !important;
-    height: auto !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-    border: 2px solid transparent !important;
-    transition: all 0.2s var(--ife-ease) !important;
-}
-
-.pf-photo-filmstrip-card ul.thumbs li.selected a,
-.pf-photo-filmstrip-card ul.thumbs li a:hover,
-#_navi_cavi .thumbs li.selected a,
-#_navi_cavi .thumbs li a:hover {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 12px color-mix(in srgb, var(--if-color-primary) 55.00%, transparent) !important;
-    transform: scale(1.06) !important;
-}
-
-.pf-photo-filmstrip-card ul.thumbs img,
-.pf-photo-filmstrip-card #_navi_cavi ul.thumbs img,
-#_navi_cavi .thumbs img {
-    width: auto !important;
-    height: auto !important;
-    object-fit: cover !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-
-/* Card 3: Hero Photo Stage */
-.pf-photo-stage-card {
-    background: var(--if-color-900) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    position: relative !important;
-    overflow: hidden !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    min-height: 480px !important;
-    padding: 24px 16px !important;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5) !important;
-}
-
-.pf-photo-nav-btn {
-    position: absolute !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: var(--if-button-primary-text) !important;
-    cursor: pointer !important;
-    z-index: 20 !important;
-    padding: var(--if-button-padding-y) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: transform var(--if-button-transition), background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition) !important;
-    text-decoration: none !important;
-}
-
-.pf-photo-nav-btn.prev-btn {
-    left: 14px !important;
-}
-
-.pf-photo-nav-btn.next-btn {
-    right: 14px !important;
-}
-
-.pf-photo-nav-btn:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    color: var(--if-button-primary-active-text) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translateY(calc(-50% + var(--if-button-hover-lift))) !important;
-}
-
-.pf-photo-nav-btn.pf-photo-nav-unavailable {
-    display: none !important;
-}
-
-.pf-glider-arrow.pf-photo-nav-unavailable {
-    display: none !important;
-}
-
-#slideshow {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    width: 100% !important;
-}
-
-#slideshow .image-wrapper {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    max-width: 100% !important;
-    height: auto !important;
-    width: auto !important;
-}
-
-#slideshow img,
-.image-wrapper img {
-    max-width: 100% !important;
-    max-height: 85vh !important;
-    width: auto !important;
-    height: auto !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6) !important;
-    object-fit: contain !important;
-    display: block !important;
-}
-
-/* Card 4: Metadata, Category Tags & Comments Hub */
-.pf-photo-meta-card {
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 16px 20px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
-}
-
-.pf-photo-meta-badges {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 12px !important;
-}
-
-.pf-photo-badge {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 6px 14px !important;
-    font-size: var(--fs-sm) !important;
-    color: var(--if-text-main) !important;
-    text-decoration: none !important;
-}
-
-/* #1: Image dimensions use the Secondary family. */
-.pf-photo-dimension-badge {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-border) !important;
-    color: var(--if-button-secondary-text) !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-photo-dimension-badge:hover {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-/* #2: View count uses the Secondary family. */
-.pf-photo-views-badge {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-border) !important;
-    color: var(--if-button-secondary-text) !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-photo-views-badge:hover {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-/* #3: Date added uses the Secondary family. */
-.pf-photo-date-badge {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-border) !important;
-    color: var(--if-button-secondary-text) !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-photo-date-badge:hover {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-/* Rating remains a passive Secondary fact. */
-.pf-photo-rating-wrap {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-border) !important;
-    color: var(--if-button-secondary-text) !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-}
-
-.pf-photo-badge svg {
-    color: var(--if-color-primary) !important;
-}
-
-/* #6: Share is a Primary action. */
-#pf-btn-share {
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    border-radius: var(--if-button-radius) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    cursor: pointer !important;
-    text-decoration: none !important;
-    transition: background var(--if-button-transition), border-color var(--if-button-transition), color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-#pf-btn-share:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-#pf-btn-share svg {
-    color: currentColor !important;
-}
-
-/* Report is a Primary action when ImageFap exposes it. */
-.pf-photo-report-btn {
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    border-radius: var(--if-button-radius) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    cursor: pointer !important;
-    text-decoration: none !important;
-    transition: background var(--if-button-transition), border-color var(--if-button-transition), color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-photo-report-btn:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-}
-.pf-photo-report-btn svg {
-    color: currentColor !important;
-}
-
-/* Custom Themed Dropdown */
-.pf-photo-badge select#addTo {
-    background: var(--if-button-dropdown-bg) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 20%, transparent) !important;
-    border-top-color: var(--if-button-dropdown-top-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    font-family: inherit !important;
-    font-size: var(--fs-xs) !important;
-    outline: none !important;
-    cursor: pointer !important;
-    transition: border-color 0.2s var(--ife-ease) !important;
-}
-
-.pf-photo-badge select#addTo:focus {
-    border-top-color: var(--if-button-dropdown-active-top-border) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-.pf-photo-badge select#addTo:hover {
-    border-top-color: var(--if-button-dropdown-active-top-border) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-#pf-slot-addto.pf-photo-badge {
-    background: transparent !important;
-    border: 0 !important;
-    padding: 0 !important;
-}
-
-.pf-photo-badge select#addTo optgroup {
-    background: #1e222b !important;
-    color: var(--if-color-primary) !important;
-    font-weight: 700 !important;
-}
-
-.pf-photo-badge select#addTo option {
-    background: #14171f !important;
-    color: var(--if-text-main) !important;
-}
-
-/* Rating Stars */
-.pf-photo-rating-wrap {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-}
-
-#img_votes {
-    display: inline-flex !important;
-    align-items: center !important;
-}
-
-#img_votes .star-rating-control {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 2px !important;
-}
-
-#img_votes .star-rating a {
-    color: #f59e0b !important;
-    text-decoration: none !important;
-    font-size: 14px !important;
-    cursor: pointer !important;
-}
-
-#img_voted {
-    font-size: 12px !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    margin-left: 4px !important;
-}
-
-.pf-photo-tags-row {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 10px !important;
-    padding-top: 10px !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-}
-
-.pf-photo-tag-pill {
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    border-radius: var(--if-button-radius) !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    text-decoration: none !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-
-.pf-photo-tag-pill:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    color: var(--if-button-primary-active-text) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-photo-divider {
-    height: 1px !important;
-    background: color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    margin: 4px 0 !important;
-}
-
-/* Comments Section */
-.pf-photo-comments-section {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 12px !important;
-    padding-top: 4px !important;
-    align-items: center !important;
-}
-
-.pf-photo-comments-title {
-    font-size: var(--fs-base) !important;
-    font-weight: 800 !important;
-    color: var(--if-text-main) !important;
-    margin: 0 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    text-align: center !important;
-}
-
-.pf-photo-comments-title svg {
-    color: var(--if-color-primary) !important;
-}
-
-#comments {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-    width: 100% !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
-
-#comments .tl {
-    width: 100% !important;
-    text-align: center !important;
-}
-
-#comments .tl > div {
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    font-size: var(--fs-xs) !important;
-    margin-bottom: 8px !important;
-    text-align: center !important;
-}
-
-#comments textarea#comments_content {
-    width: 100% !important;
-    background: color-mix(in oklch, var(--if-bg-surface) 76%, var(--if-bg-base)) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    padding: 10px 14px !important;
-    box-sizing: border-box !important;
-    font-family: inherit !important;
-    font-size: var(--fs-sm) !important;
-    min-height: 80px !important;
-    outline: none !important;
-    transition: border-color 0.2s var(--ife-ease) !important;
-    resize: vertical !important;
-    display: block !important;
-    visibility: visible !important;
-}
-
-#comments textarea#comments_content:focus {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-}
-
-#comments #cf {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 18px !important;
-    list-style: none !important;
-    padding: 0 !important;
-    margin: 10px 0 0 0 !important;
-    flex-wrap: wrap !important;
-    visibility: visible !important;
-}
-
-#comments #cf li {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    font-size: var(--fs-xs) !important;
-    color: var(--if-text-main) !important;
-    list-style: none !important;
-}
-
-#comments #captcha {
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    vertical-align: middle !important;
-    display: inline-block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    width: 63px !important;
-    height: 25px !important;
-}
-
-#comments input#comments_captcha {
-    background: color-mix(in oklch, var(--if-bg-surface) 76%, var(--if-bg-base)) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    padding: 5px 8px !important;
-    font-size: var(--fs-sm) !important;
-    width: 60px !important;
-    text-align: center !important;
-    outline: none !important;
-    display: inline-block !important;
-    visibility: visible !important;
-}
-
-#comments input#comments_captcha:focus {
-    border-color: var(--if-color-primary) !important;
-}
-
-#comments #cf_report input[type="button"] {
-    background: var(--if-button-primary-bg) !important;
-    color: var(--if-button-primary-text) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: transform var(--if-button-transition), background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition) !important;
-    display: inline-block !important;
-    visibility: visible !important;
-}
-
-#comments #cf_report input[type="button"]:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    color: var(--if-button-primary-active-text) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-#cf_loading {
-    font-size: var(--fs-xs) !important;
-    color: var(--if-color-primary) !important;
-    display: none;
-}
-
-#cntComments {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-    width: 100% !important;
-    max-width: 820px !important;
-    margin-top: 10px !important;
-    visibility: visible !important;
-}
-
-/* Native photo comments retain their source tables, but render as readable cards. */
-#cntComments > br {
-    display: none !important;
-}
-#cntComments > table {
-    width: 100% !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 14%, transparent) !important;
-    border-collapse: separate !important;
-    border-spacing: 0 !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-    background: var(--if-bg-surface) !important;
-    table-layout: fixed !important;
-}
-#cntComments > table > tbody > tr:first-child {
-    display: grid !important;
-    grid-template-columns: 132px minmax(0, 1fr) !important;
-    width: 100% !important;
-}
-#cntComments > table > tbody > tr:first-child > td:first-child {
-    display: flex !important;
-    justify-content: center !important;
-    padding: 14px !important;
-    background: color-mix(in srgb, var(--if-bg-base) 76%, var(--if-bg-surface)) !important;
-    border: 0 !important;
-    vertical-align: top !important;
-    width: auto !important;
-    height: auto !important;
-}
-#cntComments > table > tbody > tr:first-child > td:last-child {
-    display: block !important;
-    width: auto !important;
-    min-width: 0 !important;
-    height: auto !important;
-    padding: 18px 20px !important;
-    background: transparent !important;
-    border: 0 !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    line-height: 1.55 !important;
-    overflow-wrap: anywhere !important;
-    text-align: left !important;
-    vertical-align: top !important;
-}
-#cntComments > table > tbody > tr:first-child > td[bgcolor] {
-    background: color-mix(in srgb, var(--if-bg-base) 76%, var(--if-bg-surface)) !important;
-}
-#cntComments > table > tbody > tr:first-child > td[bgcolor] > b {
-    margin-right: 10px;
-    color: var(--if-color-primary) !important;
-}
-#cntComments .avatar {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    width: 100% !important;
-    height: auto !important;
-    gap: 8px !important;
-    background: none !important;
-    border: none !important;
-}
-#cntComments .avatar > a.gal_title {
-    color: var(--if-color-primary) !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    text-decoration: none !important;
-    overflow-wrap: anywhere !important;
-}
-#cntComments .avatar > a.link3 {
-    display: block !important;
-    line-height: 0 !important;
-}
-#cntComments .avatar > a.link3 > img {
-    display: block !important;
-    width: 72px !important;
-    height: 72px !important;
-    object-fit: cover !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 60%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-#cntComments .avatar .opt {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 5px !important;
-    width: auto !important;
-    margin: 0 !important;
-    clear: none !important;
-}
-#cntComments .avatar .comments {
-    color: var(--if-text-muted) !important;
-    font-size: var(--fs-xs) !important;
-    text-align: center !important;
-    clear: none !important;
-    background: none !important;
-    border: none !important;
-}
-#cntComments > table > tbody > tr:last-child {
-    display: block !important;
-    width: 100% !important;
-    background: color-mix(in srgb, var(--if-color-900) 9%, transparent) !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 10%, transparent) !important;
-}
-#cntComments > table > tbody > tr:last-child > td {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    width: auto !important;
-    padding: 9px 14px !important;
-    background: transparent !important;
-}
-#cntComments > table > tbody > tr:last-child > td[bgcolor] {
-    background: transparent !important;
-}
-#cntComments .answer_img_comment {
-    display: inline-flex !important;
-    align-items: center !important;
-    padding: 5px 10px !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    text-decoration: none !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-#cntComments .answer_img_comment:hover {
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-#cntComments .answer_img_comment > img {
-    display: none !important;
-}
-#cntComments .answer_img_comment font {
-    color: inherit !important;
-    font-size: inherit !important;
-}
-
-/* =========================================================
    UI DENSITY MODES: COMFORTABLE (100%) / COMPACT (85%) / COZY (70%)
    Protected Surfaces Excluded: #fap-gal, #overlay, #pf-settings-modal, .pf-batch-dl-box
    ========================================================= */
@@ -8660,12 +7679,14 @@ img.pf-gulaboo-fallback {
 /* Profiles use the same class for their own menu, .blk_header. */
 table.no-popunder:not(.blk_header, .blk_header *) { display: none !important; }
 body { margin: 0 !important; }
+/* The site gives the body the height of the window. A sticky header would leave with it, so this one is fixed. */
+body:has(> #ife-header) { height: auto !important; padding-top: 60px !important; }
 
 /* The header, the search bar and the content share one left and one right edge. */
 #ife-header {
   --edge: max(20px, calc(50% - 920px));
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 400;
   display: flex;
   align-items: center;
@@ -8732,6 +7753,8 @@ body { margin: 0 !important; }
    ========================================================= */
 .ife-old-page { display: none !important; }
 .ife-page { display: block; max-width: 1880px; margin: 0 auto; padding: 0 20px 120px; box-sizing: border-box; color: var(--ife-text-1); font: 400 13px/1.45 var(--ife-font); text-align: left; }
+/* The content fades out before it reaches the search bar. */
+.ife-page::before { content: ""; position: fixed; inset: 60px 0 auto; z-index: 299; height: 84px; background: linear-gradient(var(--ife-bg-0) 45%, transparent); pointer-events: none; }
 .ife-page [hidden] { display: none !important; }
 .ife-page a { text-decoration: none; }
 .ife-page :is(h1, h2, h3, p, dl, dd) { margin: 0; padding: 0; }
@@ -8764,7 +7787,7 @@ body { margin: 0 !important; }
 .ife-side-by > .ife-face { width: 32px; height: 32px; }
 .ife-side-by:hover > span:last-child { text-decoration: underline; }
 .ife-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
-.ife-side-card > .ife-facts { margin-top: 14px; }
+.ife-side-card > .ife-facts, .ife-side-card > div > .ife-facts { margin-top: 14px; }
 .ife-facts dt { color: var(--ife-text-4); }
 .ife-facts dd { color: var(--ife-text-1); text-align: right; font-variant-numeric: tabular-nums; }
 .ife-side-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -8871,11 +7894,12 @@ body { margin: 0 !important; }
    NEWSFEED
    ========================================================= */
 /* A post is as wide as four tiles, so its photos line up with every other page. */
-.ife-feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(700px, 100%), 1fr)); gap: 28px 6px; grid-auto-flow: dense; }
-.ife-post > header { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; margin-bottom: 10px; padding-right: 14px; }
-.ife-page .ife-post h2 { overflow: hidden; color: var(--ife-text-0) !important; font: 600 15px/1.35 var(--ife-font); white-space: nowrap; text-overflow: ellipsis; }
+.ife-feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(700px, 100%), 1fr)); gap: 48px 40px; grid-auto-flow: dense; }
+.ife-newsfeed-page .ife-page-head { margin-bottom: 24px; }
+.ife-post > header { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 0 14px; margin-bottom: 14px; }
+.ife-page .ife-post h2 { overflow: hidden; color: var(--ife-text-0) !important; font: 600 17px/1.35 var(--ife-font); white-space: nowrap; text-overflow: ellipsis; }
 .ife-post h2 a { color: inherit !important; }
-.ife-post header p { overflow: hidden; color: var(--ife-text-3); white-space: nowrap; text-overflow: ellipsis; }
+.ife-post header p { margin-top: 2px; overflow: hidden; color: var(--ife-text-3); white-space: nowrap; text-overflow: ellipsis; }
 .ife-post header p a { color: var(--ife-text-1) !important; font-weight: 600; }
 .ife-post header :is(h2, p) a:hover { text-decoration: underline; }
 .ife-post-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
@@ -8884,7 +7908,7 @@ body { margin: 0 !important; }
 .ife-post:has(> .ife-post-text) > header { margin: 0; padding: 0; }
 .ife-post header > .ife-tile { width: 44px; border-radius: var(--ife-r-sm); }
 .ife-post header > .ife-tile > .ife-caption { display: none; }
-.ife-page .ife-post-text { margin: 8px 0 0 52px; color: var(--ife-text-1); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.ife-page .ife-post-text { margin: 8px 0 0 58px; color: var(--ife-text-1); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
 #ife-favorite-menu { position: fixed; inset: auto; width: 280px; max-height: min(420px, calc(100vh - 24px)); margin: 0; padding: 8px; overflow-y: auto; font-family: var(--ife-font); }
 #ife-favorite-menu > form { display: flex; gap: 8px; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--ife-line-glass); }
 #ife-favorite-menu > form > input { flex: 1; min-width: 0; }
@@ -8940,8 +7964,73 @@ body { margin: 0 !important; }
    PHONES
    The sidebar turns into rows of chips. A person or gallery card keeps its place on top.
    ========================================================= */
+/* The photo page. The slideshow, the thumbnails and the stars are ImageFap's own nodes. */
+.ife-stage { position: relative; height: calc(100vh - 270px); min-height: 378px; overflow: hidden; border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-box); background: var(--ife-veil-1); }
+.ife-stage :is(#slideshow, #slideshow > *, .image-wrapper, .advance-link) { display: flex !important; align-items: center; justify-content: center; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; opacity: 1 !important; }
+.ife-stage :is(br, .image-description) { display: none; }
+.ife-stage .image-wrapper { cursor: zoom-in; }
+.ife-stage .image-wrapper img { width: auto !important; height: auto !important; max-width: 100% !important; max-height: 100% !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; object-fit: contain; }
+.ife-stage > .ife-icon-btn { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; background: var(--ife-glass-card) !important; }
+.ife-stage > .prev { left: 12px; }
+.ife-stage > .next { right: 12px; }
+.ife-photo-page #_navi_cavi { width: auto !important; max-width: none !important; height: auto !important; margin: 12px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+.ife-photo-page #_navi_cavi .pagination { display: none; }
+.ife-photo-page #_navi_cavi ul.thumbs { display: flex !important; justify-content: center; gap: 6px; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; list-style: none; }
+.ife-photo-page #_navi_cavi li { flex: 0 1 56px; min-width: 0; float: none; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; list-style: none; }
+.ife-photo-page #_navi_cavi li a { position: static !important; display: block; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; aspect-ratio: 4 / 5; overflow: hidden; border: 0 !important; border-radius: var(--ife-r-sm); opacity: .55; transition: opacity var(--ife-t-hover); }
+.ife-photo-page #_navi_cavi li a:is(:hover, :focus-visible), .ife-photo-page #_navi_cavi li.selected a { opacity: 1; }
+.ife-photo-page #_navi_cavi li.selected a { outline: 2px solid var(--ife-accent); outline-offset: -2px; }
+.ife-photo-page #_navi_cavi li img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; object-fit: cover; }
+.ife-gallery-title > a { color: inherit !important; }
+.ife-gallery-title > a:hover { text-decoration: underline; }
+.ife-rating { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--ife-text-3); font-size: 12px; }
+.ife-rating > :is(#img_votes, #img_voted) { margin: 0; line-height: 24px; }
+.ife-rating .star-rating-control { display: flex; margin-left: -3px; }
+.ife-rating .star-rating { float: none; width: auto; height: auto; overflow: visible; background: none !important; text-indent: 0; }
+.ife-rating .star-rating a { display: block; width: 22px !important; height: 24px; margin: 0 !important; background: none !important; color: var(--ife-text-4) !important; font-size: 0; line-height: 24px; text-align: center; text-decoration: none; cursor: pointer; }
+.ife-rating .star-rating a::before { content: "★"; font-size: 18px; }
+.ife-rating :is(.star-rating-on, .star-rating-hover) a { color: var(--ife-accent) !important; }
+.ife-photo-page .ife-side { order: 1; display: flex; flex-direction: column; width: 380px; height: calc(100vh - 188px); min-height: 460px; max-height: none; padding: 0; overflow: hidden; }
+.ife-photo-page .ife-side > * { margin: 0; }
+.ife-photo-head { flex: none; padding: 18px 20px 14px; }
+.ife-photo-head p { margin-top: 6px; color: var(--ife-text-3); font-size: 13px; }
+.ife-photo-head a:hover { text-decoration: underline; }
+.ife-photo-head p a { color: var(--ife-text-0) !important; font-weight: 600; }
+.ife-photo-page .ife-side > .ife-photo-body { flex: 1; min-height: 0; padding: 18px 20px 20px; overflow-y: auto; scrollbar-width: thin; }
+.ife-photo-body > .ife-side-actions { flex-wrap: nowrap; margin: 0; }
+.ife-photo-body .ife-btn.quiet { flex: 1 1 auto; }
+.ife-photo-body .ife-btn { padding-inline: 14px; }
+.ife-photo-body > div > .ife-facts { margin-top: 18px; }
+.ife-photo-body > .ife-chips { margin-top: 14px; }
+.ife-photo-comments { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--ife-line-glass); }
+.ife-photo-comments > header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ife-page .ife-photo-comments h2 { color: var(--ife-accent) !important; font: 700 12px/1.4 var(--ife-font); letter-spacing: .06em; text-transform: uppercase; }
+.ife-photo-comments small { min-width: 26px; padding: 2px 8px; box-sizing: border-box; border-radius: var(--ife-r-pill); background: var(--ife-veil-1); color: var(--ife-text-2) !important; font-size: 12px; font-weight: 600; text-align: center; }
+.ife-photo-comments > div { display: grid; gap: 10px; }
+.ife-photo-comments > div:not(:empty) + * { margin-top: 14px; }
+.ife-photo-comments > p { color: var(--ife-text-3); }
+.ife-photo-comments > p a { color: var(--ife-text-0) !important; text-decoration: underline; }
+.ife-photo-comment { padding: 12px 14px; border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-md); background: var(--ife-veil-1); }
+.ife-photo-comment > p:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--ife-text-4); font-size: 12px; }
+.ife-photo-comment > p > a { overflow: hidden; color: var(--ife-accent) !important; font-size: 14px; font-weight: 600; text-overflow: ellipsis; }
+.ife-photo-comment > p > a:hover { text-decoration: underline; }
+.ife-photo-comment > p > span { flex: none; }
+.ife-photo-comment button { padding: 0; border: 0; background: none; color: var(--ife-text-1); font: 600 12px var(--ife-font); cursor: pointer; }
+.ife-photo-comment .ife-comment-text { margin-top: 6px; color: var(--ife-text-1); font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.ife-photo-comments > form.ife-comment-form { display: grid !important; gap: 10px; }
+.ife-comment-form :is(br, #comments_first, #comments_many) { display: none !important; }
+.ife-comment-form :is(textarea, input[type="text"]) { box-sizing: border-box; border: 1px solid var(--ife-line-3) !important; border-radius: var(--ife-r-md); background: var(--ife-bg-input) !important; color: var(--ife-text-0) !important; font: 400 14px/20px var(--ife-font); }
+.ife-comment-form textarea { width: 100%; min-height: 84px; padding: 11px 14px; resize: vertical; }
+.ife-comment-form input[type="text"] { width: 96px; height: 36px; padding: 0 12px; }
+.ife-comment-form :is(textarea, input[type="text"]):focus { border-color: var(--ife-accent) !important; outline: none; }
+.ife-comment-form #cf.cntCommentControls { display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ife-comment-form #cf :is(ul, li) { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ife-comment-form :is(input[type="button"], input[type="submit"]) { height: 36px; padding: 0 16px; border: 0; border-radius: var(--ife-r-pill); background: var(--ife-accent) !important; color: var(--ife-on-accent) !important; font: 600 13px var(--ife-font); cursor: pointer; }
+
 @media (max-width: 860px) {
+  body:has(> #ife-header) { padding-top: 54px !important; }
   #ife-header { --edge: 12px; height: 54px; }
+  .ife-page::before { inset: 54px 0 auto; height: 64px; }
   .ife-header-tools { gap: 6px; }
   .ife-keys, #ife-header-favorites, #ife-header .ife-icon-btn[data-ife-tip="Profile"] { display: none; }
   #ife-header :is(.ife-icon-btn, .ife-btn) { height: 44px; }
@@ -8980,10 +8069,17 @@ body { margin: 0 !important; }
   .ife-shelf-arrows { display: none; }
   .ife-tile { aspect-ratio: 3 / 4; }
   .ife-day > a { height: 44px; }
-  .ife-post > header { padding-right: 0; }
+  .ife-feed { gap: 36px; }
   .ife-post-photos { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 42%; gap: 4px; margin: 0 -12px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
   .ife-post header .ife-icon-btn { width: 44px; height: 44px; }
   .ife-hero { padding-top: 20px; }
+  /* The photo comes first, then what the sidebar says about it. */
+  .ife-photo-page > .ife-layout { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .ife-photo-page > .ife-layout > main { display: contents; }
+  .ife-photo-page .ife-side { display: block; width: auto; height: auto; min-height: 0; margin: 16px 0 0; }
+  .ife-photo-head, .ife-photo-page .ife-side > .ife-photo-body { padding-inline: 0; }
+  .ife-photo-page main > .ife-block { order: 2; }
+  .ife-stage { height: 62vh; min-height: 0; margin-inline: -12px; border-width: 1px 0; border-radius: 0; }
 }
 /* Maps the variables that upstream styles read to the design tokens. Pages not rewritten yet get their look from here. */
 :root {
@@ -12203,7 +11299,7 @@ function setupGalleryFans(list) {
 // The uploader's photo and other galleries come from the profile page.
 function loadMoreFromAuthor(frame, info, section) {
   fetchProfile(info.author).then(function (profile) {
-    if (profile.src) frame.side.querySelector('.ife-side-by > .ife-face').replaceWith(createFace(profile.src));
+    if (profile.src) frame.side.querySelector('.ife-side-by > .ife-face')?.replaceWith(createFace(profile.src));
     var galleries = profile.galleries.filter(function (gallery) { return !gallery.url.includes(info.id); });
     if (!galleries.length) return;
     addShelf(section, galleries.map(createGalleryTile));
@@ -12265,6 +11361,290 @@ function cleanGalleryPageDOM() {
   // ImageFap's own forms stay in the page, hidden, because the editors use them.
   mountPage(frame, document.getElementById('main') || gallery);
   gallery.remove();
+}
+// ===================== [PHOTO PAGE] =====================
+// /photo/{id}/ and image.php?id={id}
+// ImageFap's own slideshow stays in charge: it loads the photo, the rating and the comments, and it follows the hash.
+// This page only moves its parts and reads what it writes.
+
+function readPhotoGallery() {
+  var clean = function (text) { return (text || '').replace(/\s+/g, ' ').trim(); };
+  var info = document.querySelector('.image_info');
+  var link = info?.querySelector('a[href*="gallery.php?gid="]') || document.querySelector('#main a[href*="gallery.php?gid="]');
+  var author = info?.querySelector('a[href*="profile.php?user="]') || document.querySelector('#main a[href*="profile.php?user="]');
+  var id = document.getElementById('galleryid_input')?.value || (link && new URL(link.href).searchParams.get('gid')) || '';
+  return {
+    id: id,
+    title: clean(link?.textContent) || 'Gallery',
+    url: link?.href || (id && 'https://www.imagefap.com/gallery/' + id),
+    author: (author && new URL(author.href).searchParams.get('user')) || '',
+    authorUrl: author?.href || '',
+    galleriesUrl: document.querySelector('td.mnu0 a[href*="usergallery.php"]')?.href || '',
+    categories: Array.from(info?.querySelectorAll('a[href*="/pics/"]') || [], function (item) {
+      return { text: clean(item.textContent), href: item.href };
+    }),
+  };
+}
+
+// What the slideshow shows now.
+function readCurrentPhoto() {
+  var text = function (id) { return document.getElementById(id)?.textContent.trim() || ''; };
+  var src = document.querySelector('#slideshow img[src*="/images/full/"], #slideshow .image-wrapper img')?.src || '';
+  var thumb = document.querySelector('#_navi_cavi li.selected a[href^="#"]');
+  var native = document.getElementById('_navi_cavi');
+  var added = text('img_added').match(/^\d{4}-\d\d-\d\d/)?.[0];
+  return {
+    id: src.match(/\/(\d+)\.\w+(?:\?|$)/)?.[1] || document.getElementById('imageid_input')?.value || '',
+    src: src,
+    thumb: thumb?.querySelector('img')?.src || '',
+    index: Number((thumb?.getAttribute('href') || '#' + (native?.dataset.idx || 0)).slice(1)),
+    total: Number(native?.dataset.total) || 0,
+    size: text('img_dimension').replace(/^(\d+)\s*x\s*(\d+)$/, '$1 × $2'),
+    views: Number(text('img_views')) || 0,
+    added: added ? formatRelativeDate(added) : text('img_added'),
+    description: text('img_description'),
+  };
+}
+
+function openPhotoInViewer(info) {
+  var photo = readCurrentPhoto();
+  if (!photo.id) return;
+  showOverlay();
+  preRun(photo.id, info.id, info.title, photo.total, {
+    targetThumb: photo.thumb,
+    targetHref: '/photo/' + photo.id + '/',
+    resolvePhotoPosition: Boolean(info.id),
+    requireTargetMatch: true,
+    loadAround: true,
+  });
+}
+
+function createPhotoStage(info) {
+  var stage = document.createElement('div');
+  stage.className = 'ife-stage';
+  var slideshow = document.getElementById('slideshow');
+  // ImageFap's click makes the photo larger than the page. The viewer has a real zoom.
+  slideshow.addEventListener('click', function (event) {
+    if (!event.target.closest('.image-wrapper')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openPhotoInViewer(info);
+  }, true);
+  stage.appendChild(slideshow);
+  [['Previous photo', 'left', 'prev'], ['Next photo', 'right', 'next']].forEach(function (item) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ife-icon-btn ' + item[2];
+    setIfeButton(button, item[0], item[1]);
+    button.addEventListener('click', function () {
+      var hash = document.querySelector('#controls a.' + item[2])?.getAttribute('href');
+      if (hash) location.hash = hash;
+    });
+    stage.appendChild(button);
+  });
+  return stage;
+}
+
+// ImageFap loads comments as nested tables, again for each photo. They stay hidden, because "Reply" uses their links.
+function createPhotoComment(table) {
+  var source = table.rows[0]?.cells[1];
+  var person = source && readProfilePeople(table.rows[0].cells[0])[0];
+  if (!person) return null;
+  var card = document.createElement('article');
+  card.className = 'ife-photo-comment';
+  var meta = document.createElement('p');
+  var name = document.createElement('a');
+  name.href = person.url;
+  name.textContent = person.name;
+  var end = document.createElement('span');
+  end.textContent = source.textContent.match(/[A-Z][a-z]{2}\s+\d{1,2},\s+\d{4}/)?.[0] || '';
+  meta.append(name, end);
+  var body = document.createElement('p');
+  body.className = 'ife-comment-text';
+  var copy = source.cloneNode(true);
+  copy.querySelectorAll('b:first-of-type, table, .cmReplies, [id^="replies"]').forEach(function (node) { node.remove(); });
+  body.textContent = copy.textContent.replace(/\s+/g, ' ').trim();
+  card.append(meta, body);
+
+  var answers = Array.from(table.querySelectorAll('.cmReplies, [id^="replies"]'))
+    .concat(Array.from(table.rows).slice(1).filter(function (row) { return !row.querySelector('.answer_img_comment'); }));
+  answers.forEach(function (answer) {
+    var text = answer.textContent.replace(/\s+/g, ' ').trim();
+    if (!text || answers.some(function (other) { return other !== answer && other.contains(answer); })) return;
+    var reply = document.createElement('div');
+    reply.className = 'ife-replies';
+    reply.textContent = text;
+    card.appendChild(reply);
+  });
+  var link = table.querySelector('.answer_img_comment');
+  if (link && !document.querySelector('#cf a[href*="login.php"]')) {
+    end.append(' · ');
+    var reply = document.createElement('button');
+    reply.type = 'button';
+    reply.textContent = 'Reply';
+    reply.addEventListener('click', function () { link.click(); });
+    end.appendChild(reply);
+  }
+  return card;
+}
+
+function createPhotoComments() {
+  var section = document.createElement('section');
+  section.className = 'ife-photo-comments';
+  section.innerHTML = '<header><h2>Comments</h2><small></small></header><div></div>';
+  var cards = section.lastElementChild;
+  var form = document.getElementById('comments');
+  if (form?.querySelector('#cf a[href*="login.php"]')) {
+    var note = document.createElement('p');
+    var login = document.createElement('a');
+    login.href = '/login.php';
+    login.textContent = 'Log in';
+    note.append(login, ' to write a comment.');
+    section.appendChild(note);
+  } else if (form) {
+    form.classList.add('ife-comment-form');
+    form.querySelector('textarea')?.setAttribute('placeholder', 'Write a comment');
+    section.appendChild(form);
+  }
+
+  var source = document.getElementById('cntComments');
+  function refresh() {
+    var comments = Array.from(source.querySelectorAll('table')).filter(function (table) {
+      return !table.parentElement.closest('#cntComments table');
+    }).map(createPhotoComment).filter(Boolean);
+    cards.replaceChildren(...comments);
+    section.querySelector('small').textContent = comments.length;
+  }
+  if (source) {
+    new MutationObserver(refresh).observe(source, { childList: true });
+    refresh();
+  }
+  return section;
+}
+
+// One card, as on a Realbooru post: the title stays, and the rest scrolls under it.
+function addPhotoCard(side, info, rows) {
+  var head = document.createElement('header');
+  head.className = 'ife-photo-head';
+  var title = document.createElement('h1');
+  title.className = 'ife-gallery-title';
+  var link = document.createElement('a');
+  link.href = info.url;
+  link.textContent = info.title;
+  title.appendChild(link);
+  var meta = document.createElement('p');
+  if (info.author) {
+    var author = document.createElement('a');
+    author.href = info.authorUrl;
+    author.textContent = info.author;
+    meta.appendChild(author);
+  }
+  var added = document.createElement('span');
+  meta.appendChild(added);
+  head.append(title, meta);
+
+  var card = document.createElement('div');
+  card.className = 'ife-photo-body';
+  side.append(head, card);
+
+  var actions = document.createElement('div');
+  actions.className = 'ife-side-actions';
+  var open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'ife-btn pill';
+  open.textContent = 'Open viewer';
+  open.addEventListener('click', function () { openPhotoInViewer(info); });
+  var all = document.createElement('a');
+  all.className = 'ife-btn pill quiet';
+  all.href = info.url;
+  all.textContent = 'All photos';
+  var heart = document.createElement('span');
+  actions.append(open, all, heart, createMoreMenu(rows));
+
+  var about = document.createElement('p');
+  about.className = 'ife-about';
+  var facts = document.createElement('div');
+  card.append(actions, about, facts);
+
+  var votes = document.getElementById('img_votes');
+  if (votes) {
+    var rating = document.createElement('div');
+    rating.className = 'ife-rating';
+    rating.append(votes, document.getElementById('img_voted') || '');
+    card.appendChild(rating);
+  }
+  if (info.categories.length) {
+    var chips = document.createElement('div');
+    chips.className = 'ife-chips';
+    info.categories.forEach(function (item) { chips.appendChild(createActionChip(item.text, item.href)); });
+    card.appendChild(chips);
+  }
+  card.appendChild(createPhotoComments());
+
+  var shownId = '';
+  return function (photo) {
+    about.textContent = photo.description;
+    about.hidden = !photo.description;
+    facts.replaceChildren(createFactList([
+      ['Photo', photo.total && (photo.index + 1).toLocaleString('en') + ' of ' + photo.total.toLocaleString('en')],
+      ['Size', /\d/.test(photo.size) && photo.size],
+      ['Views', photo.views && photo.views.toLocaleString('en')],
+    ]));
+    added.textContent = photo.added ? ' · ' + photo.added : '';
+    // A new photo gets a new heart, because the old one can be filled.
+    if (photo.id === shownId) return;
+    shownId = photo.id;
+    heart.replaceChildren(createFavoriteButton('image', photo.id, 'photo'));
+  };
+}
+
+function cleanPhotoPageDOM() {
+  var slideshow = document.getElementById('slideshow');
+  var strip = document.getElementById('_navi_cavi');
+  if (!slideshow || !strip || document.querySelector('.ife-photo-page')) return;
+  var host = slideshow.closest('#main') || slideshow;
+  var info = readPhotoGallery();
+  var frame = createPage('photo');
+
+  var copy = function (text) {
+    navigator.clipboard.writeText(text).then(function () { showToast('Link copied'); }, function () { showToast('Could not copy the link'); });
+  };
+  var createRow = function (text, onClick) {
+    var row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'ife-menu-row';
+    row.textContent = text;
+    row.addEventListener('click', function () {
+      row.closest('[popover]').hidePopover();
+      onClick();
+    });
+    return row;
+  };
+  var rows = [
+    createRow('Open full size', function () { window.open(readCurrentPhoto().src, '_blank', 'noopener'); }),
+    createRow('Copy link', function () { copy('https://www.imagefap.com/photo/' + readCurrentPhoto().id + '/'); }),
+  ];
+  // Signed out, this link only shows an alert.
+  var share = document.getElementById('share_lnk');
+  if (share && !/alert\(/.test(share.getAttribute('onclick') || '')) rows.push(createRow('Send to a friend', function () { share.click(); }));
+  rows.push(createRow('Report', function () { location.href = '/contact.php?abuse=1&gid=' + info.id + '&imgid=' + readCurrentPhoto().id; }));
+  var showPhoto = addPhotoCard(frame.side, info, rows);
+
+  frame.main.append(createPhotoStage(info), strip);
+  if (info.author) {
+    var others = createSection('More from ' + info.author, { url: info.galleriesUrl || info.authorUrl });
+    others.hidden = true;
+    frame.main.appendChild(others);
+    loadMoreFromAuthor(frame, info, others);
+  }
+  mountPage(frame, host);
+
+  var refresh = function () { showPhoto(readCurrentPhoto()); };
+  var observer = new MutationObserver(refresh);
+  [slideshow, strip, document.getElementById('img_dimension'), document.getElementById('img_views')].filter(Boolean).forEach(function (node) {
+    observer.observe(node, { childList: true, subtree: true });
+  });
+  refresh();
 }
 // ===================== [PROFILE PAGE] =====================
 // /profile.php?user={name} and /profile/{name}
@@ -15799,14 +15179,6 @@ function cleanBlogDirectoryDOM() {
     mainEl.appendChild(container);
   }
 }
-
-// =========================================================
-
-/* =========================================================
-   #49 JS: cleanSinglePhotoPageDOM() — #8 R1-R4
-   URL: https://www.imagefap.com/photo/{photoID}/
-   ========================================================= */
-// ===================== [SINGLE PHOTO VIEWER CLEANER] =====================
 // ===================== [PAGE HEADER] =====================
 // Replaces ImageFap's header table. The table stays in the page, hidden: the menu, the account links and the search form are read from it.
 
@@ -15989,474 +15361,6 @@ function buildHeader() {
     }
   });
 }
-function cleanSinglePhotoPageDOM() {
-  if (document.querySelector('.pf-photo-master-wrapper')) return;
-
-  var slideshow = document.querySelector('#slideshow');
-  var naviCavi = document.querySelector('#_navi_cavi, ._navi_cavi');
-  if (!slideshow && !naviCavi) return;
-
-  document.body.classList.add('pf-photo-view-active');
-
-  // 1. Scrape Static Data
-  var galleryLink = document.querySelector('a[href*="gallery.php?gid="]');
-  var galleryTitle = galleryLink ? (galleryLink.textContent || '').trim().replace(/\s+/g, ' ') : 'Gallery';
-  var galleryUrl = galleryLink ? galleryLink.href : 'javascript:history.back()';
-
-  var uploaderLink = document.querySelector('a[href*="profile.php?user="]');
-  var uploaderName = 'Uploader';
-  if (uploaderLink) {
-    var uMatch = uploaderLink.href.match(/[?&]user=([^&#]+)/i);
-    if (uMatch && uMatch[1]) {
-      uploaderName = decodeURIComponent(uMatch[1]);
-    } else {
-      var rawText = (uploaderLink.textContent || '').trim();
-      if (rawText && rawText.toLowerCase() !== 'profile') {
-        uploaderName = rawText;
-      }
-    }
-  }
-  var uploaderProfileUrl = uploaderLink ? uploaderLink.href : '#';
-
-  var uploaderAvatar = document.querySelector(
-    'table[height="60"] td[rowspan] > img, table[height="60"] td[rowspan] img, table[width="200"][height="60"] td[rowspan] img',
-  );
-  var uploaderAvatarSrc =
-    uploaderAvatar ? uploaderAvatar.src : ifFallBackImage;
-
-  var subnavLinks = [];
-  var rawSubnavs = document.querySelectorAll(
-    'table[height="60"] td.mnu0 a, table[width="200"] td.mnu0 a, table.blk_header a, div.blk_header a, div.blk_profile_hdr a',
-  );
-  rawSubnavs.forEach(function (a) {
-    var text = (a.textContent || '').replace(/[<>]/g, '').trim();
-    var href = a.href || '';
-    if (text && href && !href.startsWith('javascript:') && text !== '|') {
-      if (
-        !subnavLinks.some(function (x) {
-          return x.text.toLowerCase() === text.toLowerCase();
-        })
-      ) {
-        subnavLinks.push({ text: text, href: href });
-      }
-    }
-  });
-
-  var mainImg = document.querySelector('#slideshow img, .image-wrapper img, #mainPhoto');
-  var fullImgSrc = mainImg ? mainImg.getAttribute('data-src') || mainImg.src : '';
-
-  var totalPics = naviCavi ? naviCavi.getAttribute('data-total') || '' : '';
-  var currentIdx = naviCavi ? parseInt(naviCavi.getAttribute('data-idx') || '0', 10) + 1 : '1';
-
-  var dimEl = document.querySelector('#img_dimension');
-  var dimension = dimEl ? dimEl.textContent.trim() : '';
-
-  var viewsEl = document.querySelector('#img_views');
-  var views = viewsEl ? viewsEl.textContent.trim() : '';
-
-  var addedEl = document.querySelector('#img_added');
-  var dateAdded = addedEl ? addedEl.textContent.trim() : '';
-
-  var catLinks = Array.from(document.querySelectorAll('.image_info a[href*="/pics/"]')).map(function (a) {
-    return { text: a.textContent.trim(), href: a.href };
-  });
-
-  var rawReportLink = document.querySelector('#img_report a, a[href*="contact.php?abuse="]');
-  var reportHref = rawReportLink ? rawReportLink.href : '';
-
-  // 2. Active Interactive Elements for Slot Reparenting
-  var addToSelect = document.querySelector('#addTo');
-  var ratingVotes = document.querySelector('#img_votes');
-  var ratingVoted = document.querySelector('#img_voted');
-  var commentsForm = document.querySelector('#comments, form[name="comments"]');
-  var cntComments = document.querySelector('#cntComments');
-
-  // 3. Render HTML via Template
-  var masterWrap = document.createElement('div');
-  masterWrap.className = 'pf-photo-master-wrapper';
-
-  masterWrap.innerHTML = `
-    <!-- Card 1: Unified Header & Uploader Hub (3 Rows) -->
-    <div class="pf-photo-header-card">
-      <!-- Row 1: Album Name in div.album-name-title > h2 -->
-      <div class="album-name-title">
-        <h2><a href="${galleryUrl}">${galleryTitle}</a></h2>
-      </div>
-
-      <!-- Row 2: Profile Navigation Tabs -->
-      <div class="ife-tabs">
-        ${subnavLinks
-          .map(function (l) {
-            return `<a href="${l.href}">${l.text}</a>`;
-          })
-          .join('')}
-      </div>
-
-      <!-- Row 3: 3-Item Action Bar (Back to Gallery, Album Cover, Full Res) -->
-      <div class="pf-photo-action-bar-row">
-        <a href="${galleryUrl}" class="pf-photo-back-btn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-          <span>Back to Gallery</span>
-        </a>
-        <a class="pf-photo-album-cover" href="${uploaderProfileUrl}" title="View ${uploaderName}'s profile">
-          <img src="${uploaderAvatarSrc}" class="pf-photo-album-cover-img" alt="${uploaderName}">
-          <span class="pf-photo-album-cover-label"><span>Uploaded by</span><strong>${uploaderName}</strong></span>
-        </a>
-        ${
-          fullImgSrc ?
-            `
-        <a href="${fullImgSrc}" target="_blank" class="pf-photo-action-btn" title="Open Full Original Resolution">
-          <span>Full Res</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>`
-          : '<div></div>'
-        }
-      </div>
-    </div>
-
-    <!-- Card 2: Streamlined 2-Row Filmstrip -->
-    <div class="pf-photo-filmstrip-card">
-      <div class="pf-photo-filmstrip-glider-row">
-        <a id="pf-glider-prev" class="pf-glider-arrow prev" href="#" title="Previous Thumbnails">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        </a>
-        <div id="pf-slot-filmstrip"></div>
-        <a id="pf-glider-next" class="pf-glider-arrow next" href="#" title="Next Thumbnails">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-      </div>
-      <div class="pf-photo-counter-badge" id="pf-filmstrip-counter">
-        ${currentIdx}${totalPics ? ' out of ' + totalPics : ''}
-      </div>
-    </div>
-
-    <!-- Card 3: Hero Photo Stage -->
-    <div class="pf-photo-stage-card">
-      <a id="pf-btn-prev" class="pf-photo-nav-btn prev-btn" href="#" title="Previous Photo (Left Arrow / H)">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-      </a>
-      <div id="pf-slot-slideshow"></div>
-      <a id="pf-btn-next" class="pf-photo-nav-btn next-btn" href="#" title="Next Photo (Right Arrow / Space / L)">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-      </a>
-    </div>
-
-    <!-- Card 4: Metadata, Category Tags & Comments Hub -->
-    <div class="pf-photo-meta-card">
-      <div class="pf-photo-meta-badges">
-        ${
-          dimension ?
-            `<div class="pf-photo-badge pf-photo-dimension-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>${dimension}</span></div>`
-          : ''
-        }
-        ${
-          views ?
-            `<div class="pf-photo-badge pf-photo-views-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>${views} Views</span></div>`
-          : ''
-        }
-        ${
-          dateAdded ?
-            `<div class="pf-photo-badge pf-photo-date-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>${dateAdded}</span></div>`
-          : ''
-        }
-        <div id="pf-slot-addto" class="pf-photo-badge pf-photo-addto-control"></div>
-        <div id="pf-slot-votes" class="pf-photo-badge pf-photo-rating-wrap"></div>
-        <a href="#" id="pf-btn-share" class="pf-photo-badge pf-photo-clickable"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share</span></a>
-        ${
-          reportHref ?
-            `<a href="${reportHref}" class="pf-photo-badge pf-photo-clickable pf-photo-report-btn" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span>Report</span></a>`
-          : ''
-        }
-      </div>
-      ${
-        catLinks.length > 0 ?
-          `
-      <div class="pf-photo-tags-row">
-        ${catLinks
-          .map(function (c) {
-            return `<a class="pf-photo-tag-pill" href="${c.href}">#${c.text}</a>`;
-          })
-          .join('')}
-      </div>`
-        : ''
-      }
-      <div class="pf-photo-divider"></div>
-      <div class="pf-photo-comments-section">
-        <h3 class="pf-photo-comments-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span>Comments & Discussions</span>
-        </h3>
-        <div id="pf-slot-comments"></div>
-      </div>
-    </div>
-  `;
-
-  // 4. Slot Reparenting & Event Hooking
-  function mountFilmstripNode(node) {
-    if (!node) return;
-    var slotFilmstrip = masterWrap.querySelector('#pf-slot-filmstrip');
-    if (!slotFilmstrip) return;
-    if (slotFilmstrip.contains(node)) return;
-    node.style.removeProperty('display');
-    node.style.removeProperty('visibility');
-    node.style.removeProperty('opacity');
-    slotFilmstrip.innerHTML = '';
-    slotFilmstrip.appendChild(node);
-
-    var total = node.getAttribute('data-total');
-    var idx = node.getAttribute('data-idx');
-    if (total || idx) {
-      var badge = masterWrap.querySelector('#pf-filmstrip-counter');
-      if (badge) {
-        var numIdx = parseInt(idx || '0', 10) + 1;
-        badge.textContent = numIdx + (total ? ' out of ' + total : '');
-      }
-    }
-  }
-
-  function getNativePhotoControl(direction) {
-    return document.querySelector('#controls .nav-controls > a.' + direction);
-  }
-
-  function getPhotoNavigationBounds() {
-    var activeNavi = masterWrap.querySelector('#_navi_cavi, ._navi_cavi');
-    if (!activeNavi) return null;
-
-    var index = parseInt(activeNavi.getAttribute('data-idx') || '', 10);
-    var total = parseInt(activeNavi.getAttribute('data-total') || '', 10);
-    if (!Number.isFinite(index) || !Number.isFinite(total) || total < 1) return null;
-
-    return { index: index, total: total, navi: activeNavi };
-  }
-
-  function hasPhotoNavigation(direction) {
-    var bounds = getPhotoNavigationBounds();
-    if (!bounds) return false;
-    return direction === 'prev' ? bounds.index > 0 : bounds.index < bounds.total - 1;
-  }
-
-  function getFilmstripNavigationTarget(direction) {
-    var bounds = getPhotoNavigationBounds();
-    if (!bounds) return null;
-
-    var selected = bounds.navi.querySelector('ul.thumbs > li.selected');
-    var sibling = selected && (direction === 'prev' ? selected.previousElementSibling : selected.nextElementSibling);
-    return sibling ? sibling.querySelector('a[rel="history"], a[href^="#"]') : null;
-  }
-
-  function getFilmstripPaginationTarget(direction) {
-    var bounds = getPhotoNavigationBounds();
-    if (!bounds) return null;
-    return bounds.navi.querySelector('.top.pagination a.' + direction + '[rel="history"]');
-  }
-
-  function syncPhotoNavigationState() {
-    ['prev', 'next'].forEach(function (direction) {
-      var available = hasPhotoNavigation(direction);
-      var controls = direction === 'prev'
-        ? [masterWrap.querySelector('#pf-glider-prev'), masterWrap.querySelector('#pf-btn-prev')]
-        : [masterWrap.querySelector('#pf-glider-next'), masterWrap.querySelector('#pf-btn-next')];
-      controls.forEach(function (control) {
-        if (!control) return;
-        control.classList.toggle('pf-photo-nav-unavailable', !available);
-        control.setAttribute('aria-hidden', String(!available));
-        control.tabIndex = available ? 0 : -1;
-      });
-    });
-
-    var activeNavi = masterWrap.querySelector('#_navi_cavi, ._navi_cavi');
-    var selectedThumb = activeNavi ? activeNavi.querySelector('ul.thumbs > li.selected') : null;
-    var selectedIndex = selectedThumb ? Array.prototype.indexOf.call(selectedThumb.parentNode.children, selectedThumb) + 1 : 0;
-    var total = activeNavi ? activeNavi.getAttribute('data-total') || '' : '';
-    var counter = masterWrap.querySelector('#pf-filmstrip-counter');
-    if (counter && selectedIndex) counter.textContent = selectedIndex + (total ? ' out of ' + total : '');
-
-    var activeImage = document.querySelector('#slideshow img, .image-wrapper img');
-    var fullRes = masterWrap.querySelector('.pf-photo-action-btn');
-    if (activeImage && fullRes && activeImage.src) fullRes.href = activeImage.src;
-  }
-
-  function triggerNativePhotoNavigation(direction) {
-    if (!hasPhotoNavigation(direction)) return;
-
-    var nativeControl = getNativePhotoControl(direction);
-    var nativeHref = nativeControl ? nativeControl.getAttribute('href') || '' : '';
-    if (nativeControl && nativeHref && nativeHref !== '#') {
-      nativeControl.click();
-    } else {
-      var filmstripTarget = getFilmstripNavigationTarget(direction);
-      var paginationTarget = filmstripTarget ? null : getFilmstripPaginationTarget(direction);
-      var fallbackTarget = filmstripTarget || paginationTarget;
-      if (fallbackTarget) fallbackTarget.click();
-    }
-    window.setTimeout(syncPhotoNavigationState, 80);
-  }
-
-  var gliderPrev = masterWrap.querySelector('#pf-glider-prev');
-  var gliderNext = masterWrap.querySelector('#pf-glider-next');
-  if (gliderPrev) {
-    gliderPrev.addEventListener('click', function (e) {
-      e.preventDefault();
-      triggerNativePhotoNavigation('prev');
-    });
-  }
-  if (gliderNext) {
-    gliderNext.addEventListener('click', function (e) {
-      e.preventDefault();
-      triggerNativePhotoNavigation('next');
-    });
-  }
-
-  if (naviCavi) {
-    mountFilmstripNode(naviCavi);
-  }
-
-  var filmstripPollCount = 0;
-  var filmstripPoll = setInterval(function () {
-    filmstripPollCount++;
-    var activeNavi = document.querySelector('#_navi_cavi, ._navi_cavi');
-    if (activeNavi) {
-      mountFilmstripNode(activeNavi);
-      var thumbs = activeNavi.querySelector('ul.thumbs');
-      if (thumbs && thumbs.children.length > 0) {
-        clearInterval(filmstripPoll);
-      }
-    }
-    if (filmstripPollCount > 15) {
-      clearInterval(filmstripPoll);
-    }
-  }, 200);
-
-  if (slideshow) {
-    var slotSlideshow = masterWrap.querySelector('#pf-slot-slideshow');
-    if (slotSlideshow) slotSlideshow.appendChild(slideshow);
-  }
-
-  var prevBtn = masterWrap.querySelector('#pf-btn-prev');
-  if (prevBtn) {
-    prevBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      triggerNativePhotoNavigation('prev');
-    });
-  }
-
-  var nextBtn = masterWrap.querySelector('#pf-btn-next');
-  if (nextBtn) {
-    nextBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      triggerNativePhotoNavigation('next');
-    });
-  }
-
-  if (addToSelect) {
-    var slotAddto = masterWrap.querySelector('#pf-slot-addto');
-    if (slotAddto) {
-      slotAddto.appendChild(addToSelect);
-    }
-  }
-
-  if (ratingVotes) {
-    var slotVotes = masterWrap.querySelector('#pf-slot-votes');
-    if (slotVotes) {
-      slotVotes.appendChild(ratingVotes);
-      if (ratingVoted) slotVotes.appendChild(ratingVoted);
-    }
-  }
-
-  var shareBtn = masterWrap.querySelector('#pf-btn-share');
-  if (shareBtn) {
-    shareBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (window.share && window.share.show) {
-        window.share.show();
-      } else {
-        var nativeShare = document.querySelector('#share_lnk');
-        if (nativeShare) nativeShare.click();
-      }
-    });
-  }
-
-  var slotComments = masterWrap.querySelector('#pf-slot-comments');
-  if (slotComments) {
-    if (commentsForm) {
-      commentsForm.style.removeProperty('display');
-      var textarea = commentsForm.querySelector('textarea');
-      if (textarea) {
-        textarea.setAttribute('placeholder', 'Leave a comment on this photo...');
-      }
-      slotComments.appendChild(commentsForm);
-    }
-    if (cntComments) {
-      slotComments.appendChild(cntComments);
-    }
-  }
-
-  // Native markup ships /img/z.gif until ImageFap's CAPTCHA controller is ready.
-  // Retry readiness briefly so the real CAPTCHA is visible without a first click.
-  function primePhotoCaptcha(attempt) {
-    var captchaImage = document.querySelector('#comments #captcha');
-    var captchaSource = captchaImage ? captchaImage.getAttribute('src') || '' : '';
-    var captchaLoaded = captchaSource && !/\/img\/z\.gif(?:$|\?)/i.test(captchaSource);
-    if (captchaLoaded || attempt >= 12) return;
-
-    if (window.captch && typeof window.captch.refresh === 'function') {
-      window.captch.refresh();
-    }
-    window.setTimeout(function () {
-      primePhotoCaptcha(attempt + 1);
-    }, 150);
-  }
-  window.setTimeout(function () {
-    primePhotoCaptcha(0);
-  }, 50);
-
-  if (naviCavi) {
-    naviCavi.addEventListener('click', function () {
-      window.setTimeout(syncPhotoNavigationState, 60);
-    });
-
-    var photoNavigationObserver = new MutationObserver(function () {
-      window.setTimeout(syncPhotoNavigationState, 0);
-    });
-    photoNavigationObserver.observe(naviCavi, {
-      attributes: true,
-      attributeFilter: ['data-idx', 'data-total', 'class'],
-      childList: true,
-      subtree: true,
-    });
-  }
-  window.addEventListener('hashchange', function () {
-    window.setTimeout(syncPhotoNavigationState, 60);
-  });
-  syncPhotoNavigationState();
-
-  // 5. Hide legacy tables cleanly and mount masterWrap
-  var legacyTables = document.querySelectorAll(
-    '#main > center > table, table[width="750"], table[width="200"][height="60"], #main > center > div:not(.pf-photo-master-wrapper)',
-  );
-  legacyTables.forEach(function (t) {
-    t.style.setProperty('display', 'none', 'important');
-  });
-
-  var mainEl = document.querySelector('#main') || document.body;
-  mainEl.style.setProperty('display', 'block', 'important');
-  mainEl.style.setProperty('visibility', 'visible', 'important');
-  mainEl.style.setProperty('padding-left', '0', 'important');
-
-  var centerEl = mainEl.querySelector('center') || mainEl;
-  centerEl.style.setProperty('display', 'block', 'important');
-  centerEl.style.setProperty('visibility', 'visible', 'important');
-  centerEl.appendChild(masterWrap);
-
-  // Auto-scroll to image on page load
-  setTimeout(function () {
-    var slideshowSlot = masterWrap.querySelector('#pf-slot-slideshow');
-    if (slideshowSlot) {
-      slideshowSlot.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }, 300);
-}
-
 // ===================== [URL HELPER] =====================
 function toAbsoluteUrl(url) {
   if (!url) return '';
@@ -16511,7 +15415,7 @@ function toAbsoluteUrl(url) {
       (document.querySelector('#slideshow') !== null && document.querySelector('#_navi_cavi') !== null);
 
     if (isSinglePhotoView) {
-      cleanSinglePhotoPageDOM();
+      cleanPhotoPageDOM();
       return;
     }
 
@@ -16842,40 +15746,34 @@ function toAbsoluteUrl(url) {
     if (!document.body || document.body.dataset.pfGodModeInit === '1') return;
     document.body.dataset.pfGodModeInit = '1';
 
-    try {
-      if (!document.getElementById('overlay')) document.body.insertAdjacentHTML('beforeend', body_inject);
-
-      applySiteTheme();
-      applyDensity();
-      applyGutterGap();
-      applyProfileWallpaperMaskPreference();
+    if (!document.getElementById('overlay')) document.body.insertAdjacentHTML('beforeend', body_inject);
+    // Each step runs alone: a page that ImageFap changed must not take the header or the palette away.
+    [
+      applySiteTheme, applyDensity, applyGutterGap, applyProfileWallpaperMaskPreference,
       // Base64 fallbacks are local, so this never requests an external fallback asset.
-      initPFGulabooImageFallbacks();
-      dispatchPageCleaners();
-      initGalleryListeners();
-      setupMenuCommands();
-      buildGridModalDOM();
-      setupDownloadDialog();
-      setupPalette();
-      setupGridDownloadEvents();
-      restoreDownloadRecovery();
-      document.getElementById('pf-dl-history-search')?.addEventListener('input', function () {
-        shownDownloadHistoryCount = downloadHistoryPageSize;
-        renderDownloadHistory();
-      });
-      window.addEventListener('focus', function () {
-        if (activeBatchDownload) return;
-        restorePersistentDownloadHistory();
-        updateGridDownloadBar();
-      });
-      initDOMDeduplicator();
-      buildHeader();
-      updateGalleryColspan();
-      cleanGalleryTitles();
-      rearrangeGalleryLayout();
-    } catch (err) {
-      console.warn('[GOD Mode] DOM initialization warning:', err);
-    }
+      initPFGulabooImageFallbacks,
+      dispatchPageCleaners, buildHeader, initGalleryListeners, setupMenuCommands, buildGridModalDOM, setupDownloadDialog, setupPalette,
+      setupGridDownloadEvents, restoreDownloadRecovery, watchDownloadHistory, initDOMDeduplicator, updateGalleryColspan,
+      cleanGalleryTitles, rearrangeGalleryLayout,
+    ].forEach(function (step) {
+      try {
+        step();
+      } catch (err) {
+        console.warn('[Imagefap Enhancer] ' + step.name + ' failed:', err);
+      }
+    });
+  }
+
+  function watchDownloadHistory() {
+    document.getElementById('pf-dl-history-search')?.addEventListener('input', function () {
+      shownDownloadHistoryCount = downloadHistoryPageSize;
+      renderDownloadHistory();
+    });
+    window.addEventListener('focus', function () {
+      if (activeBatchDownload) return;
+      restorePersistentDownloadHistory();
+      updateGridDownloadBar();
+    });
   }
 
   if (document.readyState === 'loading') {
