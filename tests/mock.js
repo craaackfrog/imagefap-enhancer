@@ -78,7 +78,7 @@ const REMARK = (n, text) => `<table width="600"><tr><td><div class="avatar"><a c
 const PHOTO = (signedIn) => `<div id="main"><input type="hidden" id="galleryid_input" value="4000"><input type="hidden" id="imageid_input" value="8000">
   <div id="_navi_cavi" data-total="60" data-idx="0"></div><div id="controls"></div><div id="slideshow"></div>
   <form action="#" id="comments"><div id="comments_first">Be the first one</div><textarea id="comments_content"></textarea><div id="cf" class="cntCommentControls">${signedIn ? '<input type="button" value="Post">' : '<a href="/login.php">Login</a>'}</div></form>
-  <input id="img_link_forum" value="[IMG]"><div class="image_info"><a href="/gallery.php?gid=4000">Film scans, volume 3</a> <a href="/profile.php?user=user_1">user_1</a><span id="img_dimension"></span><span id="img_views"></span><span id="img_added"></span><div id="img_votes"></div><div id="img_voted"></div><a href="/pics/30/portrait.php">Portrait</a></div>
+  <input id="img_link_forum" value="[IMG]"><div class="image_info"><a href="/gallery.php?gid=4000">Film scans, volume 3</a> <a href="/profile.php?user=user_1">user_1</a><span id="img_dimension"></span><span id="img_views"></span><span id="img_added"></span><div id="img_votes" style="float:left"><span class="star-rating-control">${'<div class="star-rating star-rating-on"><a>1</a></div>'.repeat(5)}</span></div><div id="img_voted"></div><a href="/pics/30/portrait.php">Portrait</a></div>
   <span id="cntComments"></span></div>
   <script>
     const get = (id) => document.getElementById(id);

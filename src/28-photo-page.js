@@ -317,22 +317,12 @@ function addPhotoCard(side, info) {
 
   var actions = document.createElement('div');
   actions.className = 'ife-side-actions';
-  var save = document.createElement('button');
-  save.type = 'button';
-  var shownId = '';
-  save.addEventListener('click', function () {
-    var id = shownId;
-    openFavoriteMenu(save, 'image', id, function () { if (id === shownId) setSaved(true); });
-  });
-  function setSaved(isSaved) {
-    save.className = 'ife-btn pill' + (isSaved ? ' quiet' : '');
-    save.textContent = isSaved ? 'In your favorites' : 'Add to favorites';
-  }
+  var heart = document.createElement('span');
   var all = document.createElement('a');
   all.className = 'ife-icon-btn';
   all.href = info.url;
   setIfeButton(all, 'All photos', 'grid');
-  actions.append(save, all);
+  actions.append(heart, all);
   card.appendChild(actions);
 
   if (info.categories.length) {
@@ -342,6 +332,7 @@ function addPhotoCard(side, info) {
     card.appendChild(chips);
   }
 
+  var shownId = '';
   return function (photo) {
     about.textContent = photo.description;
     about.hidden = !photo.description;
@@ -352,8 +343,10 @@ function addPhotoCard(side, info) {
       ['Added', photo.added],
       ['Rating', photo.rating || 'No votes'],
     ]));
-    if (photo.id !== shownId) setSaved(false);
+    // A new photo gets a new heart, because the old one can be filled.
+    if (photo.id === shownId) return;
     shownId = photo.id;
+    heart.replaceChildren(createFavoriteButton('image', photo.id, 'photo'));
   };
 }
 

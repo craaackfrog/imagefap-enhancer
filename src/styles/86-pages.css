@@ -306,9 +306,9 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-photo-thumbs img { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .ife-gallery-title > a { color: inherit !important; }
 .ife-gallery-title > a:hover { text-decoration: underline; }
-.ife-rating { margin-top: 8px; }
-.ife-rating > #img_votes { margin: 0; line-height: 24px; }
-.ife-rating .star-rating-control { display: flex; margin-left: -3px; }
+.ife-rating { display: flow-root; margin-top: 8px; }
+.ife-rating > #img_votes { float: none; width: auto; margin: 0; line-height: 24px; }
+.ife-rating .star-rating-control { float: none; display: flex; margin-left: -3px; }
 .ife-rating .star-rating { float: none; width: auto; height: auto; overflow: visible; background: none !important; text-indent: 0; }
 .ife-rating .star-rating a { display: block; width: 22px !important; height: 24px; margin: 0 !important; background: none !important; color: var(--ife-text-4) !important; font-size: 0; line-height: 24px; text-align: center; text-decoration: none; cursor: pointer; }
 .ife-rating .star-rating a::before { content: "★"; font-size: 18px; }

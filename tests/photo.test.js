@@ -13,6 +13,10 @@ require('./mock').run(async (open, ok) => {
     return side.right < stage.left && side.width === 232 && stage.right < notes.left && notes.right <= innerWidth && img.height <= stage.height && img.width > 100 && strip.top > stage.bottom && Math.abs(strip.bottom - notes.bottom) < 3 && strip.bottom < innerHeight;
   }), 'the panel, the photo over its thumbnails and the comments, all on one screen');
   ok(await text(row) === 'Comments 2' && await text('.ife-photo-comment .ife-comment-text') === 'Good light', 'the comments of the photo');
+  ok(await page.evaluate(() => {
+    const box = (s) => document.querySelector(s).getBoundingClientRect(), side = box('.ife-side'), stars = box('.ife-rating'), heart = box('.ife-side-actions .ife-icon-btn'), all = box('.ife-side-actions > a');
+    return heart.top >= stars.bottom && Math.abs(heart.top - all.top) < 1 && heart.left < side.left + 24 && all.right < side.right;
+  }), 'the heart and "All photos" share one row under the stars');
   await page.shot('photo');
 
   const thumbs = () => page.$$eval('.ife-photo-thumbs > a', (n) => [n.length, n.filter((a) => a.firstChild).length]);
