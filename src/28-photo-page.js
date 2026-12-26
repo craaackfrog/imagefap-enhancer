@@ -22,11 +22,15 @@ function readPhotoGallery() {
   };
 }
 
-// The average, such as "4.2". ImageFap keeps "sum|votes" in its slideshow and shows only whole stars.
+// ImageFap's slideshow has one entry for each photo of the gallery. Entries far from the first photo stay empty until it goes there.
+function readSlideshowEntry(index) {
+  return (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window)._gallery?.data?.[index];
+}
+
+// Such as "4.2 from 5". The slideshow keeps "sum|votes" and shows only whole stars.
 function readPhotoRating(index) {
-  var native = (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window)._gallery;
-  var votes = String(native?.data?.[index]?.votes || '').split('|').map(Number);
-  return votes[1] > 0 ? (votes[0] / votes[1]).toFixed(1) : '';
+  var votes = String(readSlideshowEntry(index)?.votes || '').split('|').map(Number);
+  return votes[1] > 0 ? (votes[0] / votes[1]).toFixed(1) + ' from ' + votes[1].toLocaleString('en') : '';
 }
 
 // What the slideshow shows now.
@@ -133,8 +137,8 @@ function createPhotoComment(table) {
   return card;
 }
 
-// Shown only when the photo has comments. "Hide" is remembered for every photo.
-// Returns { section, reset }. Call `reset` when the photo changes.
+// The column on the right. It shows only for a photo with comments, and "Hide" is remembered for every photo.
+// Returns { section, row, reset }: `row` is the switch in the sidebar. Call `reset` when the photo changes.
 function createPhotoComments() {
   var source = document.getElementById('cntComments');
   var form = document.getElementById('comments');
@@ -143,51 +147,46 @@ function createPhotoComments() {
   var isWriting = false;
 
   var section = document.createElement('section');
+  section.id = 'ife-photo-comments';
   section.className = 'ife-photo-comments';
-  section.innerHTML = '<header><h2>Comments</h2><small></small></header><div id="ife-photo-comments"></div>';
-  var head = section.firstElementChild;
+  section.setAttribute('aria-label', 'Comments');
+  section.innerHTML = '<header><h2>Comments</h2><small></small></header><div></div>';
   var cards = section.lastElementChild;
-  var toggle = createActionChip('', function () {
-    isShown = !isShown;
-    GM_setValue('pfPhotoComments', isShown);
+  function toggle() {
+    if (!cards.childElementCount) isWriting = !isWriting;
+    else {
+      isShown = !isShown;
+      GM_setValue('pfPhotoComments', isShown);
+    }
     update();
-  });
-  toggle.setAttribute('aria-controls', cards.id);
-  head.appendChild(toggle);
-  var first = document.createElement('button');
-  first.type = 'button';
-  first.className = 'ife-first-comment';
-  first.textContent = 'Write the first comment';
-  first.addEventListener('click', function () {
-    isWriting = true;
-    update();
-    form.querySelector('textarea')?.focus();
-  });
-  section.appendChild(first);
+    if (isWriting) form.querySelector('textarea')?.focus();
+    else row.focus();
+  }
+  section.firstElementChild.appendChild(createActionChip('Hide', toggle));
+  var row = createSideRow({ text: 'Comments', note: '0', onClick: toggle });
+  row.setAttribute('aria-controls', section.id);
 
-  var writer = form;
   if (isSignedOut) {
-    writer = document.createElement('p');
+    var note = document.createElement('p');
     var login = document.createElement('a');
     login.href = '/login.php';
     login.textContent = 'Log in';
-    writer.append(login, ' to write a comment.');
+    note.append(login, ' to write a comment.');
+    section.appendChild(note);
   } else if (form) {
     form.classList.add('ife-comment-form');
-    form.querySelector('textarea')?.setAttribute('placeholder', 'Write a comment');
+    section.appendChild(form);
   }
-  if (writer) section.appendChild(writer);
 
   function update() {
     var count = cards.childElementCount;
-    head.hidden = !count;
-    head.querySelector('small').textContent = count;
-    cards.hidden = !count || !isShown;
-    toggle.textContent = isShown ? 'Hide' : 'Show';
-    toggle.setAttribute('aria-expanded', String(isShown));
-    first.hidden = Boolean(count) || isWriting;
-    if (writer) writer.hidden = count ? !isShown : !isWriting;
-    section.hidden = !count && (isSignedOut || !form);
+    var isOpen = count ? isShown : isWriting;
+    section.hidden = !isOpen;
+    row.hidden = !count && (isSignedOut || !form);
+    row.setAttribute('aria-expanded', String(isOpen));
+    row.querySelector('span').textContent = count ? 'Comments' : 'Write a comment';
+    [row, section].forEach(function (part) { part.querySelector('small').textContent = count || ''; });
+    form?.querySelector('textarea')?.setAttribute('placeholder', count ? 'Write a comment' : 'Write the first comment');
   }
   function refresh() {
     var comments = Array.from(source?.querySelectorAll('table') || []).filter(function (table) {
@@ -201,71 +200,148 @@ function createPhotoComments() {
   }
   if (source) new MutationObserver(refresh).observe(source, { childList: true });
   refresh();
-  return { section: section, reset: function () { isWriting = false; update(); } };
+  return { section: section, row: row, reset: function () { isWriting = false; update(); } };
 }
 
-// One card, as on a Realbooru post: the title stays, and the rest scrolls under it.
-function addPhotoCard(side, info, rows) {
-  var head = document.createElement('header');
-  head.className = 'ife-photo-head';
+// Every photo of the gallery, in the look of the viewer's filmstrip. A picture loads when it comes near.
+// ImageFap gives the thumbnails in batches of 24, from any position. Returns { strip, mark }.
+function createPhotoThumbs(galleryId, total) {
+  var strip = document.createElement('nav');
+  strip.className = 'ife-photo-thumbs';
+  strip.setAttribute('aria-label', 'Photos in this gallery');
+  strip.hidden = total < 2;
+  var thumbs = strip.hidden ? [] : Array.from({ length: total }, function (_, i) {
+    var link = document.createElement('a');
+    link.href = '#' + i;
+    link.tabIndex = -1;
+    link.setAttribute('aria-label', 'Photo ' + (i + 1));
+    return link;
+  });
+  strip.append(...thumbs);
+
+  var near = new Set();
+  var requested = new Set();
+  var timer = null;
+  function fill(link, src) {
+    if (!src || link.firstChild) return;
+    var img = document.createElement('img');
+    img.alt = '';
+    img.draggable = false;
+    img.src = src;
+    link.appendChild(img);
+    watch.unobserve(link);
+    near.delete(link);
+  }
+  function load() {
+    near.forEach(function (link) {
+      var index = thumbs.indexOf(link);
+      fill(link, readSlideshowEntry(index)?.thumb);
+      var start = index - index % 24;
+      if (link.firstChild || requested.has(start)) return;
+      requested.add(start);
+      fetchPage('/photo/' + readCurrentPhoto().id + '/?gid=' + galleryId + '&idx=' + start + '&partial=true').then(function (doc) {
+        doc.querySelectorAll('ul.thumbs li a img').forEach(function (img, i) {
+          if (thumbs[start + i]) fill(thumbs[start + i], img.getAttribute('src'));
+        });
+      }).catch(function () { requested.delete(start); });
+    });
+  }
+  // The wait keeps a fast scroll from loading everything on its way.
+  var watch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) { near[entry.isIntersecting ? 'add' : 'delete'](entry.target); });
+    clearTimeout(timer);
+    timer = setTimeout(load, 120);
+  }, { root: strip, rootMargin: '0px 400px' });
+  thumbs.forEach(function (link) { watch.observe(link); });
+
+  strip.addEventListener('wheel', function (event) {
+    if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    strip.scrollLeft += event.deltaY;
+  }, { passive: false });
+
+  var current = null;
+  function center(behavior) {
+    if (current) strip.scrollTo({ left: current.offsetLeft + (current.offsetWidth - strip.clientWidth) / 2, behavior: behavior });
+  }
+  // The comments column changes the width of the strip.
+  new ResizeObserver(function () { center('instant'); }).observe(strip);
+  return {
+    strip: strip,
+    mark: function (index) {
+      if (!thumbs[index] || thumbs[index] === current) return;
+      if (current) {
+        current.removeAttribute('aria-current');
+        current.tabIndex = -1;
+      }
+      var isFirst = !current;
+      current = thumbs[index];
+      current.setAttribute('aria-current', 'true');
+      current.tabIndex = 0;
+      center(isFirst || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+    },
+  };
+}
+
+// The gallery page's card, with the facts of one photo.
+function addPhotoCard(side, info) {
+  var card = addSideCard(side);
   var title = document.createElement('h1');
   title.className = 'ife-gallery-title';
   var link = document.createElement('a');
   link.href = info.url;
   link.textContent = info.title;
   title.appendChild(link);
-  var meta = document.createElement('p');
+  card.appendChild(title);
   if (info.author) {
     var author = document.createElement('a');
+    author.className = 'ife-side-by';
     author.href = info.authorUrl;
-    author.textContent = info.author;
-    meta.appendChild(author);
+    var name = document.createElement('span');
+    name.textContent = info.author;
+    author.append(createFace(''), name);
+    card.appendChild(author);
   }
-  var added = document.createElement('span');
-  var score = document.createElement('b');
-  meta.append(added, score);
-  head.append(title, meta);
-
-  var card = document.createElement('div');
-  card.className = 'ife-photo-body';
-  side.append(head, card);
-
-  var actions = document.createElement('div');
-  actions.className = 'ife-side-actions';
-  var open = document.createElement('button');
-  open.type = 'button';
-  open.className = 'ife-btn pill';
-  open.textContent = 'Open viewer';
-  open.addEventListener('click', function () { openPhotoInViewer(info); });
-  var all = document.createElement('a');
-  all.className = 'ife-btn pill quiet';
-  all.href = info.url;
-  all.textContent = 'All photos';
-  var heart = document.createElement('span');
-  actions.append(open, all, heart, createMoreMenu(rows));
-
   var about = document.createElement('p');
   about.className = 'ife-about';
   var facts = document.createElement('div');
-  card.append(actions, about, facts);
+  card.append(about, facts);
 
   var votes = document.getElementById('img_votes');
   if (votes) {
     var rating = document.createElement('div');
     rating.className = 'ife-rating';
-    rating.append(votes, document.getElementById('img_voted') || '');
+    rating.appendChild(votes);
     card.appendChild(rating);
   }
+
+  var actions = document.createElement('div');
+  actions.className = 'ife-side-actions';
+  var save = document.createElement('button');
+  save.type = 'button';
+  var shownId = '';
+  save.addEventListener('click', function () {
+    var id = shownId;
+    openFavoriteMenu(save, 'image', id, function () { if (id === shownId) setSaved(true); });
+  });
+  function setSaved(isSaved) {
+    save.className = 'ife-btn pill' + (isSaved ? ' quiet' : '');
+    save.textContent = isSaved ? 'In your favorites' : 'Add to favorites';
+  }
+  var all = document.createElement('a');
+  all.className = 'ife-icon-btn';
+  all.href = info.url;
+  setIfeButton(all, 'All photos', 'grid');
+  actions.append(save, all);
+  card.appendChild(actions);
+
   if (info.categories.length) {
     var chips = document.createElement('div');
     chips.className = 'ife-chips';
     info.categories.forEach(function (item) { chips.appendChild(createActionChip(item.text, item.href)); });
     card.appendChild(chips);
   }
-  var comments = createPhotoComments();
-  card.appendChild(comments.section);
 
-  var shownId = '';
   return function (photo) {
     about.textContent = photo.description;
     about.hidden = !photo.description;
@@ -273,50 +349,56 @@ function addPhotoCard(side, info, rows) {
       ['Photo', photo.total && (photo.index + 1).toLocaleString('en') + ' of ' + photo.total.toLocaleString('en')],
       ['Size', /\d/.test(photo.size) && photo.size],
       ['Views', photo.views && photo.views.toLocaleString('en')],
+      ['Added', photo.added],
+      ['Rating', photo.rating || 'No votes'],
     ]));
-    added.textContent = photo.added ? ' · ' + photo.added : '';
-    score.textContent = photo.rating && ' · ★ ' + photo.rating;
-    // A new photo gets a new heart, because the old one can be filled.
-    if (photo.id === shownId) return;
+    if (photo.id !== shownId) setSaved(false);
     shownId = photo.id;
-    heart.replaceChildren(createFavoriteButton('image', photo.id, 'photo'));
-    comments.reset();
   };
+}
+
+function addPhotoLinks(side, info) {
+  var copy = function (text, name) {
+    navigator.clipboard.writeText(text).then(function () { showToast(name + ' copied'); }, function () { showToast('Could not copy it'); });
+  };
+  var getUrl = function () { return 'https://www.imagefap.com/photo/' + readCurrentPhoto().id + '/'; };
+  var rows = [
+    { text: 'Open full size', onClick: function () { window.open(readCurrentPhoto().src, '_blank', 'noopener'); } },
+    { text: 'Copy link', onClick: function () { copy(getUrl(), 'Link'); } },
+  ];
+  // ImageFap writes the code of the current photo into a field.
+  var code = document.getElementById('img_link_forum');
+  if (code) rows.push({ text: 'BBCode', onClick: function () { copy(code.value, 'BBCode'); } });
+  // Signed out, this link only shows an alert.
+  var share = document.getElementById('share_lnk');
+  if (share && !/alert\(/.test(share.getAttribute('onclick') || '')) rows.push({ text: 'Send to a friend', onClick: function () { share.click(); } });
+  rows.push({ text: 'Report', onClick: function () { location.href = '/contact.php?abuse=1&gid=' + info.id + '&imgid=' + readCurrentPhoto().id; } });
+  addSideRows(side, '', rows);
 }
 
 function cleanPhotoPageDOM() {
   var slideshow = document.getElementById('slideshow');
-  var strip = document.getElementById('_navi_cavi');
-  if (!slideshow || !strip || document.querySelector('.ife-photo-page')) return;
+  var native = document.getElementById('_navi_cavi');
+  if (!slideshow || !native || document.querySelector('.ife-photo-page')) return;
   var host = slideshow.closest('#main') || slideshow;
   var info = readPhotoGallery();
   var frame = createPage('photo');
+  var showPhoto = addPhotoCard(frame.side, info);
+  var comments = createPhotoComments();
+  var group = document.createElement('div');
+  group.className = 'ife-side-rows';
+  group.appendChild(comments.row);
+  frame.side.appendChild(group);
+  addPhotoLinks(frame.side, info);
 
-  var copy = function (text) {
-    navigator.clipboard.writeText(text).then(function () { showToast('Link copied'); }, function () { showToast('Could not copy the link'); });
-  };
-  var createRow = function (text, onClick) {
-    var row = document.createElement('button');
-    row.type = 'button';
-    row.className = 'ife-menu-row';
-    row.textContent = text;
-    row.addEventListener('click', function () {
-      row.closest('[popover]').hidePopover();
-      onClick();
-    });
-    return row;
-  };
-  var rows = [
-    createRow('Open full size', function () { window.open(readCurrentPhoto().src, '_blank', 'noopener'); }),
-    createRow('Copy link', function () { copy('https://www.imagefap.com/photo/' + readCurrentPhoto().id + '/'); }),
-  ];
-  // Signed out, this link only shows an alert.
-  var share = document.getElementById('share_lnk');
-  if (share && !/alert\(/.test(share.getAttribute('onclick') || '')) rows.push(createRow('Send to a friend', function () { share.click(); }));
-  rows.push(createRow('Report', function () { location.href = '/contact.php?abuse=1&gid=' + info.id + '&imgid=' + readCurrentPhoto().id; }));
-  var showPhoto = addPhotoCard(frame.side, info, rows);
-
-  frame.main.append(createPhotoStage(info), strip);
+  var row = document.createElement('div');
+  row.className = 'ife-photo-row';
+  var column = document.createElement('div');
+  column.className = 'ife-photo-column';
+  var thumbs = createPhotoThumbs(info.id, readCurrentPhoto().total);
+  column.append(createPhotoStage(info), thumbs.strip);
+  row.append(column, comments.section);
+  frame.main.appendChild(row);
   if (info.author) {
     var others = createSection('More from ' + info.author, { url: info.galleriesUrl || info.authorUrl });
     others.hidden = true;
@@ -325,10 +407,19 @@ function cleanPhotoPageDOM() {
   }
   mountPage(frame, host);
 
-  var refresh = function () { showPhoto(readCurrentPhoto()); };
+  var shownId = '';
+  var refresh = function () {
+    var photo = readCurrentPhoto();
+    showPhoto(photo);
+    thumbs.mark(photo.index);
+    if (photo.id !== shownId) comments.reset();
+    shownId = photo.id;
+  };
   var observer = new MutationObserver(refresh);
-  [slideshow, strip, document.getElementById('img_dimension'), document.getElementById('img_views'), document.getElementById('img_voted')].filter(Boolean).forEach(function (node) {
+  [slideshow, native, document.getElementById('img_dimension'), document.getElementById('img_views'), document.getElementById('img_voted')].filter(Boolean).forEach(function (node) {
     observer.observe(node, { childList: true, subtree: true });
   });
+  // A photo far away takes a moment to load. Its thumbnail is marked at once.
+  window.addEventListener('hashchange', function () { if (/^#\d+$/.test(location.hash)) thumbs.mark(Number(location.hash.slice(1))); });
   refresh();
 }

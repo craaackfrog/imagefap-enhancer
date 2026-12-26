@@ -73,20 +73,20 @@ const post = (n, body) => `<table><tr><td class="blk_comments"><div class="avata
 const albumPost = (n, id) => post(n, `<a class="blk_galleries" href="/gallery/${id}"><b>${TITLES[n]}</b></a><table class="blk_galleries"><tr>${[1, 2, 3, 4, 5].map((i) => `<td><a href="/photo/${id}${i}/"><img src="/img/${i}/160/240.svg"></a></td>`).join('')}</tr></table>`);
 const FEED = () => `<div id="main"><div class="blk_header_hdr"><b>user_1's profile</b></div><table><tr>${['Profile /profile.php?user=user_1', 'Newsfeed /newsfeed.php?user=user_1'].map((l) => `<td class="blk_header"><a href="${l.split(' ')[1]}">${l.split(' ')[0]}</a></td>`).join('')}</tr></table>
   <script>var ts = 200; var next = "/ajax/newsdata.php?userid=1&ts=";</script><div id="postswrapper" class="expp-container">${albumPost(1, 6000)}${post(2, '<div>Back from the lab</div>')}${post(3, 'Commented on <a href="/photo/31/"><img src="/img/4/160/240.svg"></a><br><i>"Good light"</i>')}</div></div>`;
-// A photo with ImageFap's slideshow: it follows the hash and loads the comments of each photo. Photo 1 has two comments, the others have none.
+// A photo of a gallery of 60, with ImageFap's slideshow: it knows the first 24, follows the hash and loads the comments of each photo. Photo 1 has two comments, the others have none.
 const REMARK = (n, text) => `<table width="600"><tr><td><div class="avatar"><a class="gal_title" href="/profile/user_${n}">user_${n}</a><br><a href="/profile/user_${n}"><img src="/img/${n}/90/90.svg"></a></div></td><td><b>Commented on Dec ${20 + n}, 2026</b><br>${text}</td></tr><tr><td colspan="2"><a href="#" onclick="return false" class="answer_img_comment"><b>Answer this comment</b></a></td></tr></table>`;
 const PHOTO = (signedIn) => `<div id="main"><input type="hidden" id="galleryid_input" value="4000"><input type="hidden" id="imageid_input" value="8000">
-  <div id="_navi_cavi" data-total="12" data-idx="0"></div><div id="controls"></div><div id="slideshow"></div>
+  <div id="_navi_cavi" data-total="60" data-idx="0"></div><div id="controls"></div><div id="slideshow"></div>
   <form action="#" id="comments"><div id="comments_first">Be the first one</div><textarea id="comments_content"></textarea><div id="cf" class="cntCommentControls">${signedIn ? '<input type="button" value="Post">' : '<a href="/login.php">Login</a>'}</div></form>
-  <div class="image_info"><a href="/gallery.php?gid=4000">Film scans, volume 3</a> <a href="/profile.php?user=user_1">user_1</a><span id="img_dimension"></span><span id="img_views"></span><span id="img_added"></span><div id="img_votes"></div><div id="img_voted"></div><a href="/pics/30/portrait.php">Portrait</a></div>
+  <input id="img_link_forum" value="[IMG]"><div class="image_info"><a href="/gallery.php?gid=4000">Film scans, volume 3</a> <a href="/profile.php?user=user_1">user_1</a><span id="img_dimension"></span><span id="img_views"></span><span id="img_added"></span><div id="img_votes"></div><div id="img_voted"></div><a href="/pics/30/portrait.php">Portrait</a></div>
   <span id="cntComments"></span></div>
   <script>
     const get = (id) => document.getElementById(id);
-    var _gallery = { data: Array.from({ length: 12 }, (_, i) => ({ votes: i ? '|' : '21|5' })) };
+    var _gallery = { data: Array.from({ length: 60 }, (_, i) => ({ votes: i ? '|' : '21|5', thumb: i < 24 ? '/images/mini/' + i + '/80/120.svg' : undefined })) };
     function show() {
       const at = Number(location.hash.slice(1)) || 0, first = at - at % 8;
       get('_navi_cavi').innerHTML = '<ul class="thumbs">' + _gallery.data.slice(first, first + 8).map((_, i) => '<li' + (first + i === at ? ' class="selected"' : '') + '><a href="#' + (first + i) + '"><img src="/images/mini/' + (first + i) + '/80/120.svg"></a></li>').join('') + '</ul>';
-      get('controls').innerHTML = '<a class="prev" href="#' + (at + 11) % 12 + '"></a><a class="next" href="#' + (at + 1) % 12 + '"></a>';
+      get('controls').innerHTML = '<a class="prev" href="#' + (at + 59) % 60 + '"></a><a class="next" href="#' + (at + 1) % 60 + '"></a>';
       get('slideshow').innerHTML = '<center><div class="image-wrapper" style="width:900px;height:1200px"><img src="/images/full/' + (8000 + at) + '.svg"></div></center>';
       get('img_dimension').textContent = '800x1200'; get('img_views').textContent = 1000 + at; get('img_added').textContent = '2026-12-20 10:00:00';
       get('img_voted').textContent = at ? 'no votes' : '5 votes';
@@ -94,6 +94,7 @@ const PHOTO = (signedIn) => `<div id="main"><input type="hidden" id="galleryid_i
     }
     addEventListener('hashchange', show); show();
   </script>`;
+const THUMBS = (start) => `<div id="_navi_cavi" data-total="1"><ul class="thumbs">${Array.from({ length: Math.min(24, 60 - start) }, (_, i) => `<li><a imageid="${8000 + start + i}"><img src="/images/mini/${start + i}/80/120.svg"></a></li>`).join('')}</ul></div>`;
 const pageLinks = '|<b>1</b>|<a href="?page=1">2</a>|<a href="?page=2">3</a>';
 const MEMBERS = (search) => `<table><tr><td><a href="https://www.imagefap.com/profiles.php?countryid=2&view=1">Norway (1200)</a></td></tr></table><form action="profiles.php"><select name="countryid"><option value="0">- none -</option><option value="1">Albania</option><option value="2">Norway</option></select>
   <select name=gender><option selected value=0>All</option><option value=1>Male</option></select><select name=orientation><option selected value=0>All</option><option value=1>Straight</option></select><select name=sort><option selected value=1>Sort by recently online</option><option value=2>Sort by biggest fanbase</option></select></form>
@@ -119,6 +120,7 @@ async function open(browser, options) {
     if (full) return r.fulfill({ contentType: 'image/svg+xml', body: picture(+full[1], 800, 1200) });
     if (img) return r.fulfill({ contentType: 'image/svg+xml', body: picture(+img[1], img[2], img[3]) });
     if (u.pathname === '/ajax/newsdata.php') return r.fulfill({ contentType: 'text/html', body: u.searchParams.get('ts') === '200' ? albumPost(4, 6100) + '<script>ts = 100;</script>' : '' });
+    if (u.searchParams.get('partial')) return r.fulfill({ contentType: 'text/html', body: THUMBS(+u.searchParams.get('idx')) });
     if (u.pathname === '/ajax_comments.php') return r.fulfill({ contentType: 'text/html', body: r.request().postData() === 'id=8000' ? REMARK(3, 'Good light') + REMARK(2, 'Which film is this?') : '' });
     if (u.pathname === '/gallery_add_favorites.php') return r.fulfill({ contentType: 'text/html', body: '' });
     if (u.pathname === '/ajax_profile.php') return r.fulfill({ contentType: 'application/json', body: JSON.stringify(FANS) });
