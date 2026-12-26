@@ -567,14 +567,13 @@ function detectCurrentPageOffset(targetPhotoId, targetGalId) {
 
 function extractLiveDomGalleryItems(targetGalId) {
   // 1. If on a redesigned gallery page, extract cards directly from the grid in verified order
-  var grid = document.querySelector('.pf-gallery-photos-grid');
+  var grid = document.querySelector('.ife-gallery-page');
   if (grid) {
-    var cards = grid.querySelectorAll('.pf-gallery-photo-card');
+    var cards = grid.querySelectorAll('.ife-photo');
     if (cards && cards.length > 0) {
       var cardLinks = [];
-      cards.forEach(function (card) {
-        var a = card.querySelector('a.pf-gallery-photo-link') || card.querySelector('a[href*="/photo/"]');
-        var img = card.querySelector('img.pf-gallery-photo-img') || card.querySelector('img');
+      cards.forEach(function (a) {
+        var img = a.querySelector('img');
         if (!a || !img) return;
         var thumb = getImgSrc(img);
         if (thumb && thumb.indexOf('/full/') !== -1) {
@@ -591,7 +590,7 @@ function extractLiveDomGalleryItems(targetGalId) {
         }
         var pHref = a.getAttribute('href') || '';
         var match = pHref.match(/\/photo\/(\d+)/) || pHref.match(/image\.php\?id=(\d+)/);
-        var pId = match ? match[1] : (card.id ? card.id.replace('photo-card-', '') : '');
+        var pId = match ? match[1] : a.dataset.photoId || '';
         var item = { src: fullSrc, thumb: thumb, photoId: pId, href: pHref };
         if (isGalleryImage(item)) {
           cardLinks.push(item);

@@ -624,7 +624,7 @@ function cleanDownloadFolder(name, fallback) {
 }
 
 function getActiveGalleryTitle() {
-  var titleEl = document.querySelector('.pf-gallery-title') || document.querySelector("font[size='4'] b, .gal_title, h1");
+  var titleEl = document.querySelector('.ife-gallery-title') || document.querySelector("font[size='4'] b, .gal_title, h1");
   var t = (titleEl ? titleEl.textContent : '') || (typeof currentGalleryTitle !== 'undefined' ? currentGalleryTitle : '') || '';
   t = t.replace(/\s*-\s*ImageFap.*$/i, '').trim();
   return t || 'ImageFap_Gallery';

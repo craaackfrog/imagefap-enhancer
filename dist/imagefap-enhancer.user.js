@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.5.3
+// @version      0.6.0
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -2074,42 +2074,9 @@ td.outer table.mainouter > tbody > tr > td:first-child {
    #11 #7 Single Gallery — Gallery View R1-R2 — Nav Menu + Header Card
    URL: https://www.imagefap.com/gallery/{galleryID}
    ========================================================= */
-.pf-gallery-header-card {
-    display: flex !important;
-    gap: 20px !important;
-    align-items: center !important;
-    height: 200px !important;
-    min-height: 200px !important;
-    max-height: 200px !important;
-    padding: 16px 20px !important;
-    background: var(--if-bg-base) !important;
-    backdrop-filter: blur(16px) saturate(180%) !important;
-    border: none;
-    border-top: 1px solid color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-    border-radius: var(--ife-r-md) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--if-color-900) 35%, transparent), 0 0 12px color-mix(in srgb, var(--if-color-primary) 12%, transparent) !important;
-    box-sizing: border-box !important;
-    position: relative !important;
-    /* Local gallery stack: stays below the lightbox (z-index: 500). */
-    z-index: 1 !important;
-    overflow: visible !important;
-}
 
 /* Col 1: 170x118px Hero Profile / Cover Picture */
-.pf-gallery-header-col-thumb {
-    position: relative !important;
-    width: 150px !important;
-    min-width: 120px !important;
-    height: 150px !important;
-    margin: 0 !important;
-    flex: 0 0 150px !important;
-    flex-shrink: 0 !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-    border: 2px solid var(--if-color-primary) !important;
-    box-shadow: 0 0 16px color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-    background: var(--if-bg-base) !important;
-}
+
 .pf-gallery-avatar-link-1x1 {
     display: block !important;
     width: 100% !important;
@@ -2128,295 +2095,13 @@ td.outer table.mainouter > tbody > tr > td:first-child {
 .pf-gallery-avatar-link-1x1:hover .pf-gallery-avatar-1x1 {
     transform: scale(1.05) !important;
 }
-.pf-gallery-avatar-fallback {
-    width: 100% !important;
-    height: 100% !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    background: var(--if-bg-surface) !important;
-}
 
 /* Main Content Column */
-.pf-gallery-header-main-col {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    flex: 1 1 auto !important;
-    height: 150px !important;
-    min-width: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-    overflow: visible !important;
-}
-.pf-gallery-header-top-row {
-    display: flex !important;
-    align-items: center !important;
-    gap: 16px !important;
-    width: 100% !important;
-    margin-bottom: 15px !important;
-}
-.pf-gallery-title {
-    margin: 0 !important;
-    padding: 0 !important;
-    font-size: var(--fs-2xl) !important;
-    font-weight: 800 !important;
-    color: var(--if-color-primary) !important;
-    line-height: 1.25 !important;
-    letter-spacing: 0.5px !important;
-    text-align: left !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    font-family: var(--if-font-synemono) !important;
-}
-.pf-gallery-header-bottom-row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-    margin-top: 15px !important;
-}
-.pf-gallery-header-bottom-left {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex-wrap: wrap !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-}
-.pf-gallery-header-bottom-right {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex-shrink: 0 !important;
-}
-.pf-gallery-categories-row,
-.pf-gallery-tags-row {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 6px !important;
-    text-align: left !important;
-}
 
-.pf-gallery-category-actions {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-    width: 100% !important;
-    margin-top: 2px !important;
-}
-.pf-gallery-category-actions .pf-gallery-categories-row {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-}
-.pf-gallery-category-metrics {
-    margin-left: auto !important;
-}
-.pf-gallery-header-favorites {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-width: 0 !important;
-    margin: 0 0 0 auto !important;
-    padding: 0 !important;
-    position: relative !important;
-    z-index: 2 !important;
-}
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    min-height: 0 !important;
-}
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > a,
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container .pf-fav-unified-btn {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    min-height: 0 !important;
-    height: 30px !important;
-    padding: 6px 9px !important;
-    white-space: nowrap !important;
-    background: var(--if-color-primary) !important;
-    border: none !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-bg-base) !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    font-family: var(--if-font-synemono) !important;
-}
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > a:hover,
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container .pf-fav-unified-btn:hover {
-    transform: translateY(-3px) !important;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
-}
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container table {
-    left: auto !important;
-    right: 0 !important;
-    z-index: 3 !important;
-}
-.pf-gallery-tags-row {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-}
-.pf-gallery-cat-pill,
-.pf-gallery-tag-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 6px 12px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 22%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-color-primary) !important;
-    font-size: var(--fs-md) !important;
-    font-weight: 400 !important;
-    text-transform: capitalize !important;
-    text-decoration: none !important;
-    letter-spacing: 0.3px !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-    transition: transform 0.15s var(--ife-ease), background 0.15s var(--ife-ease), border-color 0.15s var(--ife-ease), color 0.15s var(--ife-ease) !important;
-    box-sizing: border-box !important;
-    font-family: var(--if-font-synemono) !important;
-}
-.pf-gallery-tag-pill::before {
-    content: '#' !important;
-    color: var(--if-color-primary) !important;
-    font-weight: 400 !important;
-    margin-right: 4px !important;
-    font-size: var(--fs-xs) !important;
-    opacity: 0.9 !important;
-}
-.pf-gallery-cat-pill:hover,
-.pf-gallery-tag-pill:hover {
-    transform: translateY(-2px) !important;
-    background: var(--if-bg-base) !important;
-    border-color: color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
-    color: var(--if-text-main) !important;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 40%, transparent), 0 0 8px color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-}
-
-.pf-gallery-uploader-badge {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 5px 10px !important;
-    background: var(--if-color-primary) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-bg-base) !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    font-family: var(--if-font-synemono) !important;
-}
-.pf-gallery-uploader-badge span {
-  background-color: transparent !important;
-  color: var(--if-bg-base) !important;
-}
 .pf-gallery-toolbar span {
   background-color: transparent !important;
 }
-.pf-gallery-uploader-badge strong {
-    color: var(--if-color-primary) !important;
-    font-weight: 700 !important;
-}
-.pf-gallery-uploader-badge:hover {
-    transform: translateY(-3px) !important;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
-}
 
-.pf-gallery-stars-wrap {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    padding: 5px 10px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: 0 2px 4px color-mix(in srgb, var(--if-color-900) 20%, transparent) !important;
-    font-family: var(--if-font-synemono) !important;
-}
-.pf-star-svg {
-    display: block !important;
-    flex-shrink: 0 !important;
-}
-.pf-star-filled {
-    filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.5)) !important;
-}
-.pf-star-empty {
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    opacity: 0.3 !important;
-}
-.pf-gallery-rating-score {
-    color: #f59e0b !important;
-    font-weight: 700 !important;
-    font-size: 12px !important;
-    margin-left: 2px !important;
-    letter-spacing: 0.2px !important;
-}
-.pf-people-svg {
-    display: block !important;
-    color: var(--if-text-main) !important;
-    opacity: 0.8 !important;
-    margin-left: 2px !important;
-}
-.pf-gallery-votes-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    padding: 5px 10px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: #f43f5e !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    box-shadow: 0 2px 4px color-mix(in srgb, var(--if-color-900) 20%, transparent) !important;
-    font-family: var(--if-font-synemono) !important;
-}
-.pf-heart-svg {
-    display: block !important;
-    color: #f43f5e !important;
-    filter: drop-shadow(0 0 3px rgba(244, 63, 94, 0.45)) !important;
-}
-
-@media (max-width: 1200px) {
-    .pf-gallery-header-card {
-        height: 150px !important;
-        min-height: 150px !important;
-    }
-}
-@media (max-width: 900px) {
-    .pf-gallery-header-card {
-        height: auto !important;
-        min-height: auto !important;
-        max-height: none !important;
-        gap: 16px !important;
-        padding: 14px 16px !important;
-    }
-    .pf-gallery-header-col-thumb {
-        width: 130px !important;
-        min-width: 130px !important;
-        height: 90px !important;
-        flex: 0 0 130px !important;
-    }
-    .pf-gallery-header-main-col {
-        height: auto !important;
-        gap: 12px !important;
-    }
-}
 #main:has(#gallery) {
     display: block !important;
     width: 100% !important;
@@ -2446,11 +2131,7 @@ td.outer table.mainouter > tbody > tr > td:first-child {
     max-width: 80vw !important;
     margin: 0 auto 8px auto !important;
 }
-#gallery.profilegallery > .pf-gallery-header-card {
-    width: 100% !important;
-    max-width: 80vw !important;
-    margin: 0 auto 12px auto !important;
-}
+
 /* Hide ad-provider divs (task 4) */
 div:has(> script[src*="a.magsrv.com/ad-provider.js"]) {
     display: none !important;
@@ -2479,220 +2160,11 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     font-family: var(--if-font-main) !important;
 }
 
-.pf-gallery-hud-form {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-.pf-gallery-hud-top {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    flex-wrap: wrap !important;
-    gap: 14px !important;
-    width: 100% !important;
-}
-
-.pf-gallery-hud-search-wrap {
-    position: relative !important;
-    display: flex !important;
-    align-items: center !important;
-    flex: 1 1 320px !important;
-    gap: 10px !important;
-}
-
-.pf-gallery-hud-term {
-    font-family: var(--if-font-mono) !important;
-    font-size: var(--fs-lg) !important;
-    font-weight: 700 !important;
-    color: var(--if-color-primary) !important;
-    text-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 60%, transparent) !important;
-    user-select: none !important;
-    flex: 0 0 auto !important;
-}
-
-.pf-gallery-hud-term-field {
-    position: relative !important;
-    flex: 1 !important;
-    display: flex !important;
-    align-items: center !important;
-}
-
-.pf-gallery-hud-input {
-    flex: 1 !important;
-    background: transparent !important;
-    border: none !important;
-    border-bottom: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: 0 !important;
-    color: var(--if-text-main) !important;
-    font-family: var(--if-font-mono) !important;
-    font-size: var(--fs-lg) !important;
-    padding: 16px 24px 15px 2px !important;
-    outline: none !important;
-    caret-color: var(--if-color-primary) !important;
-    caret-shape: block !important;
-    transition: border-color 0.2s var(--ife-ease) !important;
-    text-transform: lowercase;
-    font-weight: 100;
-    letter-spacing: 2;
-    font-style: italic;
-}
-
-.pf-gallery-hud-input:focus {
-    border-bottom-color: color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    box-shadow: none !important;
-    background: transparent !important;
-}
-
-.pf-gallery-hud-input::placeholder {
-    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
-    font-family: var(--if-font-mono) !important;
-}
-
-.pf-gallery-hud-sweep {
-    position: absolute !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: -1px !important;
-    height: 2px !important;
-    background: linear-gradient(90deg, transparent, var(--if-color-primary), transparent) !important;
-    transform: translateX(-100%);
-    opacity: 0;
-    pointer-events: none !important;
-}
-
-.pf-gallery-hud-search-wrap:hover .pf-gallery-hud-sweep {
-    animation: pfHudSweep 1.5s ease-in-out infinite !important;
-}
-
-.pf-gallery-hud-input:focus ~ .pf-gallery-hud-sweep {
-    animation: pfHudSweep 1.5s ease-in-out infinite !important;
-}
-
 @keyframes pfHudSweep {
     0% { transform: translateX(-100%); opacity: 0; }
     15% { opacity: 1; }
     85% { opacity: 1; }
     100% { transform: translateX(100%); opacity: 0; }
-}
-
-.pf-gallery-hud-clear {
-    position: absolute !important;
-    right: 0 !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    background: transparent !important;
-    border: none !important;
-    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
-    font-size: var(--fs-base) !important;
-    cursor: pointer !important;
-    opacity: 0 !important;
-    transition: opacity 0.2s var(--ife-ease), color 0.2s var(--ife-ease) !important;
-    padding: 2px 6px !important;
-    line-height: 1 !important;
-}
-
-.pf-gallery-hud-clear:hover {
-    color: var(--if-color-primary) !important;
-}
-
-.pf-gallery-hud-input:not(:placeholder-shown) ~ .pf-gallery-hud-clear {
-    opacity: 1 !important;
-}
-
-.pf-gallery-hud-arrow {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 32px !important;
-    height: 32px !important;
-    background: transparent !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: 50% !important;
-    color: var(--if-text-main) !important;
-    cursor: pointer !important;
-    opacity: 0 !important;
-    transform: translateX(6px) !important;
-    transition: all 0.25s var(--ife-ease) !important;
-    flex: 0 0 auto !important;
-}
-
-.pf-gallery-hud-search-wrap:hover .pf-gallery-hud-arrow {
-    opacity: 1 !important;
-    transform: translateX(0) !important;
-    border-color: color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
-    color: var(--if-color-primary) !important;
-}
-
-.pf-gallery-hud-search-wrap:focus-within .pf-gallery-hud-arrow {
-    opacity: 1 !important;
-    transform: translateX(0) !important;
-    background: var(--if-color-primary) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    box-shadow: 0 0 12px color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
-}
-
-.pf-gallery-hud-controls {
-    display: flex !important;
-    align-items: center !important;
-    flex-wrap: wrap !important;
-    gap: 16px !important;
-}
-
-.pf-gallery-hud-item {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-}
-
-.pf-gallery-hud-label {
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    color: var(--if-text-main) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-}
-
-.pf-gallery-hud-select {
-    background: color-mix(in srgb, var(--if-bg-base) 96%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    padding: 6px 12px !important;
-    font-size: var(--fs-sm) !important;
-    outline: none !important;
-    cursor: pointer !important;
-    transition: all 0.2s var(--ife-ease) !important;
-}
-
-.pf-gallery-hud-select:focus,
-.pf-gallery-hud-select:hover {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-}
-
-.pf-gallery-hud-reset-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
-    font-size: var(--fs-sm) !important;
-    text-decoration: none !important;
-    padding: 5px 10px !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    transition: all 0.2s var(--ife-ease) !important;
-}
-
-.pf-gallery-hud-reset-btn:hover {
-    color: var(--if-color-primary) !important;
-    border-color: var(--if-color-primary) !important;
-    background: color-mix(in srgb, var(--if-color-primary) 10%, transparent) !important;
 }
 
 /* =========================================================
@@ -2729,12 +2201,7 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     box-shadow: 0 2px 8px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
     box-sizing: border-box !important;
 }
-.pf-gallery-desc-quote {
-    color: var(--if-color-primary) !important;
-    font-weight: 700 !important;
-    font-size: 16px !important;
-    margin: 0 4px !important;
-}
+
 .pf-gallery-toolbar {
     display: flex !important;
     align-items: center !important;
@@ -2769,8 +2236,7 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     margin-left: auto !important;
 }
 .pf-gallery-toolbar a,
-.pf-gallery-toolbar .pf-gallery-back-btn,
-.pf-gallery-toolbar .pf-toolbar-grid-btn {
+.pf-gallery-toolbar .pf-gallery-back-btn {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -2794,8 +2260,7 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
 }
 
 .pf-gallery-toolbar a:hover,
-.pf-gallery-toolbar .pf-gallery-back-btn:hover,
-.pf-gallery-toolbar .pf-toolbar-grid-btn:hover {
+.pf-gallery-toolbar .pf-gallery-back-btn:hover {
     background: var(--if-bg-base) !important;
     color: var(--if-text-main) !important;
     border-color: color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
@@ -2803,27 +2268,7 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
 }
 
-.pf-gallery-toolbar-name {
-    color: var(--if-bg-base) !important;
-    font-weight: 700 !important;
-    text-shadow: none !important;
-    margin: 0 5px !important;
-    display: inline-block !important;
-    transition: color 0.15s var(--ife-ease) !important;
-}
-.pf-gallery-toolbar a:hover .pf-gallery-toolbar-name {
-    color: var(--if-color-primary) !important;
-    text-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
-}
-
-.pf-gallery-toolbar .pf-view-toggle-wrap {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    flex: 0 0 auto !important;
-}
-.pf-gallery-toolbar .pf-gallery-back-btn,
-.pf-gallery-toolbar .pf-toolbar-grid-wrap {
+.pf-gallery-toolbar .pf-gallery-back-btn {
     flex: 0 0 auto !important;
 }
 
@@ -2846,8 +2291,7 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
 }
 
 /* Standalone Button State */
-.pf-gallery-toolbar #favorites_container > a:only-child,
-.pf-gallery-toolbar #favorites_container .pf-fav-unified-btn {
+.pf-gallery-toolbar #favorites_container > a:only-child {
     width: 100% !important;
     max-width: none !important;
     height: 38px !important;
@@ -2873,11 +2317,6 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     cursor: pointer !important;
 }
 
-.pf-gallery-toolbar #favorites_container > a:only-child:hover .pf-gallery-toolbar-name {
-    color: var(--if-color-primary) !important;
-    text-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
-}
-
 /* Floating Popover Dropdown Form State */
 .pf-gallery-toolbar #favorites_container table {
     position: absolute !important;
@@ -2899,34 +2338,7 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     box-sizing: border-box !important;
     text-align: left !important;
 }
-.pf-fav-popover-header {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-    padding-bottom: 8px !important;
-    border-bottom: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    margin-bottom: 4px !important;
-    color: var(--if-color-primary) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-}
-.pf-fav-close-btn {
-    background: transparent !important;
-    border: none !important;
-    color: var(--if-text-main) !important;
-    font-size: 14px !important;
-    cursor: pointer !important;
-    padding: 2px 6px !important;
-    border-radius: var(--ife-r-sm) !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-.pf-fav-close-btn:hover {
-    color: #f43f5e !important;
-    background: var(--if-bg-base) !important;
-}
+
 .pf-gallery-toolbar #favorites_container tbody,
 .pf-gallery-toolbar #favorites_container tr,
 .pf-gallery-toolbar #favorites_container td {
@@ -3056,316 +2468,27 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     background: transparent !important;
 }
 
-.pf-toolbar-grid-wrap {
-    display: flex !important;
-    align-items: center !important;
-    flex-shrink: 0 !important;
-}
 #cnt_description td > font > span {
   display: none !important;
 }
 
-.pf-gallery-photos-grid {
-    column-count: 4 !important;
-    column-gap: var(--pf-gutter-gap, 16px) !important;
-    display: block !important;
-    width: 100% !important;
-}
-
-@media (max-width: 1200px) {
-    .pf-gallery-photos-grid { column-count: 3 !important; }
-}
-@media (max-width: 768px) {
-    .pf-gallery-photos-grid { column-count: 2 !important; }
-}
-@media (max-width: 480px) {
-    .pf-gallery-photos-grid { column-count: 1 !important; }
-}
-.pf-gallery-photo-card {
-    break-inside: avoid !important;
-    margin-bottom: var(--pf-gutter-gap, 16px) !important;
-    display: block !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s var(--ife-ease), border-color 0.2s var(--ife-ease) !important;
-}
-.pf-gallery-photo-card:hover {
-    transform: translateY(-3px) !important;
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--if-color-900) 50%, transparent), 0 0 12px color-mix(in srgb, var(--if-color-primary) 20%, transparent) !important;
-}
-.pf-gallery-photo-link {
-    display: block !important;
-    text-decoration: none !important;
-    position: relative !important;
-}
 .pf-gallery-thumb-wrap {
     position: relative !important;
     width: 100% !important;
     background: var(--if-bg-surface) !important;
     overflow: hidden !important;
 }
-.pf-gallery-photo-img {
-    width: 100% !important;
-    height: auto !important;
-    object-fit: cover !important;
-    display: block !important;
-    transition: transform 0.3s var(--ife-ease) !important;
-}
-.pf-gallery-photo-card:hover .pf-gallery-photo-img {
-    transform: scale(1.04) !important;
-}
-.pf-gallery-meta-badge {
-    position: absolute !important;
-    padding: 3px 7px !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    line-height: 1 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 4px !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 50%, transparent) !important;
-}
-.pf-meta-dim {
-    bottom: 8px !important;
-    right: 8px !important;
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 22%, transparent) !important;
-    color: var(--if-text-main) !important;
-    backdrop-filter: blur(4px) !important;
-}
-.pf-open-image-btn {
-    position: absolute !important;
-    bottom: 8px !important;
-    right: 8px !important;
-    background: var(--if-color-primary) !important;
-    border: 1px solid var(--if-color-primary) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-bg-base) !important;
-    padding: 6px 12px !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    text-decoration: none !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 4px !important;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    z-index: 5 !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-}
-.pf-gallery-photo-card:hover .pf-open-image-btn {
-    opacity: 1 !important;
-    pointer-events: auto !important;
-}
-.pf-open-image-btn:hover {
-    background: var(--if-bg-base) !important;
-    color: var(--if-text-main) !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 50%, transparent) !important;
-}
-.pf-meta-views {
-    bottom: 8px !important;
-    left: 8px !important;
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 22%, transparent) !important;
-    color: var(--if-color-secondary) !important;
-    backdrop-filter: blur(4px) !important;
-}
 
 /* Detailed View Card Metadata Specs */
 
-.pf-gallery-pagination-row {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 8px !important;
-    margin-top: 24px !important;
-    padding: 12px 0 !important;
-}
-.pf-gallery-pagination-row a,
-.pf-gallery-pagination-row b {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-width: 32px !important;
-    height: 32px !important;
-    padding: 0 8px !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-base) !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    box-sizing: border-box !important;
-}
-.pf-gallery-pagination-row a {
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    color: var(--if-text-main) !important;
-}
-.pf-gallery-pagination-row a:hover {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-}
-.pf-gallery-pagination-row b {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border: 1px solid var(--if-color-primary) !important;
-}
-
 /* Legacy Gallery Page Artifacts Cleanup */
-table#gal_desc,
-div#cnt_cats,
-div#cnt_tags,
-table[cellpadding="20"]:not(:has(#gallery)),
-#share_lnk,
-font:has(> #share_lnk),
-a[href*="contact.php?abuse="]:not(.pf-bottom-action-btn),
-a[onclick*="links.php"]:not(.pf-bottom-action-btn),
-#gallery ~ font,
-#gallery ~ b,
-#gallery ~ br {
+table[cellpadding="20"]:not(:has(#gallery)) {
     display: none !important;
 }
 
 /* Gallery Bottom Utility Bar (BBCode / Share / Report) */
-.pf-gallery-bottom-actions {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 10px !important;
-    width: 100% !important;
-    margin: 20px 0 10px 0 !important;
-    padding-top: 14px !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    box-sizing: border-box !important;
-}
-.pf-bottom-action-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    padding: 6px 14px !important;
-    height: 32px !important;
-    background: var(--if-bg-surface) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    cursor: pointer !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    box-sizing: border-box !important;
-}
-.pf-bottom-action-btn:hover {
-    background: var(--if-bg-base) !important;
-    color: var(--if-color-primary) !important;
-    border-color: color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 10px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-}
-.pf-bottom-action-btn.pf-report-btn {
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-}
-.pf-bottom-action-btn.pf-report-btn:hover {
-    color: #f87171 !important;
-    border-color: rgba(248, 113, 113, 0.4) !important;
-}
 
-/* Users Who Added This Gallery Section (Minimal Style with Theme Border & Drop Shadow) */
-.pf-gallery-users-wrap {
-    width: 100% !important;
-    max-width: 80vw !important;
-    margin: 32px auto 0 auto !important;
-    padding-top: 16px !important;
-    box-sizing: border-box !important;
-}
-.pf-gallery-users-wrap h1 {
-    font-size: var(--fs-lg) !important;
-    font-weight: 700 !important;
-    color: var(--if-text-main) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-    border-bottom: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    padding-bottom: 8px !important;
-    margin-bottom: 16px !important;
-    font-family: var(--if-font-main) !important;
-}
-#galleryUsersFavorites {
-    width: 100% !important;
-}
-#galleryUsersFavorites table {
-    border: none !important;
-    background: transparent !important;
-}
-#galleryUsersFavorites td {
-    background: transparent !important;
-    border: none !important;
-    padding: 6px !important;
-}
-#galleryUsersFavorites td > div[style*="border:1px solid"] {
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 10px 10px 8px 10px !important;
-    box-sizing: border-box !important;
-    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.2s var(--ife-ease), box-shadow 0.2s var(--ife-ease), background 0.2s var(--ife-ease) !important;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-}
-#galleryUsersFavorites td > div[style*="border:1px solid"]:hover {
-    border-color: var(--if-color-primary) !important;
-    background: var(--if-bg-base) !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--if-color-900) 40%, transparent), 0 0 12px color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-}
-#galleryUsersFavorites img {
-    border-radius: var(--ife-r-sm) !important;
-    object-fit: cover !important;
-    object-position: top center !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    background: var(--if-bg-surface) !important;
-    transition: transform 0.2s var(--ife-ease) !important;
-}
-#galleryUsersFavorites td > div[style*="border:1px solid"]:hover img {
-    transform: scale(1.04) !important;
-    border-color: color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-}
-#galleryUsersFavorites a {
-    color: var(--if-text-main) !important;
-    font-weight: 700 !important;
-    font-size: var(--fs-sm) !important;
-    text-decoration: none !important;
-    transition: color 0.15s var(--ife-ease) !important;
-    font-family: var(--if-font-main) !important;
-}
-#galleryUsersFavorites a:hover {
-    color: var(--if-color-primary) !important;
-}
-#galleryUsersFavorites td[colspan="5"] a {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 8px 18px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-color-primary) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    margin-top: 8px !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-#galleryUsersFavorites td[colspan="5"] a:hover {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-    transform: translateY(-1px) !important;
-}
+
 
 table[width="745"],
 table.mainouter {
@@ -5544,43 +4667,7 @@ body.pf-profile-active #main center > div:not(.pf-profile-dashboard):not(#main_c
     color: var(--if-color-primary) !important;
     flex-shrink: 0 !important;
 }
-.pf-hero-actions-row {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    flex-wrap: wrap !important;
-}
-.pf-hero-action-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 8px 16px !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    color: var(--if-text-main) !important;
-    text-decoration: none !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-}
-.pf-hero-action-btn:hover {
-    background: color-mix(in srgb, var(--if-color-primary) 18%, transparent) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 10px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
-}
-.pf-hero-action-btn.primary {
-    background: color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-}
-.pf-hero-action-btn.primary:hover {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-}
+
 .pf-hero-stats-grid {
     display: grid !important;
     grid-template-columns: repeat(4, 1fr) !important;
@@ -9356,341 +8443,15 @@ Gallery discovery button prototype — adapted from the backup's two control fam
 /* =========================================================
    #30-B Single Gallery Owner Controls & Editor Panels
    ========================================================= */
-.pf-gallery-novotes-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    padding: 6px 12px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.5px !important;
-    text-transform: uppercase !important;
-    box-shadow: 0 2px 4px color-mix(in srgb, var(--if-color-900) 20%, transparent) !important;
-}
-
-.pf-gallery-owner-bar {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-    flex-wrap: wrap !important;
-    width: 100% !important;
-    margin: 12px 0 0 0 !important;
-    padding: 10px 16px !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-    box-sizing: border-box !important;
-}
-
-.pf-gallery-owner-actions {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-gallery-owner-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    padding: 6px 12px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    cursor: pointer !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    box-shadow: 0 2px 4px color-mix(in srgb, var(--if-color-900) 20%, transparent) !important;
-}
-
-.pf-gallery-owner-btn:hover {
-    background: var(--if-bg-base) !important;
-    border-color: color-mix(in srgb, var(--if-color-primary) 45%, transparent) !important;
-    color: var(--if-color-primary) !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 10px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-}
-
-.pf-gallery-owner-btn.active {
-    background: color-mix(in srgb, var(--if-color-primary) 20%, transparent) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-}
-
-.pf-gallery-owner-folder-wrap {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-}
-
-.pf-gallery-folder-label {
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    white-space: nowrap !important;
-}
-
-.pf-gallery-folder-select {
-    padding: 6px 10px !important;
-    background: var(--if-bg-surface) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-sm) !important;
-    font-family: inherit !important;
-    outline: none !important;
-    cursor: pointer !important;
-    max-width: 200px !important;
-    transition: border-color 0.15s var(--ife-ease) !important;
-}
-
-.pf-gallery-folder-select:focus {
-    border-color: var(--if-color-primary) !important;
-}
-
-.pf-gallery-folder-go-btn {
-    padding: 6px 14px !important;
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border: 1px solid var(--if-color-primary) !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    cursor: pointer !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-
-.pf-gallery-folder-go-btn:hover {
-    opacity: 0.9 !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-}
-
-.pf-gallery-editor-panel {
-    display: none;
-    flex-direction: column !important;
-    gap: 10px !important;
-    width: 100% !important;
-    margin: 10px 0 0 0 !important;
-    padding: 14px 18px !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-top: 2px solid var(--if-color-primary) !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-    box-sizing: border-box !important;
-    animation: pf-editor-slide 0.2s ease forwards !important;
-}
-
-.pf-gallery-editor-panel.is-open {
-    display: flex !important;
-}
 
 @keyframes pf-editor-slide {
     from { opacity: 0; transform: translateY(-4px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-.pf-gallery-editor-header {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-}
-
-.pf-gallery-editor-title {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    font-size: var(--fs-md) !important;
-    font-weight: 700 !important;
-    color: var(--if-text-main) !important;
-}
-
-.pf-gallery-editor-close {
-    background: transparent !important;
-    border: none !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    font-size: 16px !important;
-    cursor: pointer !important;
-    padding: 4px 8px !important;
-    border-radius: var(--ife-r-sm) !important;
-    transition: color 0.15s var(--ife-ease), background 0.15s var(--ife-ease) !important;
-}
-
-.pf-gallery-editor-close:hover {
-    color: var(--if-text-main) !important;
-    background: var(--if-bg-surface) !important;
-}
-
-.pf-gallery-editor-help {
-    margin: 0 !important;
-    font-size: var(--fs-sm) !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    line-height: 1.4 !important;
-}
-
-.pf-gallery-editor-panel textarea {
-    width: 100% !important;
-    background: var(--if-bg-base) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 10px 12px !important;
-    font-family: inherit !important;
-    font-size: var(--fs-sm) !important;
-    box-sizing: border-box !important;
-    resize: vertical !important;
-    min-height: 85px !important;
-    outline: none !important;
-    transition: border-color 0.15s var(--ife-ease) !important;
-}
-
-.pf-gallery-editor-panel textarea:focus {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-}
-
-.pf-gallery-editor-actions {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-}
-
-.pf-gallery-editor-save-btn {
-    padding: 7px 16px !important;
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border: 1px solid var(--if-color-primary) !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-
-.pf-gallery-editor-save-btn:hover {
-    opacity: 0.9 !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-}
-
-.pf-gallery-editor-status {
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    color: var(--if-color-primary) !important;
-}
-
-.pf-gallery-owner-btn.pf-gallery-owner-active-mode {
-    background: rgba(245, 158, 11, 0.2) !important;
-    border-color: #f59e0b !important;
-    color: #fbbf24 !important;
-    box-shadow: 0 0 8px rgba(245, 158, 11, 0.3) !important;
-}
-
-.pf-gallery-owner-btn.pf-gallery-owner-active-mode:hover {
-    background: rgba(245, 158, 11, 0.3) !important;
-    color: #fde68a !important;
-}
-
-.pf-gallery-title-input-wrap {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    width: 100% !important;
-}
-
-.pf-gallery-title-input-wrap input[type="text"] {
-    flex: 1 !important;
-    background: var(--if-bg-base) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 8px 12px !important;
-    font-family: inherit !important;
-    font-size: var(--fs-sm) !important;
-    box-sizing: border-box !important;
-    outline: none !important;
-    transition: border-color 0.15s var(--ife-ease) !important;
-}
-
-.pf-gallery-title-input-wrap input[type="text"]:focus {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-}
-
 /* Photo Card Edit Controls (In Edit Mode) */
-.pf-card-delete-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex: 0 0 auto !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    padding: 2px 7px !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-    text-decoration: none !important;
-    box-shadow: 0 2px 4px color-mix(in srgb, var(--if-color-900) 20%, transparent) !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-
-.pf-card-delete-btn:hover {
-    background: var(--if-bg-base) !important;
-    border-color: var(--if-color-secondary) !important;
-    color: var(--if-color-secondary) !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 10px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-}
 
 /* Gallery Photo Card Meta Bar & Minimal Name Tag */
-.pf-gallery-photo-meta-bar {
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    justify-content: center !important;
-    padding: 5px 8px !important;
-    background: var(--if-bg-base) !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    box-sizing: border-box !important;
-    min-height: 28px !important;
-    width: 100% !important;
-    overflow: hidden !important;
-}
-
-.pf-gallery-photo-name {
-    display: inline-flex !important;
-    align-items: center !important;
-    font-size: 11px !important;
-    font-family: var(--font-mono, monospace) !important;
-    color: var(--if-text-main) !important;
-    background: none !important;
-    border: none !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 2px 7px !important;
-    max-width: 100% !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    letter-spacing: 0.2px !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-
-.pf-gallery-photo-card:hover .pf-gallery-photo-name {
-    color: var(--if-color-primary) !important;
-}
 
 /* =========================================================
    #26 #13 Main Blogs View R1-R4 — Header + Pagination + Blog Cards
@@ -12405,38 +11166,6 @@ body.pf-photo-view-active #_navi_cavi ul.thumbs,
 
 /* --- 1. PHOTO GALLERIES & MASONRY GRIDS --- */
 /* Compact (85%) */
-body.pf-density-compact .pf-gallery-photos-grid,
-:root[data-density="compact"] .pf-gallery-photos-grid {
-    column-count: 5 !important;
-    column-gap: var(--pf-gutter-gap, 8px) !important;
-}
-@media (max-width: 1400px) {
-    body.pf-density-compact .pf-gallery-photos-grid,
-    :root[data-density="compact"] .pf-gallery-photos-grid { column-count: 5 !important; }
-}
-@media (max-width: 1100px) {
-    body.pf-density-compact .pf-gallery-photos-grid,
-    :root[data-density="compact"] .pf-gallery-photos-grid { column-count: 4 !important; }
-}
-@media (max-width: 800px) {
-    body.pf-density-compact .pf-gallery-photos-grid,
-    :root[data-density="compact"] .pf-gallery-photos-grid { column-count: 3 !important; }
-}
-@media (max-width: 500px) {
-    body.pf-density-compact .pf-gallery-photos-grid,
-    :root[data-density="compact"] .pf-gallery-photos-grid { column-count: 2 !important; }
-}
-body.pf-density-compact .pf-gallery-photo-card,
-:root[data-density="compact"] .pf-gallery-photo-card {
-    margin-bottom: var(--pf-gutter-gap, 8px) !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-gallery-meta-badge,
-:root[data-density="compact"] .pf-gallery-meta-badge {
-    padding: 2px 5px !important;
-    font-size: 12px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
 
 /* Random Page Photo Grid & Controls (Compact: ~85%) */
 body.pf-density-compact .msnrRandom,
@@ -12469,64 +11198,9 @@ body.pf-density-compact #facets li a,
 }
 
 /* Gallery Hero Header & Controls (Compact: ~85%) */
-:is(body.pf-density-compact, :root[data-density="compact"]) :is(#gallery.profilegallery, #gallery, div#gallery) > .pf-gallery-header-card,
-body.pf-density-compact .pf-gallery-header-card,
-:root[data-density="compact"] .pf-gallery-header-card {
-    min-height: 220px !important;
-    padding: 18px 16px !important;
-    gap: 16px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-:is(body.pf-density-compact, :root[data-density="compact"]) :is(#gallery.profilegallery, #gallery, div#gallery) .pf-gallery-header-col-thumb,
-body.pf-density-compact .pf-gallery-header-col-thumb,
-:root[data-density="compact"] .pf-gallery-header-col-thumb {
-    width: 185px !important;
-    height: 185px !important;
-    min-width: 140px !important;
-    flex: 0 0 185px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-@media (max-width: 1200px) {
-    :is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-card {
-        min-height: 200px !important;
-    }
-    :is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-col-thumb {
-        width: 160px !important;
-        height: 160px !important;
-        min-width: 130px !important;
-        flex: 0 0 160px !important;
-    }
-}
-@media (max-width: 900px) {
-    :is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-card {
-        min-height: auto !important;
-        padding: 14px 14px !important;
-        gap: 12px !important;
-    }
-    :is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-col-thumb {
-        width: 120px !important;
-        height: 120px !important;
-        min-width: 100px !important;
-        flex: 0 0 120px !important;
-    }
-}
-body.pf-density-compact .pf-gallery-title,
-:root[data-density="compact"] .pf-gallery-title {
-    font-size: 19px !important;
-    -webkit-line-clamp: 2 !important;
-    line-height: 1.2 !important;
-}
 
-body.pf-density-compact .pf-gallery-cat-pill,
-body.pf-density-compact .pf-gallery-tag-pill,
 :root[data-density="compact"] :is(.pf-gallery-cat-pill, .pf-gallery-tag-pill) {
     padding: 3px 8px !important;
-    font-size: 12px !important;
-}
-
-body.pf-density-compact .pf-gallery-uploader-badge,
-:root[data-density="compact"] .pf-gallery-uploader-badge {
-    padding: 4px 10px !important;
     font-size: 12px !important;
 }
 
@@ -12724,42 +11398,6 @@ body.pf-density-compact .pf-relation-avatar,
 }
 
 /* Cozy (65%-70%) */
-body.pf-density-cozy .pf-gallery-photos-grid,
-:root[data-density="cozy"] .pf-gallery-photos-grid {
-    column-count: 6 !important;
-    column-gap: var(--pf-gutter-gap, 5px) !important;
-}
-@media (max-width: 1400px) {
-    body.pf-density-cozy .pf-gallery-photos-grid,
-    :root[data-density="cozy"] .pf-gallery-photos-grid { column-count: 5 !important; }
-}
-@media (max-width: 1100px) {
-    body.pf-density-cozy .pf-gallery-photos-grid,
-    :root[data-density="cozy"] .pf-gallery-photos-grid { column-count: 4 !important; }
-}
-@media (max-width: 800px) {
-    body.pf-density-cozy .pf-gallery-photos-grid,
-    :root[data-density="cozy"] .pf-gallery-photos-grid { column-count: 3 !important; }
-}
-@media (max-width: 550px) {
-    body.pf-density-cozy .pf-gallery-photos-grid,
-    :root[data-density="cozy"] .pf-gallery-photos-grid { column-count: 2 !important; }
-}
-@media (max-width: 380px) {
-    body.pf-density-cozy .pf-gallery-photos-grid,
-    :root[data-density="cozy"] .pf-gallery-photos-grid { column-count: 2 !important; }
-}
-body.pf-density-cozy .pf-gallery-photo-card,
-:root[data-density="cozy"] .pf-gallery-photo-card {
-    margin-bottom: var(--pf-gutter-gap, 5px) !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-gallery-meta-badge,
-:root[data-density="cozy"] .pf-gallery-meta-badge {
-    padding: 2px 4px !important;
-    font-size: 12px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
 
 /* Random Page Photo Grid & Controls (Cozy: ~70%) */
 body.pf-density-cozy .msnrRandom,
@@ -12792,64 +11430,9 @@ body.pf-density-cozy #facets li a,
 }
 
 /* Gallery Hero Header & Controls (Cozy: ~70%) */
-:is(body.pf-density-cozy, :root[data-density="cozy"]) :is(#gallery.profilegallery, #gallery, div#gallery) > .pf-gallery-header-card,
-body.pf-density-cozy .pf-gallery-header-card,
-:root[data-density="cozy"] .pf-gallery-header-card {
-    min-height: 180px !important;
-    padding: 14px 12px !important;
-    gap: 12px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-:is(body.pf-density-cozy, :root[data-density="cozy"]) :is(#gallery.profilegallery, #gallery, div#gallery) .pf-gallery-header-col-thumb,
-body.pf-density-cozy .pf-gallery-header-col-thumb,
-:root[data-density="cozy"] .pf-gallery-header-col-thumb {
-    width: 150px !important;
-    height: 150px !important;
-    min-width: 120px !important;
-    flex: 0 0 150px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-@media (max-width: 1200px) {
-    :is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-card {
-        min-height: 165px !important;
-    }
-    :is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-col-thumb {
-        width: 135px !important;
-        height: 135px !important;
-        min-width: 110px !important;
-        flex: 0 0 135px !important;
-    }
-}
-@media (max-width: 900px) {
-    :is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-card {
-        min-height: auto !important;
-        padding: 10px 10px !important;
-        gap: 8px !important;
-    }
-    :is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-col-thumb {
-        width: 95px !important;
-        height: 95px !important;
-        min-width: 70px !important;
-        flex: 0 0 95px !important;
-    }
-}
-body.pf-density-cozy .pf-gallery-title,
-:root[data-density="cozy"] .pf-gallery-title {
-    font-size: 15px !important;
-    -webkit-line-clamp: 2 !important;
-    line-height: 1.2 !important;
-}
 
-body.pf-density-cozy .pf-gallery-cat-pill,
-body.pf-density-cozy .pf-gallery-tag-pill,
 :root[data-density="cozy"] :is(.pf-gallery-cat-pill, .pf-gallery-tag-pill) {
     padding: 2px 6px !important;
-    font-size: 12px !important;
-}
-
-body.pf-density-cozy .pf-gallery-uploader-badge,
-:root[data-density="cozy"] .pf-gallery-uploader-badge {
-    padding: 3px 8px !important;
     font-size: 12px !important;
 }
 
@@ -13192,11 +11775,7 @@ body.pf-density-compact .pf-hero-username,
 :root[data-density="compact"] .pf-hero-username {
     font-size: 20px !important;
 }
-body.pf-density-compact .pf-hero-action-btn,
-:root[data-density="compact"] .pf-hero-action-btn {
-    padding: 6px 12px !important;
-    font-size: 12px !important;
-}
+
 body.pf-density-compact .pf-interest-pill,
 :root[data-density="compact"] .pf-interest-pill {
     padding: 4px 10px !important;
@@ -13256,11 +11835,7 @@ body.pf-density-cozy .pf-hero-username,
 :root[data-density="cozy"] .pf-hero-username {
     font-size: 17px !important;
 }
-body.pf-density-cozy .pf-hero-action-btn,
-:root[data-density="cozy"] .pf-hero-action-btn {
-    padding: 4px 9px !important;
-    font-size: 12px !important;
-}
+
 body.pf-density-cozy .pf-interest-pill,
 :root[data-density="cozy"] .pf-interest-pill {
     padding: 2px 7px !important;
@@ -13466,16 +12041,6 @@ body.pf-density-compact :is(.pf-logo-image, .pf-logo-fap),
     font-size: calc(var(--fs-hero-fap) * 0.72) !important;
 }
 
-body.pf-density-compact .pf-gallery-hud-term,
-:root[data-density="compact"] .pf-gallery-hud-term {
-    font-size: 14px !important;
-}
-body.pf-density-compact .pf-gallery-hud-input,
-:root[data-density="compact"] .pf-gallery-hud-input {
-    font-size: 13.5px !important;
-    padding: 10px 18px 9px 2px !important;
-}
-
 /* Cozy (70% spatial, 80% typography floor) */
 
 /* Logo & Search HUD Density Scaling (Cozy: ~70% image, >=80% text floor) */
@@ -13483,16 +12048,6 @@ body.pf-density-compact .pf-gallery-hud-input,
 body.pf-density-cozy :is(.pf-logo-image, .pf-logo-fap),
 :root[data-density="cozy"] :is(.pf-logo-image, .pf-logo-fap) {
     font-size: calc(var(--fs-hero-fap) * 0.58) !important;
-}
-
-body.pf-density-cozy .pf-gallery-hud-term,
-:root[data-density="cozy"] .pf-gallery-hud-term {
-    font-size: 12.5px !important;
-}
-body.pf-density-cozy .pf-gallery-hud-input,
-:root[data-density="cozy"] .pf-gallery-hud-input {
-    font-size: 12px !important;
-    padding: 6px 14px 5px 2px !important;
 }
 
 /* --- 9. UNIVERSAL & SECTION H2 HEADINGS --- */
@@ -13580,21 +12135,8 @@ img.pf-gulaboo-fallback {
 /* The header wordmark remains; the old standalone icon does not. */
 
 /* Single Gallery toolbar state and long-label actions */
-.pf-gallery-toolbar .pf-view-toggle-wrap {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 3px !important;
-    padding: 3px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-}
+
 /* Header Favorites uses the same compact/cozy rhythm as category and tag controls. */
-:is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > a,
-:is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container .pf-fav-unified-btn { height: 28px !important; padding: 4px 10px !important; }
-:is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > a,
-:is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container .pf-fav-unified-btn { height: 24px !important; padding: 3px 8px !important; }
 
 /* =========================================================
    Shared button language — Gallery prototype
@@ -13627,7 +12169,6 @@ img.pf-gulaboo-fallback {
    ========================================================= */
 
 /* Secondary utilities: gallery ownership tools, organizer maintenance, and image commands. */
-.pf-gallery-owner-bar .pf-gallery-owner-btn,
 .pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete),
 .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn {
     padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
@@ -13641,7 +12182,6 @@ img.pf-gulaboo-fallback {
     box-shadow: none !important;
     transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
 }
-.pf-gallery-owner-bar .pf-gallery-owner-btn:is(:hover, :focus-visible, .active, .pf-gallery-owner-active-mode),
 .pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete):is(:hover, :focus-visible),
 .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn:is(:hover, :focus-visible) {
     background: var(--if-button-secondary-bg) !important;
@@ -13652,10 +12192,6 @@ img.pf-gulaboo-fallback {
 }
 
 /* Primary commitments: move, save, favorites, and gallery-opening actions. */
-.pf-gallery-owner-folder-wrap .pf-gallery-folder-go-btn,
-.pf-gallery-editor-actions .pf-gallery-editor-save-btn,
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > a,
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container .pf-fav-unified-btn,
 .pf-fav.pf-fav-container :is(.pf-fav-open-btn) {
     padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
     min-height: 0 !important;
@@ -13668,10 +12204,6 @@ img.pf-gulaboo-fallback {
     box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
     transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
 }
-.pf-gallery-owner-folder-wrap .pf-gallery-folder-go-btn:is(:hover, :focus-visible),
-.pf-gallery-editor-actions .pf-gallery-editor-save-btn:is(:hover, :focus-visible),
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > a:is(:hover, :focus-visible),
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container .pf-fav-unified-btn:is(:hover, :focus-visible),
 .pf-fav.pf-fav-container :is(.pf-fav-open-btn):is(:hover, :focus-visible) {
     background: var(--if-button-primary-active-bg) !important;
     border-color: var(--if-button-primary-active-border) !important;
@@ -13681,85 +12213,12 @@ img.pf-gulaboo-fallback {
 }
 
 /* Folder destination selector is a Dropdown family control. */
-.pf-gallery-owner-folder-wrap .pf-gallery-folder-select {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-dropdown-bg) !important;
-    border: 1px solid transparent !important;
-    border-top-color: var(--if-button-dropdown-top-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    transition: border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-gallery-owner-folder-wrap .pf-gallery-folder-select:is(:hover, :focus-visible) {
-    background: var(--if-button-dropdown-bg) !important;
-    border-color: transparent !important;
-    border-top-color: var(--if-button-dropdown-active-top-border) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
 
 /* Gallery-card actions: Grid is an optional utility; Gallery is the destination action. */
 
 /* Gallery-card information: all source-backed metadata uses Secondary, with Primary icons at rest. */
 
 /* Native Favorites form: its source markup is moved into the gallery header at runtime. */
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > .pf-fav-open-launcher {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-family: var(--if-font-main) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    text-decoration: none !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > .pf-fav-open-launcher:is(:hover, :focus-visible) {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container :is(#user_favorite_maps, select) {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-dropdown-bg) !important;
-    border: 1px solid transparent !important;
-    border-top-color: var(--if-button-dropdown-top-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-text-main) !important;
-    font-family: var(--if-font-main) !important;
-    transition: border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container :is(#user_favorite_maps, select):is(:hover, :focus-visible) {
-    background: var(--if-button-dropdown-bg) !important;
-    border-color: transparent !important;
-    border-top-color: var(--if-button-dropdown-active-top-border) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container input[type="button"] {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-family: var(--if-font-main) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container input[type="button"]:is(:hover, :focus-visible) {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
 
 /* Profile utilities and inline comment actions use the Secondary family. */
 :is(.pf-hero-action-btn:not(.primary), .pf-connect-btn:not(.primary), .pf-member-pm-btn, .pf-comment-actions .pf-native-comment-action, .pf-profile-card-refresh) {
@@ -13920,34 +12379,6 @@ img.pf-gulaboo-fallback {
     outline-offset: 3px !important;
     transform: translateY(var(--if-button-hover-lift)) !important;
 }
-.pf-gallery-hud-reset-btn {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-gallery-hud-reset-btn:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-.pf-gallery-hud-reset-btn:focus-visible {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
 
 /* Gallery toolbar destination controls. View toggles own their static state below. */
 .pf-gallery-toolbar a:not(.pf-view-toggle-btn) {
@@ -13979,58 +12410,10 @@ img.pf-gulaboo-fallback {
     transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
 }
 
-/* Favorites-grid destination controls. */
-#galleryUsersFavorites td[colspan="5"] a {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-family: var(--if-font-main) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-#galleryUsersFavorites td[colspan="5"] a:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
-#galleryUsersFavorites td[colspan="5"] a:focus-visible {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
+
 
 /* View mode is a static two-state Primary switch: inactive inverted, active filled. */
-.pf-gallery-toolbar .pf-view-toggle-btn {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-active-bg) !important;
-    border: 1px solid var(--if-button-primary-active-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-active-text) !important;
-    font-family: var(--if-font-main) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: none !important;
-    transition: none !important;
-}
-.pf-gallery-toolbar .pf-view-toggle-btn.active {
-    background: var(--if-button-primary-bg) !important;
-    border-color: var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transform: none !important;
-}
+
 /* =========================================================
    DESIGN SYSTEM COMPONENTS
    Ported from docs/design-system/ds-tokens.css. !important only where upstream resets every button and input.
@@ -14968,6 +13351,51 @@ td:has(> .ife-home-grid) + td[valign="top"] { display: none !important; }
   .ife-grid { grid-template-columns: 1fr 1fr; gap: 4px; }
   .ife-tile { aspect-ratio: 3 / 4; }
   .ife-archive-row { height: 44px; }
+}
+
+/* =========================================================
+   GALLERY PAGE
+   ========================================================= */
+:is(table, tbody, tr, td, #main):has(.ife-gallery-page) { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+td:has(.ife-gallery-page) ~ td { display: none !important; }
+.ife-tabs { display: flex; gap: 2px; margin: 0 -12px 16px; overflow-x: auto; scrollbar-width: none; }
+.ife-tabs > a { flex: none; display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: var(--ife-r-pill); color: var(--ife-text-3) !important; font: 500 13px/1 var(--ife-font); text-decoration: none; transition: background var(--ife-t-hover), color var(--ife-t-hover); }
+.ife-tabs > a:hover { background: var(--ife-veil-2); color: var(--ife-text-0) !important; }
+.ife-tabs > a[aria-current] { background: var(--ife-accent-soft); color: var(--ife-text-0) !important; }
+.ife-tabs > a:focus-visible { outline: 2px solid var(--ife-accent); outline-offset: -2px; }
+.ife-page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.ife-page-head > :first-child { min-width: 0; }
+.ife-page-head h1 { margin: 0; color: var(--ife-text-0) !important; font: 700 20px/1.2 var(--ife-font); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ife-page-head p { margin: 6px 0 0; color: var(--ife-text-3); font: 400 13px/1.45 var(--ife-font); overflow-wrap: anywhere; }
+.ife-page-head p > a { color: var(--ife-text-1) !important; font-weight: 600; text-decoration: none; }
+.ife-page-head p > a:hover { text-decoration: underline; }
+.ife-page-head .ife-gallery-text { max-width: 70ch; color: var(--ife-text-2); }
+.ife-page-actions { flex: none; display: flex; align-items: center; gap: 8px; }
+.ife-page-actions a.ife-btn { text-decoration: none; white-space: nowrap; }
+.ife-gallery-page .ife-filters > .ife-chip { text-decoration: none; }
+/* Details show on hover only, so the photos stay clean. */
+.ife-photo > .ife-caption { opacity: 0; transition: opacity var(--ife-t-hover); }
+.ife-photo:is(:hover, :focus-visible) > .ife-caption { opacity: 1; }
+
+#favorites_container { position: relative; color: var(--ife-text-3); font: 400 13px/1.4 var(--ife-font); }
+#favorites_container > table { position: absolute; top: 0; right: 0; z-index: 20; width: 260px; }
+#favorites_container :is(table, tbody, tr, td) { border-color: var(--ife-line-glass); text-align: left; }
+#favorites_container > table :is(td, font, b) { background: transparent !important; color: var(--ife-text-1) !important; }
+:is(#favorites_container :is(select, input[type="text"]), .ife-editor :is(input, textarea)) { width: 100%; box-sizing: border-box; margin: 4px 0; padding: 9px 12px; border: 1px solid var(--ife-line-3); border-radius: var(--ife-r-lg); outline: 0; background: var(--ife-bg-input) !important; color: var(--ife-text-1) !important; font: 400 14px/1.4 var(--ife-font); }
+:is(#favorites_container :is(select, input[type="text"]), .ife-editor :is(input, textarea)):focus { border-color: var(--ife-accent); }
+#favorites_container :is(input[type="button"], input[type="submit"]) { height: var(--ife-btn-h); margin-top: 8px; padding: 0 14px; border: 0; border-radius: var(--ife-r-sm); background: var(--ife-accent) !important; color: var(--ife-on-accent) !important; font: 600 13px/1 var(--ife-font); cursor: pointer; }
+.ife-editor { max-width: 560px; margin: 12px 0 0; color: var(--ife-text-3); font: 400 13px/1.4 var(--ife-font); }
+
+.ife-fans { margin-top: 32px; }
+.ife-fans:not(:has(#galleryUsersFavorites a)) { display: none; }
+.ife-fans > h2 { margin: 0 0 12px; color: var(--ife-text-0) !important; font: 700 16px/1.2 var(--ife-font); letter-spacing: -.02em; text-align: left; }
+#galleryUsersFavorites { --ife-tile-w: 110px; font: 500 13px/1.4 var(--ife-font); text-align: left; }
+#galleryUsersFavorites > .ife-grid { margin-bottom: 12px; }
+#galleryUsersFavorites a.ife-chip { display: inline-flex; margin-right: 6px; }
+@media (max-width: 760px) {
+  .ife-page-head { flex-wrap: wrap; }
+  .ife-page-actions :is(.ife-btn, .ife-icon-btn), .ife-tabs > a { height: 44px; }
+  .ife-page-actions .ife-icon-btn { width: 44px; }
 }
 /* Maps the variables that upstream styles read to the design tokens. Pages not rewritten yet get their look from here. */
 :root {
@@ -16011,64 +14439,6 @@ function cleanVideoDOM() {
   });
 }
 
-function extractGalleryHeroData(galleryTitle, uploaderName, uploaderHref, avatarSrc, catsHtml) {
-  var galleryEl = document.getElementById('gallery');
-  var photoCount = galleryEl?.querySelectorAll('.pf-gallery-photo-card').length || 0;
-
-  var viewsEl = document.querySelector('#img_views, [id*="views"]');
-  var totalViews = viewsEl ? viewsEl.textContent.trim().replace(/[^\d,]/g, '') : '0';
-
-  var favsEl = document.querySelector('#img_favs, [id*="fav"]');
-  var totalFavs = favsEl ? favsEl.textContent.trim().replace(/[^\d,]/g, '') : '0';
-
-  var dateAddedEl = document.getElementById('img_added') || document.querySelector('[id*="added"]');
-  var dateAdded = dateAddedEl ? dateAddedEl.textContent.trim() : '';
-
-  var catLinks = [];
-  if (catsHtml) {
-    var tempDiv = document.createElement('div');
-    tempDiv.innerHTML = catsHtml;
-    tempDiv.querySelectorAll('a').forEach(function (a) {
-      catLinks.push({ name: a.textContent.trim(), href: a.getAttribute('href') || '#' });
-    });
-  }
-
-  var statItems = [
-    { label: 'Photos', val: photoCount.toLocaleString() },
-    { label: 'Views', val: totalViews || '0' },
-    { label: 'Favorites', val: totalFavs || '0' },
-    { label: 'Added', val: dateAdded || 'N/A' },
-  ];
-
-  var metaTags = catLinks.slice(0, 6).map(function (c) {
-    return c.name;
-  });
-
-  return {
-    avatar: {
-      src: avatarSrc || ifFallBackImage,
-      alt: galleryTitle || 'Gallery',
-    },
-    title: {
-      text: galleryTitle || 'Gallery',
-      subtext: 'Uploaded by ' + (uploaderName || 'Unknown'),
-      badges:
-        uploaderName ?
-          [
-            {
-              text: uploaderName,
-              href: uploaderHref,
-              icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
-            },
-          ]
-        : [],
-    },
-    metaTags: metaTags,
-    actions: [],
-    stats: statItems,
-  };
-}
-
 /* =========================================================
    #29 JS: enhanceVideoPageHeader() — #10 R1-R3
    URL: https://www.imagefap.com/video.php?vid={vid}
@@ -16305,1044 +14675,6 @@ function cleanGalleryReorderDOM() {
   return true;
 }
 
-/* =========================================================
-   #31 JS: enhanceGalleryPageHeader() — #4 + #7 R1-R2
-   URL: https://www.imagefap.com/gallery/{galleryID}
-   ========================================================= */
-function enhanceGalleryPageHeader() {
-  var path = window.location.pathname.toLowerCase();
-  if (
-    path.includes('profile') ||
-    path.includes('showfavorites') ||
-    path.includes('usergallery') ||
-    path.includes('fav.page')
-  ) {
-    return;
-  }
-
-  var isGalleryPage =
-    path.includes('/pictures/') ||
-    path.includes('/gallery/') ||
-    path.includes('grandchild.fav.html') ||
-    path.includes('picture.gallery.html') ||
-    (path.includes('gallery.php') && window.location.search.includes('gid=')) ||
-    (path.includes('gallery.html') && !path.includes('profile.gallery'));
-
-  if (!isGalleryPage) return;
-
-  var menubarEl = document.getElementById('menubar');
-  var headerCard =
-    (menubarEl ? menubarEl.closest('table[width="745"]') || menubarEl.closest('div#menubar') : null) ||
-    document.querySelector('table[width="745"]') ||
-    document.querySelector('#main center > table') ||
-    menubarEl;
-  if (!headerCard && !menubarEl) return;
-  if (headerCard && headerCard.getAttribute('data-pf-header-enhanced') === 'true') return;
-  if (headerCard) headerCard.setAttribute('data-pf-header-enhanced', 'true');
-
-  var headerContext = menubarEl || headerCard;
-
-  // Extract cover/avatar image
-  var avatarSrc = '';
-  var avatarImg = menubarEl ? menubarEl.querySelector('img') : null;
-  if (avatarImg) {
-    var src = avatarImg.getAttribute('src') || avatarImg.src || '';
-    if (src && !src.includes('ajax-loader')) avatarSrc = src;
-  }
-  // Fallback: first gallery photo thumbnail
-  if (!avatarSrc) {
-    var firstThumb = document.querySelector('#gallery img[src*="/images/mini/"], img[src*="/images/mini/"], img[src*="/images/thumb/"]');
-    if (firstThumb) {
-      var tSrc = firstThumb.getAttribute('src') || firstThumb.src || '';
-      if (tSrc) avatarSrc = tSrc;
-    }
-  }
-  if (avatarSrc) avatarSrc = upgradeThumbUrl(avatarSrc);
-
-  // Extract gallery title
-  var titleEl =
-    (menubarEl ? menubarEl.querySelector('font[size="4"]') : null) ||
-    (headerCard ? headerCard.querySelector('font[size="4"]') : null);
-  var galleryTitle = titleEl ? titleEl.textContent.replace(/[\r\n\t]+/g, ' ').trim() : '';
-
-  // Fallback: derive title from URL path /pictures/{gid}/{Gallery_Title} or document.title
-  if (!galleryTitle || galleryTitle.toLowerCase().includes('users who added')) {
-    var pathParts = window.location.pathname.split('/');
-    if (pathParts.length >= 4 && pathParts[1] === 'pictures' && pathParts[3]) {
-      galleryTitle = decodeURIComponent(pathParts[3]).replace(/[\r\n\t]+/g, ' ').trim();
-    } else if (document.title) {
-      var docTitle = document.title.replace(/\s*-\s*ImageFap.*$/i, '').trim();
-      if (docTitle && !docTitle.toLowerCase().includes('users who added')) {
-        galleryTitle = docTitle;
-      }
-    }
-  }
-
-  // Extract uploader
-  var uploaderEl = menubarEl ? menubarEl.querySelector('font[size="3"]') : (headerCard ? headerCard.querySelector('font[size="3"]') : null);
-  var uploaderText = uploaderEl ? uploaderEl.textContent.trim() : '';
-  var uploaderName = '';
-  var uploaderHref = '#';
-
-  if (uploaderText) {
-    var match = uploaderText.match(/Uploaded by\s+([^\s\n\r]+)/i);
-    if (match) {
-      uploaderName = match[1];
-      uploaderHref = 'https://www.imagefap.com/profile.php?user=' + encodeURIComponent(uploaderName);
-    }
-  }
-
-  if (!uploaderName) {
-    var uploaderLink =
-      (menubarEl ? menubarEl.querySelector('a[href*="profile.php?user="]') : null) ||
-      document.querySelector('a[href*="profile.php?user="]');
-    if (uploaderLink) {
-      uploaderHref = uploaderLink.getAttribute('href');
-      var matchUser = uploaderHref.match(/user=([^&]+)/i);
-      uploaderName = matchUser ? decodeURIComponent(matchUser[1]) : uploaderLink.textContent.trim();
-    }
-  }
-
-  // Extract gallery upload date
-  var dateAddedEl = document.getElementById('img_added') || document.querySelector('[id*="added"]');
-  var dateAdded = dateAddedEl ? dateAddedEl.textContent.trim() : '';
-  if (!dateAdded && headerContext) {
-    var dateMatch = headerContext.textContent.match(/(?:added|uploaded)\s*(?:on)?\s*([A-Za-z]{3}\s+\d{1,2},?\s+\d{4}|\d{1,2}\/\d{1,2}\/\d{2,4})/i);
-    if (dateMatch) dateAdded = dateMatch[1];
-  }
-
-  // Extract Categories and Tags
-  var cntCats = document.getElementById('cnt_cats');
-  var cntTags = document.getElementById('cnt_tags');
-  var categoryLinks = [];
-  var tagLinks = [];
-  var seenCategoryNames = new Set();
-  var seenTagNames = new Set();
-  if (cntCats) {
-    cntCats.querySelectorAll('a').forEach(function (a) {
-      var name = (a.textContent || '').trim();
-      var href = a.getAttribute('href') || '#';
-      if (name && !seenCategoryNames.has(name.toLowerCase())) {
-        seenCategoryNames.add(name.toLowerCase());
-        categoryLinks.push({ name: name, href: href });
-      }
-    });
-  }
-  if (cntTags) {
-    cntTags.querySelectorAll('a').forEach(function (a) {
-      var name = (a.textContent || '').trim();
-      var href = a.getAttribute('href') || '#';
-      if (name && !seenTagNames.has(name.toLowerCase())) {
-        seenTagNames.add(name.toLowerCase());
-        tagLinks.push({ name: name, href: href });
-      }
-    });
-  }
-
-  // Extract Nav buttons
-  var navLinks = [];
-  var mnuTds = headerContext.querySelectorAll('td.mnu0 a');
-  mnuTds.forEach(function (a) {
-    var text = (a.textContent || '').trim();
-    var href = a.getAttribute('href') || '#';
-    if (text) {
-      var isGalleries = text.toLowerCase() === 'galleries';
-      navLinks.push({ text: text, href: href, isActive: isGalleries });
-    }
-  });
-
-  if (navLinks.length === 0 && uploaderHref && uploaderHref !== '#') {
-    var uIdParam = uploaderHref.includes('user=') ? uploaderHref.split('user=')[1] : '';
-    navLinks = [
-      { text: 'Profile', href: 'https://www.imagefap.com/profile.php?user=' + uIdParam, isActive: false },
-      { text: 'Galleries', href: 'https://www.imagefap.com/usergallery.php?user=' + uIdParam, isActive: true },
-      { text: 'Videos', href: 'https://www.imagefap.com/showvideos.php?user=' + uIdParam, isActive: false },
-      { text: 'Favorites', href: 'https://www.imagefap.com/showfavorites.php?user=' + uIdParam, isActive: false },
-      { text: 'Fanbase', href: 'https://www.imagefap.com/fanbase.php?user=' + uIdParam, isActive: false },
-      { text: 'Clubs', href: 'https://www.imagefap.com/showclubs.php?user=' + uIdParam, isActive: false },
-      { text: 'Comments', href: 'https://www.imagefap.com/comments.php?user=' + uIdParam, isActive: false },
-      { text: 'Blog', href: 'https://www.imagefap.com/blog.php?user=' + uIdParam, isActive: false },
-      { text: 'Chat', href: 'https://mm.imagefap.com', isActive: false },
-    ];
-  }
-
-  var categoriesHtml = categoryLinks
-    .map(function (c) {
-      return '<a href="' + c.href + '" class="pf-gallery-cat-pill">' + c.name + '</a>';
-    })
-    .join('');
-  var tagsHtml = tagLinks
-    .map(function (tag) {
-      return '<a href="' + tag.href + '" class="pf-gallery-tag-pill">' + tag.name + '</a>';
-    })
-    .join('');
-  var nativeFavoriteContainer =
-    document.getElementById('favorites_container') ||
-    document.querySelector('[id*="favorites_container"]') ||
-    document.querySelector('[id*="favorites"]');
-
-  var navHtml = navLinks
-    .map(function (l) {
-      return (
-        '<a href="' +
-        l.href +
-        '" class="pf-profile-nav-btn pf-profile-nav-tab ' +
-        (l.isActive ? 'pf-nav-active active' : '') +
-        '">' +
-        l.text +
-        '</a>'
-      );
-    })
-    .join('');
-
-  var navRow = document.createElement('div');
-  navRow.className = 'pf-profile-nav-row';
-  navRow.innerHTML = navHtml;
-
-  // Extract Rating, Votes & Stars from legacy table
-  var ratingScoreText = '';
-  var voteCountText = '';
-  var ratingNum = 0;
-  var filledStarCount = 0;
-  var isNoVotes = false;
-
-  var ratingFont = document.querySelector('table[cellpadding="20"] font[color="#3366cc"], font[color="#3366cc"]');
-  if (ratingFont) {
-    var rawRatingText = (ratingFont.textContent || '').trim();
-    var scoreMatch = rawRatingText.match(/([\d]+[.,][\d]+)/);
-    if (scoreMatch) {
-      ratingScoreText = scoreMatch[1].replace(',', '.');
-      ratingNum = parseFloat(ratingScoreText);
-    }
-    var voteMatch = rawRatingText.match(/\(([\d]+)\s*votes?\)/i);
-    if (voteMatch) {
-      voteCountText = voteMatch[1];
-    }
-  }
-
-  var ratingTable = ratingFont ? ratingFont.closest('table') : document.querySelector('table[cellpadding="20"]');
-  if (ratingTable) {
-    var rTableText = (ratingTable.textContent || '').toLowerCase();
-    if (rTableText.includes('no votes')) {
-      isNoVotes = true;
-    }
-    var starImgs = ratingTable.querySelectorAll('img[src*="/img/"]');
-    if (starImgs.length > 0) {
-      var points = 0;
-      starImgs.forEach(function (img) {
-        var src = img.getAttribute('src') || '';
-        if (src.includes('2.jpg')) points += 2;
-        else if (src.includes('1.jpg')) points += 1;
-      });
-      filledStarCount = Math.round(points / 2);
-    }
-  }
-  if (!filledStarCount && ratingNum > 0) {
-    filledStarCount = Math.min(5, Math.max(0, Math.round(ratingNum / 2)));
-  }
-
-  // Generate 3D Star SVGs
-  var starsHtml = '';
-  for (var i = 1; i <= 5; i++) {
-    if (i <= filledStarCount) {
-      starsHtml += `<svg class="pf-star-svg pf-star-filled" width="16" height="16" viewBox="0 0 24 24"><g fill="#f59e0b"><path d="M18.4834 16.7674C17.8471 16.9195 17.1829 17 16.5 17C11.8056 17 8 13.1944 8 8.50001C8 8.01653 8.04036 7.54249 8.11791 7.08105C8.08172 7.11586 8.04432 7.14792 8.00494 7.17781C7.72433 7.39083 7.37485 7.46991 6.67589 7.62806L6.03954 7.77204C3.57986 8.32856 2.35002 8.60682 2.05742 9.54774C1.76482 10.4887 2.60325 11.4691 4.2801 13.4299L4.71392 13.9372C5.19042 14.4944 5.42868 14.773 5.53586 15.1177C5.64305 15.4624 5.60703 15.8341 5.53498 16.5776L5.4694 17.2544C5.21588 19.8706 5.08912 21.1787 5.85515 21.7602C6.62117 22.3417 7.77267 21.8116 10.0757 20.7512L10.6715 20.4768C11.3259 20.1755 11.6531 20.0249 12 20.0249C12.3469 20.0249 12.6741 20.1755 13.3285 20.4768L13.9243 20.7512C16.2273 21.8116 17.3788 22.3417 18.1449 21.7602C18.9109 21.1787 18.7841 19.8706 18.5306 17.2544L18.4834 16.7674Z"/><path d="M9.15302 5.40838L8.82532 5.99623C8.46538 6.64194 8.28541 6.96479 8.0048 7.17781C8.04418 7.14791 8.08158 7.11586 8.11777 7.08105C8.04022 7.54249 7.99986 8.01653 7.99986 8.50001C7.99986 13.1944 11.8054 17 16.4999 17C17.1828 17 17.8469 16.9195 18.4833 16.7674L18.4649 16.5776C18.3928 15.8341 18.3568 15.4624 18.464 15.1177C18.5712 14.773 18.8094 14.4944 19.2859 13.9372L19.7198 13.4299C21.3966 11.4691 22.235 10.4886 21.9424 9.54773C21.6498 8.60682 20.42 8.32856 17.9603 7.77203L17.324 7.62805C16.625 7.4699 16.2755 7.39083 15.9949 7.17781C15.7143 6.96479 15.5343 6.64194 15.1744 5.99624L14.8467 5.40837C13.58 3.13612 12.9467 2 11.9999 2C11.053 2 10.4197 3.13613 9.15302 5.40838Z" opacity=".55"/></g></svg>`;
-    } else {
-      starsHtml += `<svg class="pf-star-svg pf-star-empty" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" d="m12 2l3.104 6.728l7.358.873l-5.44 5.03l1.444 7.268L12 18.28L5.534 21.9l1.444-7.268L1.538 9.6l7.359-.873z"/></svg>`;
-    }
-  }
-
-  var peopleSvg = `<svg class="pf-people-svg" width="14" height="14" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M402 168c-2.93 40.67-33.1 72-66 72s-63.12-31.32-66-72c-3-42.31 26.37-72 66-72s69 30.46 66 72"/><path fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32" d="M336 304c-65.17 0-127.84 32.37-143.54 95.41c-2.08 8.34 3.15 16.59 11.72 16.59h263.65c8.57 0 13.77-8.25 11.72-16.59C463.85 335.36 401.18 304 336 304Z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M200 185.94c-2.34 32.48-26.72 58.06-53 58.06s-50.7-25.57-53-58.06C91.61 152.15 115.34 128 147 128s55.39 24.77 53 57.94"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32" d="M206 306c-18.05-8.27-37.93-11.45-59-11.45c-52 0-102.1 25.85-114.65 76.2c-1.65 6.66 2.53 13.25 9.37 13.25H154"/></svg>`;
-
-  var heartSvg = `<svg class="pf-heart-svg" width="15" height="15" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="M12 5.50063C7.50016 0.825464 2 4.27416 2 9.1371C2 14 6.01943 16.5914 8.96173 18.9109C10 19.7294 11 20.5 12 20.5"/><path d="M12 5.50063C16.4998 0.825464 22 4.27416 22 9.1371C22 14 17.9806 16.5914 15.0383 18.9109C14 19.7294 13 20.5 12 20.5" opacity=".55"/></g></svg>`;
-
-  var hasStars =
-    filledStarCount > 0 &&
-    ratingNum > 0 &&
-    ratingScoreText &&
-    ratingScoreText !== '0' &&
-    ratingScoreText !== '0.0' &&
-    ratingScoreText !== '0.00';
-  var hasVotes = voteCountText && voteCountText !== '0';
-  var noVotesHtml = isNoVotes || (!hasStars && !hasVotes)
-    ? `<div class="pf-gallery-novotes-pill" title="No votes yet"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg><span>No votes yet</span></div>`
-    : '';
-  var ratingLikesHtml = `
-    ${
-      hasStars
-        ? `<div class="pf-gallery-stars-wrap" title="Rating: ${ratingScoreText}">
-            ${starsHtml}
-            <span class="pf-gallery-rating-score">${ratingScoreText}</span>
-            ${peopleSvg}
-          </div>`
-        : ''
-    }
-    ${
-      hasVotes
-        ? `<div class="pf-gallery-votes-pill" title="${voteCountText} Votes">
-            ${heartSvg}
-            <span>${voteCountText} Votes</span>
-          </div>`
-        : ''
-    }
-    ${!hasStars && !hasVotes ? noVotesHtml : ''}
-  `;
-
-  // Extract Owner Controls (if current user owns this gallery)
-  var editLink =
-    (headerContext ? headerContext.querySelector('a[href*="edit=1"]') : null) ||
-    document.querySelector('a[href*="edit=1"]');
-  var addImagesLink = Array.from((headerContext || document).querySelectorAll('a')).find(function (link) {
-    return /^https:\/\/upload\.imagefap\.com\/gallery\//i.test(link.href || '') && /add\s+images/i.test((link.textContent || '').replace(/\s+/g, ' ').trim());
-  }) || null;
-  var reorderLink =
-    (headerContext ? headerContext.querySelector('a[href*="reorder=1"]') : null) ||
-    document.querySelector('a[href*="reorder=1"]');
-  var organizeLink = Array.from((headerContext || document).querySelectorAll('a')).find(function (link) {
-    return /organize\s+folders/i.test((link.textContent || '').replace(/\s+/g, ' ').trim());
-  }) || null;
-  var nativeFoldersSelect =
-    (headerContext ? headerContext.querySelector('select#folders, select[name="folders"]') : null) ||
-    document.getElementById('folders') ||
-    document.querySelector('select[name="folders"]');
-  var nativeFolderCell = nativeFoldersSelect ? nativeFoldersSelect.closest('td') : null;
-  var nativeFolderGoButton = nativeFolderCell ? Array.from(nativeFolderCell.querySelectorAll('input[type="button"][onclick], button[onclick]')).find(function (button) {
-    return /act=move(?:&|['"])/.test(button.getAttribute('onclick') || '');
-  }) : null;
-
-  var isEditMode = false;
-  try {
-    var uParams = new URLSearchParams(window.location.search);
-    isEditMode = uParams.get('edit') === '1';
-  } catch (e) {}
-  if (!isEditMode && editLink && /view\s*mode/i.test(editLink.textContent)) {
-    isEditMode = true;
-  }
-  var nativeTitleInput = document.getElementById('title_text');
-  var nativeEditNameLink = document.querySelector('a[onclick*="gman.title.show"]');
-  var nativeDescInput = document.getElementById('gdesc_text');
-  var nativeImageDescriptionLinks = Array.from(document.querySelectorAll('td[id] a[id^="img_ed_"][id$="_lnk"][onclick*="gman.img.show"]'));
-  var nativeImageDeleteLinks = Array.from(document.querySelectorAll('td[id] a[href*="imgdelete="]'));
-  var nativeTagsInput = document.getElementById('tags_text');
-  var nativeTagsLink = document.getElementById('gal_tags_lnk');
-  var hasEditName = !!(nativeTitleInput || nativeEditNameLink);
-  var hasEditDescription = nativeImageDescriptionLinks.length > 0;
-  var hasEditTags = tagLinks.length > 0;
-  var hasOwnerControls = !!(
-    editLink ||
-    addImagesLink ||
-    reorderLink ||
-    organizeLink ||
-    nativeFoldersSelect ||
-    hasEditName ||
-    hasEditDescription ||
-    hasEditTags
-  );
-
-  var ownerBar = null;
-  var descEditorPanel = null;
-  var tagsEditorPanel = null;
-
-  if (hasOwnerControls) {
-    ownerBar = document.createElement('div');
-    ownerBar.className = 'pf-gallery-owner-bar';
-
-    var toggleEditUrl = '';
-    try {
-      var editU = new URL(window.location.href);
-      if (isEditMode) {
-        editU.searchParams.delete('edit');
-      } else {
-        editU.searchParams.set('edit', '1');
-      }
-      toggleEditUrl = editU.toString();
-    } catch (e) {
-      toggleEditUrl = editLink ? editLink.getAttribute('href') : '?edit=1';
-    }
-
-    var ownerActionsHtml = `
-      <div class="pf-gallery-owner-actions">
-        ${
-          editLink || isEditMode
-            ? `<a href="${toggleEditUrl}" class="pf-gallery-owner-btn ${isEditMode ? 'pf-gallery-owner-active-mode' : ''}" title="${isEditMode ? 'Switch to View Mode' : 'Switch to Edit Mode'}">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                <span>${isEditMode ? 'View Mode' : 'Edit Mode'}</span>
-              </a>`
-            : ''
-        }
-        ${
-          hasEditName
-            ? `<button type="button" class="pf-gallery-owner-btn pf-gallery-btn-toggle-title" title="Edit gallery name">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                <span>Edit Name</span>
-              </button>`
-            : ''
-        }
-        ${
-          addImagesLink
-            ? `<a href="${addImagesLink.getAttribute('href')}" target="_blank" class="pf-gallery-owner-btn" title="Add images to this gallery">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-                <span>Add Images</span>
-              </a>`
-            : ''
-        }
-        ${
-          reorderLink
-            ? `<a href="${reorderLink.getAttribute('href')}" class="pf-gallery-owner-btn" title="Reorder images in this gallery">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-                <span>Reorder Images</span>
-              </a>`
-            : ''
-        }
-        ${
-          organizeLink
-            ? `<a href="${organizeLink.getAttribute('href')}" class="pf-gallery-owner-btn" title="Organize profile folders">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                <span>Organize Folder</span>
-              </a>`
-            : ''
-        }
-        ${hasEditDescription ? `<button type="button" class="pf-gallery-owner-btn pf-gallery-btn-toggle-desc" title="Edit gallery description">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          <span>Edit Description</span>
-        </button>` : ''}
-        ${hasEditTags ? `<button type="button" class="pf-gallery-owner-btn pf-gallery-btn-toggle-tags" title="Edit gallery tags">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-          <span>Edit Tags</span>
-        </button>` : ''}
-      </div>
-    `;
-
-    var folderGroupHtml = '';
-    if (nativeFoldersSelect && nativeFoldersSelect.options && nativeFoldersSelect.options.length > 0) {
-      var optionsHtml = '';
-      for (var fIdx = 0; fIdx < nativeFoldersSelect.options.length; fIdx++) {
-        var opt = nativeFoldersSelect.options[fIdx];
-        optionsHtml += `<option value="${opt.value}" ${opt.selected ? 'selected' : ''}>${opt.text}</option>`;
-      }
-      folderGroupHtml = `
-        <div class="pf-gallery-owner-folder-wrap">
-          <span class="pf-gallery-folder-label">Move to:</span>
-          <select class="pf-gallery-folder-select" id="pf-folders-custom-select">
-            ${optionsHtml}
-          </select>
-          <button type="button" class="pf-gallery-folder-go-btn" id="pf-folders-custom-go">Move</button>
-        </div>
-      `;
-    }
-
-    ownerBar.innerHTML = ownerActionsHtml + folderGroupHtml;
-
-    // Keep the site's complete move action and synchronize its original select.
-    var folderGoBtn = ownerBar.querySelector('#pf-folders-custom-go');
-    var folderSelect = ownerBar.querySelector('#pf-folders-custom-select');
-    if (folderGoBtn && folderSelect) {
-      folderGoBtn.addEventListener('click', function () {
-        var chosenFolder = folderSelect.value;
-        if (!nativeFoldersSelect || !nativeFoldersSelect.isConnected ||
-            !nativeFolderGoButton || !nativeFolderGoButton.isConnected || nativeFolderGoButton.disabled) {
-          showToast('The native gallery move control is unavailable. Reload the gallery and try again.');
-          return;
-        }
-        var validFolder = Array.from(nativeFoldersSelect.options).some(function (option) {
-          return option.value === chosenFolder && !option.disabled;
-        });
-        if (!validFolder) {
-          showToast('The selected folder is no longer available. Reload the gallery and try again.');
-          return;
-        }
-        nativeFoldersSelect.value = chosenFolder;
-        nativeFolderGoButton.click();
-      });
-    }
-
-    // Create Description Editor Drawer
-    descEditorPanel = document.createElement('div');
-    descEditorPanel.className = 'pf-gallery-editor-panel pf-gallery-desc-editor';
-    descEditorPanel.style.display = 'none';
-
-    var nativeGdesc = document.getElementById('gdesc_text');
-    var currentDescVal = nativeGdesc ? nativeGdesc.value : '';
-    if (!currentDescVal) {
-      var cDesc = document.getElementById('cnt_description');
-      if (cDesc) currentDescVal = (cDesc.textContent || '').trim();
-    }
-
-    descEditorPanel.innerHTML = `
-      <div class="pf-gallery-editor-header">
-        <div class="pf-gallery-editor-title">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span>Edit Gallery Description</span>
-        </div>
-        <button type="button" class="pf-gallery-editor-close" title="Close">✕</button>
-      </div>
-      <p class="pf-gallery-editor-help">Add a description of the contents of your gallery so it will be more visible for other users.</p>
-      <textarea id="pf-custom-gdesc-text" rows="4" placeholder="Enter gallery description...">${currentDescVal}</textarea>
-      <div class="pf-gallery-editor-actions">
-        <button type="button" class="pf-gallery-editor-save-btn" id="pf-custom-save-desc">Save Description</button>
-        <span class="pf-gallery-editor-status" id="pf-custom-desc-status"></span>
-      </div>
-    `;
-
-    // Create Tags Editor Drawer
-    tagsEditorPanel = document.createElement('div');
-    tagsEditorPanel.className = 'pf-gallery-editor-panel pf-gallery-tags-editor';
-    tagsEditorPanel.style.display = 'none';
-
-    var nativeTags = document.getElementById('tags_text');
-    var currentTagsVal = nativeTags ? nativeTags.value : '';
-
-    tagsEditorPanel.innerHTML = `
-      <div class="pf-gallery-editor-header">
-        <div class="pf-gallery-editor-title">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-          <span>Edit Gallery Tags</span>
-        </div>
-        <button type="button" class="pf-gallery-editor-close" title="Close">✕</button>
-      </div>
-      <p class="pf-gallery-editor-help">Add up to 10 tags (one tag per line, maximum 32 characters each).</p>
-      <textarea id="pf-custom-tags-text" rows="4" placeholder="Add one tag per line...">${currentTagsVal}</textarea>
-      <div class="pf-gallery-editor-actions">
-        <button type="button" class="pf-gallery-editor-save-btn" id="pf-custom-save-tags">Save Tags</button>
-        <span class="pf-gallery-editor-status" id="pf-custom-tags-status"></span>
-      </div>
-    `;
-
-    // Toggle logic for Description
-    var descToggleBtn = ownerBar.querySelector('.pf-gallery-btn-toggle-desc');
-    var descCloseBtn = descEditorPanel.querySelector('.pf-gallery-editor-close');
-    var descSaveBtn = descEditorPanel.querySelector('#pf-custom-save-desc');
-    var descStatus = descEditorPanel.querySelector('#pf-custom-desc-status');
-    var customDescText = descEditorPanel.querySelector('#pf-custom-gdesc-text');
-
-    if (descToggleBtn) {
-      descToggleBtn.addEventListener('click', function () {
-        var isHidden = descEditorPanel.style.display === 'none';
-        descEditorPanel.style.display = isHidden ? 'flex' : 'none';
-        descToggleBtn.classList.toggle('active', isHidden);
-        if (tagsEditorPanel) {
-          tagsEditorPanel.style.display = 'none';
-          var tagsToggle = ownerBar.querySelector('.pf-gallery-btn-toggle-tags');
-          if (tagsToggle) tagsToggle.classList.remove('active');
-        }
-      });
-    }
-    if (descCloseBtn) {
-      descCloseBtn.addEventListener('click', function () {
-        descEditorPanel.style.display = 'none';
-        if (descToggleBtn) descToggleBtn.classList.remove('active');
-      });
-    }
-    if (descSaveBtn) {
-      descSaveBtn.addEventListener('click', function () {
-        var val = customDescText ? customDescText.value : '';
-        var nativeTextarea = document.getElementById('gdesc_text');
-        if (nativeTextarea) nativeTextarea.value = val;
-        descStatus.textContent = 'Saving...';
-
-        var nativeSave = document.querySelector('#gal_desc input[onclick*="gman.description.save"]');
-        if (nativeSave) {
-          nativeSave.click();
-        } else if (window.gman && window.gman.description && typeof window.gman.description.save === 'function') {
-          window.gman.description.save();
-        }
-
-        setTimeout(function () {
-          descStatus.textContent = '✓ Description saved';
-          setTimeout(function () { descStatus.textContent = ''; }, 3000);
-        }, 1200);
-      });
-    }
-
-    // Toggle logic for Tags
-    var tagsToggleBtn = ownerBar.querySelector('.pf-gallery-btn-toggle-tags');
-    var tagsCloseBtn = tagsEditorPanel.querySelector('.pf-gallery-editor-close');
-    var tagsSaveBtn = tagsEditorPanel.querySelector('#pf-custom-save-tags');
-    var tagsStatus = tagsEditorPanel.querySelector('#pf-custom-tags-status');
-    var customTagsText = tagsEditorPanel.querySelector('#pf-custom-tags-text');
-
-    if (tagsToggleBtn) {
-      tagsToggleBtn.addEventListener('click', function () {
-        var isHidden = tagsEditorPanel.style.display === 'none';
-        tagsEditorPanel.style.display = isHidden ? 'flex' : 'none';
-        tagsToggleBtn.classList.toggle('active', isHidden);
-        if (descEditorPanel) {
-          descEditorPanel.style.display = 'none';
-          if (descToggleBtn) descToggleBtn.classList.remove('active');
-        }
-      });
-    }
-    if (tagsCloseBtn) {
-      tagsCloseBtn.addEventListener('click', function () {
-        tagsEditorPanel.style.display = 'none';
-        if (tagsToggleBtn) tagsToggleBtn.classList.remove('active');
-      });
-    }
-    if (tagsSaveBtn) {
-      tagsSaveBtn.addEventListener('click', function () {
-        var val = customTagsText ? customTagsText.value : '';
-        var nativeTextarea = document.getElementById('tags_text');
-        if (nativeTextarea) nativeTextarea.value = val;
-        tagsStatus.textContent = 'Saving...';
-
-        var nativeSave = document.querySelector('#gal_tags input[onclick*="gman.tags.save"]');
-        if (nativeSave) {
-          nativeSave.click();
-        } else if (window.gman && window.gman.tags && typeof window.gman.tags.save === 'function') {
-          window.gman.tags.save();
-        }
-
-        setTimeout(function () {
-          tagsStatus.textContent = '✓ Tags saved';
-          setTimeout(function () { tagsStatus.textContent = ''; }, 3000);
-        }, 1200);
-      });
-    }
-  }
-
-  var card = document.createElement('div');
-  card.className = 'pf-gallery-header-card';
-  card.innerHTML = `
-    <!-- Column 1: 170x118px Hero Thumbnail -->
-    <div class="pf-gallery-header-col-thumb">
-      ${
-        avatarSrc ?
-          `
-        <a href="${uploaderHref}" class="pf-gallery-avatar-link-1x1">
-          <img class="pf-gallery-avatar-1x1" src="${avatarSrc}" alt="${uploaderName || galleryTitle}" loading="lazy" onerror="this.onerror=null; this.style.opacity='0.4';">
-        </a>`
-        : `
-        <div class="pf-gallery-avatar-fallback">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        </div>`
-      }
-    </div>
-
-    <!-- Main Content Column -->
-    <div class="pf-gallery-header-main-col">
-      <div class="pf-gallery-header-top-row">
-        <h1 class="pf-gallery-title">${galleryTitle || 'Gallery'}</h1>
-        ${
-          uploaderName ?
-            `
-        <a href="${uploaderHref}" class="pf-gallery-uploader-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span>${uploaderName}</span>
-        </a>`
-            : ''
-        }
-      </div>
-
-      ${
-        categoriesHtml || ratingLikesHtml.trim()
-          ? `<div class="pf-gallery-category-actions">
-              ${categoriesHtml ? `<div class="pf-gallery-categories-row">${categoriesHtml}</div>` : ''}
-              ${ratingLikesHtml.trim() ? `<div class="pf-gallery-category-metrics pf-gallery-header-bottom-right">${ratingLikesHtml}</div>` : ''}
-            </div>`
-          : ''
-      }
-
-      <div class="pf-gallery-header-bottom-row">
-        <div class="pf-gallery-header-bottom-left">
-          ${tagsHtml ? `<div class="pf-gallery-tags-row">${tagsHtml}</div>` : ''}
-        </div>
-        <div class="pf-gallery-header-bottom-right">
-          ${nativeFavoriteContainer ? `<div class="pf-gallery-header-favorites pf-gallery-toolbar"></div>` : ''}
-        </div>
-      </div>
-    </div>
-  `;
-
-  // Preserve ImageFap's native Favorites control and place it beside tags.
-  // It intentionally remains source-DOM backed so its existing popup/form behavior continues to work.
-  var headerFavoritesSlot = card.querySelector('.pf-gallery-header-favorites');
-  if (nativeFavoriteContainer && headerFavoritesSlot) {
-    headerFavoritesSlot.appendChild(nativeFavoriteContainer);
-    nativeFavoriteContainer.style.display = '';
-    nativeFavoriteContainer.setAttribute('data-pf-moved', 'true');
-  }
-
-  // Replace the native edit-name link with an inline editor in the redesigned header.
-  if (hasEditName && ownerBar) {
-    if (nativeEditNameLink) nativeEditNameLink.style.display = 'none';
-    var titleEditBtn = ownerBar.querySelector('.pf-gallery-btn-toggle-title');
-    var titleHeading = card.querySelector('.pf-gallery-title');
-    var titleRow = card.querySelector('.pf-gallery-header-top-row');
-    if (titleEditBtn && titleHeading && titleRow) {
-      titleEditBtn.addEventListener('click', function () {
-        var sourceInput = document.getElementById('title_text');
-        if (!sourceInput && nativeEditNameLink) {
-          nativeEditNameLink.click();
-          sourceInput = document.getElementById('title_text');
-        }
-        if (!sourceInput || titleRow.querySelector('.pf-gallery-title-input-wrap')) return;
-
-        var inputWrap = document.createElement('div');
-        inputWrap.className = 'pf-gallery-title-input-wrap';
-        var input = document.createElement('input');
-        input.type = 'text';
-        input.maxLength = 64;
-        input.value = sourceInput.value || titleHeading.textContent.trim();
-        var saveBtn = document.createElement('button');
-        saveBtn.type = 'button';
-        saveBtn.className = 'pf-gallery-editor-save-btn';
-        saveBtn.textContent = 'Save';
-        var cancelBtn = document.createElement('button');
-        cancelBtn.type = 'button';
-        cancelBtn.className = 'pf-gallery-editor-close';
-        cancelBtn.textContent = 'Cancel';
-
-        function closeTitleEditor() {
-          inputWrap.remove();
-          titleHeading.style.display = '';
-          titleEditBtn.classList.remove('active');
-        }
-        saveBtn.addEventListener('click', function () {
-          var value = input.value.trim();
-          if (!value) return;
-          sourceInput.value = value;
-          var nativeSave = document.querySelector('#title_edit input[onclick*="gman.title.save"]');
-          if (nativeSave) nativeSave.click();
-          else if (window.gman && window.gman.title && typeof window.gman.title.save === 'function') window.gman.title.save();
-          titleHeading.textContent = value;
-          closeTitleEditor();
-        });
-        cancelBtn.addEventListener('click', closeTitleEditor);
-        input.addEventListener('keydown', function (event) {
-          if (event.key === 'Enter') saveBtn.click();
-          if (event.key === 'Escape') closeTitleEditor();
-        });
-        inputWrap.append(input, saveBtn, cancelBtn);
-        titleHeading.style.display = 'none';
-        titleRow.insertBefore(inputWrap, titleHeading.nextSibling);
-        titleEditBtn.classList.add('active');
-        input.focus();
-        input.select();
-      });
-    }
-  }
-  if (nativeTagsLink) nativeTagsLink.style.display = 'none';
-  nativeImageDescriptionLinks.forEach(function (link) { link.style.display = 'none'; });
-  nativeImageDeleteLinks.forEach(function (link) { link.style.display = 'none'; });
-
-  // Hide old elements explicitly
-  if (menubarEl) menubarEl.style.display = 'none';
-  if (headerCard && headerCard !== card && !headerCard.contains(card)) headerCard.style.display = 'none';
-  var galDesc = document.getElementById('gal_desc');
-  if (galDesc) galDesc.style.display = 'none';
-  if (cntCats) cntCats.style.display = 'none';
-  var cntTags = document.getElementById('cnt_tags');
-  if (cntTags) cntTags.style.display = 'none';
-
-  // Hide legacy rating table specifically
-  var ratingLink = document.querySelector('a[href*="view=2"]');
-  if (ratingLink) {
-    var ratingTable = ratingLink.closest('table[cellpadding="20"]') || ratingLink.closest('table');
-    if (ratingTable && ratingTable !== headerCard && ratingTable.getAttribute('width') !== '745' && !ratingTable.contains(document.getElementById('gallery'))) {
-      ratingTable.style.display = 'none';
-    }
-  }
-  document.querySelectorAll('table[cellpadding="20"]:not(:has(#gallery))').forEach(function (t) {
-    t.style.display = 'none';
-  });
-
-  // Mount directly under #gallery as first children
-  try {
-    var galleryCont =
-      document.getElementById('gallery') ||
-      document.querySelector('div.expp-container#gallery') ||
-      document.querySelector('.expp-container#gallery');
-
-    if (galleryCont) {
-      galleryCont.classList.add('profilegallery');
-      galleryCont.insertBefore(card, galleryCont.firstChild);
-      galleryCont.insertBefore(navRow, card);
-      if (ownerBar) {
-        galleryCont.insertBefore(ownerBar, card.nextSibling);
-        if (descEditorPanel) galleryCont.insertBefore(descEditorPanel, ownerBar.nextSibling);
-        if (tagsEditorPanel) galleryCont.insertBefore(tagsEditorPanel, descEditorPanel ? descEditorPanel.nextSibling : ownerBar.nextSibling);
-      }
-    } else if (headerCard) {
-      if (headerCard.parentNode) {
-        headerCard.parentNode.insertBefore(card, headerCard);
-        headerCard.parentNode.insertBefore(navRow, card);
-        if (ownerBar) {
-          headerCard.parentNode.insertBefore(ownerBar, headerCard);
-          if (descEditorPanel) headerCard.parentNode.insertBefore(descEditorPanel, headerCard);
-          if (tagsEditorPanel) headerCard.parentNode.insertBefore(tagsEditorPanel, headerCard);
-        }
-      } else {
-        headerCard.insertBefore(card, headerCard.firstChild);
-        headerCard.insertBefore(navRow, card);
-      }
-    }
-  } catch (e) {
-    if (headerCard && headerCard.parentNode) {
-      headerCard.parentNode.insertBefore(card, headerCard);
-      headerCard.parentNode.insertBefore(navRow, card);
-    }
-  }
-
-  cleanGalleryPageGridDOM();
-}
-
-function buildHeroCard(config) {
-  var heroCard = document.createElement('div');
-  heroCard.className = 'pf-profile-hero-card';
-
-  var heroContent = document.createElement('div');
-  heroContent.className = 'pf-hero-content';
-
-  if (config.avatar) {
-    var avatarWrap = document.createElement('div');
-    avatarWrap.className = 'pf-hero-avatar-wrap';
-    avatarWrap.innerHTML =
-      '<img class="pf-hero-avatar pf-hero-avatar-img" src="' +
-      config.avatar.src +
-      '" alt="' +
-      (config.avatar.alt || '') +
-      '">';
-    heroContent.appendChild(avatarWrap);
-  }
-
-  var heroInfo = document.createElement('div');
-  heroInfo.className = 'pf-hero-info';
-
-  if (config.title) {
-    var titleWrap = document.createElement('div');
-    titleWrap.className = 'pf-hero-title-wrap';
-
-    var titleLeft = document.createElement('div');
-    titleLeft.className = 'pf-hero-title-left';
-
-    var nameH1 = document.createElement('h1');
-    nameH1.className = 'pf-hero-username';
-    nameH1.textContent = config.title.text;
-    titleLeft.appendChild(nameH1);
-
-    if (config.title.subtext) {
-      var subWrap = document.createElement('div');
-      subWrap.className = 'pf-hero-status-pill';
-      subWrap.textContent = config.title.subtext;
-      titleLeft.appendChild(subWrap);
-    }
-
-    if (config.title.badges) {
-      config.title.badges.forEach(function (badge) {
-        var badgeEl = document.createElement('a');
-        badgeEl.className = 'pf-hero-fan-badge';
-        badgeEl.href = badge.href || '#';
-        badgeEl.innerHTML = (badge.icon || '') + ' ' + badge.text;
-        titleLeft.appendChild(badgeEl);
-      });
-    }
-
-    titleWrap.appendChild(titleLeft);
-    heroInfo.appendChild(titleWrap);
-  }
-
-  if (config.metaTags && config.metaTags.length > 0) {
-    var metaRow = document.createElement('div');
-    metaRow.className = 'pf-hero-meta-row';
-    config.metaTags.forEach(function (tag) {
-      metaRow.innerHTML += '<div class="pf-hero-meta-tag">' + tag + '</div>';
-    });
-    heroInfo.appendChild(metaRow);
-  }
-
-  if (config.actions && config.actions.length > 0) {
-    var actionsRow = document.createElement('div');
-    actionsRow.className = 'pf-hero-actions-row';
-    config.actions.forEach(function (act) {
-      var actBtn = document.createElement('a');
-      actBtn.className = 'pf-hero-action-btn';
-      actBtn.href = act.href || '#';
-      actBtn.innerHTML = (act.icon || '') + ' ' + act.label;
-      actionsRow.appendChild(actBtn);
-    });
-    heroInfo.appendChild(actionsRow);
-  }
-
-  heroContent.appendChild(heroInfo);
-  heroCard.appendChild(heroContent);
-
-  if (config.stats && config.stats.length > 0) {
-    var statsGrid = document.createElement('div');
-    statsGrid.className = 'pf-hero-stats-grid';
-    config.stats.forEach(function (st) {
-      var p = document.createElement('div');
-      p.className = 'pf-hero-stat-pill';
-      p.innerHTML =
-        '<span class="pf-hero-stat-label">' +
-        st.label +
-        '</span><span class="pf-hero-stat-value">' +
-        st.val +
-        '</span>';
-      statsGrid.appendChild(p);
-    });
-    heroCard.appendChild(statsGrid);
-  }
-
-  return heroCard;
-}
-
-/* =========================================================
-   #31 JS: cleanGalleryFilterHUD() — Single Gallery (unused on this page)
-   URL: https://www.imagefap.com/pictures/{galleryID}/{title}
-   ========================================================= */
-function cleanGalleryFilterHUD() {
-  var path = window.location.pathname.toLowerCase();
-  var isGalleryPage =
-    (path.includes('gallery.php') && !path.includes('usergallery.php')) ||
-    (path.includes('gallery.html') && !path.includes('profile.gallery')) ||
-    path.includes('maingallerypage.html');
-  if (!isGalleryPage) return;
-
-  var galleryContent = document.querySelector(
-    '.gallerylist, #gallery, .expp-container, form:has(a[href*="/photo/"]), td:has(a[href*="/photo/"]), table:has(a[href*="/photo/"])',
-  );
-  var legacySearchForm = document.querySelector(
-    'form[action*="gallery.php"], form:has(input[name="search"]), form[name="form"], table:has(select[name="perpage"]):has(select[name="filter_size"])',
-  );
-  if (!legacySearchForm || legacySearchForm.getAttribute('data-pf-hud-cleaned') === 'true') return;
-  legacySearchForm.setAttribute('data-pf-hud-cleaned', 'true');
-
-  // Extract search query
-  var searchInput = legacySearchForm.querySelector('input[name="search"], input#search_val');
-  var currentSearch = searchInput ? searchInput.value || '' : '';
-
-  // Extract perpage
-  var perPageSelect = legacySearchForm.querySelector('select[name="perpage"]');
-  var currentPerPage = perPageSelect ? perPageSelect.value : '25';
-
-  // Extract filter_size
-  var filterSizeSelect = legacySearchForm.querySelector('select[name="filter_size"]');
-  var currentFilterSize = filterSizeSelect ? filterSizeSelect.value : '';
-
-  // Extract filter_date
-  var filterDateSelect = legacySearchForm.querySelector('select[name="filter_date"]');
-  var currentFilterDate = filterDateSelect ? filterDateSelect.value : '';
-
-  var formAction = legacySearchForm.getAttribute('action') || '/gallery.php';
-
-  var hud = document.createElement('div');
-  hud.className = 'pf-gallery-hud';
-
-  var form = document.createElement('form');
-  form.className = 'pf-gallery-hud-form';
-  form.action = formAction;
-  form.method = 'GET';
-
-  // Build top row (Search + Controls)
-  var topRow = document.createElement('div');
-  topRow.className = 'pf-gallery-hud-top';
-
-  var searchWrap = document.createElement('div');
-  searchWrap.className = 'pf-gallery-hud-search-wrap';
-  searchWrap.innerHTML = `
-    <span class="pf-gallery-hud-term" aria-hidden="true">❯</span>
-    <div class="pf-gallery-hud-term-field">
-      <input type="text" name="search" class="pf-gallery-hud-input" placeholder="Search #galleries #tags #models" value="${currentSearch}" autocomplete="off">
-      <span class="pf-gallery-hud-sweep" aria-hidden="true"></span>
-      <button type="button" class="pf-gallery-hud-clear" aria-label="Clear search">✕</button>
-    </div>
-    <button type="submit" class="pf-gallery-hud-arrow" aria-label="Search" title="Search">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"/></svg>
-    </button>
-  `;
-  var hudClearBtn = searchWrap.querySelector('.pf-gallery-hud-clear');
-  if (hudClearBtn) {
-    hudClearBtn.addEventListener('click', function () {
-      var inp = searchWrap.querySelector('.pf-gallery-hud-input');
-      if (inp) {
-        inp.value = '';
-        inp.focus();
-        inp.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-    });
-  }
-  topRow.appendChild(searchWrap);
-
-  var controls = document.createElement('div');
-  controls.className = 'pf-gallery-hud-controls';
-
-  // Per Page
-  var perPageItem = document.createElement('div');
-  perPageItem.className = 'pf-gallery-hud-item';
-  perPageItem.innerHTML = `
-    <span class="pf-gallery-hud-label">Per Page:</span>
-    <select name="perpage" class="pf-gallery-hud-select" onchange="this.form.submit()">
-      <option value="10" ${currentPerPage === '10' ? 'selected' : ''}>10</option>
-      <option value="25" ${currentPerPage === '25' || !currentPerPage ? 'selected' : ''}>25</option>
-      <option value="50" ${currentPerPage === '50' ? 'selected' : ''}>50</option>
-      <option value="100" ${currentPerPage === '100' ? 'selected' : ''}>100</option>
-      <option value="150" ${currentPerPage === '150' ? 'selected' : ''}>150</option>
-    </select>
-  `;
-  controls.appendChild(perPageItem);
-
-  // Size Filter
-  var sizeItem = document.createElement('div');
-  sizeItem.className = 'pf-gallery-hud-item';
-  sizeItem.innerHTML = `
-    <span class="pf-gallery-hud-label">Size:</span>
-    <select name="filter_size" class="pf-gallery-hud-select" onchange="this.form.submit()">
-      <option value="" ${!currentFilterSize ? 'selected' : ''}>Any Size</option>
-      <option value="small" ${currentFilterSize === 'small' ? 'selected' : ''}>Small</option>
-      <option value="medium" ${currentFilterSize === 'medium' ? 'selected' : ''}>Medium</option>
-      <option value="large" ${currentFilterSize === 'large' ? 'selected' : ''}>Large</option>
-      <option value="huge" ${currentFilterSize === 'huge' ? 'selected' : ''}>Huge</option>
-    </select>
-  `;
-  controls.appendChild(sizeItem);
-
-  // Date Filter
-  var dateItem = document.createElement('div');
-  dateItem.className = 'pf-gallery-hud-item';
-  dateItem.innerHTML = `
-    <span class="pf-gallery-hud-label">Date:</span>
-    <select name="filter_date" class="pf-gallery-hud-select" onchange="this.form.submit()">
-      <option value="" ${!currentFilterDate ? 'selected' : ''}>Anytime</option>
-      <option value="today" ${currentFilterDate === 'today' ? 'selected' : ''}>Today</option>
-      <option value="week" ${currentFilterDate === 'week' ? 'selected' : ''}>This Week</option>
-      <option value="month" ${currentFilterDate === 'month' ? 'selected' : ''}>This Month</option>
-    </select>
-  `;
-  controls.appendChild(dateItem);
-
-  // Reset link
-  var resetBtn = document.createElement('a');
-  resetBtn.className = 'pf-gallery-hud-reset-btn';
-  resetBtn.href = '/gallery.php';
-  resetBtn.innerHTML = `
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-    <span>Reset</span>
-  `;
-  controls.appendChild(resetBtn);
-
-  topRow.appendChild(controls);
-  form.appendChild(topRow);
-  hud.appendChild(form);
-
-  // Hide the legacy blue search tables non-destructively
-  var legacyTables = legacySearchForm.querySelectorAll('table');
-  legacyTables.forEach(function (t) {
-    if (
-      !t.querySelector('.gallerylist') &&
-      (!galleryContent || !t.contains(galleryContent)) &&
-      !t.querySelector('a[href*="/photo/"]')
-    ) {
-      t.style.display = 'none';
-    }
-  });
-
-  // Non-destructively mount HUD right above the gallery content container
-  if (galleryContent && galleryContent.parentNode) {
-    galleryContent.parentNode.insertBefore(hud, galleryContent);
-  } else if (legacySearchForm.parentNode) {
-    legacySearchForm.parentNode.insertBefore(hud, legacySearchForm);
-  }
-}
-
 // =========================================================
 // THUMB SHARPEN ENHANCER — rendered ImageFap content only
 // Fetches small native thumbnails via GM_xmlhttpRequest, upscales with
@@ -17359,7 +14691,6 @@ var pfThumbEnhancer = (function () {
   var io = null;
   var mo = null;
   var IMG_SELECTOR = [
-    '.pf-gallery-photo-img',
     '.pf-gallery-avatar-1x1',
     '.pf-gallery-thumb-img',
     '.pf-fav-gallery-thumb-img',
@@ -17866,535 +15197,6 @@ var pfThumbEnhancer = (function () {
 })();
 
 pfThumbEnhancer.init();
-
-/* =========================================================
-   #32 JS: cleanGalleryPageGridDOM() — #4 + #7 R3-R4
-   URL: https://www.imagefap.com/gallery/{galleryID}
-   ========================================================= */
-function cleanGalleryPageGridDOM() {
-  var path = window.location.pathname.toLowerCase();
-  if (
-    path.includes('profile') ||
-    path.includes('showfavorites') ||
-    path.includes('usergallery') ||
-    path.includes('fav.page')
-  ) {
-    return;
-  }
-
-  var isGalleryPage =
-    path.includes('/pictures/') ||
-    path.includes('/gallery/') ||
-    path.includes('grandchild.fav.html') ||
-    path.includes('picture.gallery.html') ||
-    (path.includes('gallery.php') && window.location.search.includes('gid=')) ||
-    (path.includes('gallery.html') && !path.includes('profile.gallery'));
-
-  if (!isGalleryPage) return;
-
-  var galleryEl =
-    document.getElementById('gallery') ||
-    document.querySelector(
-      'div#gallery, center.expp-container:has(td[id]), .expp-container:has(a[href*="/photo/"]), .expp-container:has(img[src*="thumb"]), form:has(td[id]), .gallerylist',
-    );
-
-  var photoLinks = Array.from(
-    (galleryEl || document).querySelectorAll(
-      'a[href*="/photo/"], a[href*="/pictures/"]:has(img), a[href*="/image/"]:has(img), a[name]:has(img), td[id] a',
-    ),
-  ).filter(function (a) {
-    return a.querySelector('img') !== null;
-  });
-
-  if (!galleryEl && photoLinks.length > 0) {
-    galleryEl =
-      photoLinks[0].closest('#gallery') ||
-      photoLinks[0].closest('.expp-container') ||
-      photoLinks[0].closest('form') ||
-      photoLinks[0].closest('table') ||
-      photoLinks[0].closest('center');
-  }
-
-  if (!galleryEl || galleryEl.getAttribute('data-pf-gallery-grid-cleaned') === 'true') return;
-
-  // Extract Back / Close link
-  var closeLink =
-    (galleryEl || document).querySelector('a[href*="showfavorites.php"], a[href*="usergallery.php"]') ||
-    (galleryEl || document).querySelector('a[style*="color:red"], a[style*="color: red"]');
-  var closeHref = closeLink ? closeLink.getAttribute('href') : 'javascript:history.back()';
-  var closeText = closeLink ? closeLink.textContent.trim() : 'Back to Folder';
-  if (closeText.toLowerCase().includes('close')) closeText = 'Gallery';
-
-  // Extract Photo Items
-  var seenIds = new Set();
-  var photoList = [];
-
-  photoLinks.forEach(function (pLink) {
-    var pImg = pLink.querySelector('img');
-    if (!pImg) return;
-
-    var tdContainer = pLink.closest('td[id]') || pLink.closest('td');
-    var pId = tdContainer && tdContainer.id ? tdContainer.id : pLink.getAttribute('name') || '';
-    if (!pId) {
-      var match = (pLink.getAttribute('href') || '').match(/\/photo\/(\d+)/);
-      if (match) pId = match[1];
-    }
-    if (pId && seenIds.has(pId)) return;
-    if (pId) seenIds.add(pId);
-
-    var pHref = pLink.getAttribute('href') || '#';
-    var pSrc =
-      pImg.getAttribute('src') || pImg.getAttribute('data-src') || pImg.getAttribute('data-original') || pImg.src || '';
-    if (!pSrc) return;
-
-    var origSrc = pSrc;
-    var upgradedSrc = upgradeThumbUrl(pSrc);
-    var fullResSrc = upgradedSrc
-      .replace(/\/images\/grid\//i, '/images/full/')
-      .replace(/\/images\/thumb\//i, '/images/full/');
-    var altText = pImg.getAttribute('alt') || '';
-
-    var filenameEl = tdContainer ? tdContainer.querySelector('i') : null;
-    var filename = filenameEl ? filenameEl.textContent.trim() : '';
-    if (!filename && tdContainer) {
-      var fileMatch = tdContainer.textContent.match(/([a-zA-Z0-9_\-.]+\.(?:jpg|jpeg|png|gif|webp))/i);
-      if (fileMatch) filename = fileMatch[1];
-    }
-
-    var dimMatch = tdContainer ? tdContainer.textContent.match(/(\d+)\s*[x×]\s*(\d+)/) : null;
-    var dimensions = dimMatch ? dimMatch[1] + ' × ' + dimMatch[2] : '';
-
-    var viewsMatch = tdContainer ? tdContainer.textContent.match(/(\d+[\d,.]*)\s*Views/i) : null;
-    var views = viewsMatch ? viewsMatch[1] : '';
-
-    var nativeDeleteLink = tdContainer ? tdContainer.querySelector('a[href*="imgdelete="]') : null;
-    var deleteHref = nativeDeleteLink ? (nativeDeleteLink.getAttribute('href') || '') : '';
-
-    photoList.push({
-      id: pId || 'photo_' + photoList.length,
-      href: pHref,
-      src: upgradedSrc,
-      fullResSrc: fullResSrc,
-      origSrc: origSrc,
-      alt: altText,
-      filename: filename,
-      dimensions: dimensions,
-      views: views,
-      deleteHref: deleteHref,
-    });
-  });
-
-  if (photoList.length === 0) return;
-
-  // Mark as cleaned only after confirming photoList has items
-  galleryEl.setAttribute('data-pf-gallery-grid-cleaned', 'true');
-
-  // Extract Pagination
-  var paginationHtml = '';
-  var fontSpan =
-    (galleryEl || document).querySelector('font span:has(a.link3), font span:has(a[href*="page="])') ||
-    (galleryEl ? galleryEl.querySelector('font span') : null);
-  if (fontSpan) {
-    var pagLinks = Array.from(fontSpan.childNodes);
-    var pagItems = [];
-    pagLinks.forEach(function (node) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        var txt = node.textContent.replace(/[|\s:]+/g, '').trim();
-        if (txt) {
-          pagItems.push('<span class="pf-pag-text">' + txt + '</span>');
-        }
-      } else if (node.nodeType === Node.ELEMENT_NODE) {
-        if (node.tagName === 'B') {
-          pagItems.push('<b>' + node.textContent.trim() + '</b>');
-        } else if (node.tagName === 'A') {
-          var aText = node.textContent.replace(/::/g, '').trim();
-          pagItems.push('<a href="' + node.getAttribute('href') + '">' + aText + '</a>');
-        }
-      }
-    });
-    if (pagItems.length > 0) {
-      paginationHtml = pagItems.join('');
-    }
-  }
-
-  // Build Modern Container
-  var gridContainer = document.createElement('div');
-  gridContainer.className = 'pf-gallery-grid-container';
-
-  // Top Pagination (first child per spec 2.1)
-  if (paginationHtml) {
-    var topPag = document.createElement('div');
-    topPag.className = 'pf-gallery-pagination-row';
-    topPag.innerHTML = paginationHtml;
-    gridContainer.appendChild(topPag);
-  }
-
-
-
-  // Extract Gallery Description
-  var descEl =
-    document.querySelector('#cnt_description td > font > span') ||
-    document.querySelector('#cnt_description span') ||
-    document.querySelector('#gdesc_text');
-  var galleryDesc = descEl ? (descEl.value || descEl.textContent || '').trim() : '';
-
-  // Toolbar (second child 2.2)
-  var toolbar = document.createElement('div');
-  toolbar.className = 'pf-gallery-toolbar-wrap';
-  toolbar.innerHTML = `
-    ${galleryDesc ? `<div class="pf-gallery-desc-banner"><span class="pf-gallery-desc-quote">“</span>${galleryDesc}<span class="pf-gallery-desc-quote">”</span></div>` : ''}
-    <div class="pf-gallery-toolbar">
-      <a href="${closeHref}" class="pf-gallery-back-btn expp-extended">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>${closeText}</span>
-      </a>
-      <div class="pf-toolbar-grid-wrap">
-        <a href="javascript:void(0)" class="pf-toolbar-grid-btn expp-extended">
-          <span>GRID</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-      </div>
-    </div>
-  `;
-  var gridBtn = toolbar.querySelector('.pf-toolbar-grid-btn');
-  if (gridBtn) {
-    gridBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      var nativeGallery = document.getElementById('galleryid_input') || document.getElementById('gal_gid');
-      var pathGallery = window.location.pathname.match(/\/(?:gallery|pictures)\/(\d+)/);
-      var gid = new URLSearchParams(window.location.search).get('gid') || pathGallery?.[1] || nativeGallery?.value;
-      var title = document.querySelector('.pf-gallery-title')?.textContent.trim();
-      openGalleryGrid(gid, title);
-    });
-  }
-
-  // Insert the view toggle. Favorites stays in the redesigned header when that slot exists.
-  var isOnePage = false;
-  try {
-    var curUrl = new URL(window.location.href);
-    isOnePage = curUrl.searchParams.get('view') === '2';
-
-    var detailedUrl = new URL(window.location.href);
-    detailedUrl.searchParams.set('view', '0');
-    detailedUrl.searchParams.delete('page');
-
-    var onePageUrl = new URL(window.location.href);
-    onePageUrl.searchParams.set('view', '2');
-    onePageUrl.searchParams.delete('page');
-
-    var viewToggle = document.createElement('div');
-    viewToggle.className = 'pf-view-toggle-wrap';
-    viewToggle.innerHTML = `
-      <a href="${detailedUrl.toString()}" class="pf-view-toggle-btn ${!isOnePage ? 'active' : ''}">Detailed Page</a>
-      <a href="${onePageUrl.toString()}" class="pf-view-toggle-btn ${isOnePage ? 'active' : ''}">One page</a>
-    `;
-
-    var favContainer =
-      document.getElementById('favorites_container') ||
-      document.querySelector('[id*="favorites_container"]') ||
-      document.querySelector('[id*="favorites"]');
-    var tbEl = toolbar.querySelector('.pf-gallery-toolbar');
-    var tbGridWrap = toolbar.querySelector('.pf-toolbar-grid-wrap');
-
-    var favoriteIsInHeader = !!(favContainer && favContainer.closest('.pf-gallery-header-favorites'));
-    if (tbEl && tbGridWrap) {
-      tbEl.insertBefore(viewToggle, tbGridWrap);
-      if (favContainer && !favoriteIsInHeader) {
-        tbEl.insertBefore(favContainer, tbGridWrap);
-        favContainer.style.display = '';
-        favContainer.setAttribute('data-pf-moved', 'true');
-      }
-    } else if (tbEl) {
-      tbEl.appendChild(viewToggle);
-      if (favContainer && !favoriteIsInHeader) {
-        tbEl.appendChild(favContainer);
-        favContainer.style.display = '';
-        favContainer.setAttribute('data-pf-moved', 'true');
-      }
-    }
-  } catch (e) {
-    console.warn('[GOD Mode] favorites_container / view toggle relocate failed', e);
-  }
-
-  // Relabel the native Favorites control and keep its source behavior intact.
-  try {
-    var favLink = favContainer ? favContainer.querySelector('a') : null;
-    if (!favLink) favLink = toolbar.querySelector('#favorites_container a');
-    if (favLink) favLink.textContent = 'Add to your Favorites';
-
-    if (favContainer) {
-      // Keep the original node, not a clone, so native click listeners survive closing the popup.
-      var favoriteLauncher = favLink || null;
-      var refreshFavoritesControl = function () {
-        var innerTxt = favContainer.textContent || '';
-        var fLink = favContainer.querySelector('a');
-        if (fLink && !fLink.closest('table')) {
-          favoriteLauncher = fLink;
-          if (!/added to/i.test(innerTxt)) fLink.textContent = 'Add to your Favorites';
-        }
-        if (innerTxt.includes('added to') && fLink && !fLink.classList.contains('pf-fav-unified-btn')) {
-          fLink.classList.add('pf-fav-unified-btn');
-          fLink.innerHTML = 'Gallery added to <span class="pf-gallery-toolbar-name">your favorites</span> &rarr;';
-          Array.from(favContainer.childNodes).forEach(function (node) {
-            if (node !== fLink) node.remove();
-          });
-        }
-        // ImageFap's native open state is a direct table, not a form.
-        var favPopover = favContainer.querySelector(':scope > table');
-        if (favPopover) {
-          var submitBtn = favPopover.querySelector('input[type="button"], input[type="submit"]');
-          if (submitBtn) submitBtn.classList.add('pf-fav-styled-submit');
-          var textInput = favPopover.querySelector('input[type="text"]');
-          if (textInput) {
-            textInput.classList.add('pf-fav-styled-input');
-            textInput.placeholder = 'Or new folder...';
-          }
-          var selectEl = favPopover.querySelector('select');
-          if (selectEl) selectEl.classList.add('pf-fav-styled-select');
-
-          // Native ImageFap swaps the launcher for the form. Put the same node back
-          // beside the open form so the control stays visible and remains natively wired.
-          if (favoriteLauncher && !favContainer.contains(favoriteLauncher)) {
-            favoriteLauncher.classList.add('pf-fav-open-launcher');
-            favoriteLauncher.textContent = 'Add to your Favorites';
-            favContainer.insertBefore(favoriteLauncher, favContainer.firstChild);
-          }
-          if (!favPopover.querySelector('.pf-fav-popover-header')) {
-            var popoverHeaderRow = document.createElement('tr');
-            popoverHeaderRow.className = 'pf-fav-popover-header-row';
-            popoverHeaderRow.innerHTML = '<td><div class="pf-fav-popover-header"><span>Add to your Favorites</span><button type="button" class="pf-fav-close-btn" aria-label="Close favorites">&#215;</button></div></td>';
-            var popoverBody = favPopover.querySelector('tbody') || favPopover;
-            popoverBody.insertBefore(popoverHeaderRow, popoverBody.firstChild);
-            var popoverHeader = popoverHeaderRow.querySelector('.pf-fav-popover-header');
-            var closeFavoritesBtn = popoverHeader.querySelector('.pf-fav-close-btn');
-            if (closeFavoritesBtn) {
-              closeFavoritesBtn.addEventListener('click', function (event) {
-                event.preventDefault();
-                event.stopPropagation();
-                favPopover.remove();
-                if (!favContainer.querySelector(':scope > a') && favoriteLauncher) {
-                  var reopenFavoritesBtn = favoriteLauncher;
-                  reopenFavoritesBtn.classList.add('pf-fav-reopen-btn');
-                  reopenFavoritesBtn.textContent = 'Add to your Favorites';
-                  favContainer.appendChild(reopenFavoritesBtn);
-                }
-              });
-            }
-          }
-        }
-      };
-      var favObserver = new MutationObserver(refreshFavoritesControl);
-      favObserver.observe(favContainer, { childList: true, subtree: true, characterData: true });
-      refreshFavoritesControl();
-    }
-  } catch (e) {}
-
-  // Photos Grid (third child 2.3)
-  var photosGrid = document.createElement('div');
-  photosGrid.className = 'pf-gallery-photos-grid';
-
-  var isEditMode = new URLSearchParams(window.location.search).get('edit') === '1';
-
-  photoList.forEach(function (photo) {
-    var card = document.createElement('div');
-    card.className = 'pf-gallery-photo-card';
-    card.id = 'photo-card-' + photo.id;
-    card.innerHTML = `
-      <a href="${photo.href}" class="pf-gallery-photo-link" data-pf-dedup="true">
-        <div class="pf-gallery-thumb-wrap">
-          <img class="pf-gallery-photo-img" src="${photo.src}" data-orig-src="${photo.origSrc}" alt="${photo.alt}" loading="lazy" onerror="this.onerror=null; if(this.getAttribute('data-orig-src')){ this.src=this.getAttribute('data-orig-src'); } else { this.style.opacity='0.4'; }">
-          ${photo.href ? `<a href="${photo.href}" class="pf-gallery-meta-badge pf-meta-dim pf-open-image-btn" onclick="event.stopPropagation()">Open Image</a>` : ''}
-          ${photo.views ? `<span class="pf-gallery-meta-badge pf-meta-views"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> ${photo.views}</span>` : ''}
-        </div>
-      </a>
-      <div class="pf-gallery-photo-meta-bar">
-        <span class="pf-gallery-photo-name" title="${photo.filename || 'Image'}">${photo.filename || 'Image'}</span>
-        ${isEditMode && photo.deleteHref ? `<a href="${photo.deleteHref}" class="pf-card-delete-btn" title="Delete this image">Delete</a>` : ''}
-      </div>
-    `;
-
-    photosGrid.appendChild(card);
-  });
-  gridContainer.appendChild(photosGrid);
-
-  // Pagination Row
-  if (paginationHtml) {
-    var pagContainer = document.createElement('div');
-    pagContainer.className = 'pf-gallery-pagination-row';
-    pagContainer.innerHTML = paginationHtml;
-    gridContainer.appendChild(pagContainer);
-  }
-
-  // Add profilegallery class to #gallery
-  galleryEl.classList.add('profilegallery');
-
-  // Preserve header card, nav row, owner bar, and editor drawers (nested under #gallery)
-  var existingNavRow =
-    galleryEl.querySelector(':scope > .pf-profile-nav-row') ||
-    galleryEl.querySelector('.pf-profile-nav-row') ||
-    document.querySelector('.pf-profile-nav-row');
-  var existingHeader =
-    galleryEl.querySelector(':scope > .pf-gallery-header-card') ||
-    galleryEl.querySelector('.pf-gallery-header-card') ||
-    document.querySelector('.pf-gallery-header-card');
-  var existingOwnerBar =
-    galleryEl.querySelector(':scope > .pf-gallery-owner-bar') ||
-    galleryEl.querySelector('.pf-gallery-owner-bar') ||
-    document.querySelector('.pf-gallery-owner-bar');
-  var existingDescPanel =
-    galleryEl.querySelector(':scope > .pf-gallery-desc-editor') ||
-    galleryEl.querySelector('.pf-gallery-desc-editor') ||
-    document.querySelector('.pf-gallery-desc-editor');
-  var existingTagsPanel =
-    galleryEl.querySelector(':scope > .pf-gallery-tags-editor') ||
-    galleryEl.querySelector('.pf-gallery-tags-editor') ||
-    document.querySelector('.pf-gallery-tags-editor');
-
-  var bottomTable = document.querySelector('table[cellpadding="0"][style*="text-align:left"]');
-  var bottomWrap = null;
-  if (bottomTable) {
-    bottomWrap = document.createElement('div');
-    bottomWrap.className = 'pf-gallery-users-wrap';
-    bottomWrap.style.width = '100%';
-    bottomWrap.style.boxSizing = 'border-box';
-  }
-  galleryEl.innerHTML = '';
-  if (existingNavRow) galleryEl.appendChild(existingNavRow); // Nav row is first child under #gallery
-  if (existingHeader) galleryEl.appendChild(existingHeader); // Header card is second child
-  if (existingOwnerBar) galleryEl.appendChild(existingOwnerBar); // Owner bar is third child
-  if (existingDescPanel) galleryEl.appendChild(existingDescPanel); // Description editor drawer
-  if (existingTagsPanel) galleryEl.appendChild(existingTagsPanel); // Tags editor drawer
-  // C2: toolbar as direct child of #gallery (per spec)
-  galleryEl.appendChild(toolbar);
-  // C3: grid container with 3 children (pagination, photos, pagination)
-  galleryEl.appendChild(gridContainer);
-  if (bottomWrap && bottomTable) {
-    try {
-      bottomTable.querySelectorAll('img').forEach(function (im) {
-        var s = im.getAttribute('src') || '';
-        if (s && !s.includes('unknown.jpg')) {
-          im.setAttribute('data-orig-src', s);
-          im.src = upgradeThumbUrl(s);
-        }
-      });
-    } catch (e) {}
-    bottomWrap.appendChild(bottomTable);
-    galleryEl.appendChild(bottomWrap);
-  }
-
-  // Bottom Utility Bar (Permalink / BBCode / Share / Report)
-  try {
-    var currentGidMatch =
-      window.location.href.match(/gid=(\d+)/) || window.location.pathname.match(/\/(?:gallery|pictures)\/(\d+)/);
-    var currentGid = currentGidMatch ? currentGidMatch[1] : (photoList[0] ? photoList[0].id : '');
-
-    var bottomActions = document.createElement('div');
-    bottomActions.className = 'pf-gallery-bottom-actions';
-    bottomActions.innerHTML = `
-      <a href="javascript:void(0)" class="pf-bottom-action-btn pf-copy-link-btn" title="Copy gallery permalink">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        <span>Copy Link</span>
-      </a>
-      <a href="javascript:void(0)" class="pf-bottom-action-btn pf-bbcode-btn" title="Generate HTML / BBCode">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        <span>BBCode</span>
-      </a>
-      <a href="javascript:void(0)" class="pf-bottom-action-btn pf-share-btn" title="Share with a friend">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        <span>Share</span>
-      </a>
-      <a href="/contact.php?abuse=2&gid=${currentGid}" class="pf-bottom-action-btn pf-report-btn" title="Report this gallery">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <span>Report</span>
-      </a>
-    `;
-
-    var copyBtn = bottomActions.querySelector('.pf-copy-link-btn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        var linkUrl = currentGid ? 'https://www.imagefap.com/gallery/' + currentGid : window.location.href;
-        navigator.clipboard.writeText(linkUrl).then(function () {
-          var span = copyBtn.querySelector('span');
-          if (span) {
-            var orig = span.textContent;
-            span.textContent = 'Copied!';
-            setTimeout(function () { span.textContent = orig; }, 2000);
-          }
-        });
-      });
-    }
-    var bbcodeBtn = bottomActions.querySelector('.pf-bbcode-btn');
-    if (bbcodeBtn) {
-      bbcodeBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (currentGid) {
-          window.open('/links.php?gid=' + currentGid, 'links', 'status=0,toolbar=0,menubar=0,width=680,height=720');
-        }
-      });
-    }
-    var shareBtn = bottomActions.querySelector('.pf-share-btn');
-    if (shareBtn) {
-      shareBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        var nativeShare = document.getElementById('share_lnk');
-        if (nativeShare) {
-          nativeShare.click();
-        } else if (window.share && typeof window.share.show === 'function') {
-          window.share.show();
-        }
-      });
-    }
-
-    galleryEl.appendChild(bottomActions);
-
-    // Ensure gallery and all ancestor elements are visible (defensive against legacy wrapper hiding)
-    var cur = galleryEl;
-    while (cur && cur !== document.body) {
-      if (cur.style && cur.style.display === 'none') {
-        cur.style.display = '';
-      }
-      cur = cur.parentElement;
-    }
-
-    // Hide raw unstyled native footer links that are siblings after #gallery
-    try {
-      var nextSib = galleryEl.nextElementSibling;
-      while (nextSib) {
-        var toHide = nextSib;
-        nextSib = nextSib.nextElementSibling;
-        if (toHide && !toHide.contains(galleryEl)) {
-          toHide.style.display = 'none';
-        }
-      }
-      var shareLnk = document.getElementById('share_lnk');
-      if (shareLnk) {
-        var shareFont = shareLnk.closest('font') || shareLnk;
-        if (shareFont && !shareFont.contains(galleryEl)) shareFont.style.display = 'none';
-      }
-      var abuseLink = document.querySelector('a[href*="contact.php?abuse="]:not(.pf-bottom-action-btn)');
-      if (abuseLink && !abuseLink.contains(galleryEl)) {
-        var abuseCenter = abuseLink.closest('center');
-        if (abuseCenter && !abuseCenter.contains(galleryEl)) {
-          abuseCenter.style.display = 'none';
-        } else {
-          abuseLink.style.display = 'none';
-        }
-      }
-    } catch (err) {
-      console.warn('[GOD Mode] footer cleanup error', err);
-    }
-  } catch (e) {
-    console.warn('[GOD Mode] bottom utility bar mount failed', e);
-  }
-
-  // Hide ad-provider divs (task 4) — immediate child script
-  try {
-    document.querySelectorAll('div > script[src*="a.magsrv.com/ad-provider.js"]').forEach(function (s) {
-      if (s.parentElement) s.parentElement.style.setProperty('display', 'none', 'important');
-    });
-  } catch (e) {}
-}
 
 /* =========================================================
    #33 JS: cleanVideoBrowseDOM() — #9 R1-R4
@@ -19152,11 +15954,11 @@ function createGalleryTile(gallery) {
 
 // ===================== [FILTERS] =====================
 
-function createSortSegment(links) {
+function createSortSegment(links, label = 'Sort by') {
   var segment = document.createElement('div');
   segment.className = 'ife-seg';
   segment.setAttribute('role', 'group');
-  segment.setAttribute('aria-label', 'Sort by');
+  segment.setAttribute('aria-label', label);
   segment.style.setProperty('--n', links.length);
   segment.innerHTML = '<i></i>';
   links.forEach(function (link) {
@@ -19207,6 +16009,441 @@ function createFacetRow(facets) {
   });
   return row;
 }
+
+function createPageLinks(items) {
+  var pages = document.createElement('nav');
+  pages.className = 'ife-pages';
+  pages.setAttribute('aria-label', 'Pages');
+  items.forEach(function (item) {
+    var page = document.createElement(item.isCurrent ? 'span' : 'a');
+    page.className = 'ife-chip';
+    page.textContent = item.text;
+    if (item.isCurrent) page.setAttribute('aria-current', 'page');
+    else page.href = item.href;
+    pages.appendChild(page);
+  });
+  return pages;
+}
+// ===================== [GALLERY PAGE] =====================
+// /pictures/{id}/{title}, /gallery/{id} and /gallery.php?gid={id}
+
+function getPageGalleryId() {
+  return new URLSearchParams(location.search).get('gid') ||
+    location.pathname.match(/\/(?:gallery|pictures)\/(\d+)/)?.[1] ||
+    document.getElementById('galleryid_input')?.value || '';
+}
+
+function readGalleryInfo() {
+  var menu = document.getElementById('menubar');
+  var clean = function (text) { return (text || '').replace(/\s+/g, ' ').trim(); };
+  var urlTitle = location.pathname.match(/^\/pictures\/\d+\/([^/]+)/)?.[1] || '';
+  try { urlTitle = decodeURIComponent(urlTitle); } catch (e) { /* Keep the encoded title. */ }
+
+  var profileUrl = menu?.querySelector('a[href*="profile.php?user="]')?.href || '';
+  var author = clean(menu?.querySelector('font[size="3"]')?.textContent).replace(/^uploaded by\s+/i, '') ||
+    (profileUrl && new URL(profileUrl).searchParams.get('user')) || '';
+
+  // "10,0 (1 votes)"
+  var rating = Array.from(document.querySelectorAll('font[color="#3366cc"]'), function (node) {
+    return node.textContent.match(/(\d+(?:[.,]\d+)?)\s*\((\d+)\s*votes?\)/i);
+  }).find(Boolean);
+
+  var readLinks = function (id) {
+    return Array.from(document.querySelectorAll('#' + id + ' a[href]'), function (link) {
+      return { text: clean(link.textContent), href: link.href };
+    }).filter(function (link) { return link.text; });
+  };
+
+  return {
+    id: getPageGalleryId(),
+    title: clean(menu?.querySelector('font[size="4"]')?.textContent) || clean(urlTitle.replace(/-/g, ' ')) ||
+      clean(document.title.replace(/\s*-\s*ImageFap.*$/i, '')) || 'Gallery',
+    author: author,
+    authorUrl: profileUrl || (author && 'https://www.imagefap.com/profile.php?user=' + encodeURIComponent(author)),
+    description: clean(document.getElementById('cnt_description')?.textContent),
+    rating: rating && Number(rating[2]) ? { score: rating[1].replace(',', '.'), votes: Number(rating[2]) } : null,
+    categories: readLinks('cnt_cats'),
+    tags: readLinks('cnt_tags'),
+    tabs: Array.from(menu?.querySelectorAll('td.mnu0 a[href]') || [], function (link) {
+      return { text: clean(link.textContent), href: link.href, isActive: /^galleries$/i.test(clean(link.textContent)) };
+    }).filter(function (tab) { return tab.text; }),
+  };
+}
+
+function readGalleryPhotos(gallery) {
+  var seen = new Set();
+  return Array.from(gallery.querySelectorAll('a[href*="/photo/"]')).map(function (link) {
+    var img = link.querySelector('img');
+    var id = link.getAttribute('href').match(/\/photo\/(\d+)/)?.[1];
+    var src = img?.getAttribute('src') || img?.getAttribute('data-src');
+    if (!id || !src || seen.has(id)) return null;
+    seen.add(id);
+    var cell = link.closest('td[id]') || link.closest('td');
+    var text = cell?.textContent || '';
+    var size = text.match(/(\d+)\s*x\s*(\d+)/);
+    return {
+      id: id,
+      url: link.href,
+      src: src,
+      name: document.getElementById('img_' + id + '_desc')?.textContent.trim() || cell?.querySelector('i')?.textContent.trim() || '',
+      size: size ? size[1] + ' × ' + size[2] : '',
+      views: text.match(/([\d.,]+)\s*Views/i)?.[1] || '',
+      total: Number(img.alt.match(/\d+ of (\d+) pics/i)?.[1]) || 0,
+      deleteUrl: cell?.querySelector('a[href*="imgdelete="]')?.href || '',
+    };
+  }).filter(Boolean);
+}
+
+function readGalleryPages(gallery) {
+  var row = gallery.querySelector('font span:has(a[href*="page="])');
+  return Array.from(row?.childNodes || []).map(function (node) {
+    var text = node.textContent.replace(/[|:\s]+/g, ' ').trim();
+    if (!text) return null;
+    if (node.nodeName === 'A') return { text: text, href: node.href };
+    return node.nodeName === 'B' || /^\d+$/.test(text) ? { text: text, isCurrent: true } : null;
+  }).filter(Boolean);
+}
+
+function createPhotoTile(photo) {
+  var tile = createTile(photo.url, upgradeThumbUrl(photo.src), photo.name, [photo.size, photo.views && photo.views + ' views'].filter(Boolean).join(' · '));
+  tile.classList.add('ife-photo');
+  tile.dataset.photoId = photo.id;
+  tile.setAttribute('aria-label', photo.name || 'Photo');
+  var img = tile.querySelector('img');
+  img.dataset.origSrc = photo.src;
+  img.addEventListener('error', function () { img.src = photo.src; }, { once: true });
+  return tile;
+}
+
+function createProfileTabs(tabs) {
+  var row = document.createElement('nav');
+  row.className = 'ife-tabs';
+  row.setAttribute('aria-label', 'Profile');
+  tabs.forEach(function (tab) {
+    var link = document.createElement('a');
+    link.href = tab.href;
+    link.textContent = tab.text;
+    if (tab.isActive) link.setAttribute('aria-current', 'page');
+    row.appendChild(link);
+  });
+  return row;
+}
+
+function createActionChip(label, onClick) {
+  var chip = document.createElement(typeof onClick === 'string' ? 'a' : 'button');
+  chip.className = 'ife-chip';
+  chip.textContent = label;
+  if (typeof onClick === 'string') {
+    chip.href = onClick;
+  } else {
+    chip.type = 'button';
+    chip.addEventListener('click', onClick);
+  }
+  return chip;
+}
+
+function buildGalleryHead(info, photoCount) {
+  var head = document.createElement('header');
+  head.className = 'ife-page-head';
+  var title = document.createElement('h1');
+  title.className = 'ife-gallery-title';
+  title.textContent = info.title;
+
+  var meta = document.createElement('p');
+  if (info.author) {
+    var author = document.createElement('a');
+    author.href = info.authorUrl;
+    author.textContent = info.author;
+    meta.append(author, ' · ');
+  }
+  meta.append(photoCount.toLocaleString('en') + (photoCount === 1 ? ' photo' : ' photos'));
+  if (info.rating) {
+    meta.append(' · rated ' + info.rating.score + ' by ' + info.rating.votes.toLocaleString('en') + (info.rating.votes === 1 ? ' person' : ' people'));
+  }
+
+  var text = document.createElement('div');
+  text.append(title, meta);
+  if (info.description) {
+    var description = document.createElement('p');
+    description.className = 'ife-gallery-text';
+    description.textContent = info.description;
+    text.appendChild(description);
+  }
+
+  var actions = document.createElement('div');
+  actions.className = 'ife-page-actions';
+  var favorites = document.getElementById('favorites_container');
+  if (favorites) {
+    setupGalleryFavorites(favorites);
+    actions.appendChild(favorites);
+  }
+  var grid = document.createElement('button');
+  grid.type = 'button';
+  grid.id = 'ife-gallery-grid';
+  grid.className = 'ife-icon-btn';
+  setIfeButton(grid, 'Grid', 'grid');
+  grid.addEventListener('click', function () { openGalleryGrid(info.id, title.textContent); });
+  actions.appendChild(grid);
+
+  head.append(text, actions);
+  return head;
+}
+
+// ImageFap swaps this node's content: a link, then a folder form, then "Gallery added to your favorites".
+// Its own nodes stay in place, because its script finds them by id.
+function setupGalleryFavorites(container) {
+  container.removeAttribute('style');
+  var opener = null;
+  function refresh() {
+    var link = container.querySelector(':scope > a');
+    var form = container.querySelector(':scope > table');
+    if (form) {
+      form.classList.add('ife-menu');
+      form.querySelector('input[type="text"]')?.setAttribute('placeholder', 'New folder');
+      return;
+    }
+    if (!link) return;
+    opener = link;
+    var label = /added to/i.test(container.textContent) ? 'In your favorites' : 'Add to favorites';
+    if (link.textContent === label) return;
+    if (/login\.php/.test(link.getAttribute('href'))) link.dataset.ifeTip = 'Log in to save galleries';
+    link.className = 'ife-btn';
+    link.textContent = label;
+    container.replaceChildren(link);
+  }
+  // ImageFap has no way to close the folder form. A click outside or Esc puts the button back.
+  function close(event) {
+    var isOutside = event.type === 'keydown' ? event.key === 'Escape' : !container.contains(event.target);
+    if (isOutside && opener && container.querySelector(':scope > table')) container.replaceChildren(opener);
+  }
+  document.addEventListener('click', close);
+  document.addEventListener('keydown', close);
+  new MutationObserver(refresh).observe(container, { childList: true });
+  refresh();
+}
+
+function isNativelyShown(node) {
+  return Boolean(node) && getComputedStyle(node).display !== 'none';
+}
+
+// Editing goes through ImageFap's own form, which stays hidden in the page.
+function createGalleryEditor(options) {
+  var native = document.getElementById(options.field);
+  var save = document.querySelector(options.save);
+  if (!native || !save) return null;
+  var form = document.createElement('form');
+  form.className = 'ife-editor';
+  form.hidden = true;
+  form.innerHTML = '<label></label><div class="ife-page-actions"><button type="submit" class="ife-btn">Save</button><span role="status"></span></div>';
+  var field = document.createElement(options.rows ? 'textarea' : 'input');
+  if (options.rows) field.rows = options.rows;
+  field.value = native.value;
+  form.querySelector('label').append(options.help, field);
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var value = field.value.trim();
+    var status = form.querySelector('[role="status"]');
+    if (!value) {
+      status.textContent = 'Write something first.';
+      return;
+    }
+    native.value = value;
+    var saved = document.getElementById(options.saved);
+    if (saved) saved.style.display = 'none';
+    save.click();
+    status.textContent = 'Saving…';
+    var checks = 0;
+    var timer = setInterval(function () {
+      if (isNativelyShown(saved)) {
+        clearInterval(timer);
+        status.textContent = 'Saved';
+        options.onSave?.(value);
+      } else if (++checks > 40) {
+        clearInterval(timer);
+        status.textContent = 'ImageFap did not confirm it. Reload the page to check.';
+      }
+    }, 250);
+  });
+  return form;
+}
+
+function buildGalleryOwnerTools(info) {
+  var findLink = function (selector, text) {
+    return Array.from(document.querySelectorAll(selector)).find(function (link) { return !text || text.test(link.textContent); });
+  };
+  var edit = findLink('a[href*="edit=1"]');
+  var isEditing = new URLSearchParams(location.search).get('edit') === '1';
+  var folders = document.querySelector('select#folders, select[name="folders"]');
+  var move = Array.from(folders?.closest('td')?.querySelectorAll('input[type="button"][onclick], button[onclick]') || [])
+    .find(function (button) { return /act=move(?:&|['"])/.test(button.getAttribute('onclick')); });
+  var links = [
+    ['Add images', findLink('a[href*="upload.imagefap.com/gallery/"]', /add\s+images/i)],
+    ['Reorder', findLink('a[href*="reorder=1"]')],
+    ['Folders', findLink('a[href]', /organize\s+folders/i)],
+  ].filter(function (item) { return item[1]; });
+  if (!edit && !isEditing && !links.length && !folders) return null;
+
+  var tools = document.createElement('div');
+  var row = document.createElement('div');
+  row.className = 'ife-filters';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', 'Your gallery');
+  tools.appendChild(row);
+
+  if (edit || isEditing) {
+    var editUrl = new URL(location.href);
+    if (isEditing) editUrl.searchParams.delete('edit');
+    else editUrl.searchParams.set('edit', '1');
+    row.appendChild(createActionChip(isEditing ? 'Stop editing' : 'Edit photos', editUrl.href));
+  }
+  links.forEach(function (item) { row.appendChild(createActionChip(item[0], item[1].href)); });
+
+  var editors = [];
+  [
+    ['Name', { field: 'title_text', save: '#title_edit input[onclick*="gman.title.save"]', saved: 'title_saved', help: 'Gallery name', onSave: function (value) { document.querySelector('.ife-gallery-title').textContent = value; } }],
+    ['Description', { field: 'gdesc_text', save: '#gal_desc input[onclick*="gman.description.save"]', saved: 'gal_desc_saved', help: 'What is in this gallery', rows: 4 }],
+    ['Tags', { field: 'tags_text', save: '#gal_tags input[onclick*="gman.tags.save"]', saved: 'gal_tags_saved', help: 'Up to 10 tags, one on each line', rows: 5 }],
+  ].forEach(function (item) {
+    var form = createGalleryEditor(item[1]);
+    if (!form) return;
+    var chip = createActionChip(item[0], function () {
+      var open = form.hidden;
+      editors.forEach(function (editor) {
+        editor.form.hidden = editor.form !== form || !open;
+        editor.chip.setAttribute('aria-pressed', String(!editor.form.hidden));
+      });
+      if (open) form.querySelector('input, textarea').focus();
+    });
+    chip.setAttribute('aria-pressed', 'false');
+    editors.push({ form: form, chip: chip });
+    row.appendChild(chip);
+    tools.appendChild(form);
+  });
+
+  if (folders && move) {
+    var chip = document.createElement('label');
+    chip.className = 'ife-chip ife-select';
+    chip.textContent = 'Folder';
+    var select = document.createElement('select');
+    Array.from(folders.options).forEach(function (option) {
+      select.add(new Option(option.text, option.value, option.selected, option.selected));
+    });
+    chip.appendChild(select);
+    var moveChip = createActionChip('Move', function () {
+      folders.value = select.value;
+      move.click();
+    });
+    row.append(chip, moveChip);
+  }
+  return tools;
+}
+
+function buildGalleryFooter(info) {
+  var row = document.createElement('div');
+  row.className = 'ife-filters';
+  row.appendChild(createActionChip('Copy link', function () {
+    navigator.clipboard.writeText('https://www.imagefap.com/gallery/' + info.id).then(function () { showToast('Link copied'); }, function () { showToast('Could not copy the link'); });
+  }));
+  row.appendChild(createActionChip('BBCode', function () {
+    window.open('/links.php?gid=' + info.id, 'links', 'width=680,height=720');
+  }));
+  // Signed out, this link only shows an alert.
+  var share = document.getElementById('share_lnk');
+  if (share && !/alert\(/.test(share.getAttribute('onclick') || '')) {
+    row.appendChild(createActionChip('Send to a friend', function () { share.click(); }));
+  }
+  row.appendChild(createActionChip('Report', '/contact.php?abuse=2&gid=' + info.id));
+  return row;
+}
+
+// ImageFap loads this list later, and again for each of its pages, as nested tables.
+function setupGalleryFans(list) {
+  function refresh() {
+    var table = list.querySelector(':scope > table');
+    if (!table) return;
+    var grid = document.createElement('div');
+    grid.className = 'ife-grid';
+    table.querySelectorAll('a[href*="profile.php"]:has(img)').forEach(function (link) {
+      var name = new URL(link.href).searchParams.get('user') || '';
+      grid.appendChild(createTile(link.href, link.querySelector('img').getAttribute('src'), name));
+    });
+    var more = Array.from(table.querySelectorAll('a[onclick*="loadFavoritesPage"]'));
+    more.forEach(function (link) {
+      link.className = 'ife-chip';
+      link.textContent = link.textContent.replace(/::/g, '').trim();
+    });
+    list.replaceChildren(...(grid.childElementCount ? [grid] : []), ...more);
+  }
+  new MutationObserver(refresh).observe(list, { childList: true });
+  refresh();
+}
+
+function cleanGalleryPageDOM() {
+  var gallery = document.getElementById('gallery');
+  if (!gallery || document.querySelector('.ife-gallery-page')) return;
+  var photos = readGalleryPhotos(gallery);
+  if (!photos.length) return;
+  var info = readGalleryInfo();
+  var pages = readGalleryPages(gallery);
+  var total = Math.max(photos.length, photos[0].total);
+
+  var container = document.createElement('div');
+  container.className = 'ife-results ife-gallery-page';
+  if (info.tabs.length) container.appendChild(createProfileTabs(info.tabs));
+  container.appendChild(buildGalleryHead(info, total));
+
+  // Read the owner's links before the native rows go away.
+  var owner = buildGalleryOwnerTools(info);
+  if (owner) container.appendChild(owner);
+
+  var filters = document.createElement('div');
+  filters.className = 'ife-filters';
+  var isOnePage = new URLSearchParams(location.search).get('view') === '2';
+  if (pages.length > 1 || (isOnePage && total > 24)) {
+    filters.appendChild(createSortSegment(['0', '2'].map(function (view) {
+      var url = new URL(location.href);
+      url.searchParams.set('view', view);
+      url.searchParams.delete('page');
+      return { text: view === '2' ? 'All' : 'Pages', href: url.href, isActive: (view === '2') === isOnePage };
+    }), 'Show'));
+  }
+  info.categories.concat(info.tags).forEach(function (link) { filters.appendChild(createActionChip(link.text, link.href)); });
+  if (filters.childElementCount) container.appendChild(filters);
+
+  var isEditing = new URLSearchParams(location.search).get('edit') === '1';
+  var grid = document.createElement('div');
+  grid.className = 'ife-grid';
+  photos.forEach(function (photo) {
+    var tile = createPhotoTile(photo);
+    if (!isEditing || !photo.deleteUrl) return grid.appendChild(tile);
+    var cell = document.createElement('div');
+    var remove = createActionChip('Delete', photo.deleteUrl);
+    cell.append(tile, remove);
+    grid.appendChild(cell);
+  });
+  container.appendChild(grid);
+  if (pages.length > 1) container.appendChild(createPageLinks(pages));
+  container.appendChild(buildGalleryFooter(info));
+
+  var fans = document.getElementById('galleryUsersFavorites');
+  if (fans) {
+    var section = document.createElement('section');
+    section.className = 'ife-fans';
+    section.innerHTML = '<h2>In the favorites of</h2>';
+    section.appendChild(fans);
+    setupGalleryFans(fans);
+    container.appendChild(section);
+  }
+
+  // ImageFap's own forms stay in the page, hidden, because the editors use them.
+  var host = document.getElementById('main') || gallery.parentElement;
+  var old = document.createElement('div');
+  old.hidden = true;
+  old.append(...host.childNodes);
+  host.append(container, old);
+  gallery.remove();
+}
+
 function cleanUserProfileDOM() {
   var path = window.location.pathname.toLowerCase();
   var isProfile =
@@ -26410,18 +23647,7 @@ function cleanNichePicturesDOM() {
   }
 
   if (pageItems.length > 1) {
-    var pages = document.createElement('nav');
-    pages.className = 'ife-pages';
-    pages.setAttribute('aria-label', 'Pages');
-    pageItems.forEach(function (item) {
-      var page = document.createElement(item.isCurrent ? 'span' : 'a');
-      page.className = 'ife-chip';
-      page.textContent = item.text;
-      if (item.isCurrent) page.setAttribute('aria-current', 'page');
-      else page.href = item.href;
-      pages.appendChild(page);
-    });
-    container.appendChild(pages);
+    container.appendChild(createPageLinks(pageItems));
   }
 
   // Hide legacy content and mount container
@@ -27732,8 +24958,7 @@ function toAbsoluteUrl(url) {
         cleanGalleryReorderDOM();
         return;
       }
-      enhanceGalleryPageHeader();
-      cleanGalleryPageGridDOM();
+      cleanGalleryPageDOM();
       return;
     }
 
@@ -27983,8 +25208,8 @@ function toAbsoluteUrl(url) {
     if (/(?:logo|icon|arrow|flag|smiley|button|badge|captcha|pixel|spacer|ajax-loader|online\.png|pm\.gif)/i.test(src)) return false;
     if (img.closest('#ife-palette, .pf-lightbox, .pf-native-ad, iframe')) return false;
 
-    if (img.matches('.pf-gallery-photo-img, .pf-stream-img, .pf-hero-avatar-img, .pf-gallery-thumb-img, .pf-fav-gallery-thumb-img, .pf-fav-cover-img, .pf-fav-hero-thumb, .pf-fav-thumb-img, .pf-feed-thumb-img, .pf-feed-comment-photo, .pf-video-thumb, .pf-member-avatar-img, .pf-club-avatar-img, .pf-club-avatar, .pf-fan-avatar-img, .pf-fan-avatar, .pf-following-avatar, .pf-comment-author-avatar, .pf-profile-hero-avatar, .pf-profile-hero-cover, .pf-category-img-wrap img, .pf-member-card-img-wrap img, .pf-blog-post-thumb img, .pf-grid-card img, .pf-glider-item img, .msnrRandom img')) return true;
-    if (img.closest('a[href*="/photo/"], a[href*="/gallery/"], a[href*="/pictures/"], .pf-gallery-photo-card, .pf-fav-gallery-card, .pf-club-card, .pf-member-card, .pf-category-card')) return true;
+    if (img.matches('.pf-stream-img, .pf-hero-avatar-img, .pf-gallery-thumb-img, .pf-fav-gallery-thumb-img, .pf-fav-cover-img, .pf-fav-hero-thumb, .pf-fav-thumb-img, .pf-feed-thumb-img, .pf-feed-comment-photo, .pf-video-thumb, .pf-member-avatar-img, .pf-club-avatar-img, .pf-club-avatar, .pf-fan-avatar-img, .pf-fan-avatar, .pf-following-avatar, .pf-comment-author-avatar, .pf-profile-hero-avatar, .pf-profile-hero-cover, .pf-category-img-wrap img, .pf-member-card-img-wrap img, .pf-blog-post-thumb img, .pf-grid-card img, .pf-glider-item img, .msnrRandom img')) return true;
+    if (img.closest('a[href*="/photo/"], a[href*="/gallery/"], a[href*="/pictures/"], .pf-fav-gallery-card, .pf-club-card, .pf-member-card, .pf-category-card')) return true;
 
     var declaredWidth = parseInt(img.getAttribute('width') || '0', 10);
     var declaredHeight = parseInt(img.getAttribute('height') || '0', 10);
@@ -28390,7 +25615,7 @@ function toAbsoluteUrl(url) {
         if (!isImage && !isTitle) return;
       }
 
-      var albumCard = target.closest && target.closest('.pf-gallery-photo-card');
+      var albumCard = target.closest && target.closest('.ife-photo');
       var organizerRow = target.closest?.('.pf-organizer-gallery-preview-row')?.previousElementSibling ||
         target.closest?.('.pf-organizer-gallery-table tbody tr');
       var favoriteGalleryLink = a?.matches('.pf-fav-container.pf-favorites .pf-fav-subitem') ? a : null;
@@ -29664,7 +26889,7 @@ function cleanDownloadFolder(name, fallback) {
 }
 
 function getActiveGalleryTitle() {
-  var titleEl = document.querySelector('.pf-gallery-title') || document.querySelector("font[size='4'] b, .gal_title, h1");
+  var titleEl = document.querySelector('.ife-gallery-title') || document.querySelector("font[size='4'] b, .gal_title, h1");
   var t = (titleEl ? titleEl.textContent : '') || (typeof currentGalleryTitle !== 'undefined' ? currentGalleryTitle : '') || '';
   t = t.replace(/\s*-\s*ImageFap.*$/i, '').trim();
   return t || 'ImageFap_Gallery';
@@ -31188,14 +28413,13 @@ function detectCurrentPageOffset(targetPhotoId, targetGalId) {
 
 function extractLiveDomGalleryItems(targetGalId) {
   // 1. If on a redesigned gallery page, extract cards directly from the grid in verified order
-  var grid = document.querySelector('.pf-gallery-photos-grid');
+  var grid = document.querySelector('.ife-gallery-page');
   if (grid) {
-    var cards = grid.querySelectorAll('.pf-gallery-photo-card');
+    var cards = grid.querySelectorAll('.ife-photo');
     if (cards && cards.length > 0) {
       var cardLinks = [];
-      cards.forEach(function (card) {
-        var a = card.querySelector('a.pf-gallery-photo-link') || card.querySelector('a[href*="/photo/"]');
-        var img = card.querySelector('img.pf-gallery-photo-img') || card.querySelector('img');
+      cards.forEach(function (a) {
+        var img = a.querySelector('img');
         if (!a || !img) return;
         var thumb = getImgSrc(img);
         if (thumb && thumb.indexOf('/full/') !== -1) {
@@ -31212,7 +28436,7 @@ function extractLiveDomGalleryItems(targetGalId) {
         }
         var pHref = a.getAttribute('href') || '';
         var match = pHref.match(/\/photo\/(\d+)/) || pHref.match(/image\.php\?id=(\d+)/);
-        var pId = match ? match[1] : (card.id ? card.id.replace('photo-card-', '') : '');
+        var pId = match ? match[1] : a.dataset.photoId || '';
         var item = { src: fullSrc, thumb: thumb, photoId: pId, href: pHref };
         if (isGalleryImage(item)) {
           cardLinks.push(item);

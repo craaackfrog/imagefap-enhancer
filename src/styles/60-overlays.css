@@ -1499,38 +1499,6 @@ body.pf-photo-view-active #_navi_cavi ul.thumbs,
 
 /* --- 1. PHOTO GALLERIES & MASONRY GRIDS --- */
 /* Compact (85%) */
-body.pf-density-compact .pf-gallery-photos-grid,
-:root[data-density="compact"] .pf-gallery-photos-grid {
-    column-count: 5 !important;
-    column-gap: var(--pf-gutter-gap, 8px) !important;
-}
-@media (max-width: 1400px) {
-    body.pf-density-compact .pf-gallery-photos-grid,
-    :root[data-density="compact"] .pf-gallery-photos-grid { column-count: 5 !important; }
-}
-@media (max-width: 1100px) {
-    body.pf-density-compact .pf-gallery-photos-grid,
-    :root[data-density="compact"] .pf-gallery-photos-grid { column-count: 4 !important; }
-}
-@media (max-width: 800px) {
-    body.pf-density-compact .pf-gallery-photos-grid,
-    :root[data-density="compact"] .pf-gallery-photos-grid { column-count: 3 !important; }
-}
-@media (max-width: 500px) {
-    body.pf-density-compact .pf-gallery-photos-grid,
-    :root[data-density="compact"] .pf-gallery-photos-grid { column-count: 2 !important; }
-}
-body.pf-density-compact .pf-gallery-photo-card,
-:root[data-density="compact"] .pf-gallery-photo-card {
-    margin-bottom: var(--pf-gutter-gap, 8px) !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-gallery-meta-badge,
-:root[data-density="compact"] .pf-gallery-meta-badge {
-    padding: 2px 5px !important;
-    font-size: 12px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
 
 /* Random Page Photo Grid & Controls (Compact: ~85%) */
 body.pf-density-compact .msnrRandom,
@@ -1563,64 +1531,9 @@ body.pf-density-compact #facets li a,
 }
 
 /* Gallery Hero Header & Controls (Compact: ~85%) */
-:is(body.pf-density-compact, :root[data-density="compact"]) :is(#gallery.profilegallery, #gallery, div#gallery) > .pf-gallery-header-card,
-body.pf-density-compact .pf-gallery-header-card,
-:root[data-density="compact"] .pf-gallery-header-card {
-    min-height: 220px !important;
-    padding: 18px 16px !important;
-    gap: 16px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-:is(body.pf-density-compact, :root[data-density="compact"]) :is(#gallery.profilegallery, #gallery, div#gallery) .pf-gallery-header-col-thumb,
-body.pf-density-compact .pf-gallery-header-col-thumb,
-:root[data-density="compact"] .pf-gallery-header-col-thumb {
-    width: 185px !important;
-    height: 185px !important;
-    min-width: 140px !important;
-    flex: 0 0 185px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-@media (max-width: 1200px) {
-    :is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-card {
-        min-height: 200px !important;
-    }
-    :is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-col-thumb {
-        width: 160px !important;
-        height: 160px !important;
-        min-width: 130px !important;
-        flex: 0 0 160px !important;
-    }
-}
-@media (max-width: 900px) {
-    :is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-card {
-        min-height: auto !important;
-        padding: 14px 14px !important;
-        gap: 12px !important;
-    }
-    :is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-col-thumb {
-        width: 120px !important;
-        height: 120px !important;
-        min-width: 100px !important;
-        flex: 0 0 120px !important;
-    }
-}
-body.pf-density-compact .pf-gallery-title,
-:root[data-density="compact"] .pf-gallery-title {
-    font-size: 19px !important;
-    -webkit-line-clamp: 2 !important;
-    line-height: 1.2 !important;
-}
 
-body.pf-density-compact .pf-gallery-cat-pill,
-body.pf-density-compact .pf-gallery-tag-pill,
 :root[data-density="compact"] :is(.pf-gallery-cat-pill, .pf-gallery-tag-pill) {
     padding: 3px 8px !important;
-    font-size: 12px !important;
-}
-
-body.pf-density-compact .pf-gallery-uploader-badge,
-:root[data-density="compact"] .pf-gallery-uploader-badge {
-    padding: 4px 10px !important;
     font-size: 12px !important;
 }
 
@@ -1818,42 +1731,6 @@ body.pf-density-compact .pf-relation-avatar,
 }
 
 /* Cozy (65%-70%) */
-body.pf-density-cozy .pf-gallery-photos-grid,
-:root[data-density="cozy"] .pf-gallery-photos-grid {
-    column-count: 6 !important;
-    column-gap: var(--pf-gutter-gap, 5px) !important;
-}
-@media (max-width: 1400px) {
-    body.pf-density-cozy .pf-gallery-photos-grid,
-    :root[data-density="cozy"] .pf-gallery-photos-grid { column-count: 5 !important; }
-}
-@media (max-width: 1100px) {
-    body.pf-density-cozy .pf-gallery-photos-grid,
-    :root[data-density="cozy"] .pf-gallery-photos-grid { column-count: 4 !important; }
-}
-@media (max-width: 800px) {
-    body.pf-density-cozy .pf-gallery-photos-grid,
-    :root[data-density="cozy"] .pf-gallery-photos-grid { column-count: 3 !important; }
-}
-@media (max-width: 550px) {
-    body.pf-density-cozy .pf-gallery-photos-grid,
-    :root[data-density="cozy"] .pf-gallery-photos-grid { column-count: 2 !important; }
-}
-@media (max-width: 380px) {
-    body.pf-density-cozy .pf-gallery-photos-grid,
-    :root[data-density="cozy"] .pf-gallery-photos-grid { column-count: 2 !important; }
-}
-body.pf-density-cozy .pf-gallery-photo-card,
-:root[data-density="cozy"] .pf-gallery-photo-card {
-    margin-bottom: var(--pf-gutter-gap, 5px) !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-gallery-meta-badge,
-:root[data-density="cozy"] .pf-gallery-meta-badge {
-    padding: 2px 4px !important;
-    font-size: 12px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
 
 /* Random Page Photo Grid & Controls (Cozy: ~70%) */
 body.pf-density-cozy .msnrRandom,
@@ -1886,64 +1763,9 @@ body.pf-density-cozy #facets li a,
 }
 
 /* Gallery Hero Header & Controls (Cozy: ~70%) */
-:is(body.pf-density-cozy, :root[data-density="cozy"]) :is(#gallery.profilegallery, #gallery, div#gallery) > .pf-gallery-header-card,
-body.pf-density-cozy .pf-gallery-header-card,
-:root[data-density="cozy"] .pf-gallery-header-card {
-    min-height: 180px !important;
-    padding: 14px 12px !important;
-    gap: 12px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-:is(body.pf-density-cozy, :root[data-density="cozy"]) :is(#gallery.profilegallery, #gallery, div#gallery) .pf-gallery-header-col-thumb,
-body.pf-density-cozy .pf-gallery-header-col-thumb,
-:root[data-density="cozy"] .pf-gallery-header-col-thumb {
-    width: 150px !important;
-    height: 150px !important;
-    min-width: 120px !important;
-    flex: 0 0 150px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-@media (max-width: 1200px) {
-    :is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-card {
-        min-height: 165px !important;
-    }
-    :is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-col-thumb {
-        width: 135px !important;
-        height: 135px !important;
-        min-width: 110px !important;
-        flex: 0 0 135px !important;
-    }
-}
-@media (max-width: 900px) {
-    :is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-card {
-        min-height: auto !important;
-        padding: 10px 10px !important;
-        gap: 8px !important;
-    }
-    :is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-col-thumb {
-        width: 95px !important;
-        height: 95px !important;
-        min-width: 70px !important;
-        flex: 0 0 95px !important;
-    }
-}
-body.pf-density-cozy .pf-gallery-title,
-:root[data-density="cozy"] .pf-gallery-title {
-    font-size: 15px !important;
-    -webkit-line-clamp: 2 !important;
-    line-height: 1.2 !important;
-}
 
-body.pf-density-cozy .pf-gallery-cat-pill,
-body.pf-density-cozy .pf-gallery-tag-pill,
 :root[data-density="cozy"] :is(.pf-gallery-cat-pill, .pf-gallery-tag-pill) {
     padding: 2px 6px !important;
-    font-size: 12px !important;
-}
-
-body.pf-density-cozy .pf-gallery-uploader-badge,
-:root[data-density="cozy"] .pf-gallery-uploader-badge {
-    padding: 3px 8px !important;
     font-size: 12px !important;
 }
 
@@ -2286,11 +2108,7 @@ body.pf-density-compact .pf-hero-username,
 :root[data-density="compact"] .pf-hero-username {
     font-size: 20px !important;
 }
-body.pf-density-compact .pf-hero-action-btn,
-:root[data-density="compact"] .pf-hero-action-btn {
-    padding: 6px 12px !important;
-    font-size: 12px !important;
-}
+
 body.pf-density-compact .pf-interest-pill,
 :root[data-density="compact"] .pf-interest-pill {
     padding: 4px 10px !important;
@@ -2350,11 +2168,7 @@ body.pf-density-cozy .pf-hero-username,
 :root[data-density="cozy"] .pf-hero-username {
     font-size: 17px !important;
 }
-body.pf-density-cozy .pf-hero-action-btn,
-:root[data-density="cozy"] .pf-hero-action-btn {
-    padding: 4px 9px !important;
-    font-size: 12px !important;
-}
+
 body.pf-density-cozy .pf-interest-pill,
 :root[data-density="cozy"] .pf-interest-pill {
     padding: 2px 7px !important;
@@ -2560,16 +2374,6 @@ body.pf-density-compact :is(.pf-logo-image, .pf-logo-fap),
     font-size: calc(var(--fs-hero-fap) * 0.72) !important;
 }
 
-body.pf-density-compact .pf-gallery-hud-term,
-:root[data-density="compact"] .pf-gallery-hud-term {
-    font-size: 14px !important;
-}
-body.pf-density-compact .pf-gallery-hud-input,
-:root[data-density="compact"] .pf-gallery-hud-input {
-    font-size: 13.5px !important;
-    padding: 10px 18px 9px 2px !important;
-}
-
 /* Cozy (70% spatial, 80% typography floor) */
 
 /* Logo & Search HUD Density Scaling (Cozy: ~70% image, >=80% text floor) */
@@ -2577,16 +2381,6 @@ body.pf-density-compact .pf-gallery-hud-input,
 body.pf-density-cozy :is(.pf-logo-image, .pf-logo-fap),
 :root[data-density="cozy"] :is(.pf-logo-image, .pf-logo-fap) {
     font-size: calc(var(--fs-hero-fap) * 0.58) !important;
-}
-
-body.pf-density-cozy .pf-gallery-hud-term,
-:root[data-density="cozy"] .pf-gallery-hud-term {
-    font-size: 12.5px !important;
-}
-body.pf-density-cozy .pf-gallery-hud-input,
-:root[data-density="cozy"] .pf-gallery-hud-input {
-    font-size: 12px !important;
-    padding: 6px 14px 5px 2px !important;
 }
 
 /* --- 9. UNIVERSAL & SECTION H2 HEADINGS --- */
@@ -2674,21 +2468,8 @@ img.pf-gulaboo-fallback {
 /* The header wordmark remains; the old standalone icon does not. */
 
 /* Single Gallery toolbar state and long-label actions */
-.pf-gallery-toolbar .pf-view-toggle-wrap {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 3px !important;
-    padding: 3px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-}
+
 /* Header Favorites uses the same compact/cozy rhythm as category and tag controls. */
-:is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > a,
-:is(body.pf-density-compact, :root[data-density="compact"]) .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container .pf-fav-unified-btn { height: 28px !important; padding: 4px 10px !important; }
-:is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > a,
-:is(body.pf-density-cozy, :root[data-density="cozy"]) .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container .pf-fav-unified-btn { height: 24px !important; padding: 3px 8px !important; }
 
 /* =========================================================
    Shared button language — Gallery prototype
@@ -2721,7 +2502,6 @@ img.pf-gulaboo-fallback {
    ========================================================= */
 
 /* Secondary utilities: gallery ownership tools, organizer maintenance, and image commands. */
-.pf-gallery-owner-bar .pf-gallery-owner-btn,
 .pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete),
 .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn {
     padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
@@ -2735,7 +2515,6 @@ img.pf-gulaboo-fallback {
     box-shadow: none !important;
     transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
 }
-.pf-gallery-owner-bar .pf-gallery-owner-btn:is(:hover, :focus-visible, .active, .pf-gallery-owner-active-mode),
 .pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete):is(:hover, :focus-visible),
 .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn:is(:hover, :focus-visible) {
     background: var(--if-button-secondary-bg) !important;
@@ -2746,10 +2525,6 @@ img.pf-gulaboo-fallback {
 }
 
 /* Primary commitments: move, save, favorites, and gallery-opening actions. */
-.pf-gallery-owner-folder-wrap .pf-gallery-folder-go-btn,
-.pf-gallery-editor-actions .pf-gallery-editor-save-btn,
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > a,
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container .pf-fav-unified-btn,
 .pf-fav.pf-fav-container :is(.pf-fav-open-btn) {
     padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
     min-height: 0 !important;
@@ -2762,10 +2537,6 @@ img.pf-gulaboo-fallback {
     box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
     transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
 }
-.pf-gallery-owner-folder-wrap .pf-gallery-folder-go-btn:is(:hover, :focus-visible),
-.pf-gallery-editor-actions .pf-gallery-editor-save-btn:is(:hover, :focus-visible),
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > a:is(:hover, :focus-visible),
-.pf-gallery-header-card .pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container .pf-fav-unified-btn:is(:hover, :focus-visible),
 .pf-fav.pf-fav-container :is(.pf-fav-open-btn):is(:hover, :focus-visible) {
     background: var(--if-button-primary-active-bg) !important;
     border-color: var(--if-button-primary-active-border) !important;
@@ -2775,85 +2546,12 @@ img.pf-gulaboo-fallback {
 }
 
 /* Folder destination selector is a Dropdown family control. */
-.pf-gallery-owner-folder-wrap .pf-gallery-folder-select {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-dropdown-bg) !important;
-    border: 1px solid transparent !important;
-    border-top-color: var(--if-button-dropdown-top-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    transition: border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-gallery-owner-folder-wrap .pf-gallery-folder-select:is(:hover, :focus-visible) {
-    background: var(--if-button-dropdown-bg) !important;
-    border-color: transparent !important;
-    border-top-color: var(--if-button-dropdown-active-top-border) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
 
 /* Gallery-card actions: Grid is an optional utility; Gallery is the destination action. */
 
 /* Gallery-card information: all source-backed metadata uses Secondary, with Primary icons at rest. */
 
 /* Native Favorites form: its source markup is moved into the gallery header at runtime. */
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > .pf-fav-open-launcher {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-family: var(--if-font-main) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    text-decoration: none !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container > .pf-fav-open-launcher:is(:hover, :focus-visible) {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container :is(#user_favorite_maps, select) {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-dropdown-bg) !important;
-    border: 1px solid transparent !important;
-    border-top-color: var(--if-button-dropdown-top-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-text-main) !important;
-    font-family: var(--if-font-main) !important;
-    transition: border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container :is(#user_favorite_maps, select):is(:hover, :focus-visible) {
-    background: var(--if-button-dropdown-bg) !important;
-    border-color: transparent !important;
-    border-top-color: var(--if-button-dropdown-active-top-border) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container input[type="button"] {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-family: var(--if-font-main) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-gallery-header-favorites.pf-gallery-toolbar #favorites_container input[type="button"]:is(:hover, :focus-visible) {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
 
 /* Profile utilities and inline comment actions use the Secondary family. */
 :is(.pf-hero-action-btn:not(.primary), .pf-connect-btn:not(.primary), .pf-member-pm-btn, .pf-comment-actions .pf-native-comment-action, .pf-profile-card-refresh) {
@@ -3014,34 +2712,6 @@ img.pf-gulaboo-fallback {
     outline-offset: 3px !important;
     transform: translateY(var(--if-button-hover-lift)) !important;
 }
-.pf-gallery-hud-reset-btn {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-gallery-hud-reset-btn:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-.pf-gallery-hud-reset-btn:focus-visible {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
 
 /* Gallery toolbar destination controls. View toggles own their static state below. */
 .pf-gallery-toolbar a:not(.pf-view-toggle-btn) {
@@ -3073,55 +2743,7 @@ img.pf-gulaboo-fallback {
     transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
 }
 
-/* Favorites-grid destination controls. */
-#galleryUsersFavorites td[colspan="5"] a {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-family: var(--if-font-main) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-#galleryUsersFavorites td[colspan="5"] a:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
-#galleryUsersFavorites td[colspan="5"] a:focus-visible {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
+
 
 /* View mode is a static two-state Primary switch: inactive inverted, active filled. */
-.pf-gallery-toolbar .pf-view-toggle-btn {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-active-bg) !important;
-    border: 1px solid var(--if-button-primary-active-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-active-text) !important;
-    font-family: var(--if-font-main) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: none !important;
-    transition: none !important;
-}
-.pf-gallery-toolbar .pf-view-toggle-btn.active {
-    background: var(--if-button-primary-bg) !important;
-    border-color: var(--if-button-primary-border) !important;
-    color: var(--if-button-primary-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transform: none !important;
-}
+

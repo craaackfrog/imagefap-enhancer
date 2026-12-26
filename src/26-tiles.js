@@ -113,11 +113,11 @@ function createGalleryTile(gallery) {
 
 // ===================== [FILTERS] =====================
 
-function createSortSegment(links) {
+function createSortSegment(links, label = 'Sort by') {
   var segment = document.createElement('div');
   segment.className = 'ife-seg';
   segment.setAttribute('role', 'group');
-  segment.setAttribute('aria-label', 'Sort by');
+  segment.setAttribute('aria-label', label);
   segment.style.setProperty('--n', links.length);
   segment.innerHTML = '<i></i>';
   links.forEach(function (link) {
@@ -167,4 +167,19 @@ function createFacetRow(facets) {
     row.appendChild(chip);
   });
   return row;
+}
+
+function createPageLinks(items) {
+  var pages = document.createElement('nav');
+  pages.className = 'ife-pages';
+  pages.setAttribute('aria-label', 'Pages');
+  items.forEach(function (item) {
+    var page = document.createElement(item.isCurrent ? 'span' : 'a');
+    page.className = 'ife-chip';
+    page.textContent = item.text;
+    if (item.isCurrent) page.setAttribute('aria-current', 'page');
+    else page.href = item.href;
+    pages.appendChild(page);
+  });
+  return pages;
 }

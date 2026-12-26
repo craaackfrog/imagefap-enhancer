@@ -2045,18 +2045,7 @@ function cleanNichePicturesDOM() {
   }
 
   if (pageItems.length > 1) {
-    var pages = document.createElement('nav');
-    pages.className = 'ife-pages';
-    pages.setAttribute('aria-label', 'Pages');
-    pageItems.forEach(function (item) {
-      var page = document.createElement(item.isCurrent ? 'span' : 'a');
-      page.className = 'ife-chip';
-      page.textContent = item.text;
-      if (item.isCurrent) page.setAttribute('aria-current', 'page');
-      else page.href = item.href;
-      pages.appendChild(page);
-    });
-    container.appendChild(pages);
+    container.appendChild(createPageLinks(pageItems));
   }
 
   // Hide legacy content and mount container

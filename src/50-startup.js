@@ -557,8 +557,7 @@ function toAbsoluteUrl(url) {
         cleanGalleryReorderDOM();
         return;
       }
-      enhanceGalleryPageHeader();
-      cleanGalleryPageGridDOM();
+      cleanGalleryPageDOM();
       return;
     }
 
@@ -808,8 +807,8 @@ function toAbsoluteUrl(url) {
     if (/(?:logo|icon|arrow|flag|smiley|button|badge|captcha|pixel|spacer|ajax-loader|online\.png|pm\.gif)/i.test(src)) return false;
     if (img.closest('#ife-palette, .pf-lightbox, .pf-native-ad, iframe')) return false;
 
-    if (img.matches('.pf-gallery-photo-img, .pf-stream-img, .pf-hero-avatar-img, .pf-gallery-thumb-img, .pf-fav-gallery-thumb-img, .pf-fav-cover-img, .pf-fav-hero-thumb, .pf-fav-thumb-img, .pf-feed-thumb-img, .pf-feed-comment-photo, .pf-video-thumb, .pf-member-avatar-img, .pf-club-avatar-img, .pf-club-avatar, .pf-fan-avatar-img, .pf-fan-avatar, .pf-following-avatar, .pf-comment-author-avatar, .pf-profile-hero-avatar, .pf-profile-hero-cover, .pf-category-img-wrap img, .pf-member-card-img-wrap img, .pf-blog-post-thumb img, .pf-grid-card img, .pf-glider-item img, .msnrRandom img')) return true;
-    if (img.closest('a[href*="/photo/"], a[href*="/gallery/"], a[href*="/pictures/"], .pf-gallery-photo-card, .pf-fav-gallery-card, .pf-club-card, .pf-member-card, .pf-category-card')) return true;
+    if (img.matches('.pf-stream-img, .pf-hero-avatar-img, .pf-gallery-thumb-img, .pf-fav-gallery-thumb-img, .pf-fav-cover-img, .pf-fav-hero-thumb, .pf-fav-thumb-img, .pf-feed-thumb-img, .pf-feed-comment-photo, .pf-video-thumb, .pf-member-avatar-img, .pf-club-avatar-img, .pf-club-avatar, .pf-fan-avatar-img, .pf-fan-avatar, .pf-following-avatar, .pf-comment-author-avatar, .pf-profile-hero-avatar, .pf-profile-hero-cover, .pf-category-img-wrap img, .pf-member-card-img-wrap img, .pf-blog-post-thumb img, .pf-grid-card img, .pf-glider-item img, .msnrRandom img')) return true;
+    if (img.closest('a[href*="/photo/"], a[href*="/gallery/"], a[href*="/pictures/"], .pf-fav-gallery-card, .pf-club-card, .pf-member-card, .pf-category-card')) return true;
 
     var declaredWidth = parseInt(img.getAttribute('width') || '0', 10);
     var declaredHeight = parseInt(img.getAttribute('height') || '0', 10);
@@ -1215,7 +1214,7 @@ function toAbsoluteUrl(url) {
         if (!isImage && !isTitle) return;
       }
 
-      var albumCard = target.closest && target.closest('.pf-gallery-photo-card');
+      var albumCard = target.closest && target.closest('.ife-photo');
       var organizerRow = target.closest?.('.pf-organizer-gallery-preview-row')?.previousElementSibling ||
         target.closest?.('.pf-organizer-gallery-table tbody tr');
       var favoriteGalleryLink = a?.matches('.pf-fav-container.pf-favorites .pf-fav-subitem') ? a : null;

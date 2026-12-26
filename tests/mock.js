@@ -27,7 +27,18 @@ const SEARCH = `<table width="1000"><tr><td valign="top"><ul id="facets"><li cla
   ${[...TITLES, ...TITLES].map((t, i) => `<tr id="${3000 + i}"><td><a class="gal_title" href="/gallery.php?gid=${3000 + i}">${t}</a></td><td>${14 + i * 3}</td><td>${i % 2 ? '' : '<img alt="High Quality">'}</td><td>2026-12-${10 + i}</td></tr>
     <tr><td><table><tr>${i === 5 ? '' : [0, 1, 2, 3].map((n) => `<td width="148"><a href="/photo/9${i}${n}00/"><img src="/img/${i * 3 + n}/160/${n % 2 ? 240 : 120}.svg"></a></td>`).join('')}<td><div class="avatar"><a href="/profile/user_${i}">user_${i}</a></div></td></tr></table></td></tr>`).join('')}
   </table></div><center style="font-size: 16px"><div>:: <b>1</b> <a href="/gallery.php?search=film&page=1">2</a> <a href="/gallery.php?search=film&page=2">3</a> <a href="/gallery.php?search=film&page=1">:: next ::</a></div></center></td></tr></table>`;
-const PAGE = (signedIn, pathname) => `<!doctype html><html><head><meta name="viewport" content="width=device-width"><script src="/enhancer.js"></script><title>ImageFap</title></head><body>${HEADER(signedIn)}${pathname === '/gallery.php' ? SEARCH : HOME}</body></html>`;
+// Signed in, this is the uploader's own gallery.
+const GALLERY = (signedIn) => `<div id="main"><center><input type="hidden" id="galleryid_input" value="4000"><table width="745"><tr><td><div id="menubar"><table><tr><td><b><font size="4">Film scans, volume 3</font></b><br><b><font size="3">Uploaded by user_1</font></b></td></tr>
+  <tr>${['Profile /profile.php?user=user_1', 'Galleries /usergallery.php?userid=1', 'Favorites /showfavorites.php?userid=1'].map((n) => `<td class="mnu0"><a href="${n.split(' ')[1]}"><b>${n.split(' ')[0]}</b></a></td>`).join('')}</tr></table></div>
+  ${signedIn ? '<a href="?gid=4000&edit=1">Edit mode</a> <a href="https://upload.imagefap.com/gallery/4000">Add images</a>' : ''}
+  <table id="gal_desc" style="display:none"><tr><td><textarea id="gdesc_text"></textarea><input type="button" value="Save" onclick="gman.description.save();"><div id="gal_desc_saved" style="display:none">Saved</div></td></tr></table>
+  <span id="cnt_description"></span><div id="cnt_cats">Gallery Categories:<br><a href="/pics/30/portrait.php">Portrait</a></div><div id="cnt_tags"></div>
+  <table cellpadding="20"><tr><td><center><font color=#3366cc>9,5 (12 votes)</font></center><center><b>Detailed View</b> / <a href="?gid=4000&view=2"><b>One page</b></a></center></td></tr></table>
+  <center><div class="expp-container" id="gallery"><font><span><b>1</b> | <a class="link3" href="?gid=4000&page=1">2</a> <a class="link3" href="?gid=4000&page=1">:: next ::</a></span></font><form><table><tr>
+  ${Array.from({ length: 24 }, (_, i) => `<td id="${7000 + i}"><table><tr><td><a name="${7000 + i}" href="/photo/${7000 + i}/?gid=4000"><img alt="Film scans ${i + 1} of 30 pics" src="/images/thumb/${i}/160/${i % 2 ? 240 : 120}.svg"></a></td></tr><tr><td><font><i>scan-${i}.jpg</i></font><br><font><b>1600</b>&nbsp;x&nbsp;<b>2400</b></font><font>&lt; ${i * 7} Views &gt;</font></td></tr></table></td>`).join('')}</tr></table></form></div>
+  <table><tr><td><h1>Users who added this gallery</h1></td></tr><tr><td><div id="galleryUsersFavorites"></div></td></tr></table>
+  <div id="favorites_container"><a href="${signedIn ? '#' : '/login.php'}"><b>Add</b></a></div><a href="/contact.php?abuse=2&gid=4000">Report this gallery</a></center></center></div>`;
+const PAGE = (signedIn, pathname) => `<!doctype html><html><head><meta name="viewport" content="width=device-width"><script src="/enhancer.js"></script><title>ImageFap</title></head><body>${HEADER(signedIn)}${pathname === '/gallery.php' ? SEARCH : pathname.startsWith('/pictures/') ? GALLERY(signedIn) : HOME}</body></html>`;
 const picture = (n, w, h) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="hsl(${n * 47} 45% 45%)"/><stop offset="1" stop-color="hsl(${n * 47 + 60} 45% 18%)"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`;
 
 async function open(browser, options) {
@@ -36,7 +47,7 @@ async function open(browser, options) {
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(e.message));
   await page.route('**/*', (r) => {
-    const u = new URL(r.request().url()), img = u.pathname.match(/^\/img\/(\d+)\/(\d+)\/(\d+)\.svg/);
+    const u = new URL(r.request().url()), img = u.pathname.match(/^\/(?:img|images\/\w+)\/(\d+)\/(\d+)\/(\d+)\.svg/);
     if (!u.hostname.endsWith('imagefap.com')) page.errors.push('request to ' + u.hostname);
     if (u.pathname === '/enhancer.js') return r.fulfill({ contentType: 'text/javascript; charset=utf-8', body: SRC });
     if (img) return r.fulfill({ contentType: 'image/svg+xml', body: picture(+img[1], img[2], img[3]) });
