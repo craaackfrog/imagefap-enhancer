@@ -1831,15 +1831,6 @@ body.pf-density-cozy .pf-fan-avatar,
 
 /* --- 5. DIRECTORIES, CLUBS & CATEGORIES --- */
 /* Compact */
-body.pf-density-compact .pf-members-directory-grid,
-:root[data-density="compact"] .pf-members-directory-grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
-    gap: 12px !important;
-}
-body.pf-density-compact .pf-directory-member-card,
-:root[data-density="compact"] .pf-directory-member-card {
-    border-radius: var(--ife-r-sm) !important;
-}
 
 body.pf-density-compact :is(.pf-categories-grid, .pf-category-grid),
 :root[data-density="compact"] :is(.pf-categories-grid, .pf-category-grid) {
@@ -1854,26 +1845,8 @@ body.pf-density-compact .pf-category-card,
     height: auto !important;
     border-radius: var(--ife-r-sm) !important;
 }
-body.pf-density-compact .pf-category-scrim,
-:root[data-density="compact"] .pf-category-scrim {
-    padding: 10px 12px !important;
-}
-body.pf-density-compact .pf-category-title,
-:root[data-density="compact"] .pf-category-title {
-    font-size: 14px !important;
-    letter-spacing: 2px !important;
-}
 
 /* Cozy */
-body.pf-density-cozy .pf-members-directory-grid,
-:root[data-density="cozy"] .pf-members-directory-grid {
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;
-    gap: 8px !important;
-}
-body.pf-density-cozy .pf-directory-member-card,
-:root[data-density="cozy"] .pf-directory-member-card {
-    border-radius: var(--ife-r-sm) !important;
-}
 
 body.pf-density-cozy :is(.pf-categories-grid, .pf-category-grid),
 :root[data-density="cozy"] :is(.pf-categories-grid, .pf-category-grid) {
@@ -1887,15 +1860,6 @@ body.pf-density-cozy .pf-category-card,
     aspect-ratio: 1 / 1 !important;
     height: auto !important;
     border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-category-scrim,
-:root[data-density="cozy"] .pf-category-scrim {
-    padding: 7px 9px !important;
-}
-body.pf-density-cozy .pf-category-title,
-:root[data-density="cozy"] .pf-category-title {
-    font-size: 12px !important;
-    letter-spacing: 1.5px !important;
 }
 
 /* --- 6. NEWSFEEDS, BLOGS, COMMENTS & RELATIONS --- */
@@ -2224,53 +2188,6 @@ img.pf-gulaboo-fallback {
 }
 
 /* Directory submission and contextual reset controls complete the named action set. */
-.pf-members-btn-submit {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-members-btn-submit:is(:hover, :focus-visible) {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
-.pf-hud-btn-clear {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-hud-btn-clear:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-.pf-hud-btn-clear:focus-visible {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
 
 /* Gallery toolbar destination controls. View toggles own their static state below. */
 .pf-gallery-toolbar a:not(.pf-view-toggle-btn) {

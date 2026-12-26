@@ -95,8 +95,8 @@ function readProfilePeople(root) {
   }).filter(Boolean);
 }
 
-function createPersonTile(person) {
-  var tile = createTile(person.url, upgradeThumbUrl(person.src), person.name);
+function createPersonTile(person, note) {
+  var tile = createTile(person.url, upgradeThumbUrl(person.src), person.name, note);
   var img = tile.querySelector('img');
   img.addEventListener('error', function () { img.src = person.src; }, { once: true });
   return tile;
@@ -114,7 +114,7 @@ function loadProfilePeople(section, action, name) {
     parsed.head.appendChild(base);
     var people = readProfilePeople(parsed);
     if (!people.length) return;
-    addShelf(section, people.map(createPersonTile));
+    addShelf(section, people.map(function (person) { return createPersonTile(person); }));
     section.hidden = false;
   }).catch(function () {
     console.warn('[Imagefap Enhancer] Could not load ' + action);
@@ -398,7 +398,7 @@ function cleanUserProfileDOM() {
     var people = readProfilePeople(group.body);
     if (!people.length) return;
     var section = createSection(item[0], group);
-    addShelf(section, people.map(createPersonTile));
+    addShelf(section, people.map(function (person) { return createPersonTile(person); }));
     frame.main.appendChild(section);
   });
   addComments('Comments', /^\s*comments/i, 'textarea[name="message"]');

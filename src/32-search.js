@@ -36,7 +36,9 @@ function readSearchPages(root) {
 }
 
 function findNextPage(pages) {
-  return pages.find(function (page) { return /^next$/i.test(page.text); })?.href || '';
+  var next = pages.find(function (page) { return /^next$/i.test(page.text); });
+  // Clubs and members have only numbers: the next page follows the current one.
+  return (next || pages[pages.findIndex(function (page) { return page.isCurrent; }) + 1])?.href || '';
 }
 
 function readSelectOptions(name) {

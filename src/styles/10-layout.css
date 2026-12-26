@@ -135,20 +135,6 @@ div.changeCat span {
    URL: https://www.imagefap.com/
    ========================================================= */
 
-#main:has(:is(.pf-categories-grid, .pf-category-grid)) {
-    display: block !important;
-    width: 100% !important;
-    max-width: 90vw !important;
-    margin: 1.75rem auto !important;
-    background: none !important;
-    border: none !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 14px !important;
-    box-shadow: 0px 4px 24px 1px color-mix(in srgb, var(--if-color-900) 35%, transparent) !important;
-    box-sizing: border-box !important;
-    height: auto !important;
-}
-
 .pf-member-card {
     position: relative !important;
     width: 250px !important;
@@ -377,9 +363,7 @@ td.blk_galleries > a {
    #7 Categories R1 — Category Grid
    URL: https://www.imagefap.com/categories.php
    ========================================================= */
-.expp-container:has(.pf-categories-grid) > h1{
-    display: none !important;
-}
+
 td.outer[style="padding-top: 20px; padding-bottom: 20px"] > table.mainouter > tbody > tr > td[valign="top"] {
     width: 100% !important;
 }
@@ -389,20 +373,6 @@ td.outer[style="padding-top: 20px; padding-bottom: 20px"] > table.mainouter > tb
     max-width: 100% !important;
     padding: 0 !important;
     box-sizing: border-box !important;
-}
-
-#main:has(:is(.pf-categories-grid, .pf-category-grid)) {
-  display: block !important;
-  width: 100% !important;
-  max-width: 90vw !important;
-  margin: 1.75rem auto 20px auto !important;
-  background: var(--if-bg-base) !important;
-  border: none !important;
-  border-radius: var(--ife-r-sm) !important;
-  padding: 20px 18px !important;
-  box-shadow: 0px 4px 24px 1px color-mix(in srgb, var(--if-color-900) 35%, transparent) !important;
-  box-sizing: border-box !important;
-  height: auto !important;
 }
 
 :is(.pf-categories-grid, .pf-category-grid) {
@@ -462,67 +432,6 @@ td.outer[style="padding-top: 20px; padding-bottom: 20px"] > table.mainouter > tb
 
 .pf-category-card:hover .pf-category-img-wrap img {
     transform: scale(1.06) !important;
-}
-
-.pf-category-badge-new {
-    position: absolute !important;
-    top: 14px !important;
-    left: 14px !important;
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.5px !important;
-    padding: 4px 9px !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--if-color-900) 50%, transparent) !important;
-    z-index: 5 !important;
-    text-transform: uppercase !important;
-}
-
-.pf-category-scrim {
-    position: absolute !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    background: var(--if-gradient-fade) !important;
-    backdrop-filter: blur(58px) !important;
-    -webkit-backdrop-filter: blur(58px) !important;
-    padding: 15px 16px 14px 16px !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 4px !important;
-    border-top: none !important;
-}
-
-.pf-category-title {
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-lg) !important;
-    font-weight: 700 !important;
-    letter-spacing: 2.8px !important;
-    text-transform: capitalize !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    transition: color 0.15s var(--ife-ease) !important;
-    color: var(--if-text-main) !important;
-    text-shadow: 1px 1px 1px color-mix(in srgb, var(--if-color-900) 60%, transparent) !important;
-}
-
-.pf-category-card:hover .pf-category-title {
-    color: var(--if-color-primary) !important;
-}
-
-.pf-category-count {
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-lg) !important;
-    font-weight: 300 !important;
-    letter-spacing: 0.3px !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    text-shadow: 1px 2px 1px color-mix(in srgb, var(--if-color-900) 60%, transparent) !important;
 }
 
 /* =========================================================

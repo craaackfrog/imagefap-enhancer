@@ -32,6 +32,38 @@ function createTileCaption(title, sub) {
   return caption;
 }
 
+// A cover with a title, two lines of text and small facts. Clubs and blog posts use it.
+function createInfoCard(info) {
+  var card = document.createElement('a');
+  card.className = 'ife-club';
+  card.href = info.url;
+  var cover = document.createElement('span');
+  cover.className = 'ife-tile';
+  if (info.src) {
+    var img = document.createElement('img');
+    img.src = upgradeThumbUrl(info.src);
+    img.alt = '';
+    img.loading = 'lazy';
+    img.addEventListener('error', function () { img.src = info.src; }, { once: true });
+    cover.appendChild(img);
+  }
+  var words = document.createElement('div');
+  var title = document.createElement('h3');
+  title.textContent = info.title;
+  var text = document.createElement('p');
+  text.textContent = info.text;
+  var foot = document.createElement('div');
+  foot.className = 'ife-club-foot';
+  info.facts.filter(Boolean).forEach(function (fact) {
+    var part = document.createElement('span');
+    part.textContent = fact;
+    foot.appendChild(part);
+  });
+  words.append(title, text, foot);
+  card.append(cover, words);
+  return card;
+}
+
 // One tile per gallery. Moving the pointer across it goes through the preview photos; each photo opens the viewer, the title opens the gallery.
 function createGalleryTile(gallery) {
   var tile = document.createElement('div');

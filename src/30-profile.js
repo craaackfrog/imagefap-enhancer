@@ -298,7 +298,7 @@ function buildPeoplePage(current, title, emptyText) {
   var frame = buildProfileSubpage(current, title);
   if (!frame) return;
   var people = readProfilePeople(frame.root);
-  frame.main.appendChild(people.length ? createGrid(people.map(createPersonTile)) : createEmptyText(emptyText));
+  frame.main.appendChild(people.length ? createGrid(people.map(function (person) { return createPersonTile(person); })) : createEmptyText(emptyText));
   addProfilePages(frame);
   mountPage(frame, frame.root);
 }
@@ -332,32 +332,7 @@ function cleanProfileBlogDOM() {
   var feed = document.createElement('div');
   feed.className = 'ife-cards';
   posts.forEach(function (post) {
-    var card = document.createElement('a');
-    card.className = 'ife-club';
-    card.href = post.url;
-    var tile = document.createElement('span');
-    tile.className = 'ife-tile';
-    if (post.src) {
-      var img = document.createElement('img');
-      img.src = post.src;
-      img.alt = '';
-      tile.appendChild(img);
-    }
-    var words = document.createElement('div');
-    var title = document.createElement('h3');
-    title.textContent = post.title;
-    var text = document.createElement('p');
-    text.textContent = post.text;
-    var foot = document.createElement('div');
-    foot.className = 'ife-club-foot';
-    [post.date, post.comments === 1 ? '1 comment' : post.comments + ' comments'].forEach(function (fact) {
-      var part = document.createElement('span');
-      part.textContent = fact;
-      foot.appendChild(part);
-    });
-    words.append(title, text, foot);
-    card.append(tile, words);
-    feed.appendChild(card);
+    feed.appendChild(createInfoCard({ url: post.url, src: post.src, title: post.title, text: post.text, facts: [post.date, post.comments === 1 ? '1 comment' : post.comments + ' comments'] }));
   });
   frame.main.appendChild(posts.length ? feed : createEmptyText('No blog posts yet.'));
   addProfilePages(frame);

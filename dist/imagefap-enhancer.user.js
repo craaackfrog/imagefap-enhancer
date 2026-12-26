@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.10.0
+// @version      0.11.0
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -710,20 +710,6 @@ div.changeCat span {
    URL: https://www.imagefap.com/
    ========================================================= */
 
-#main:has(:is(.pf-categories-grid, .pf-category-grid)) {
-    display: block !important;
-    width: 100% !important;
-    max-width: 90vw !important;
-    margin: 1.75rem auto !important;
-    background: none !important;
-    border: none !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 14px !important;
-    box-shadow: 0px 4px 24px 1px color-mix(in srgb, var(--if-color-900) 35%, transparent) !important;
-    box-sizing: border-box !important;
-    height: auto !important;
-}
-
 .pf-member-card {
     position: relative !important;
     width: 250px !important;
@@ -952,9 +938,7 @@ td.blk_galleries > a {
    #7 Categories R1 — Category Grid
    URL: https://www.imagefap.com/categories.php
    ========================================================= */
-.expp-container:has(.pf-categories-grid) > h1{
-    display: none !important;
-}
+
 td.outer[style="padding-top: 20px; padding-bottom: 20px"] > table.mainouter > tbody > tr > td[valign="top"] {
     width: 100% !important;
 }
@@ -964,20 +948,6 @@ td.outer[style="padding-top: 20px; padding-bottom: 20px"] > table.mainouter > tb
     max-width: 100% !important;
     padding: 0 !important;
     box-sizing: border-box !important;
-}
-
-#main:has(:is(.pf-categories-grid, .pf-category-grid)) {
-  display: block !important;
-  width: 100% !important;
-  max-width: 90vw !important;
-  margin: 1.75rem auto 20px auto !important;
-  background: var(--if-bg-base) !important;
-  border: none !important;
-  border-radius: var(--ife-r-sm) !important;
-  padding: 20px 18px !important;
-  box-shadow: 0px 4px 24px 1px color-mix(in srgb, var(--if-color-900) 35%, transparent) !important;
-  box-sizing: border-box !important;
-  height: auto !important;
 }
 
 :is(.pf-categories-grid, .pf-category-grid) {
@@ -1037,67 +1007,6 @@ td.outer[style="padding-top: 20px; padding-bottom: 20px"] > table.mainouter > tb
 
 .pf-category-card:hover .pf-category-img-wrap img {
     transform: scale(1.06) !important;
-}
-
-.pf-category-badge-new {
-    position: absolute !important;
-    top: 14px !important;
-    left: 14px !important;
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.5px !important;
-    padding: 4px 9px !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--if-color-900) 50%, transparent) !important;
-    z-index: 5 !important;
-    text-transform: uppercase !important;
-}
-
-.pf-category-scrim {
-    position: absolute !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    background: var(--if-gradient-fade) !important;
-    backdrop-filter: blur(58px) !important;
-    -webkit-backdrop-filter: blur(58px) !important;
-    padding: 15px 16px 14px 16px !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 4px !important;
-    border-top: none !important;
-}
-
-.pf-category-title {
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-lg) !important;
-    font-weight: 700 !important;
-    letter-spacing: 2.8px !important;
-    text-transform: capitalize !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    transition: color 0.15s var(--ife-ease) !important;
-    color: var(--if-text-main) !important;
-    text-shadow: 1px 1px 1px color-mix(in srgb, var(--if-color-900) 60%, transparent) !important;
-}
-
-.pf-category-card:hover .pf-category-title {
-    color: var(--if-color-primary) !important;
-}
-
-.pf-category-count {
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-lg) !important;
-    font-weight: 300 !important;
-    letter-spacing: 0.3px !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    text-shadow: 1px 2px 1px color-mix(in srgb, var(--if-color-900) 60%, transparent) !important;
 }
 
 /* =========================================================
@@ -2984,872 +2893,25 @@ td[valign="top"] table tbody tr td[align="center"]{
    URL: https://www.imagefap.com/profiles.php
    ========================================================= */
 /* Top Country Pill Strip */
-.pf-countries-strip-container {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 8px 10px !important;
-    width: 100% !important;
-    max-width: 97% !important;
-    margin: 15px auto 50px auto !important;
-    padding: 12px 16px !important;
-    background: transparent !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: -5px 6px 5px 3px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-    box-sizing: border-box !important;
-    justify-content: center !important;
-}
-.pf-countries-strip-label {
-    font-size: var(--fs-xl) !important;
-    font-weight: 700 !important;
-    color: var(--if-color-primary) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-    white-space: nowrap !important;
-    margin-right: 4px !important;
-    flex-shrink: 0 !important;
-    display: block;
-    width: 100%;
-    border-top: 1px solid var(--if-color-primary);
-    border-bottom: 1px solid var(--if-color-primary);
-    padding: 20px 0px;
-    margin: 20px 0px;
-    text-align: center;
-}
-.pf-country-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 4px 8px !important;
-    text-decoration: none !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    white-space: nowrap !important;
-    transition: transform 0.15s var(--ife-ease), border-color 0.15s var(--ife-ease), background 0.15s var(--ife-ease) !important;
-    flex-shrink: 0 !important;
-    box-shadow: 1px 1px 2px var(--if-color-primary);
-    font-weight: 300 !important;
-    transform: translateY(-1px) !important;
-}
-.pf-country-pill:hover {
-    transform: translateY(1px) !important;
-    color: var(--if-text-main) !important;
-    box-shadow: -1px -1px 2px var(--if-color-primary) !important;
-}
-.pf-country-pill-count {
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    color: var(--if-color-primary) !important;
-    background: color-mix(in srgb, var(--if-color-primary) 18%, transparent) !important;
-    padding: 2px 5px !important;
-    border-radius: var(--ife-r-sm) !important;
-    margin-left: 2px !important;
-}
-.pf-country-dropdown-wrap {
-    margin-left: 0px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    flex-shrink: 0 !important;
-    margin-top: -4px !important;
-    width: auto;
-}
-.pf-country-select {
-    background: var(--if-bg-surface) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 5px 10px !important;
-    font-size: var(--fs-sm) !important;
-    outline: none !important;
-    cursor: pointer !important;
-    transition: border-color 0.15s var(--ife-ease) !important;
-    box-shadow: 1px 1px 1px 1px var(--if-color-primary) !important;
-}
-.pf-country-select:focus,
-.pf-country-select:hover {
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-}
 
 /* Members Command Bar & Filter Drawer */
-.pf-members-command-container {
-    width: 100% !important;
-    max-width: 93% !important;
-    margin: 0 auto 25px auto !important;
-    box-sizing: border-box !important;
-    background: transparent !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: 6px 6px 4px 2px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-    padding: 25px 10px 0px;
-}
-.pf-members-command-bar {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 10px !important;
-    border: none !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 10px 30px !important;
-    box-sizing: border-box !important;
-    width: 100% !important;
-    margin-bottom: 12px !important;
-}
-.pf-members-search-wrap {
-    position: relative !important;
-    flex: 1 1 240px !important;
-    min-width: 180px !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex-wrap: wrap !important;
-}
-.pf-members-search-input {
-    flex: 1 1 140px !important;
-    height: 38px !important;
-    background: color-mix(in oklch, var(--if-bg-surface) 76%, var(--if-bg-base)) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    padding: 0 14px !important;
-    box-sizing: border-box !important;
-    outline: none !important;
-    transition: border-color 0.2s var(--ife-ease), box-shadow 0.2s var(--ife-ease) !important;
-}
-.pf-members-search-input:focus {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--if-color-primary) 35%, transparent), 0 0 12px color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-}
-.pf-members-search-input::placeholder {
-    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
-}
-.pf-search-or {
-    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
-    font-size: 12px !important;
-    white-space: nowrap !important;
-    opacity: 0.6 !important;
-}
-.pf-members-profile-wrapper {
-    width: 100% !important;
-    max-width: 100vw !important;
-    margin: 0 auto !important;
-    padding: 20px !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 20px !important;
-}
-
-.pf-search-dots {
-    position: absolute !important;
-    right: 10px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    display: flex !important;
-    gap: 4px !important;
-    align-items: center !important;
-    pointer-events: none !important;
-    opacity: 0 !important;
-    transition: opacity 0.2s var(--ife-ease) !important;
-}
-
-.pf-search-dots span {
-    width: 5px !important;
-    height: 5px !important;
-    border-radius: 50% !important;
-    background: var(--if-color-primary) !important;
-    animation: pfDotBounce 0.9s ease-in-out infinite !important;
-}
-
-.pf-search-dots span:nth-child(2) { animation-delay: 0.15s !important; }
-.pf-search-dots span:nth-child(3) { animation-delay: 0.3s !important; }
 
 @keyframes pfDotBounce {
     0%, 100% { transform: translateY(0) scale(0.6); opacity: 0.4; }
     50% { transform: translateY(-3px) scale(1); opacity: 1; }
 }
 
-.pf-members-search-input:not(:placeholder-shown) ~ .pf-search-dots,
-.pf-clubs-search-input:not(:placeholder-shown) ~ .pf-search-dots {
-    opacity: 1 !important;
-}
-
-.pf-members-search-wrap:hover .pf-search-dots,
-.pf-clubs-search-wrap:hover .pf-search-dots {
-    opacity: 0 !important;
-}
-
-.pf-search-clear {
-    position: absolute !important;
-    right: 8px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    background: transparent !important;
-    border: none !important;
-    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
-    font-size: var(--fs-sm) !important;
-    cursor: pointer !important;
-    padding: 2px !important;
-    opacity: 0 !important;
-    transition: opacity 0.2s var(--ife-ease), color 0.2s var(--ife-ease) !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    line-height: 1 !important;
-}
-
-.pf-search-clear:hover {
-    color: var(--if-color-primary) !important;
-}
-
-.pf-members-search-wrap:hover .pf-members-search-input:not(:placeholder-shown) ~ .pf-search-clear,
-.pf-clubs-search-wrap:hover .pf-clubs-search-input:not(:placeholder-shown) ~ .pf-search-clear {
-    opacity: 1 !important;
-}
-.pf-members-select {
-    height: 38px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 22%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    padding: 0 10px !important;
-    outline: none !important;
-    cursor: pointer !important;
-    transition: border-color 0.15s var(--ife-ease) !important;
-    flex: 0 0 auto !important;
-}
-.pf-members-select:focus,
-.pf-members-select:hover {
-    border-color: var(--if-color-primary) !important;
-}
-.pf-members-filter-toggle {
-    display: none !important;
-}
-.pf-members-btn-submit {
-    height: 38px !important;
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border: none !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.8px !important;
-    padding: 0 18px !important;
-    text-transform: uppercase !important;
-    cursor: pointer !important;
-    transition: transform 0.15s var(--ife-ease), box-shadow 0.15s var(--ife-ease), background 0.15s var(--ife-ease) !important;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-    flex: 0 0 auto !important;
-}
-.pf-members-btn-submit:hover {
-    transform: translateY(-1px) !important;
-    background: var(--if-color-secondary) !important;
-    color: var(--if-text-main) !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
-}
-.pf-fans-sort-btn {
-    height: 38px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.3px !important;
-    padding: 0 12px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    cursor: pointer !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    flex: 0 0 auto !important;
-    user-select: none !important;
-}
-.pf-fans-sort-btn:hover,
-.pf-fans-sort-btn.active {
-    background: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-}
-.pf-members-filter-drawer {
-    width: 100% !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 14px 18px !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 12px 24px !important;
-    border-bottom: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-}
-.pf-members-filter-drawer .pf-filter-checkbox-label {
-    padding: 6px 12px !important;
-    border-radius: var(--ife-r-sm) !important;
-    background: color-mix(in oklch, var(--if-bg-surface) 76%, var(--if-bg-base)) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    transition: background 0.15s var(--ife-ease), border-color 0.15s var(--ife-ease) !important;
-}
-.pf-members-filter-drawer .pf-filter-checkbox-label:hover {
-    background: var(--if-bg-base) !important;
-    border-color: var(--if-text-main) !important;
-}
-.pf-members-filter-drawer .pf-filter-checkbox-label:has(input:checked) {
-    background: color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-}
-.pf-drawer-label {
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    color: var(--if-text-main) !important;
-    letter-spacing: 0.3px !important;
-    text-transform: uppercase !important;
-    opacity: 0.7 !important;
-}
-.pf-members-sx {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-}
-.pf-members-sx span {
-    font-size: 12px !important;
-}
 @keyframes pf-drawer-fade {
     from { opacity: 0; transform: translateY(-6px); }
     to { opacity: 1; transform: translateY(0); }
 }
-.pf-filter-checkbox-label {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    font-size: var(--fs-sm) !important;
-    color: var(--if-text-main) !important;
-    cursor: pointer !important;
-    user-select: none !important;
-}
-.pf-filter-checkbox-label input[type="checkbox"] {
-    accent-color: var(--if-color-primary) !important;
-    cursor: pointer !important;
-    width: 14px !important;
-    height: 14px !important;
-}
 
 /* Concept 1 Live Filter Status HUD Ribbon */
-.pf-filter-hud-container {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px 14px !important;
-    margin: 12px 0 25px 0 !important;
-    box-sizing: border-box !important;
-    width: 100% !important;
-    padding: 8px 16px;
-}
-.pf-hud-items-group {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 6px 14px !important;
-}
-.pf-hud-item {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.4px !important;
-    text-transform: uppercase !important;
-    padding: 3px 6px !important;
-    border-radius: var(--ife-r-sm) !important;
-    transition: all 0.2s var(--ife-ease) !important;
-}
-.pf-hud-key {
-    color: #7b889b !important;
-}
-.pf-hud-val {
-    color: #5a6578 !important;
-    font-weight: 700 !important;
-    transition: color 0.2s var(--ife-ease), text-shadow 0.2s var(--ife-ease) !important;
-}
-.pf-hud-item.active .pf-hud-key {
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-}
-.pf-hud-item.active .pf-hud-val {
-    color: var(--if-color-primary) !important;
-    text-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-}
-.pf-hud-item.active {
-    background: color-mix(in srgb, var(--if-color-primary) 8%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-}
-.pf-hud-btn-clear {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    background: color-mix(in oklch, var(--if-bg-surface) 76%, var(--if-bg-base)) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 22%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    padding: 5px 12px !important;
-    cursor: pointer !important;
-    text-decoration: none !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-.pf-hud-btn-clear:hover {
-    background: color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-}
-.pf-country-pill.active {
-    background: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-text-main) !important;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-    transform: translateY(-1px) !important;
-}
 
 /* Members directory command refresh: native GET fields and live filter state stay intact. */
-.pf-members-command-container {
-    max-width: 1120px !important;
-    margin: 0 auto 28px !important;
-    padding: calc(var(--if-button-padding-y) + 8px) !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 14%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: none !important;
-}
-
-.pf-members-command-bar {
-    justify-content: space-between !important;
-    gap: var(--if-button-padding-y) !important;
-    margin: 0 !important;
-    padding: 0 0 calc(var(--if-button-padding-y) + 4px) !important;
-}
-
-.pf-members-search-wrap {
-    flex: 1 1 620px !important;
-    min-width: min(100%, 240px) !important;
-    gap: calc(var(--if-button-padding-y) - 2px) !important;
-}
-
-.pf-members-search-input {
-    height: auto !important;
-    min-height: 0 !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 14%, transparent) !important;
-    border-radius: var(--if-button-radius) !important;
-    font-size: var(--fs-base) !important;
-    transition: border-color var(--if-button-transition), color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-members-search-input:focus {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: none !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-search-or {
-    color: var(--if-text-muted) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: var(--if-font-weight-light) !important;
-    opacity: 1 !important;
-}
-
-.pf-members-search-wrap .pf-search-dots {
-    display: none !important;
-}
-
-.pf-members-search-wrap .pf-search-clear {
-    position: static !important;
-    transform: none !important;
-    display: inline-flex !important;
-    min-width: 0 !important;
-    padding: var(--if-button-padding-y) !important;
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    opacity: 1 !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-members-search-wrap .pf-search-clear:hover {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-members-filter-drawer {
-    justify-content: center !important;
-    gap: var(--if-button-padding-y) calc(var(--if-button-padding-x) - 4px) !important;
-    padding: calc(var(--if-button-padding-y) + 4px) 0 !important;
-    background: transparent !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-bottom: 0 !important;
-    border-radius: 0 !important;
-}
-
-.pf-drawer-label {
-    color: var(--if-color-primary) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    opacity: 1 !important;
-}
-
-.pf-members-orientation-control {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    color: var(--if-text-muted) !important;
-    font-size: var(--fs-sm) !important;
-}
-
-.pf-members-sx {
-    color: var(--if-text-muted) !important;
-    font-size: var(--fs-sm) !important;
-}
-
-.pf-members-sx span {
-    font-size: var(--fs-sm) !important;
-}
-
-.pf-members-select {
-    height: auto !important;
-    min-height: 0 !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-dropdown-bg) !important;
-    border: 1px solid transparent !important;
-    border-top-color: var(--if-button-dropdown-top-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-base) !important;
-    transition: border-top-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-members-select:hover {
-    border: 1px solid transparent !important;
-    border-top-color: var(--if-button-dropdown-active-top-border) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-members-select:focus-visible {
-    border: 1px solid transparent !important;
-    border-top-color: var(--if-button-dropdown-active-top-border) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-members-filter-drawer .pf-filter-checkbox-label {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-members-filter-drawer .pf-filter-checkbox-label:hover {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-members-filter-drawer .pf-filter-checkbox-label:has(input:checked) {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-fans-sort-btn {
-    height: auto !important;
-    min-height: 0 !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    font-size: var(--fs-base) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    box-shadow: none !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-fans-sort-btn:hover {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    box-shadow: none !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-fans-sort-btn.active {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    box-shadow: none !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-members-btn-submit {
-    height: auto !important;
-    min-height: 0 !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-size: var(--fs-base) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    letter-spacing: 0 !important;
-    text-transform: none !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), border-color var(--if-button-transition), color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-members-btn-submit:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-filter-hud-container {
-    justify-content: space-between !important;
-    gap: var(--if-button-padding-y) !important;
-    margin: 0 !important;
-    padding: calc(var(--if-button-padding-y) + 2px) 0 0 !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-}
-
-.pf-hud-items-group {
-    gap: 6px !important;
-}
-
-.pf-hud-item {
-    padding: 4px 8px !important;
-    background: color-mix(in srgb, var(--if-bg-base) 64%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-weight: var(--if-font-weight-light) !important;
-    letter-spacing: 0 !important;
-    text-transform: none !important;
-}
-
-.pf-hud-key {
-    color: var(--if-text-muted) !important;
-}
-
-.pf-hud-val {
-    color: var(--if-text-main) !important;
-    font-weight: var(--if-font-weight-light) !important;
-    text-shadow: none !important;
-}
-
-.pf-hud-item.active {
-    background: color-mix(in srgb, var(--if-color-primary) 10%, var(--if-bg-base)) !important;
-    border-color: color-mix(in srgb, var(--if-color-primary) 45%, transparent) !important;
-}
-
-.pf-hud-item.active .pf-hud-key {
-    color: var(--if-text-muted) !important;
-}
-
-.pf-hud-item.active .pf-hud-val {
-    color: var(--if-color-primary) !important;
-    text-shadow: none !important;
-}
-
-.pf-hud-btn-clear {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-secondary-bg) !important;
-    border: 1px solid var(--if-button-secondary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-secondary-text) !important;
-    font-size: var(--fs-base) !important;
-    font-weight: var(--if-button-secondary-weight) !important;
-    box-shadow: none !important;
-    transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-hud-btn-clear:hover {
-    background: var(--if-button-secondary-bg) !important;
-    border-color: var(--if-button-secondary-active-border) !important;
-    color: var(--if-button-secondary-active-text) !important;
-    box-shadow: none !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-members-filter-toggle {
-    display: none !important;
-}
-
-.pf-members-pagination-area {
-    display: flex !important;
-    justify-content: center !important;
-    width: 100% !important;
-    margin: 0 auto 32px !important;
-    padding: calc(var(--if-button-padding-y) + 4px) 0 !important;
-    box-sizing: border-box !important;
-}
-
-.pf-members-pagination {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 8px !important;
-}
-
-.pf-members-pagination a.link3 {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-size: var(--fs-base) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    line-height: 1 !important;
-    text-decoration: none !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), border-color var(--if-button-transition), color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-
-.pf-members-pagination a.link3:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-.pf-members-pagination b {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    background: var(--if-button-primary-active-bg) !important;
-    border: 1px solid var(--if-button-primary-active-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-active-text) !important;
-    font-size: var(--fs-base) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    line-height: 1 !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-
-@media (max-width: 760px) {
-    .pf-members-command-container {
-        padding: var(--if-button-padding-y) !important;
-    }
-
-    .pf-members-search-wrap {
-        flex-basis: 100% !important;
-    }
-
-    .pf-members-search-input {
-        flex-basis: 100% !important;
-    }
-
-    .pf-search-or {
-        display: none !important;
-    }
-
-    .pf-members-filter-toggle {
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 6px !important;
-        padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-        background: var(--if-button-secondary-bg) !important;
-        border: 1px solid var(--if-button-secondary-border) !important;
-        border-radius: var(--if-button-radius) !important;
-        color: var(--if-button-secondary-text) !important;
-        font-size: var(--fs-base) !important;
-        font-weight: var(--if-button-secondary-weight) !important;
-    }
-
-    .pf-members-filter-toggle:hover {
-        background: var(--if-button-secondary-bg) !important;
-        border-color: var(--if-button-secondary-active-border) !important;
-        color: var(--if-button-secondary-active-text) !important;
-        transform: translateY(var(--if-button-hover-lift)) !important;
-    }
-
-    .pf-members-filter-drawer {
-        display: none !important;
-    }
-
-    .pf-members-filter-drawer.is-open {
-        display: flex !important;
-    }
-
-    .pf-filter-hud-container {
-        align-items: flex-start !important;
-        flex-direction: column !important;
-    }
-}
 
 /* Members Directory Grid */
-.pf-members-directory-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
-    gap: 18px !important;
-    width: 100% !important;
-    max-width: 94% !important;
-    margin: 0 auto 35px auto !important;
-    padding: 0 5px !important;
-    box-sizing: border-box !important;
-}
-.pf-directory-member-card {
-    position: relative !important;
-    display: flex !important;
-    flex-direction: column !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-    text-decoration: none !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-900) 35%, transparent) !important;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s var(--ife-ease), box-shadow 0.25s var(--ife-ease) !important;
-    box-sizing: border-box !important;
-}
-.pf-directory-member-card:hover {
-    transform: translateY(-4px) !important;
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--if-color-900) 50%, transparent), 0 0 16px color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-}
-.pf-member-card-media {
-    position: relative !important;
-    width: 100% !important;
-    aspect-ratio: 1 / 1.25 !important;
-    background: var(--if-bg-surface) !important;
-    overflow: hidden !important;
-    display: block !important;
-}
+
 .pf-member-avatar-img {
     width: 100% !important;
     height: 100% !important;
@@ -3857,132 +2919,8 @@ td[valign="top"] table tbody tr td[align="center"]{
     display: block !important;
     transition: transform 0.3s var(--ife-ease) !important;
 }
-.pf-directory-member-card:hover .pf-member-avatar-img {
-    transform: scale(1.06) !important;
-}
-/* Member Card Bottom Info: 2-Row Structured Layout */
-.pf-member-bottom-info {
-    position: absolute !important;
-    bottom: 0px !important;
-    left: 0px !important;
-    right: 0px !important;
-    width: 100% !important;
-    background: color-mix(in srgb, var(--if-bg-base) 45%, transparent) !important;
-    backdrop-filter: blur(12px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(12px) saturate(180%) !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    padding: 8px 10px !important;
-    box-shadow: 0 -4px 16px color-mix(in srgb, var(--if-color-900) 45%, transparent) !important;
-    z-index: 6 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 6px !important;
-    box-sizing: border-box !important;
-}
-.pf-member-header-row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 6px !important;
-    width: 100% !important;
-}
-.pf-member-online-dot {
-    width: 8px !important;
-    height: 8px !important;
-    border-radius: 50% !important;
-    background: #2ecc71 !important;
-    box-shadow: 0 0 6px #2ecc71, 0 0 2px rgba(255, 255, 255, 0.8) !important;
-    display: inline-block !important;
-    flex-shrink: 0 !important;
-}
-.pf-member-online-placeholder {
-    width: 8px !important;
-    height: 8px !important;
-    flex-shrink: 0 !important;
-    visibility: hidden !important;
-}
-.pf-member-title-link {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    font-size: var(--fs-base) !important;
-    font-weight: 700 !important;
-    color: var(--if-text-main) !important;
-    text-decoration: none !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    text-align: center !important;
-    transition: color 0.15s var(--ife-ease), text-shadow 0.15s var(--ife-ease) !important;
-}
-.pf-directory-member-card:hover .pf-member-title-link {
-    color: var(--if-color-primary) !important;
-    text-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
-}
-.pf-member-flag-chip {
-    width: 22px !important;
-    height: 15px !important;
-    background-size: cover !important;
-    background-position: center !important;
-    background-repeat: no-repeat !important;
-    border-radius: 3px !important;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    flex-shrink: 0 !important;
-}
-.pf-member-meta-row {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    width: 100% !important;
-    background: transparent !important;
-    gap: 6px !important;
-}
-.pf-member-meta-left {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    flex-wrap: nowrap !important;
-    overflow: hidden !important;
-}
-.pf-member-gender {
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 1px 5px !important;
-    line-height: 1.4 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 2px !important;
-    letter-spacing: 0.2px !important;
-    flex-shrink: 0 !important;
-}
 
-.pf-member-fans-badge {
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    color: var(--if-color-primary) !important;
-    letter-spacing: 0.3px !important;
-    white-space: nowrap !important;
-}
-.pf-member-pm-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 22px !important;
-    height: 22px !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    text-decoration: none !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    box-sizing: border-box !important;
-    flex-shrink: 0 !important;
-}
-.pf-member-pm-btn:hover {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-    transform: scale(1.1) !important;
-}
+/* Member Card Bottom Info: 2-Row Structured Layout */
 
 /* =========================================================
    6. AUTH PAGES (LOGIN / SIGNUP / FORGOT PASSWORD / ACTIVATION)
@@ -5586,230 +4524,12 @@ body.pf-density-cozy .pf-fav.pf-fav-container.pf-gallery .pf-fav-catalog-grid,
    ========================================================= */
 
 /* Content suppression of white backgrounds & legacy table formatting on Clubs Directory */
-body.pf-clubs-catalog-active #main,
-body.pf-clubs-catalog-active #main center,
-body.pf-clubs-catalog-active .gallerylist {
-    background: transparent !important;
-    background-color: transparent !important;
-    color: var(--if-color-primary) !important;
-}
-
-body.pf-clubs-catalog-active .pf-legacy-clubs-table {
-    display: none !important;
-}
-
-body.pf-clubs-catalog-active table.mainouter:not(.no-popunder),
-body.pf-clubs-catalog-active table[width="1000"]:not(.no-popunder),
-body.pf-clubs-catalog-active table[width="995"]:not(.no-popunder) {
-    width: 100% !important;
-    max-width: 100% !important;
-    background: transparent !important;
-}
 
 /* Master Container (Standard max-width 1200px) */
-.pf-clubs-directory-container {
-    width: 100% !important;
-    max-width: 1200px !important;
-    margin: 0 auto 40px auto !important;
-    padding: 0 16px !important;
-    font-family: var(--if-font-main) !important;
-    color: var(--if-text-main) !important;
-    box-sizing: border-box !important;
-    background: transparent !important;
-}
 
 /* Header Banner */
-.pf-clubs-directory-container .blk_header_hdr {
-    margin-bottom: 16px !important;
-}
 
 /* Minimal Control & Filter HUD */
-.pf-clubs-hud {
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 12px 16px !important;
-    margin-bottom: 20px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-    box-sizing: border-box !important;
-}
-
-.pf-clubs-hud-top {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-clubs-search-wrap {
-    position: relative !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex: 1 1 260px !important;
-}
-
-.pf-search-field {
-    position: relative !important;
-    flex: 1 !important;
-    display: flex !important;
-    align-items: center !important;
-}
-
-.pf-clubs-search-input {
-    width: 100% !important;
-    flex: 1 !important;
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 7px 32px 7px 12px !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    outline: none !important;
-    box-sizing: border-box !important;
-    transition: border-color 0.2s var(--ife-ease) !important;
-}
-.pf-clubs-search-input:focus {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-}
-.pf-clubs-search-input::placeholder {
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-}
-
-.pf-clubs-search-btn {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border: none !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 7px 14px !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    flex: 0 0 auto !important;
-}
-.pf-clubs-search-btn:hover {
-    filter: brightness(1.15) !important;
-    transform: translateY(-1px) !important;
-}
-
-.pf-clubs-filters-wrap {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-clubs-select-group {
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-}
-
-.pf-clubs-select-label {
-    font-size: var(--fs-xs) !important;
-    font-weight: 600 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    white-space: nowrap !important;
-}
-
-.pf-clubs-select {
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    padding: 6px 10px !important;
-    font-size: var(--fs-xs) !important;
-    outline: none !important;
-    cursor: pointer !important;
-    transition: border-color 0.2s var(--ife-ease) !important;
-}
-.pf-clubs-select:focus {
-    border-color: var(--if-color-primary) !important;
-}
-
-.pf-clubs-hud-bottom {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-    flex-wrap: wrap !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    padding-top: 8px !important;
-}
-
-.pf-clubs-sort-group {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-clubs-sort-label {
-    font-size: var(--fs-xs) !important;
-    font-weight: 700 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-}
-
-.pf-clubs-sort-pills {
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-clubs-sort-pill {
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 4px 10px !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-.pf-clubs-sort-pill:hover {
-    background: color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-}
-.pf-clubs-sort-pill.active {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-    font-weight: 700 !important;
-}
-
-.pf-clubs-checkboxes-wrap {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-clubs-checkbox-label {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    font-size: var(--fs-xs) !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    cursor: pointer !important;
-    user-select: none !important;
-}
-.pf-clubs-checkbox-label input[type="checkbox"] {
-    accent-color: var(--if-color-primary) !important;
-    cursor: pointer !important;
-}
 
 /* Minimalist Club Cards Grid */
 
@@ -5828,49 +4548,8 @@ body.pf-clubs-catalog-active table[width="995"]:not(.no-popunder) {
 /* Minimal Inline Metadata Row */
 
 /* Pagination Bar */
-.pf-clubs-pagination {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    flex-wrap: wrap !important;
-    margin: 20px 0 40px 0 !important;
-}
-
-.pf-clubs-page-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-width: 34px !important;
-    height: 34px !important;
-    padding: 0 10px !important;
-    background: var(--if-bg-surface) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    box-sizing: border-box !important;
-}
-.pf-clubs-page-btn:hover {
-    background: color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-    transform: translateY(-1px) !important;
-}
-.pf-clubs-page-btn.active {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-    font-weight: 700 !important;
-}
 
 /* Clubs directory — large-cover information rows. */
-.pf-clubs-directory-container {
-    max-width: 1320px !important;
-}
 
 .pf-club-avatar-img {
     width: 100% !important;
@@ -5881,41 +4560,6 @@ body.pf-clubs-catalog-active table[width="995"]:not(.no-popunder) {
 }
 
 /* Clubs directory — source-backed directory view. */
-.pf-clubs-directory-container { max-width: 1500px !important; padding: 0 var(--pf-gutter-gap, 16px) !important; }
-.pf-clubs-directory-titlebar { display: flex !important; align-items: baseline !important; gap: 12px !important; margin: 0 0 18px !important; }
-.pf-clubs-directory-titlebar h1 { margin: 0 !important; color: var(--if-text-main) !important; font-size: clamp(28px, 3vw, 40px) !important; line-height: 1 !important; }
-.pf-clubs-directory-count { color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important; font-size: var(--fs-base) !important; }
-.pf-clubs-directory-layout { display: grid !important; grid-template-columns: 224px minmax(0, 1fr) !important; gap: calc(var(--pf-gutter-gap, 12px) * 2) !important; align-items: start !important; }
-.pf-clubs-directory-layout-no-sidebar { grid-template-columns: minmax(0, 1fr) !important; }
-
-.pf-clubs-directory-main { min-width: 0 !important; }
-.pf-clubs-directory-main .pf-clubs-hud { margin-bottom: var(--pf-gutter-gap, 14px) !important; }
-.pf-clubs-directory-list { display: flex !important; flex-direction: column !important; gap: 0 !important; margin: 0 !important; overflow: hidden !important; border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important; border-radius: var(--ife-r-sm) !important; background: var(--if-bg-surface) !important; }
-.pf-clubs-directory-list-header,
-.pf-club-directory-row { display: grid !important; grid-template-columns: minmax(280px, 1.7fr) 92px 92px 136px minmax(108px, .8fr) 112px !important; gap: var(--pf-gutter-gap, 12px) !important; align-items: center !important; }
-.pf-clubs-directory-list-header { min-height: 50px !important; padding: 0 18px !important; border-bottom: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important; color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important; font-size: var(--fs-xs) !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .04em !important; }
-.pf-club-directory-row { min-height: 200px !important; padding: 16px 18px !important; border-bottom: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important; background: transparent !important; box-sizing: border-box !important; transition: background .16s var(--ife-ease), border-color .16s var(--ife-ease) !important; }
-.pf-club-directory-row:last-child { border-bottom: 0 !important; }
-.pf-club-directory-row:hover { background: color-mix(in srgb, var(--if-color-primary) 7.00%, transparent) !important; }
-.pf-club-directory-primary { display: flex !important; min-width: 0 !important; gap: 12px !important; align-items: start !important; }
-.pf-club-directory-logo-link { flex: 0 0 auto !important; display: block !important; width: 168px !important; height: 168px !important; overflow: hidden !important; border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important; border-radius: var(--ife-r-sm) !important; background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important; }
-.pf-club-directory-logo { display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
-.pf-club-directory-copy { min-width: 0 !important; }
-.pf-club-directory-name { display: block !important; overflow: hidden !important; color: var(--if-text-main) !important; font-size: var(--fs-base) !important; font-weight: 700 !important; line-height: 1.25 !important; text-decoration: none !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
-.pf-club-directory-name:hover { color: var(--if-color-primary) !important; }
-.pf-club-directory-description { display: -webkit-box !important; overflow: hidden !important; margin-top: 6px !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 4 !important; color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important; font-size: var(--fs-sm) !important; line-height: 1.45 !important; }
-.pf-club-directory-stat, .pf-club-directory-date { color: var(--if-text-main) !important; font-size: var(--fs-sm) !important; font-variant-numeric: tabular-nums !important; }
-.pf-club-directory-categories { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; min-width: 0 !important; }
-.pf-club-directory-category { overflow: hidden !important; max-width: 100% !important; padding: 3px 7px !important; border: 1px solid color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important; border-radius: var(--ife-r-sm) !important; color: var(--if-color-primary) !important; font-size: var(--fs-xs) !important; font-weight: 600 !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
-.pf-club-directory-open-btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; min-height: 40px !important; padding: 0 14px !important; border: 1px solid var(--if-color-primary) !important; border-radius: var(--ife-r-sm) !important; background: var(--if-color-primary) !important; color: var(--if-bg-base) !important; font-size: var(--fs-sm) !important; font-weight: 800 !important; text-decoration: none !important; transition: filter .16s var(--ife-ease), transform .16s var(--ife-ease) !important; }
-.pf-club-directory-open-btn:hover { filter: brightness(1.08) !important; color: var(--if-bg-base) !important; transform: translateY(-1px) !important; }
-body.pf-density-compact .pf-club-directory-row, :root[data-density="compact"] .pf-club-directory-row { min-height: 170px !important; padding-top: 13px !important; padding-bottom: 13px !important; }
-body.pf-density-compact .pf-club-directory-logo-link, :root[data-density="compact"] .pf-club-directory-logo-link { width: 143px !important; height: 143px !important; }
-body.pf-density-cozy .pf-club-directory-row, :root[data-density="cozy"] .pf-club-directory-row { min-height: 150px !important; padding-top: 11px !important; padding-bottom: 11px !important; }
-body.pf-density-cozy .pf-club-directory-logo-link, :root[data-density="cozy"] .pf-club-directory-logo-link { width: 126px !important; height: 126px !important; }
-@media (max-width: 980px) { .pf-clubs-directory-layout { grid-template-columns: 1fr !important; }    }
-@media (max-width: 760px) { .pf-clubs-directory-list-header { display: none !important; } .pf-club-directory-row { grid-template-columns: minmax(0, 1fr) 72px 92px !important; } .pf-club-directory-date, .pf-club-directory-categories { display: none !important; } .pf-club-directory-open-btn { grid-column: 1 / -1 !important; } }
-@media (max-width: 500px) { .pf-club-directory-row { grid-template-columns: minmax(0, 1fr) 58px !important; padding-left: 10px !important; padding-right: 10px !important; } .pf-club-directory-row > :nth-child(3) { display: none !important; } .pf-club-directory-logo-link { width: 54px !important; height: 54px !important; } }
 
 /* =========================================================
    #24 ⚠️ UNDER CONSTRUCTION — minimal placeholder design only
@@ -5940,8 +4584,7 @@ body.pf-club-index-active .pf-club-index-page {
 }
 /* ImageFap can ship a broad native td background (for example #FF99FF).
    Reset only the visible legacy layout shells on pages we have rebuilt. */
-body.pf-club-index-active table.mainouter > tbody > tr > td,
-body.pf-clubs-catalog-active table.mainouter > tbody > tr > td {
+body.pf-club-index-active table.mainouter > tbody > tr > td {
     background-color: transparent !important;
     background-image: none !important;
 }
@@ -6138,8 +4781,6 @@ body.pf-clubs-catalog-active table.mainouter > tbody > tr > td {
 }
 
 /* Clubs: density applies to the actual modern directory and Club Index components. */
-body.pf-density-compact .pf-clubs-directory-container,
-:root[data-density="compact"] .pf-clubs-directory-container,
 body.pf-density-compact .pf-club-index-page,
 :root[data-density="compact"] .pf-club-index-page { padding-left: 12px !important; padding-right: 12px !important; }
 
@@ -6153,8 +4794,6 @@ body.pf-density-compact .pf-club-index-section,
 :root[data-density="compact"] .pf-club-index-section { padding: 12px !important; }
 body.pf-density-compact .pf-club-index-manager img,
 :root[data-density="compact"] .pf-club-index-manager img { width: 78px !important; height: 78px !important; }
-body.pf-density-cozy .pf-clubs-directory-container,
-:root[data-density="cozy"] .pf-clubs-directory-container,
 body.pf-density-cozy .pf-club-index-page,
 :root[data-density="cozy"] .pf-club-index-page { padding-left: 10px !important; padding-right: 10px !important; }
 
@@ -9407,15 +8046,6 @@ body.pf-density-cozy .pf-fan-avatar,
 
 /* --- 5. DIRECTORIES, CLUBS & CATEGORIES --- */
 /* Compact */
-body.pf-density-compact .pf-members-directory-grid,
-:root[data-density="compact"] .pf-members-directory-grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
-    gap: 12px !important;
-}
-body.pf-density-compact .pf-directory-member-card,
-:root[data-density="compact"] .pf-directory-member-card {
-    border-radius: var(--ife-r-sm) !important;
-}
 
 body.pf-density-compact :is(.pf-categories-grid, .pf-category-grid),
 :root[data-density="compact"] :is(.pf-categories-grid, .pf-category-grid) {
@@ -9430,26 +8060,8 @@ body.pf-density-compact .pf-category-card,
     height: auto !important;
     border-radius: var(--ife-r-sm) !important;
 }
-body.pf-density-compact .pf-category-scrim,
-:root[data-density="compact"] .pf-category-scrim {
-    padding: 10px 12px !important;
-}
-body.pf-density-compact .pf-category-title,
-:root[data-density="compact"] .pf-category-title {
-    font-size: 14px !important;
-    letter-spacing: 2px !important;
-}
 
 /* Cozy */
-body.pf-density-cozy .pf-members-directory-grid,
-:root[data-density="cozy"] .pf-members-directory-grid {
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;
-    gap: 8px !important;
-}
-body.pf-density-cozy .pf-directory-member-card,
-:root[data-density="cozy"] .pf-directory-member-card {
-    border-radius: var(--ife-r-sm) !important;
-}
 
 body.pf-density-cozy :is(.pf-categories-grid, .pf-category-grid),
 :root[data-density="cozy"] :is(.pf-categories-grid, .pf-category-grid) {
@@ -9463,15 +8075,6 @@ body.pf-density-cozy .pf-category-card,
     aspect-ratio: 1 / 1 !important;
     height: auto !important;
     border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-category-scrim,
-:root[data-density="cozy"] .pf-category-scrim {
-    padding: 7px 9px !important;
-}
-body.pf-density-cozy .pf-category-title,
-:root[data-density="cozy"] .pf-category-title {
-    font-size: 12px !important;
-    letter-spacing: 1.5px !important;
 }
 
 /* --- 6. NEWSFEEDS, BLOGS, COMMENTS & RELATIONS --- */
@@ -9800,53 +8403,6 @@ img.pf-gulaboo-fallback {
 }
 
 /* Directory submission and contextual reset controls complete the named action set. */
-.pf-members-btn-submit {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-members-btn-submit:is(:hover, :focus-visible) {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translate(var(--if-button-hover-lift), var(--if-button-hover-lift)) !important;
-}
-.pf-hud-btn-clear {
-    padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
-    min-height: 0 !important;
-    height: auto !important;
-    background: var(--if-button-primary-bg) !important;
-    border: 1px solid var(--if-button-primary-border) !important;
-    border-radius: var(--if-button-radius) !important;
-    color: var(--if-button-primary-text) !important;
-    font-weight: var(--if-font-weight-bold) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-offset) !important;
-    transition: background var(--if-button-transition), color var(--if-button-transition), border-color var(--if-button-transition), box-shadow var(--if-button-transition), transform var(--if-button-transition) !important;
-}
-.pf-hud-btn-clear:hover {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
-.pf-hud-btn-clear:focus-visible {
-    background: var(--if-button-primary-active-bg) !important;
-    border-color: var(--if-button-primary-active-border) !important;
-    color: var(--if-button-primary-active-text) !important;
-    box-shadow: 3px 3px 0 var(--if-button-primary-active-offset) !important;
-    outline: 2px solid color-mix(in srgb, var(--if-color-primary) 62%, var(--if-text-main)) !important;
-    outline-offset: 3px !important;
-    transform: translateY(var(--if-button-hover-lift)) !important;
-}
 
 /* Gallery toolbar destination controls. View toggles own their static state below. */
 .pf-gallery-toolbar a:not(.pf-view-toggle-btn) {
@@ -13355,91 +11911,6 @@ function cleanHottestGalleriesDOM() {
   });
 }
 
-function cleanCategoriesDOM() {
-  var catCells = document.querySelectorAll('td#cat, [id="cat"]');
-  if (!catCells || catCells.length === 0) return;
-  if (document.querySelector('.pf-categories-grid, .pf-category-grid')) return;
-
-  var grid = document.createElement('div');
-  grid.className = 'pf-categories-grid pf-category-grid';
-
-  catCells.forEach(function (catCell) {
-    var bEl = catCell.querySelector('b');
-    var titleText = bEl ? bEl.textContent.trim() : '';
-    if (!titleText) return;
-
-    var linkEl = catCell.querySelector('a[href*="/pics/"]') || catCell.querySelector('a');
-    var href = linkEl ? linkEl.getAttribute('href') : '';
-    var img = catCell.querySelector('img');
-    var imgSrc = img ? img.getAttribute('src') || '' : '';
-    var altText = img ? img.getAttribute('alt') || '' : titleText;
-
-    var iEl = catCell.querySelector('i');
-    var countText = iEl ? iEl.textContent.trim() : '';
-
-    var isNew =
-      !!catCell.querySelector('span[style*="color:red"], span[style*="color: red"]') ||
-      titleText.toLowerCase().includes('*new*');
-    titleText = titleText.replace(/\*NEW\*/gi, '').trim();
-
-    var card = document.createElement('a');
-    card.className = 'pf-category-card';
-    card.href = href ? toAbsoluteUrl(href) : '#';
-
-    // 1. Image Thumbnail
-    var imgWrap = document.createElement('div');
-    imgWrap.className = 'pf-category-img-wrap';
-    var imgEl = document.createElement('img');
-    imgEl.src = imgSrc ? toAbsoluteUrl(imgSrc) : '';
-    imgEl.alt = altText;
-    imgEl.loading = 'lazy';
-    imgWrap.appendChild(imgEl);
-    card.appendChild(imgWrap);
-
-    // 2. Optional *NEW* Badge
-    if (isNew) {
-      var badge = document.createElement('span');
-      badge.className = 'pf-category-badge-new';
-      badge.textContent = 'NEW';
-      card.appendChild(badge);
-    }
-
-    // 3. Bottom Frosted Glass Scrim
-    var scrim = document.createElement('div');
-    scrim.className = 'pf-category-scrim';
-
-    var titleSpan = document.createElement('span');
-    titleSpan.className = 'pf-category-title';
-    titleSpan.textContent = titleText;
-    scrim.appendChild(titleSpan);
-
-    if (countText) {
-      var countSpan = document.createElement('span');
-      countSpan.className = 'pf-category-count';
-      countSpan.textContent = countText;
-      scrim.appendChild(countSpan);
-    }
-
-    card.appendChild(scrim);
-    grid.appendChild(card);
-  });
-
-  // Find the true outermost table containing all category cells
-  var firstCell = catCells[0];
-  var innerTable = firstCell.closest('table');
-  var outerTable = innerTable && innerTable.parentElement ? innerTable.parentElement.closest('table') : null;
-  if (!outerTable) {
-    outerTable =
-      firstCell.closest('center.expp-container > table') ||
-      document.querySelector('center.expp-container > table') ||
-      innerTable;
-  }
-
-  if (outerTable && outerTable.parentNode) {
-    outerTable.parentNode.replaceChild(grid, outerTable);
-  }
-}
-
 function upgradeThumbUrl(src) {
   if (!src) return '';
   if (src.includes('?secure=') || src.includes('&secure=')) {
@@ -13782,6 +12253,38 @@ function createTileCaption(title, sub) {
     caption.appendChild(line);
   });
   return caption;
+}
+
+// A cover with a title, two lines of text and small facts. Clubs and blog posts use it.
+function createInfoCard(info) {
+  var card = document.createElement('a');
+  card.className = 'ife-club';
+  card.href = info.url;
+  var cover = document.createElement('span');
+  cover.className = 'ife-tile';
+  if (info.src) {
+    var img = document.createElement('img');
+    img.src = upgradeThumbUrl(info.src);
+    img.alt = '';
+    img.loading = 'lazy';
+    img.addEventListener('error', function () { img.src = info.src; }, { once: true });
+    cover.appendChild(img);
+  }
+  var words = document.createElement('div');
+  var title = document.createElement('h3');
+  title.textContent = info.title;
+  var text = document.createElement('p');
+  text.textContent = info.text;
+  var foot = document.createElement('div');
+  foot.className = 'ife-club-foot';
+  info.facts.filter(Boolean).forEach(function (fact) {
+    var part = document.createElement('span');
+    part.textContent = fact;
+    foot.appendChild(part);
+  });
+  words.append(title, text, foot);
+  card.append(cover, words);
+  return card;
 }
 
 // One tile per gallery. Moving the pointer across it goes through the preview photos; each photo opens the viewer, the title opens the gallery.
@@ -14399,8 +12902,8 @@ function readProfilePeople(root) {
   }).filter(Boolean);
 }
 
-function createPersonTile(person) {
-  var tile = createTile(person.url, upgradeThumbUrl(person.src), person.name);
+function createPersonTile(person, note) {
+  var tile = createTile(person.url, upgradeThumbUrl(person.src), person.name, note);
   var img = tile.querySelector('img');
   img.addEventListener('error', function () { img.src = person.src; }, { once: true });
   return tile;
@@ -14418,7 +12921,7 @@ function loadProfilePeople(section, action, name) {
     parsed.head.appendChild(base);
     var people = readProfilePeople(parsed);
     if (!people.length) return;
-    addShelf(section, people.map(createPersonTile));
+    addShelf(section, people.map(function (person) { return createPersonTile(person); }));
     section.hidden = false;
   }).catch(function () {
     console.warn('[Imagefap Enhancer] Could not load ' + action);
@@ -14702,7 +13205,7 @@ function cleanUserProfileDOM() {
     var people = readProfilePeople(group.body);
     if (!people.length) return;
     var section = createSection(item[0], group);
-    addShelf(section, people.map(createPersonTile));
+    addShelf(section, people.map(function (person) { return createPersonTile(person); }));
     frame.main.appendChild(section);
   });
   addComments('Comments', /^\s*comments/i, 'textarea[name="message"]');
@@ -15145,7 +13648,7 @@ function buildPeoplePage(current, title, emptyText) {
   var frame = buildProfileSubpage(current, title);
   if (!frame) return;
   var people = readProfilePeople(frame.root);
-  frame.main.appendChild(people.length ? createGrid(people.map(createPersonTile)) : createEmptyText(emptyText));
+  frame.main.appendChild(people.length ? createGrid(people.map(function (person) { return createPersonTile(person); })) : createEmptyText(emptyText));
   addProfilePages(frame);
   mountPage(frame, frame.root);
 }
@@ -15179,32 +13682,7 @@ function cleanProfileBlogDOM() {
   var feed = document.createElement('div');
   feed.className = 'ife-cards';
   posts.forEach(function (post) {
-    var card = document.createElement('a');
-    card.className = 'ife-club';
-    card.href = post.url;
-    var tile = document.createElement('span');
-    tile.className = 'ife-tile';
-    if (post.src) {
-      var img = document.createElement('img');
-      img.src = post.src;
-      img.alt = '';
-      tile.appendChild(img);
-    }
-    var words = document.createElement('div');
-    var title = document.createElement('h3');
-    title.textContent = post.title;
-    var text = document.createElement('p');
-    text.textContent = post.text;
-    var foot = document.createElement('div');
-    foot.className = 'ife-club-foot';
-    [post.date, post.comments === 1 ? '1 comment' : post.comments + ' comments'].forEach(function (fact) {
-      var part = document.createElement('span');
-      part.textContent = fact;
-      foot.appendChild(part);
-    });
-    words.append(title, text, foot);
-    card.append(tile, words);
-    feed.appendChild(card);
+    feed.appendChild(createInfoCard({ url: post.url, src: post.src, title: post.title, text: post.text, facts: [post.date, post.comments === 1 ? '1 comment' : post.comments + ' comments'] }));
   });
   frame.main.appendChild(posts.length ? feed : createEmptyText('No blog posts yet.'));
   addProfilePages(frame);
@@ -15295,7 +13773,9 @@ function readSearchPages(root) {
 }
 
 function findNextPage(pages) {
-  return pages.find(function (page) { return /^next$/i.test(page.text); })?.href || '';
+  var next = pages.find(function (page) { return /^next$/i.test(page.text); });
+  // Clubs and members have only numbers: the next page follows the current one.
+  return (next || pages[pages.findIndex(function (page) { return page.isCurrent; }) + 1])?.href || '';
 }
 
 function readSelectOptions(name) {
@@ -15367,6 +13847,222 @@ function buildSearchPage() {
     frame.main.appendChild(createEmptyText('No galleries found. Change the filters or search for something else.'));
   }
   mountPage(frame, host);
+}
+// ===================== [DIRECTORIES] =====================
+// Members (/profiles.php), clubs (/clubs.php) and categories (/categories.php).
+
+function openSearch(params, isKept) {
+  var url = new URL(location.pathname, location.origin);
+  if (isKept) url.search = location.search;
+  url.searchParams.delete('page');
+  Object.keys(params).forEach(function (name) {
+    if (params[name]) url.searchParams.set(name, params[name]);
+    else url.searchParams.delete(name);
+  });
+  goTo(url.href);
+}
+
+function readDirectoryPages(root) {
+  return readPageLinks(Array.from(root.querySelectorAll('b')).find(function (mark) {
+    return /^\d+$/.test(mark.textContent.trim()) && mark.parentElement.querySelector(':scope > a[href*="page="]');
+  })?.parentElement);
+}
+
+// ===================== [MEMBERS] =====================
+
+// ImageFap searches one of these at a time.
+const MEMBER_SEARCHES = { search: 'Name', interest: 'Interest', town: 'City' };
+
+function readMembers(root) {
+  return Array.from(root.querySelectorAll('.expp-container div.avatar')).map(function (box) {
+    var person = readProfilePeople(box)[0];
+    if (!person) return null;
+    var fans = box.querySelector('.subscribers')?.textContent.match(/[\d,]+/)?.[0];
+    var tile = createPersonTile(person, fans && fans + (fans === '1' ? ' fan' : ' fans'));
+    if (box.querySelector('img.uonline')) tile.appendChild(createTileBadge('Online'));
+    return tile;
+  }).filter(Boolean);
+}
+
+function addMemberCountries(side) {
+  var current = new URLSearchParams(location.search).get('countryid') || '0';
+  var counts = {};
+  document.querySelectorAll('td > a[href*="profiles.php?countryid="]').forEach(function (link) {
+    var id = new URL(link.href).searchParams.get('countryid');
+    counts[id] = Number(link.textContent.match(/\((\d+)\)/)?.[1] || 0);
+  });
+  var createRow = function (option) {
+    var url = new URL(location.href);
+    url.searchParams.delete('page');
+    if (option.value === '0') url.searchParams.delete('countryid');
+    else url.searchParams.set('countryid', option.value);
+    return { text: option.value === '0' ? 'Everywhere' : option.text, note: counts[option.value] ? formatCount(counts[option.value]) : '', href: url.href, isCurrent: option.value === current };
+  };
+  var options = readSelectOptions('countryid');
+  var isShort = function (option) { return option.value === '0' || option.value === current || counts[option.value]; };
+  var top = options.filter(isShort).sort(function (a, b) {
+    return a.value === '0' ? -1 : b.value === '0' ? 1 : (counts[b.value] || 0) - (counts[a.value] || 0);
+  });
+  var box = addSideRows(side, 'Country', top.map(createRow));
+  if (!box || top.length === options.length) return;
+  var more = createSideRow({ text: 'All countries', onClick: function () {
+    more.replaceWith(...options.filter(function (option) { return !isShort(option); }).map(function (option) { return createSideRow(createRow(option)); }));
+  } });
+  box.appendChild(more);
+}
+
+function cleanMembersDirectoryDOM() {
+  var root = document.querySelector('select[name="orientation"]');
+  if (!root || document.querySelector('.ife-page')) return;
+  var params = new URLSearchParams(location.search);
+  var field = Object.keys(MEMBER_SEARCHES).find(function (name) { return params.get(name); }) || 'search';
+  var frame = createPage('members', {
+    placeholder: 'Search members',
+    value: params.get(field) || '',
+    onSubmit: function (text) { search(field, text); },
+  });
+  var input = frame.page.querySelector('.ife-search input');
+  function search(name, text) {
+    var next = {};
+    Object.keys(MEMBER_SEARCHES).forEach(function (key) { next[key] = key === name ? text : ''; });
+    openSearch(next, true);
+  }
+
+  var tidy = function (option) {
+    option.text = option.text.replace(/^Sort by (.)/, function (all, letter) { return letter.toUpperCase(); });
+    return option;
+  };
+  addSideFilter(frame.side, 'Sort by', 'sort', readSelectOptions('sort').map(tidy));
+  addSideFilter(frame.side, 'Gender', 'gender', readSelectOptions('gender'));
+  addSideFilter(frame.side, 'Orientation', 'orientation', readSelectOptions('orientation'));
+  addSideRows(frame.side, 'Only show', [['avatar', 'With a photo'], ['aboutme', 'With an about text'], ['verified', 'Verified']].map(function (item) {
+    var isOn = params.get(item[0]) === '1';
+    return { text: item[1], isCurrent: isOn, onClick: function () {
+      var next = {};
+      next[item[0]] = isOn ? '' : '1';
+      openSearch(next, true);
+    } };
+  }));
+  addMemberCountries(frame.side);
+
+  var head = addPageHead(frame.main, params.get(field) || 'Members', '');
+  var kinds = createSortSegment(Object.keys(MEMBER_SEARCHES).map(function (name) { return { text: MEMBER_SEARCHES[name], href: '', isActive: name === field }; }), 'Search by');
+  // The choice sets what the search bar looks for. With words in it, it searches again.
+  kinds.querySelectorAll('button').forEach(function (button, i) {
+    button.addEventListener('click', function (event) {
+      event.stopImmediatePropagation();
+      field = Object.keys(MEMBER_SEARCHES)[i];
+      kinds.querySelectorAll('button').forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
+      if (input.value.trim()) search(field, input.value.trim());
+      else input.focus();
+    }, true);
+  });
+  head.querySelector('.ife-head-end').appendChild(kinds);
+
+  var read = function (doc) {
+    return { tiles: readMembers(doc), nextUrl: doc.querySelector('link[rel="next"]')?.href || '' };
+  };
+  addDirectoryGrid(frame, read, 'No members found. Change the filters or search for something else.');
+  mountPage(frame, root);
+}
+
+function addDirectoryGrid(frame, read, emptyText, className) {
+  var first = read(document);
+  if (!first.tiles.length) return frame.main.appendChild(createEmptyText(emptyText));
+  var grid = createGrid(first.tiles);
+  if (className) grid.className = className;
+  frame.main.appendChild(grid);
+  addLoadMore(frame.main, grid, first.nextUrl, read);
+  var pages = readDirectoryPages(document);
+  if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
+}
+
+// ===================== [CLUBS] =====================
+
+function readClubs(root) {
+  return Array.from(root.querySelectorAll('.gallerylist tbody > tr:has(a[href*="cid="] > img)')).map(function (row) {
+    var cells = row.children;
+    var link = cells[1]?.querySelector('a');
+    if (!link) return null;
+    var count = function (i, one, many) {
+      var number = Number(cells[i]?.textContent);
+      // ImageFap writes -1 as 4294967295.
+      return number && number < 4e9 ? formatCount(number) + ' ' + (number === 1 ? one : many) : '';
+    };
+    return createInfoCard({
+      url: link.href,
+      src: row.querySelector('img').getAttribute('src'),
+      title: link.textContent.trim(),
+      text: cells[2]?.textContent.replace(/Categories:[^:]*$/, '').replace(/\s+/g, ' ').trim() || '',
+      facts: [count(4, 'member', 'members'), count(3, 'gallery', 'galleries'), count(5, 'post', 'posts')],
+    });
+  }).filter(Boolean);
+}
+
+function cleanClubsDirectoryDOM() {
+  var root = document.querySelector('.gallerylist');
+  if (!root || !document.querySelector('select[name="filter_category"]') || document.querySelector('.ife-page')) return;
+  var params = new URLSearchParams(location.search);
+  var words = params.get('search') || '';
+  var frame = createPage('clubs', {
+    placeholder: 'Search clubs',
+    value: words,
+    onSubmit: function (text) { openSearch({ search: text, names: '1', themes: '1', descriptions: '1' }, true); },
+  });
+  var sort = params.get('sort') || 'members';
+  addSideRows(frame.side, 'Sort by', [['members', 'Most members'], ['galleries', 'Most galleries'], ['posts', 'Most posts'], ['created', 'Newest'], ['name', 'Name']].map(function (item) {
+    var url = new URL(location.href);
+    url.searchParams.delete('page');
+    url.searchParams.set('sort', item[0]);
+    url.searchParams.set('order', item[0] === 'name' ? '0' : '1');
+    return { text: item[1], href: url.href, isCurrent: sort === item[0] };
+  }));
+  addSideFilter(frame.side, 'Categories', 'filter_category', readSelectOptions('filter_category'));
+  addPageHead(frame.main, words || 'Clubs', '');
+  addDirectoryGrid(frame, function (doc) {
+    return { tiles: readClubs(doc), nextUrl: findNextPage(readDirectoryPages(doc)) };
+  }, 'No clubs found. Change the filters or search for something else.', 'ife-cards');
+  mountPage(frame, root);
+}
+
+// ===================== [CATEGORIES] =====================
+
+function cleanCategoriesDOM() {
+  var cells = Array.from(document.querySelectorAll('td[id="cat"]'));
+  if (!cells.length || document.querySelector('.ife-page')) return;
+  var frame = createPage('categories', {
+    placeholder: 'Find a category',
+    onInput: function (text) {
+      frame.main.querySelectorAll('.ife-tile').forEach(function (tile) { tile.hidden = !tile.textContent.toLowerCase().includes(text); });
+    },
+  });
+  var items = cells.map(function (cell) {
+    var link = cell.querySelector('a[href]');
+    var name = cell.querySelector('b')?.textContent.trim();
+    var count = cell.querySelector('i')?.textContent.trim() || '';
+    if (!link || !name) return null;
+    var tile = createTile(link.href, link.querySelector('img')?.getAttribute('src') || '', name, count, cell.querySelector('span[style*="red"]') ? 'New' : '');
+    return { tile: tile, name: name, count: Number(count.replace(/\D/g, '')) };
+  }).filter(Boolean);
+  var head = addPageHead(frame.main, 'Categories', String(items.length));
+  var grid = createGrid([]);
+  var sorts = createSortSegment([{ text: 'Biggest', isActive: true }, { text: 'A to Z' }]);
+  function show(isByName) {
+    sorts.querySelectorAll('button').forEach(function (button, i) { button.setAttribute('aria-pressed', String(Boolean(i) === isByName)); });
+    items.sort(function (a, b) { return isByName ? a.name.localeCompare(b.name) : b.count - a.count; });
+    grid.replaceChildren(...items.map(function (item) { return item.tile; }));
+  }
+  // The order changes on the page, so the buttons must not follow a link.
+  sorts.addEventListener('click', function (event) {
+    var button = event.target.closest('button');
+    if (!button) return;
+    event.stopPropagation();
+    show(button === sorts.querySelectorAll('button')[1]);
+  }, true);
+  head.querySelector('.ife-head-end').appendChild(sorts);
+  show(false);
+  frame.main.appendChild(grid);
+  mountPage(frame, cells[0]);
 }
 function buildProfileSubnav(activeTabOverride) {
   var blkHeader = document.querySelector('div.blk_header');
@@ -16802,1385 +15498,6 @@ var galleryLaunchId = 0;
    #44 Members Directory — Source-backed command bar and member grid
    URL: https://www.imagefap.com/profiles.php
    ========================================================= */
-function cleanMembersDirectoryDOM() {
-  var path = window.location.pathname.toLowerCase();
-  var isProfilesPage =
-    path.includes('members.php') ||
-    path.includes('profiles.php') ||
-    path.includes('community.php') ||
-    path.includes('memberspage.html') ||
-    path === '/members' ||
-    path.endsWith('/members');
-  if (!isProfilesPage) return;
-
-  // Read URL Search Parameters for State Persistence
-  var urlParams = new URLSearchParams(window.location.search);
-  var stagedCountryId = urlParams.get('countryid') || '';
-  var stagedCountryName = '';
-  var isFansDescending = true;
-  var gridElement = null;
-
-  // Staged Hidden Input Reference for the Form
-  var hiddenCountryInput = document.createElement('input');
-  hiddenCountryInput.type = 'hidden';
-  hiddenCountryInput.name = 'countryid';
-  hiddenCountryInput.value = stagedCountryId;
-
-  var hiddenSubmitInput = document.createElement('input');
-  hiddenSubmitInput.type = 'hidden';
-  hiddenSubmitInput.name = 'submit';
-  hiddenSubmitInput.value = '1';
-
-  var hiddenViewInput = document.createElement('input');
-  hiddenViewInput.type = 'hidden';
-  hiddenViewInput.name = 'view';
-  hiddenViewInput.value = '0';
-
-  // HUD Elements Map
-  var hudCountry = null;
-  var hudGender = null;
-  var hudAvatar = null;
-  var hudOrient = null;
-  var hudVerified = null;
-  var hudAbout = null;
-  var hudSort = null;
-  var hudSearch = null;
-
-  function createHudItem(key, initialVal) {
-    var item = document.createElement('div');
-    item.className = 'pf-hud-item';
-    var keySpan = document.createElement('span');
-    keySpan.className = 'pf-hud-key';
-    keySpan.textContent = key + ':';
-    var valSpan = document.createElement('span');
-    valSpan.className = 'pf-hud-val';
-    valSpan.textContent = initialVal;
-    item.appendChild(keySpan);
-    item.appendChild(valSpan);
-    return item;
-  }
-
-  function setHudItem(hudItem, val, isActive) {
-    if (!hudItem) return;
-    var valSpan = hudItem.querySelector('.pf-hud-val');
-    if (valSpan) valSpan.textContent = val;
-    if (isActive) {
-      hudItem.classList.add('active');
-    } else {
-      hudItem.classList.remove('active');
-    }
-  }
-
-  function updateHUD() {
-    // 1. Country: Default None (Dull gray). Primed in pink only when a country is selected.
-    var hasCountry = Boolean(stagedCountryId && stagedCountryId !== '0');
-    if (hasCountry) {
-      var cName = stagedCountryName;
-      if (!cName && countrySelectClone) {
-        var opt = countrySelectClone.querySelector('option[value="' + stagedCountryId + '"]');
-        if (opt) cName = opt.textContent.replace(/\s*\(\d+\)/, '').trim();
-      }
-      setHudItem(hudCountry, cName || 'ID ' + stagedCountryId, true);
-    } else {
-      setHudItem(hudCountry, 'None', false);
-    }
-
-    // 2. Gender: Default All (Always primed in pink).
-    var gText = 'All';
-    if (genderClone && genderClone.selectedIndex >= 0) {
-      gText = (genderClone.options[genderClone.selectedIndex] || {}).textContent || 'All';
-    }
-    setHudItem(hudGender, gText, true);
-
-    // 3. Avatar: Default Off (Dull gray). Primed in pink only when toggled On.
-    var isAvatarOn = Boolean(chkAvatarEl && chkAvatarEl.checked);
-    setHudItem(hudAvatar, isAvatarOn ? 'On' : 'Off', isAvatarOn);
-
-    // 4. Orientation: Default All (Always primed in pink).
-    var oText = 'All';
-    if (orientClone && orientClone.selectedIndex >= 0) {
-      oText = (orientClone.options[orientClone.selectedIndex] || {}).textContent || 'All';
-    }
-    setHudItem(hudOrient, oText, true);
-
-    // 5. Verified: Default Off (Dull gray). Primed in pink only when toggled On.
-    var isVerifiedOn = Boolean(chkVerifiedEl && chkVerifiedEl.checked);
-    setHudItem(hudVerified, isVerifiedOn ? 'On' : 'Off', isVerifiedOn);
-
-    // 6. About Me: Default Off (Dull gray). Primed in pink only when toggled On.
-    var isAboutOn = Boolean(chkAboutEl && chkAboutEl.checked);
-    setHudItem(hudAbout, isAboutOn ? 'On' : 'Off', isAboutOn);
-
-    // 7. Sort: Default High -> Low (Always primed in pink).
-    setHudItem(hudSort, isFansDescending ? 'Fans (High → Low)' : 'Fans (Low → High)', true);
-
-    // 8. Search: Show active search filters.
-    var searchParts = [];
-    if (searchInput && searchInput.value.trim()) searchParts.push(searchInput.value.trim());
-    if (interestInput && interestInput.value.trim()) searchParts.push(interestInput.value.trim());
-    if (townInput && townInput.value.trim()) searchParts.push(townInput.value.trim());
-    var searchSummary = searchParts.length > 0 ? searchParts.join(', ') : 'None';
-    setHudItem(hudSearch, searchSummary, searchParts.length > 0);
-  }
-
-  function sortGridCards(descending) {
-    if (!gridElement) return;
-    var cards = Array.from(gridElement.querySelectorAll('.pf-directory-member-card'));
-    cards.sort(function (a, b) {
-      var aFans = parseInt(a.dataset.fans || '0', 10);
-      var bFans = parseInt(b.dataset.fans || '0', 10);
-      return descending ? bFans - aFans : aFans - bFans;
-    });
-    cards.forEach(function (c) {
-      gridElement.appendChild(c);
-    });
-  }
-
-  // PARENT WRAPPER
-  var profileWrapper = document.createElement('div');
-  profileWrapper.className = 'pf-members-profile-wrapper';
-
-  // 1. TOP COUNTRIES SECTION (Staged Country Selection)
-  var countrySelect = document.querySelector('#main select#countryid, select#countryid');
-  var topCountriesTable =
-    countrySelect ?
-      countrySelect.closest('table[cellpadding="3"]') ||
-      countrySelect.closest('table[width="680"]') ||
-      countrySelect.closest('table')
-    : null;
-
-  var countrySelectClone = null;
-  var stripContainer = null;
-
-  if (topCountriesTable && topCountriesTable.getAttribute('data-pf-cleaned') !== 'true') {
-    topCountriesTable.setAttribute('data-pf-cleaned', 'true');
-    var countryLinks = topCountriesTable.querySelectorAll('td[width="170"] a, td a[href*="countryid="]');
-
-    stripContainer = document.createElement('div');
-    stripContainer.className = 'pf-countries-strip-container';
-
-    var stripLabel = document.createElement('span');
-    stripLabel.className = 'pf-countries-strip-label';
-    stripLabel.textContent = 'Top Countries:';
-    stripContainer.appendChild(stripLabel);
-
-    countryLinks.forEach(function (a) {
-      var rawTxt = (a.textContent || '').trim();
-      var match = rawTxt.match(/^(.*?)\s*\((\d+)\)$/);
-      var name = match ? match[1].trim() : rawTxt;
-      var count = match ? parseInt(match[2], 10) : 0;
-
-      var cMatch = (a.href || '').match(/countryid=(\d+)/);
-      var cId = cMatch ? cMatch[1] : '';
-
-      var pill = document.createElement('a');
-      pill.className = 'pf-country-pill';
-      pill.href = '#';
-      pill.setAttribute('data-country-id', cId);
-      pill.setAttribute('data-country-name', name);
-
-      if (stagedCountryId && cId === stagedCountryId) {
-        pill.classList.add('active');
-        stagedCountryName = name;
-      }
-
-      var nameSpan = document.createElement('span');
-      nameSpan.textContent = name;
-      pill.appendChild(nameSpan);
-
-      if (count > 0) {
-        var countSpan = document.createElement('span');
-        countSpan.className = 'pf-country-pill-count';
-        countSpan.textContent = formatCount(count);
-        pill.appendChild(countSpan);
-      }
-
-      pill.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (stagedCountryId === cId) {
-          stagedCountryId = '';
-          stagedCountryName = '';
-        } else {
-          stagedCountryId = cId;
-          stagedCountryName = name;
-        }
-        hiddenCountryInput.value = stagedCountryId;
-        if (countrySelectClone) {
-          countrySelectClone.value = stagedCountryId || '0';
-        }
-        stripContainer.querySelectorAll('.pf-country-pill').forEach(function (p) {
-          p.classList.toggle('active', p.getAttribute('data-country-id') === stagedCountryId);
-        });
-        updateHUD();
-      });
-
-      stripContainer.appendChild(pill);
-    });
-
-    if (countrySelect) {
-      var dropdownWrap = document.createElement('div');
-      dropdownWrap.className = 'pf-country-dropdown-wrap';
-
-      countrySelectClone = countrySelect.cloneNode(true);
-      countrySelectClone.className = 'pf-country-select';
-      if (stagedCountryId) {
-        countrySelectClone.value = stagedCountryId;
-      }
-
-      countrySelectClone.addEventListener('change', function () {
-        stagedCountryId = countrySelectClone.value && countrySelectClone.value !== '0' ? countrySelectClone.value : '';
-        var selectedOpt = countrySelectClone.options[countrySelectClone.selectedIndex];
-        stagedCountryName = selectedOpt ? selectedOpt.textContent.replace(/\s*\(\d+\)/, '').trim() : '';
-        hiddenCountryInput.value = stagedCountryId;
-        if (stripContainer) {
-          stripContainer.querySelectorAll('.pf-country-pill').forEach(function (p) {
-            p.classList.toggle('active', p.getAttribute('data-country-id') === stagedCountryId);
-          });
-        }
-        updateHUD();
-      });
-
-      dropdownWrap.appendChild(countrySelectClone);
-      stripContainer.appendChild(dropdownWrap);
-    }
-
-    if (topCountriesTable.parentElement) {
-      profileWrapper.appendChild(stripContainer);
-      topCountriesTable.remove();
-    }
-  }
-
-  // 2. SEARCH & FILTER COMMAND BAR & CONCEPT 1 STATUS HUD
-  var genderSel = document.querySelector('#main select[name="gender"]');
-  var searchFilterTable =
-    genderSel ?
-      genderSel.closest('table[width="680"]') || genderSel.closest('table')
-    : document.querySelector('#main table:has(input[name="interest"])');
-
-  var genderClone = null;
-  var orientClone = null;
-  var chkAvatarEl = null;
-  var chkVerifiedEl = null;
-  var chkAboutEl = null;
-
-  if (searchFilterTable && searchFilterTable.getAttribute('data-pf-cleaned') !== 'true') {
-    searchFilterTable.setAttribute('data-pf-cleaned', 'true');
-
-    var formAction = 'https://www.imagefap.com/profiles.php';
-    var origForm = searchFilterTable.closest('form') || searchFilterTable.querySelector('form');
-    if (origForm && origForm.getAttribute('action')) {
-      formAction = origForm.getAttribute('action');
-    }
-
-    var orientSel = searchFilterTable.querySelector('select[name="orientation"]');
-    var sortSel = searchFilterTable.querySelector('select[name="sort"]');
-
-    var chkAvatar = searchFilterTable.querySelector('input[name="avatar"]');
-    var chkAbout = searchFilterTable.querySelector('input[name="aboutme"]');
-    var chkVerified = searchFilterTable.querySelector('input[name="verified"]');
-
-    var txtUser = searchFilterTable.querySelector('input[name="search"]');
-    var txtInterest = searchFilterTable.querySelector('input[name="interest"]');
-    var txtTown = searchFilterTable.querySelector('input[name="town"]');
-
-    var commandForm = document.createElement('form');
-    commandForm.action = formAction;
-    commandForm.method = 'GET';
-    commandForm.className = 'pf-members-command-container';
-
-    // Append unified hidden inputs
-    commandForm.appendChild(hiddenCountryInput);
-    commandForm.appendChild(hiddenSubmitInput);
-    commandForm.appendChild(hiddenViewInput);
-
-    var commandBar = document.createElement('div');
-    commandBar.className = 'pf-members-command-bar';
-
-    // Search Inputs (3 separate fields: search, interest, town)
-    var searchWrap = document.createElement('div');
-    searchWrap.className = 'pf-members-search-wrap';
-
-    var searchInput = document.createElement('input');
-    searchInput.type = 'text';
-    searchInput.name = 'search';
-    searchInput.className = 'pf-members-search-input';
-    searchInput.placeholder = 'Find user...';
-    searchInput.value = urlParams.get('search') || (txtUser ? txtUser.value : '');
-    searchInput.addEventListener('input', updateHUD);
-    searchInput.setAttribute('autocomplete', 'off');
-    searchWrap.appendChild(searchInput);
-
-    var orSpan1 = document.createElement('span');
-    orSpan1.className = 'pf-search-or';
-    orSpan1.textContent = '— or —';
-    searchWrap.appendChild(orSpan1);
-
-    var interestInput = document.createElement('input');
-    interestInput.type = 'text';
-    interestInput.name = 'interest';
-    interestInput.className = 'pf-members-search-input';
-    interestInput.placeholder = 'Search interest...';
-    interestInput.value = urlParams.get('interest') || (txtInterest ? txtInterest.value : '');
-    interestInput.addEventListener('input', updateHUD);
-    interestInput.setAttribute('autocomplete', 'off');
-    searchWrap.appendChild(interestInput);
-
-    var orSpan2 = document.createElement('span');
-    orSpan2.className = 'pf-search-or';
-    orSpan2.textContent = '— or —';
-    searchWrap.appendChild(orSpan2);
-
-    var townInput = document.createElement('input');
-    townInput.type = 'text';
-    townInput.name = 'town';
-    townInput.className = 'pf-members-search-input';
-    townInput.placeholder = 'Search city...';
-    townInput.value = urlParams.get('town') || (txtTown ? txtTown.value : '');
-    townInput.addEventListener('input', updateHUD);
-    townInput.setAttribute('autocomplete', 'off');
-    searchWrap.appendChild(townInput);
-
-    var dotsEl = document.createElement('span');
-    dotsEl.className = 'pf-search-dots';
-    dotsEl.innerHTML = '<span></span><span></span><span></span>';
-    var clearEl = document.createElement('button');
-    clearEl.type = 'button';
-    clearEl.className = 'pf-search-clear';
-    clearEl.setAttribute('aria-label', 'Clear search');
-    clearEl.innerHTML = '✕';
-    clearEl.addEventListener('click', function () {
-      searchInput.value = '';
-      interestInput.value = '';
-      townInput.value = '';
-      searchInput.focus();
-      updateHUD();
-    });
-    searchWrap.appendChild(dotsEl);
-    searchWrap.appendChild(clearEl);
-    commandBar.appendChild(searchWrap);
-
-    // Mobile Filter Toggle — exposes the same existing drawer without changing form fields.
-    var filterToggle = document.createElement('button');
-    filterToggle.type = 'button';
-    filterToggle.className = 'pf-members-filter-toggle';
-    filterToggle.innerHTML =
-      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg> Filters';
-    commandBar.appendChild(filterToggle);
-
-    commandForm.appendChild(commandBar);
-
-    // Filter Drawer — always visible on desktop and disclosure-controlled on narrow screens.
-    var drawer = document.createElement('div');
-    drawer.className = 'pf-members-filter-drawer';
-    drawer.id = 'pf-members-filter-drawer';
-    filterToggle.setAttribute('aria-controls', drawer.id);
-
-    function syncMembersFilterDisclosure() {
-      var isNarrow = window.matchMedia('(max-width: 760px)').matches;
-      if (!isNarrow) {
-        drawer.classList.remove('is-open');
-        filterToggle.setAttribute('aria-expanded', 'true');
-        return;
-      }
-      filterToggle.setAttribute('aria-expanded', drawer.classList.contains('is-open') ? 'true' : 'false');
-    }
-
-    filterToggle.addEventListener('click', function () {
-      if (!window.matchMedia('(max-width: 760px)').matches) return;
-      drawer.classList.toggle('is-open');
-      filterToggle.setAttribute('aria-expanded', drawer.classList.contains('is-open') ? 'true' : 'false');
-    });
-
-    window.addEventListener('resize', syncMembersFilterDisclosure);
-    syncMembersFilterDisclosure();
-
-    var drawerLabel = document.createElement('span');
-    drawerLabel.className = 'pf-drawer-label';
-    drawerLabel.textContent = 'Filters:';
-    drawer.appendChild(drawerLabel);
-
-    // Orientation Dropdown (Guaranteed creation with fallback)
-    if (orientSel) {
-      orientClone = orientSel.cloneNode(true);
-    } else {
-      orientClone = document.createElement('select');
-      orientClone.name = 'orientation';
-      var oOpts = [
-        { val: '0', text: 'All' },
-        { val: '1', text: 'Straight' },
-        { val: '2', text: 'Bisexual' },
-        { val: '3', text: 'Gay/Lesbian' },
-      ];
-      oOpts.forEach(function (opt) {
-        var oEl = document.createElement('option');
-        oEl.value = opt.val;
-        oEl.textContent = opt.text;
-        orientClone.appendChild(oEl);
-      });
-    }
-    orientClone.className = 'pf-members-select';
-    if (urlParams.get('orientation')) {
-      orientClone.value = urlParams.get('orientation');
-    }
-    orientClone.addEventListener('change', updateHUD);
-    var oWrap = document.createElement('div');
-    oWrap.className = 'pf-members-orientation-control';
-    var oLabel = document.createElement('span');
-    oLabel.textContent = 'Orientation:';
-    oLabel.style.fontSize = '12px';
-    oWrap.appendChild(oLabel);
-    oWrap.appendChild(orientClone);
-    drawer.appendChild(oWrap);
-
-    // Avatar Checkbox
-    var lblAvatar = document.createElement('label');
-    lblAvatar.className = 'pf-filter-checkbox-label';
-    chkAvatarEl = document.createElement('input');
-    chkAvatarEl.type = 'checkbox';
-    chkAvatarEl.name = 'avatar';
-    chkAvatarEl.value = '1';
-    chkAvatarEl.checked = urlParams.has('avatar') ? urlParams.get('avatar') === '1' : chkAvatar && chkAvatar.checked;
-    chkAvatarEl.addEventListener('change', updateHUD);
-    lblAvatar.appendChild(chkAvatarEl);
-    lblAvatar.appendChild(document.createTextNode('Only with Avatar'));
-    drawer.appendChild(lblAvatar);
-
-    // Verified Checkbox
-    var lblVerified = document.createElement('label');
-    lblVerified.className = 'pf-filter-checkbox-label';
-    chkVerifiedEl = document.createElement('input');
-    chkVerifiedEl.type = 'checkbox';
-    chkVerifiedEl.name = 'verified';
-    chkVerifiedEl.value = '1';
-    chkVerifiedEl.checked =
-      urlParams.has('verified') ? urlParams.get('verified') === '1' : chkVerified && chkVerified.checked;
-    chkVerifiedEl.addEventListener('change', updateHUD);
-    lblVerified.appendChild(chkVerifiedEl);
-    lblVerified.appendChild(document.createTextNode('Verified Only'));
-    drawer.appendChild(lblVerified);
-
-    // About Me Checkbox
-    var lblAbout = document.createElement('label');
-    lblAbout.className = 'pf-filter-checkbox-label';
-    chkAboutEl = document.createElement('input');
-    chkAboutEl.type = 'checkbox';
-    chkAboutEl.name = 'aboutme';
-    chkAboutEl.value = '1';
-    chkAboutEl.checked = urlParams.has('aboutme') ? urlParams.get('aboutme') === '1' : chkAbout && chkAbout.checked;
-    chkAboutEl.addEventListener('change', updateHUD);
-    lblAbout.appendChild(chkAboutEl);
-    lblAbout.appendChild(document.createTextNode('Has "About Me"'));
-    drawer.appendChild(lblAbout);
-
-    // Detailed View Checkbox
-    var lblDetailed = document.createElement('label');
-    lblDetailed.className = 'pf-filter-checkbox-label';
-    var chkDetailedEl = document.createElement('input');
-    chkDetailedEl.type = 'checkbox';
-    chkDetailedEl.name = 'view';
-    chkDetailedEl.value = '1';
-    chkDetailedEl.checked = urlParams.has('view') ? urlParams.get('view') === '1' : false;
-    lblDetailed.appendChild(chkDetailedEl);
-    lblDetailed.appendChild(document.createTextNode('Detailed View'));
-    drawer.appendChild(lblDetailed);
-
-    // Sex/Gender Dropdown
-    var sxWrap = document.createElement('div');
-    sxWrap.className = 'pf-members-sx';
-    var sxLabel = document.createElement('span');
-    sxLabel.textContent = 'Sex:';
-    sxLabel.style.fontSize = '12px';
-    sxWrap.appendChild(sxLabel);
-    if (genderSel) {
-      genderClone = genderSel.cloneNode(true);
-    } else {
-      genderClone = document.createElement('select');
-      genderClone.name = 'gender';
-      var gOpts = [
-        { val: '0', text: 'All' },
-        { val: '1', text: 'Male' },
-        { val: '2', text: 'Female' },
-        { val: '3', text: 'TS/TV' },
-        { val: '4', text: 'Couple' },
-      ];
-      gOpts.forEach(function (opt) {
-        var oEl = document.createElement('option');
-        oEl.value = opt.val;
-        oEl.textContent = opt.text;
-        genderClone.appendChild(oEl);
-      });
-    }
-    genderClone.className = 'pf-members-select';
-    if (urlParams.get('gender')) {
-      genderClone.value = urlParams.get('gender');
-    }
-    genderClone.addEventListener('change', updateHUD);
-    sxWrap.appendChild(genderClone);
-    drawer.appendChild(sxWrap);
-
-    // Fans Sort Button
-    var fansSortBtn = document.createElement('button');
-    fansSortBtn.type = 'button';
-    fansSortBtn.className = 'pf-fans-sort-btn active';
-    fansSortBtn.innerHTML =
-      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg> Fans (High → Low)';
-    fansSortBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      isFansDescending = !isFansDescending;
-      if (isFansDescending) {
-        fansSortBtn.innerHTML =
-          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg> Fans (High → Low)';
-        fansSortBtn.classList.add('active');
-      } else {
-        fansSortBtn.innerHTML =
-          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg> Fans (Low → High)';
-        fansSortBtn.classList.remove('active');
-      }
-      sortGridCards(isFansDescending);
-      updateHUD();
-    });
-    drawer.appendChild(fansSortBtn);
-
-    // Submit Button
-    var submitBtn = document.createElement('input');
-    submitBtn.type = 'submit';
-    submitBtn.value = 'Filter';
-    submitBtn.className = 'pf-members-btn-submit';
-    drawer.appendChild(submitBtn);
-
-    commandForm.appendChild(drawer);
-
-    // Concept 1: Live Filter Status HUD Ribbon
-    var hudContainer = document.createElement('div');
-    hudContainer.className = 'pf-filter-hud-container';
-
-    var hudGroup = document.createElement('div');
-    hudGroup.className = 'pf-hud-items-group';
-
-    hudCountry = createHudItem('Country', 'None');
-    hudGender = createHudItem('Gender', 'All');
-    hudAvatar = createHudItem('Avatar', 'Off');
-    hudOrient = createHudItem('Orientation', 'All');
-    hudVerified = createHudItem('Verified', 'Off');
-    hudAbout = createHudItem('About Me', 'Off');
-    hudSort = createHudItem('Sort', 'Fans (High → Low)');
-    hudSearch = createHudItem('Search', 'None');
-
-    hudGroup.appendChild(hudCountry);
-    hudGroup.appendChild(hudGender);
-    hudGroup.appendChild(hudAvatar);
-    hudGroup.appendChild(hudOrient);
-    hudGroup.appendChild(hudVerified);
-    hudGroup.appendChild(hudAbout);
-    hudGroup.appendChild(hudSort);
-    hudGroup.appendChild(hudSearch);
-    hudContainer.appendChild(hudGroup);
-
-    // Clear All Button
-    var clearBtn = document.createElement('a');
-    clearBtn.className = 'pf-hud-btn-clear';
-    clearBtn.href = 'https://www.imagefap.com/profiles.php';
-    clearBtn.innerHTML =
-      '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Clear All';
-    clearBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      window.location.href = 'https://www.imagefap.com/profiles.php';
-    });
-    hudContainer.appendChild(clearBtn);
-
-    commandForm.appendChild(hudContainer);
-
-    if (searchFilterTable.parentElement) {
-      profileWrapper.appendChild(commandForm);
-      searchFilterTable.remove();
-    }
-
-    // Initial HUD update
-    updateHUD();
-  }
-
-  // 3. MEMBERS DIRECTORY GRID (Auto Fan-Descending Sorting)
-  var firstAvatar = document.querySelector('#main .avatar') || document.querySelector('.avatar');
-  var membersTable =
-    firstAvatar ?
-      firstAvatar.closest('table.expp-container') || firstAvatar.closest('table')
-    : document.querySelector('#main table.expp-container') ||
-      document.querySelector('#main table[cellspacing="10"]') ||
-      document.querySelector('#main table:has(a[href*="profile"])');
-
-  if (membersTable && membersTable.getAttribute('data-pf-cleaned') !== 'true') {
-    membersTable.setAttribute('data-pf-cleaned', 'true');
-    var avatarDivs = membersTable.querySelectorAll('.avatar');
-    var memberCells = avatarDivs.length > 0 ? avatarDivs : membersTable.querySelectorAll('td');
-
-    gridElement = document.createElement('div');
-    gridElement.className = 'pf-members-directory-grid';
-
-    var memberCardNodes = [];
-
-    memberCells.forEach(function (cell) {
-      var userLink =
-        cell.querySelector('a.gal_title') ||
-        cell.querySelector('a[href*="profile.php?user="]') ||
-        cell.querySelector('a[href*="profile.php?uid="]') ||
-        cell.querySelector('a[href*="/profile/"]') ||
-        cell.querySelector('a[href*="profile.php"]') ||
-        cell.querySelector('a[href*="/profile"]') ||
-        (cell.tagName === 'A' ? cell : null);
-      if (!userLink) return;
-      var username = (userLink.textContent || '').trim();
-      if (!username) return;
-      var profileHref = userLink.getAttribute('href') || '#';
-
-      var avatarImg =
-        cell.querySelector('img:not(.uonline):not([src*="country"]):not([src*="pm.gif"])') ||
-        cell.querySelector('img[src*="imagefap.com"], img.link3, img');
-      var avatarSrc = avatarImg ? avatarImg.getAttribute('src') || '' : '';
-      if (!avatarSrc || avatarSrc.includes('Image not found')) {
-        avatarSrc = ifFallBackImage;
-      }
-
-      var isOnline =
-        cell.querySelector('.uonline') ||
-        (cell.innerHTML && cell.innerHTML.includes('is online!')) ||
-        cell.querySelector('img[title*="online"]');
-
-      var countryDiv = cell.querySelector('.iconCountry, .country, img[src*="/country/"]');
-      var countryFlagUrl = '';
-      if (countryDiv) {
-        if (countryDiv.tagName === 'IMG' && countryDiv.src) {
-          countryFlagUrl = countryDiv.src;
-        } else {
-          var styleBg = countryDiv.getAttribute('style') || '';
-          var flagMatch = styleBg.match(/url\((.*?)\)/);
-          if (flagMatch) countryFlagUrl = flagMatch[1].replace(/['"]/g, '');
-        }
-      }
-      if (countryFlagUrl) {
-        if (countryFlagUrl.startsWith('//')) {
-          countryFlagUrl = 'https:' + countryFlagUrl;
-        } else if (!countryFlagUrl.startsWith('http')) {
-          countryFlagUrl = 'https://www.imagefap.com' + (countryFlagUrl.startsWith('/') ? '' : '/') + countryFlagUrl;
-        }
-      }
-
-      var sexDiv = cell.querySelector('.iconSex, .sex');
-      var sexType = '';
-      if (sexDiv) {
-        var sClass = sexDiv.className || '';
-        if (sClass.includes('sexM')) sexType = 'M';
-        else if (sClass.includes('sexW') || sClass.includes('sexF')) sexType = 'W';
-        else if (sClass.includes('sexC')) sexType = 'C';
-        else if (sClass.includes('sexT')) sexType = 'T';
-      }
-
-      var fansEl = cell.querySelector('.subscribers');
-      var fansText = fansEl ? (fansEl.textContent || '').replace(/[<>]/g, '').trim() : '';
-      var fansMatch = fansText.match(/([\d,]+)\s*fans/i);
-      var fanCountNumber = 0;
-      var fansFormatted = '0 Fans';
-      if (fansMatch) {
-        fanCountNumber = parseInt(fansMatch[1].replace(/,/g, ''), 10);
-        fansFormatted = formatCount(fanCountNumber) + ' Fans';
-      }
-
-      var pmLink = cell.querySelector('.sendmail a, a[href*="message.php"], a[href*="mailbox.php"]');
-      var pmHref = pmLink ? pmLink.getAttribute('href') || '' : '';
-
-      var card = document.createElement('div');
-      card.className = 'pf-directory-member-card';
-      card.dataset.fans = fanCountNumber.toString();
-
-      var mediaWrap = document.createElement('div');
-      mediaWrap.className = 'pf-member-card-media';
-
-      var linkAnchor = document.createElement('a');
-      linkAnchor.href = profileHref;
-      linkAnchor.style.display = 'block';
-      linkAnchor.style.width = '100%';
-      linkAnchor.style.height = '100%';
-
-      var imgEl = document.createElement('img');
-      imgEl.className = 'pf-member-avatar-img';
-      imgEl.src = avatarSrc;
-      imgEl.alt = username;
-      imgEl.loading = 'lazy';
-      linkAnchor.appendChild(imgEl);
-      mediaWrap.appendChild(linkAnchor);
-
-      // Frosted Glass Info Bar at the Bottom (Layout 1)
-      var bottomInfo = document.createElement('div');
-      bottomInfo.className = 'pf-member-bottom-info';
-
-      // Row 1: Online Dot + Username + Country Flag Chip
-      var headerRow = document.createElement('div');
-      headerRow.className = 'pf-member-header-row';
-
-      if (isOnline) {
-        var onlineDot = document.createElement('span');
-        onlineDot.className = 'pf-member-online-dot';
-        onlineDot.title = username + ' is online!';
-        headerRow.appendChild(onlineDot);
-      } else {
-        var onlineSpacer = document.createElement('span');
-        onlineSpacer.className = 'pf-member-online-placeholder';
-        headerRow.appendChild(onlineSpacer);
-      }
-
-      var nameLink = document.createElement('a');
-      nameLink.className = 'pf-member-title-link';
-      nameLink.href = profileHref;
-      nameLink.textContent = username;
-      nameLink.title = username;
-      headerRow.appendChild(nameLink);
-
-      if (countryFlagUrl) {
-        var flagChip = document.createElement('span');
-        flagChip.className = 'pf-member-flag-chip';
-        flagChip.style.backgroundImage = 'url("' + countryFlagUrl + '")';
-        flagChip.title = 'Country Flag';
-        headerRow.appendChild(flagChip);
-      }
-
-      bottomInfo.appendChild(headerRow);
-
-      // Row 2: Gender + Fans Badge + PM Button
-      var metaRow = document.createElement('div');
-      metaRow.className = 'pf-member-meta-row';
-
-      var metaLeft = document.createElement('div');
-      metaLeft.className = 'pf-member-meta-left';
-
-      if (sexType === 'M') {
-        var gSpan = document.createElement('span');
-        gSpan.className = 'pf-member-gender pf-sex-m';
-        gSpan.textContent = '♂ Male';
-        metaLeft.appendChild(gSpan);
-      } else if (sexType === 'W') {
-        var gSpan = document.createElement('span');
-        gSpan.className = 'pf-member-gender pf-sex-w';
-        gSpan.textContent = '♀ Female';
-        metaLeft.appendChild(gSpan);
-      } else if (sexType === 'C') {
-        var gSpan = document.createElement('span');
-        gSpan.className = 'pf-member-gender pf-sex-c';
-        gSpan.textContent = '👥 Couple';
-        metaLeft.appendChild(gSpan);
-      } else if (sexType === 'T') {
-        var gSpan = document.createElement('span');
-        gSpan.className = 'pf-member-gender pf-sex-t';
-        gSpan.textContent = '⚧ TS/TV';
-        metaLeft.appendChild(gSpan);
-      }
-
-      var fansSpan = document.createElement('span');
-      fansSpan.className = 'pf-member-fans-badge';
-      fansSpan.textContent = fansFormatted;
-      metaLeft.appendChild(fansSpan);
-
-      metaRow.appendChild(metaLeft);
-
-      if (pmHref) {
-        var pmBtn = document.createElement('a');
-        pmBtn.className = 'pf-member-pm-btn';
-        pmBtn.href = pmHref;
-        pmBtn.title = 'Send PM to ' + username;
-        pmBtn.innerHTML =
-          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>';
-        metaRow.appendChild(pmBtn);
-      }
-
-      bottomInfo.appendChild(metaRow);
-      mediaWrap.appendChild(bottomInfo);
-
-      card.appendChild(mediaWrap);
-      memberCardNodes.push(card);
-    });
-
-    // Auto-Sort Cards by Fans Descending (Highest to Lowest)
-    memberCardNodes.sort(function (a, b) {
-      return parseInt(b.dataset.fans || '0', 10) - parseInt(a.dataset.fans || '0', 10);
-    });
-
-    memberCardNodes.forEach(function (card) {
-      gridElement.appendChild(card);
-    });
-
-    if (membersTable.parentElement) {
-      profileWrapper.appendChild(gridElement);
-      membersTable.remove();
-    }
-  }
-
-  // 4. PAGINATION AREA
-  var pageFont =
-    document.querySelector('#main center font[face="verdana"]') ||
-    document.querySelector('#main font[face="verdana"]:has(b)') ||
-    document.querySelector('font[face="verdana"]:has(b)');
-  if (pageFont && pageFont.getAttribute('data-pf-cleaned') !== 'true') {
-    var rawText = pageFont.textContent || '';
-    if (rawText.includes('|') && (pageFont.querySelector('a[href*="page="]') || pageFont.querySelector('b'))) {
-      pageFont.setAttribute('data-pf-cleaned', 'true');
-      var paginationWrap = document.createElement('div');
-      paginationWrap.className = 'pagination_area pf-members-pagination-area';
-      var pfPag = document.createElement('div');
-      pfPag.className = 'pf-pagination pf-members-pagination';
-
-      var pageElements = pageFont.querySelectorAll('b, a');
-      pageElements.forEach(function (el) {
-        if (el.tagName === 'B') {
-          var bEl = document.createElement('b');
-          bEl.textContent = el.textContent.trim();
-          pfPag.appendChild(bEl);
-        } else if (el.tagName === 'A') {
-          var aEl = document.createElement('a');
-          aEl.className = 'link3';
-          aEl.href = el.getAttribute('href');
-          var txt = el.textContent.trim().replace(/^::\s*|\s*::$/g, '');
-          aEl.textContent = txt;
-          pfPag.appendChild(aEl);
-        }
-      });
-
-      paginationWrap.appendChild(pfPag);
-      profileWrapper.appendChild(paginationWrap);
-      pageFont.remove();
-    }
-  }
-
-  // 5. MOUNT WRAPPER TO DOM
-  if (profileWrapper.children.length > 0) {
-    var targetMain = document.getElementById('main') || document.body;
-    var centerEl = targetMain.querySelector('center');
-    if (centerEl && centerEl.parentNode === targetMain) {
-      targetMain.insertBefore(profileWrapper, centerEl);
-      centerEl.style.setProperty('display', 'none', 'important');
-    } else {
-      targetMain.prepend(profileWrapper);
-    }
-  }
-}
-
-/* =========================================================
-   #45 CSS: Section 5P (line 7844–8250)
-   URL: https://www.imagefap.com/clubs.php
-   ========================================================= */
-// ===================== [CLUBS DIRECTORY (clubs.php / clubsPage.html)] =====================
-function cleanClubsDirectoryDOM() {
-  var path = window.location.pathname.toLowerCase();
-  var isClubsCatalog =
-    (path.includes('clubs.php') ||
-      path.includes('clubspage.html') ||
-      path.includes('testpagesnew') ||
-      document.querySelector('select[name="filter_category"], form[action*="clubs.php"]') !== null) &&
-    !path.includes('showclubs.php');
-  if (!isClubsCatalog) return;
-  if (document.querySelector('.pf-clubs-directory-list')) return;
-
-  document.body.classList.add('pf-clubs-catalog-active');
-
-  // Hide legacy immediate sidebar column if present
-  var sideTable = document.querySelector('table[width="150"]:has(.changeCat), table[width="150"]');
-  if (sideTable && sideTable.parentElement) {
-    var directTd = sideTable.closest('td');
-    if (directTd && !directTd.classList.contains('outer') && !directTd.classList.contains('mainouter')) {
-      directTd.style.setProperty('display', 'none', 'important');
-    }
-  }
-
-  // Locate the legacy clubs table / container
-  var galleryList = document.querySelector('.gallerylist');
-  var formEl = document.querySelector('form[name="form"]') || document.querySelector('form[action*="clubs.php"]');
-  if (!galleryList && !formEl) return;
-
-  var legacyContainer = formEl ? formEl.closest('table') || formEl : galleryList;
-  if (legacyContainer) {
-    legacyContainer.classList.add('pf-legacy-clubs-table');
-  }
-
-  // Parse URL search parameters for state
-  var urlParams = new URLSearchParams(window.location.search);
-  var currentSearch = urlParams.get('search') || '';
-  var currentSort = urlParams.get('sort') || '';
-  var currentPerPage = urlParams.get('perpage') || '25';
-  var currentCat = urlParams.get('filter_category') || '0';
-  var currentAvatar = urlParams.get('avatar') === '1';
-  var currentNames = urlParams.get('names') !== '0';
-  var currentThemes = urlParams.get('themes') !== '0';
-  var currentDescriptions = urlParams.get('descriptions') !== '0';
-
-  var DEFAULT_CLUB_LOGO = ifFallBackImage;
-
-  // Extract categories options from original select if available
-  var originalCatSelect = document.querySelector('select[name="filter_category"]');
-  var catOptions = [];
-  if (originalCatSelect) {
-    originalCatSelect.querySelectorAll('option').forEach(function (opt) {
-      catOptions.push({
-        value: opt.value,
-        text: opt.textContent.trim(),
-        selected: opt.value === currentCat,
-      });
-    });
-  }
-
-  // Helper number formatter (e.g. 669992 -> 670K or formatted string)
-  function formatStatNumber(val) {
-    if (!val) return '0';
-    var clean = val.replace(/,/g, '').trim();
-    var num = parseInt(clean, 10);
-    if (isNaN(num)) return val;
-    if (num >= 1000000) {
-      return (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
-    }
-    if (num >= 1000) {
-      return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
-    }
-    return num.toLocaleString();
-  }
-
-  // Extract Club Rows
-  var clubRows = document.querySelectorAll('.gallerylist tbody.expp-container tr, .gallerylist tr');
-  var clubsData = [];
-
-  clubRows.forEach(function (row) {
-    if (row.classList.contains('head')) return;
-    var cells = row.querySelectorAll('td');
-    if (cells.length < 5) return;
-
-    // Avatar & Link
-    var imgEl = cells[0].querySelector('img');
-    var rawAvatar = imgEl ? imgEl.getAttribute('src') : '';
-    var avatarSrc = !rawAvatar || rawAvatar.includes('club_logo') ? DEFAULT_CLUB_LOGO : rawAvatar;
-    var linkEl = cells[0].querySelector('a') || (cells[1] ? cells[1].querySelector('a') : null);
-    var clubUrl = linkEl ? linkEl.getAttribute('href') : '#';
-
-    // Title
-    var titleEl = cells[1] ? cells[1].querySelector('a') : null;
-    var clubTitle = titleEl ? titleEl.textContent.trim() : 'Club';
-
-    // Description & Categories
-    var descCell = cells[2];
-    var descHtml = descCell ? descCell.innerHTML : '';
-    var descText = descCell ? descCell.textContent.trim() : '';
-
-    var categories = [];
-    var catMatch = descHtml.match(/Categories:\s*<b>(.*?)<\/b>/i);
-    if (catMatch && catMatch[1]) {
-      categories = catMatch[1]
-        .split(',')
-        .map(function (c) {
-          return c.trim();
-        })
-        .filter(Boolean);
-    }
-    if (categories.length === 0) {
-      categories = ['General'];
-    }
-
-    var cleanDesc = descText.replace(/Categories:.*$/i, '').trim();
-    if (!cleanDesc) cleanDesc = 'No description provided for this club.';
-
-    // Stats
-    var galleriesCount = cells[3] ? cells[3].textContent.trim() : '0';
-    var membersCount = cells[4] ? cells[4].textContent.trim() : '0';
-    var postsCount = cells[5] ? cells[5].textContent.trim() : '0';
-    var createdDate = cells[6] ? cells[6].textContent.trim() : '';
-
-    clubsData.push({
-      avatar: avatarSrc,
-      url: clubUrl,
-      title: clubTitle,
-      categories: categories,
-      description: cleanDesc,
-      galleries: galleriesCount,
-      members: membersCount,
-      posts: postsCount,
-      created: createdDate,
-    });
-  });
-
-  // Preserve ImageFap's exact sort URLs, including its current filter and order state.
-  var nativeSortOptions = galleryList
-    ? Array.from(galleryList.querySelectorAll('thead tr.head a[href*="sort="]')).map(function (link) {
-        var href = link.getAttribute('href') || '#';
-        var sortMatch = href.match(/[?&]sort=([^&]+)/i);
-        return {
-          key: sortMatch ? decodeURIComponent(sortMatch[1]) : '',
-          label: (link.textContent || '').trim(),
-          href: href,
-        };
-      })
-    : [];
-
-  // Extract Pagination Links
-  var paginationContainer = document.querySelector(
-    'font[color="black"] span, .gallerylist + font span, center > font span',
-  );
-  var pageItems = [];
-  if (paginationContainer) {
-    var pLinks = paginationContainer.querySelectorAll('a');
-    var activeBold = paginationContainer.querySelector('b');
-    var activePageNum = activeBold ? activeBold.textContent.trim() : '1';
-
-    // Add current active page if not in links
-    var hasActiveInList = false;
-    pLinks.forEach(function (a) {
-      var txt = a.textContent.trim().replace(/^::\s*|\s*::$/g, '');
-      var href = a.getAttribute('href') || '#';
-      if (txt === activePageNum) hasActiveInList = true;
-      pageItems.push({
-        text: txt,
-        href: href,
-        isCurrent: txt === activePageNum,
-      });
-    });
-    if (!hasActiveInList && activePageNum) {
-      pageItems.unshift({
-        text: activePageNum,
-        href: '#',
-        isCurrent: true,
-      });
-    }
-  }
-
-  // Create Modern Directory Container
-  var dirContainer = document.createElement('div');
-  dirContainer.className = 'pf-clubs-directory-container';
-
-  // 1. Header Banner
-  var headerDiv = document.createElement('div');
-  headerDiv.className = 'pf-clubs-directory-titlebar';
-  var headerB = document.createElement('h1');
-  headerB.textContent = 'Clubs';
-  var clubCount = document.createElement('span');
-  clubCount.className = 'pf-clubs-directory-count';
-  clubCount.textContent = clubsData.length + ' clubs';
-  headerDiv.appendChild(headerB);
-  headerDiv.appendChild(clubCount);
-  dirContainer.appendChild(headerDiv);
-
-  // 2. Control HUD
-  var hud = document.createElement('div');
-  hud.className = 'pf-clubs-hud';
-
-  // HUD Top Row (Search + Category + Per Page + Search Action)
-  var hudTop = document.createElement('div');
-  hudTop.className = 'pf-clubs-hud-top';
-
-  var searchWrap = document.createElement('div');
-  searchWrap.className = 'pf-clubs-search-wrap';
-
-  var searchInput = document.createElement('input');
-  searchInput.type = 'text';
-  searchInput.className = 'pf-clubs-search-input';
-  searchInput.placeholder = 'Search clubs by keyword...';
-  searchInput.value = currentSearch;
-  searchInput.setAttribute('autocomplete', 'off');
-
-  var searchField = document.createElement('div');
-  searchField.className = 'pf-search-field';
-  searchField.appendChild(searchInput);
-
-  var dotsEl = document.createElement('span');
-  dotsEl.className = 'pf-search-dots';
-  dotsEl.innerHTML = '<span></span><span></span><span></span>';
-  var clearEl = document.createElement('button');
-  clearEl.type = 'button';
-  clearEl.className = 'pf-search-clear';
-  clearEl.setAttribute('aria-label', 'Clear search');
-  clearEl.innerHTML = '✕';
-  clearEl.addEventListener('click', function () {
-    searchInput.value = '';
-    searchInput.focus();
-    searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  searchField.appendChild(dotsEl);
-  searchField.appendChild(clearEl);
-  searchWrap.appendChild(searchField);
-
-  var searchBtn = document.createElement('button');
-  searchBtn.type = 'button';
-  searchBtn.className = 'pf-clubs-search-btn';
-  searchBtn.innerHTML =
-    '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Search';
-
-  searchWrap.appendChild(searchBtn);
-  hudTop.appendChild(searchWrap);
-
-  var filtersWrap = document.createElement('div');
-  filtersWrap.className = 'pf-clubs-filters-wrap';
-
-  // Category select
-  var catSelect = null;
-  if (catOptions.length > 0) {
-    var catGroup = document.createElement('div');
-    catGroup.className = 'pf-clubs-select-group';
-    var catLabel = document.createElement('span');
-    catLabel.className = 'pf-clubs-select-label';
-    catLabel.textContent = 'Category:';
-    catSelect = document.createElement('select');
-    catSelect.className = 'pf-clubs-select';
-    catOptions.forEach(function (opt) {
-      var optionEl = document.createElement('option');
-      optionEl.value = opt.value;
-      optionEl.textContent = opt.text;
-      if (opt.selected) optionEl.selected = true;
-      catSelect.appendChild(optionEl);
-    });
-    catGroup.appendChild(catLabel);
-    catGroup.appendChild(catSelect);
-    filtersWrap.appendChild(catGroup);
-  }
-
-  // Results per page select
-  var perPageGroup = document.createElement('div');
-  perPageGroup.className = 'pf-clubs-select-group';
-  var perPageLabel = document.createElement('span');
-  perPageLabel.className = 'pf-clubs-select-label';
-  perPageLabel.textContent = 'Per Page:';
-  var perPageSelect = document.createElement('select');
-  perPageSelect.className = 'pf-clubs-select';
-  ['10', '25', '50', '100', '150'].forEach(function (num) {
-    var opt = document.createElement('option');
-    opt.value = num;
-    opt.textContent = num;
-    if (num === currentPerPage) opt.selected = true;
-    perPageSelect.appendChild(opt);
-  });
-  perPageGroup.appendChild(perPageLabel);
-  perPageGroup.appendChild(perPageSelect);
-  filtersWrap.appendChild(perPageGroup);
-
-  hudTop.appendChild(filtersWrap);
-  hud.appendChild(hudTop);
-
-  // HUD Bottom Row (Sort Tabs + Checkboxes)
-  var hudBottom = document.createElement('div');
-  hudBottom.className = 'pf-clubs-hud-bottom';
-
-  var sortGroup = document.createElement('div');
-  sortGroup.className = 'pf-clubs-sort-group';
-  var sortLabel = document.createElement('span');
-  sortLabel.className = 'pf-clubs-sort-label';
-  sortLabel.textContent = 'Sort:';
-  sortGroup.appendChild(sortLabel);
-
-  var sortPills = document.createElement('div');
-  sortPills.className = 'pf-clubs-sort-pills';
-
-  function createCheckbox(name, labelText, isChecked) {
-    var label = document.createElement('label');
-    label.className = 'pf-clubs-checkbox-label';
-    var cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.name = name;
-    cb.value = '1';
-    cb.checked = isChecked;
-    label.appendChild(cb);
-    label.appendChild(document.createTextNode(' ' + labelText));
-    return { label: label, input: cb };
-  }
-
-  var cbNames = createCheckbox('names', 'Names', currentNames);
-  var cbThemes = createCheckbox('themes', 'Themes', currentThemes);
-  var cbDesc = createCheckbox('descriptions', 'Descriptions', currentDescriptions);
-  var cbAvatar = createCheckbox('avatar', 'With Logo', currentAvatar);
-
-  function buildUrlWithParams(overrides) {
-    var params = new URLSearchParams(window.location.search);
-    if (searchInput.value.trim()) params.set('search', searchInput.value.trim());
-    else params.delete('search');
-
-    params.set('names', cbNames.input.checked ? '1' : '0');
-    params.set('themes', cbThemes.input.checked ? '1' : '0');
-    params.set('descriptions', cbDesc.input.checked ? '1' : '0');
-    params.set('avatar', cbAvatar.input.checked ? '1' : '0');
-
-    if (catSelect) params.set('filter_category', catSelect.value);
-    params.set('perpage', perPageSelect.value);
-
-    for (var k in overrides) {
-      if (overrides[k] !== null && overrides[k] !== undefined) {
-        params.set(k, overrides[k]);
-      } else {
-        params.delete(k);
-      }
-    }
-    return '/clubs.php?' + params.toString();
-  }
-
-  var sortOptions = nativeSortOptions.length > 0
-    ? nativeSortOptions
-    : [
-        { key: 'name', label: 'Club Name', href: buildUrlWithParams({ sort: 'name', page: '0' }) },
-        { key: 'description', label: 'Description', href: buildUrlWithParams({ sort: 'description', page: '0' }) },
-        { key: 'galleries', label: 'Galleries', href: buildUrlWithParams({ sort: 'galleries', page: '0' }) },
-        { key: 'members', label: 'Members', href: buildUrlWithParams({ sort: 'members', page: '0' }) },
-        { key: 'posts', label: 'Posts', href: buildUrlWithParams({ sort: 'posts', page: '0' }) },
-        { key: 'created', label: 'Created', href: buildUrlWithParams({ sort: 'created', page: '0' }) },
-      ];
-
-  sortOptions.forEach(function (opt) {
-    var pill = document.createElement('a');
-    pill.className = 'pf-clubs-sort-pill' + (currentSort === opt.key ? ' active' : '');
-    pill.href = opt.href;
-    pill.textContent = opt.label;
-    sortPills.appendChild(pill);
-  });
-  sortGroup.appendChild(sortPills);
-  hudBottom.appendChild(sortGroup);
-
-  var cbWrap = document.createElement('div');
-  cbWrap.className = 'pf-clubs-checkboxes-wrap';
-  cbWrap.appendChild(cbNames.label);
-  cbWrap.appendChild(cbThemes.label);
-  cbWrap.appendChild(cbDesc.label);
-  cbWrap.appendChild(cbAvatar.label);
-  hudBottom.appendChild(cbWrap);
-
-  hud.appendChild(hudBottom);
-
-  // Search & Filter event handlers
-  function triggerNavigation() {
-    window.location.href = buildUrlWithParams({ page: '0' });
-  }
-
-  searchBtn.addEventListener('click', triggerNavigation);
-  searchInput.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') triggerNavigation();
-  });
-  if (catSelect) {
-    catSelect.addEventListener('change', triggerNavigation);
-  }
-  perPageSelect.addEventListener('change', triggerNavigation);
-
-  // The directory uses a single full-width source-backed results column.
-  var directoryLayout = document.createElement('div');
-  directoryLayout.className = 'pf-clubs-directory-layout pf-clubs-directory-layout-no-sidebar';
-  var directoryMain = document.createElement('section');
-  directoryMain.className = 'pf-clubs-directory-main';
-  directoryMain.appendChild(hud);
-  directoryLayout.appendChild(directoryMain);
-  dirContainer.appendChild(directoryLayout);
-
-  // 3. Club Cards Grid
-  var grid = document.createElement('div');
-  grid.className = 'pf-clubs-directory-list';
-  var listHeader = document.createElement('div');
-  listHeader.className = 'pf-clubs-directory-list-header';
-  ['Club', 'Members', 'Galleries', 'Created', 'Category', ''].forEach(function (label) {
-    var headerCell = document.createElement('span');
-    headerCell.textContent = label;
-    listHeader.appendChild(headerCell);
-  });
-  grid.appendChild(listHeader);
-
-  var galSvg =
-    '<svg class="pf-club-stat-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>';
-  var memSvg =
-    '<svg class="pf-club-stat-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>';
-  var postSvg =
-    '<svg class="pf-club-stat-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>';
-  var dateSvg =
-    '<svg class="pf-club-stat-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>';
-
-  clubsData.forEach(function (club) {
-    var card = document.createElement('article');
-    card.className = 'pf-club-directory-row';
-
-    var primary = document.createElement('div');
-    primary.className = 'pf-club-directory-primary';
-    var avLink = document.createElement('a');
-    avLink.href = club.url;
-    avLink.className = 'pf-club-directory-logo-link';
-    var avImg = document.createElement('img');
-    avImg.src = club.avatar;
-    avImg.alt = club.title;
-    avImg.className = 'pf-club-directory-logo';
-    avImg.onerror = function () {
-      this.src = DEFAULT_CLUB_LOGO;
-    };
-    avLink.appendChild(avImg);
-    primary.appendChild(avLink);
-    var bodyCol = document.createElement('div');
-    bodyCol.className = 'pf-club-directory-copy';
-
-    var titleA = document.createElement('a');
-    titleA.href = club.url;
-    titleA.className = 'pf-club-directory-name';
-    titleA.title = club.title;
-    titleA.textContent = club.title;
-    bodyCol.appendChild(titleA);
-
-    var descEl = document.createElement('div');
-    descEl.className = 'pf-club-directory-description';
-    descEl.title = club.description;
-    descEl.textContent = club.description;
-    bodyCol.appendChild(descEl);
-
-    primary.appendChild(bodyCol);
-    card.appendChild(primary);
-
-    function createStat(value) {
-      var stat = document.createElement('span');
-      stat.className = 'pf-club-directory-stat';
-      stat.textContent = formatStatNumber(value);
-      return stat;
-    }
-    card.appendChild(createStat(club.members));
-    card.appendChild(createStat(club.galleries));
-    var created = document.createElement('span');
-    created.className = 'pf-club-directory-date';
-    created.textContent = club.created || '—';
-    card.appendChild(created);
-    var catRow = document.createElement('div');
-    catRow.className = 'pf-club-directory-categories';
-    club.categories.forEach(function (cat) {
-      var cp = document.createElement('span');
-      cp.className = 'pf-club-directory-category';
-      cp.textContent = cat;
-      catRow.appendChild(cp);
-    });
-    card.appendChild(catRow);
-    var openButton = document.createElement('a');
-    openButton.className = 'pf-club-directory-open-btn';
-    openButton.href = club.url;
-    openButton.innerHTML =
-      '<span>Join now</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>';
-    card.appendChild(openButton);
-
-    grid.appendChild(card);
-  });
-
-  directoryMain.appendChild(grid);
-
-  // 4. Modern Pagination
-  if (pageItems.length > 0) {
-    var pagNav = document.createElement('div');
-    pagNav.className = 'pf-clubs-pagination';
-
-    pageItems.forEach(function (item) {
-      var pBtn = document.createElement('a');
-      pBtn.className = 'pf-clubs-page-btn' + (item.isCurrent ? ' active' : '');
-      pBtn.href = item.href;
-      pBtn.textContent = item.text;
-      pagNav.appendChild(pBtn);
-    });
-
-    directoryMain.appendChild(pagNav);
-  }
-
-  // Insert into DOM
-  if (legacyContainer && legacyContainer.parentNode) {
-    legacyContainer.parentNode.insertBefore(dirContainer, legacyContainer);
-    legacyContainer.style.setProperty('display', 'none', 'important');
-  } else {
-    var mainEl = document.querySelector('#main') || document.body;
-    mainEl.appendChild(dirContainer);
-  }
-}
-
 /* =========================================================
    #46 ⚠️ UNDER CONSTRUCTION — minimal placeholder design only
    URL: https://www.imagefap.com/clubs/forum.php?cid={cid}

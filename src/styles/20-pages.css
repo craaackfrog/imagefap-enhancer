@@ -1600,230 +1600,12 @@ body.pf-density-cozy .pf-fav.pf-fav-container.pf-gallery .pf-fav-catalog-grid,
    ========================================================= */
 
 /* Content suppression of white backgrounds & legacy table formatting on Clubs Directory */
-body.pf-clubs-catalog-active #main,
-body.pf-clubs-catalog-active #main center,
-body.pf-clubs-catalog-active .gallerylist {
-    background: transparent !important;
-    background-color: transparent !important;
-    color: var(--if-color-primary) !important;
-}
-
-body.pf-clubs-catalog-active .pf-legacy-clubs-table {
-    display: none !important;
-}
-
-body.pf-clubs-catalog-active table.mainouter:not(.no-popunder),
-body.pf-clubs-catalog-active table[width="1000"]:not(.no-popunder),
-body.pf-clubs-catalog-active table[width="995"]:not(.no-popunder) {
-    width: 100% !important;
-    max-width: 100% !important;
-    background: transparent !important;
-}
 
 /* Master Container (Standard max-width 1200px) */
-.pf-clubs-directory-container {
-    width: 100% !important;
-    max-width: 1200px !important;
-    margin: 0 auto 40px auto !important;
-    padding: 0 16px !important;
-    font-family: var(--if-font-main) !important;
-    color: var(--if-text-main) !important;
-    box-sizing: border-box !important;
-    background: transparent !important;
-}
 
 /* Header Banner */
-.pf-clubs-directory-container .blk_header_hdr {
-    margin-bottom: 16px !important;
-}
 
 /* Minimal Control & Filter HUD */
-.pf-clubs-hud {
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 12px 16px !important;
-    margin-bottom: 20px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-    box-sizing: border-box !important;
-}
-
-.pf-clubs-hud-top {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-clubs-search-wrap {
-    position: relative !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex: 1 1 260px !important;
-}
-
-.pf-search-field {
-    position: relative !important;
-    flex: 1 !important;
-    display: flex !important;
-    align-items: center !important;
-}
-
-.pf-clubs-search-input {
-    width: 100% !important;
-    flex: 1 !important;
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 7px 32px 7px 12px !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    outline: none !important;
-    box-sizing: border-box !important;
-    transition: border-color 0.2s var(--ife-ease) !important;
-}
-.pf-clubs-search-input:focus {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-}
-.pf-clubs-search-input::placeholder {
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-}
-
-.pf-clubs-search-btn {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border: none !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 7px 14px !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    flex: 0 0 auto !important;
-}
-.pf-clubs-search-btn:hover {
-    filter: brightness(1.15) !important;
-    transform: translateY(-1px) !important;
-}
-
-.pf-clubs-filters-wrap {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-clubs-select-group {
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-}
-
-.pf-clubs-select-label {
-    font-size: var(--fs-xs) !important;
-    font-weight: 600 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    white-space: nowrap !important;
-}
-
-.pf-clubs-select {
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    padding: 6px 10px !important;
-    font-size: var(--fs-xs) !important;
-    outline: none !important;
-    cursor: pointer !important;
-    transition: border-color 0.2s var(--ife-ease) !important;
-}
-.pf-clubs-select:focus {
-    border-color: var(--if-color-primary) !important;
-}
-
-.pf-clubs-hud-bottom {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-    flex-wrap: wrap !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    padding-top: 8px !important;
-}
-
-.pf-clubs-sort-group {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-clubs-sort-label {
-    font-size: var(--fs-xs) !important;
-    font-weight: 700 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-}
-
-.pf-clubs-sort-pills {
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-clubs-sort-pill {
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 4px 10px !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-.pf-clubs-sort-pill:hover {
-    background: color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-}
-.pf-clubs-sort-pill.active {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-    font-weight: 700 !important;
-}
-
-.pf-clubs-checkboxes-wrap {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    flex-wrap: wrap !important;
-}
-
-.pf-clubs-checkbox-label {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    font-size: var(--fs-xs) !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    cursor: pointer !important;
-    user-select: none !important;
-}
-.pf-clubs-checkbox-label input[type="checkbox"] {
-    accent-color: var(--if-color-primary) !important;
-    cursor: pointer !important;
-}
 
 /* Minimalist Club Cards Grid */
 
@@ -1842,49 +1624,8 @@ body.pf-clubs-catalog-active table[width="995"]:not(.no-popunder) {
 /* Minimal Inline Metadata Row */
 
 /* Pagination Bar */
-.pf-clubs-pagination {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    flex-wrap: wrap !important;
-    margin: 20px 0 40px 0 !important;
-}
-
-.pf-clubs-page-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-width: 34px !important;
-    height: 34px !important;
-    padding: 0 10px !important;
-    background: var(--if-bg-surface) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    box-sizing: border-box !important;
-}
-.pf-clubs-page-btn:hover {
-    background: color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-    transform: translateY(-1px) !important;
-}
-.pf-clubs-page-btn.active {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-    font-weight: 700 !important;
-}
 
 /* Clubs directory — large-cover information rows. */
-.pf-clubs-directory-container {
-    max-width: 1320px !important;
-}
 
 .pf-club-avatar-img {
     width: 100% !important;
@@ -1895,41 +1636,6 @@ body.pf-clubs-catalog-active table[width="995"]:not(.no-popunder) {
 }
 
 /* Clubs directory — source-backed directory view. */
-.pf-clubs-directory-container { max-width: 1500px !important; padding: 0 var(--pf-gutter-gap, 16px) !important; }
-.pf-clubs-directory-titlebar { display: flex !important; align-items: baseline !important; gap: 12px !important; margin: 0 0 18px !important; }
-.pf-clubs-directory-titlebar h1 { margin: 0 !important; color: var(--if-text-main) !important; font-size: clamp(28px, 3vw, 40px) !important; line-height: 1 !important; }
-.pf-clubs-directory-count { color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important; font-size: var(--fs-base) !important; }
-.pf-clubs-directory-layout { display: grid !important; grid-template-columns: 224px minmax(0, 1fr) !important; gap: calc(var(--pf-gutter-gap, 12px) * 2) !important; align-items: start !important; }
-.pf-clubs-directory-layout-no-sidebar { grid-template-columns: minmax(0, 1fr) !important; }
-
-.pf-clubs-directory-main { min-width: 0 !important; }
-.pf-clubs-directory-main .pf-clubs-hud { margin-bottom: var(--pf-gutter-gap, 14px) !important; }
-.pf-clubs-directory-list { display: flex !important; flex-direction: column !important; gap: 0 !important; margin: 0 !important; overflow: hidden !important; border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important; border-radius: var(--ife-r-sm) !important; background: var(--if-bg-surface) !important; }
-.pf-clubs-directory-list-header,
-.pf-club-directory-row { display: grid !important; grid-template-columns: minmax(280px, 1.7fr) 92px 92px 136px minmax(108px, .8fr) 112px !important; gap: var(--pf-gutter-gap, 12px) !important; align-items: center !important; }
-.pf-clubs-directory-list-header { min-height: 50px !important; padding: 0 18px !important; border-bottom: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important; color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important; font-size: var(--fs-xs) !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .04em !important; }
-.pf-club-directory-row { min-height: 200px !important; padding: 16px 18px !important; border-bottom: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important; background: transparent !important; box-sizing: border-box !important; transition: background .16s var(--ife-ease), border-color .16s var(--ife-ease) !important; }
-.pf-club-directory-row:last-child { border-bottom: 0 !important; }
-.pf-club-directory-row:hover { background: color-mix(in srgb, var(--if-color-primary) 7.00%, transparent) !important; }
-.pf-club-directory-primary { display: flex !important; min-width: 0 !important; gap: 12px !important; align-items: start !important; }
-.pf-club-directory-logo-link { flex: 0 0 auto !important; display: block !important; width: 168px !important; height: 168px !important; overflow: hidden !important; border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important; border-radius: var(--ife-r-sm) !important; background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important; }
-.pf-club-directory-logo { display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
-.pf-club-directory-copy { min-width: 0 !important; }
-.pf-club-directory-name { display: block !important; overflow: hidden !important; color: var(--if-text-main) !important; font-size: var(--fs-base) !important; font-weight: 700 !important; line-height: 1.25 !important; text-decoration: none !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
-.pf-club-directory-name:hover { color: var(--if-color-primary) !important; }
-.pf-club-directory-description { display: -webkit-box !important; overflow: hidden !important; margin-top: 6px !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 4 !important; color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important; font-size: var(--fs-sm) !important; line-height: 1.45 !important; }
-.pf-club-directory-stat, .pf-club-directory-date { color: var(--if-text-main) !important; font-size: var(--fs-sm) !important; font-variant-numeric: tabular-nums !important; }
-.pf-club-directory-categories { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; min-width: 0 !important; }
-.pf-club-directory-category { overflow: hidden !important; max-width: 100% !important; padding: 3px 7px !important; border: 1px solid color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important; border-radius: var(--ife-r-sm) !important; color: var(--if-color-primary) !important; font-size: var(--fs-xs) !important; font-weight: 600 !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
-.pf-club-directory-open-btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; min-height: 40px !important; padding: 0 14px !important; border: 1px solid var(--if-color-primary) !important; border-radius: var(--ife-r-sm) !important; background: var(--if-color-primary) !important; color: var(--if-bg-base) !important; font-size: var(--fs-sm) !important; font-weight: 800 !important; text-decoration: none !important; transition: filter .16s var(--ife-ease), transform .16s var(--ife-ease) !important; }
-.pf-club-directory-open-btn:hover { filter: brightness(1.08) !important; color: var(--if-bg-base) !important; transform: translateY(-1px) !important; }
-body.pf-density-compact .pf-club-directory-row, :root[data-density="compact"] .pf-club-directory-row { min-height: 170px !important; padding-top: 13px !important; padding-bottom: 13px !important; }
-body.pf-density-compact .pf-club-directory-logo-link, :root[data-density="compact"] .pf-club-directory-logo-link { width: 143px !important; height: 143px !important; }
-body.pf-density-cozy .pf-club-directory-row, :root[data-density="cozy"] .pf-club-directory-row { min-height: 150px !important; padding-top: 11px !important; padding-bottom: 11px !important; }
-body.pf-density-cozy .pf-club-directory-logo-link, :root[data-density="cozy"] .pf-club-directory-logo-link { width: 126px !important; height: 126px !important; }
-@media (max-width: 980px) { .pf-clubs-directory-layout { grid-template-columns: 1fr !important; }    }
-@media (max-width: 760px) { .pf-clubs-directory-list-header { display: none !important; } .pf-club-directory-row { grid-template-columns: minmax(0, 1fr) 72px 92px !important; } .pf-club-directory-date, .pf-club-directory-categories { display: none !important; } .pf-club-directory-open-btn { grid-column: 1 / -1 !important; } }
-@media (max-width: 500px) { .pf-club-directory-row { grid-template-columns: minmax(0, 1fr) 58px !important; padding-left: 10px !important; padding-right: 10px !important; } .pf-club-directory-row > :nth-child(3) { display: none !important; } .pf-club-directory-logo-link { width: 54px !important; height: 54px !important; } }
 
 /* =========================================================
    #24 ⚠️ UNDER CONSTRUCTION — minimal placeholder design only
@@ -1954,8 +1660,7 @@ body.pf-club-index-active .pf-club-index-page {
 }
 /* ImageFap can ship a broad native td background (for example #FF99FF).
    Reset only the visible legacy layout shells on pages we have rebuilt. */
-body.pf-club-index-active table.mainouter > tbody > tr > td,
-body.pf-clubs-catalog-active table.mainouter > tbody > tr > td {
+body.pf-club-index-active table.mainouter > tbody > tr > td {
     background-color: transparent !important;
     background-image: none !important;
 }
@@ -2152,8 +1857,6 @@ body.pf-clubs-catalog-active table.mainouter > tbody > tr > td {
 }
 
 /* Clubs: density applies to the actual modern directory and Club Index components. */
-body.pf-density-compact .pf-clubs-directory-container,
-:root[data-density="compact"] .pf-clubs-directory-container,
 body.pf-density-compact .pf-club-index-page,
 :root[data-density="compact"] .pf-club-index-page { padding-left: 12px !important; padding-right: 12px !important; }
 
@@ -2167,8 +1870,6 @@ body.pf-density-compact .pf-club-index-section,
 :root[data-density="compact"] .pf-club-index-section { padding: 12px !important; }
 body.pf-density-compact .pf-club-index-manager img,
 :root[data-density="compact"] .pf-club-index-manager img { width: 78px !important; height: 78px !important; }
-body.pf-density-cozy .pf-clubs-directory-container,
-:root[data-density="cozy"] .pf-clubs-directory-container,
 body.pf-density-cozy .pf-club-index-page,
 :root[data-density="cozy"] .pf-club-index-page { padding-left: 10px !important; padding-right: 10px !important; }
 
