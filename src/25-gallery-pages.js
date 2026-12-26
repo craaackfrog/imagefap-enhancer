@@ -101,70 +101,18 @@ function cleanVideoDOM() {
       );
       var dateText = dateMatch ? dateMatch[1] : '';
 
-      var card = document.createElement('div');
-      card.className = 'pf-video-card';
-
-      var thumbWrap = document.createElement('div');
-      thumbWrap.className = 'pf-video-thumb-wrap';
-
-      var newThumbAnchor = document.createElement('a');
-      newThumbAnchor.className = 'pf-video-thumb-link';
-      newThumbAnchor.href = videoUrl;
-
-      var thumbImg = document.createElement('img');
-      thumbImg.className = 'pf-video-thumb';
-      thumbImg.src = imgSrc;
-      thumbImg.alt = titleText;
-      thumbImg.loading = 'lazy';
-      thumbImg.setAttribute('onerror', "this.onerror=null; this.style.opacity='0.4';");
-
-      if (img.getAttribute('onmouseover')) {
-        thumbImg.setAttribute('onmouseover', img.getAttribute('onmouseover'));
-      }
-      if (img.getAttribute('onmouseout')) {
-        thumbImg.setAttribute('onmouseout', img.getAttribute('onmouseout'));
-      }
-
-      newThumbAnchor.appendChild(thumbImg);
-      thumbWrap.appendChild(newThumbAnchor);
-
-      if (duration) {
-        var durBadge = document.createElement('span');
-        durBadge.className = 'pf-video-duration';
-        durBadge.textContent = duration;
-        thumbWrap.appendChild(durBadge);
-      }
-
-      card.appendChild(thumbWrap);
-
-      var infoDiv = document.createElement('div');
-      infoDiv.className = 'pf-video-info';
-
-      var newTitleAnchor = document.createElement('a');
-      newTitleAnchor.className = 'pf-video-title';
-      newTitleAnchor.href = videoUrl;
-      newTitleAnchor.textContent = titleText;
-      newTitleAnchor.title = titleText;
-      infoDiv.appendChild(newTitleAnchor);
-
-      if (dateText) {
-        var metaDiv = document.createElement('div');
-        metaDiv.className = 'pf-video-meta';
-        var dateSpan = document.createElement('span');
-        dateSpan.className = 'pf-video-date';
-        dateSpan.textContent = dateText;
-        metaDiv.appendChild(dateSpan);
-        infoDiv.appendChild(metaDiv);
-      }
-
-      card.appendChild(infoDiv);
+      var card = createTile(videoUrl, imgSrc, titleText, dateText ? formatRelativeDate(dateText) : '', duration);
+      // The site plays a preview by swapping the image while the pointer is over it.
+      ['onmouseover', 'onmouseout'].forEach(function (name) {
+        if (img.hasAttribute(name)) card.querySelector('img').setAttribute(name, img.getAttribute(name));
+      });
       cards.push(card);
     });
 
     if (cards.length > 0) {
       table.setAttribute('data-pf-cleaned', 'true');
       var grid = document.createElement('div');
-      grid.className = 'pf-videos-grid';
+      grid.className = 'ife-grid';
       cards.forEach(function (c) {
         grid.appendChild(c);
       });
@@ -3094,6 +3042,25 @@ function cleanHottestGalleriesDOM() {
       table.remove();
     }
   });
+}
+
+// Galleries come first on the home page, and the headings get shorter.
+function arrangeHome() {
+  if (location.pathname !== '/') return;
+  var names = [[/hottest/i, 'Hottest galleries'], [/featured member/i, 'Featured members'], [/interests/i, 'Interests'], [/latest porn videos/i, 'Latest videos']];
+  document.querySelectorAll('h2').forEach(function (heading) {
+    var match = names.find(function (entry) { return entry[0].test(heading.textContent); });
+    if (match) heading.textContent = match[1];
+  });
+  var grid = document.querySelector('.ife-home-grid');
+  var top = document.querySelector('.ife-chip-row');
+  if (!grid || !top) return;
+  var section = document.createElement('section');
+  section.className = 'ife-home-top';
+  var heading = Array.from(document.querySelectorAll('h2')).find(function (node) { return node.textContent === 'Hottest galleries'; });
+  if (heading) section.appendChild(heading);
+  section.appendChild(grid);
+  top.after(section);
 }
 
 function cleanCategoriesDOM() {

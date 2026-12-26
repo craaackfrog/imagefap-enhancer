@@ -24,6 +24,7 @@ Based on ImageFap GOD Mode 4.0.0 by Shawn Parker: https://sleazyfork.org/en/scri
 
 const head_inject = `
 <meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="content-language" content="en">
 <style id="pf-godmode-styles">
 {styles}</style>

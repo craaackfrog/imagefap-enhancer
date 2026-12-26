@@ -4,7 +4,8 @@ require('./mock').run(async (open, ok) => {
   const texts = (sel) => page.$$eval(sel, (list) => list.map((n) => n.textContent.trim()));
   ok((await texts('.ife-results > h1')).join() === 'film', 'the title is the search');
   ok(await page.inputValue('.ife-search input') === 'film', 'the header keeps the search text');
-  ok((await texts('.ife-filters .ife-seg button')).join() === 'Date,Popular,Views', 'sort options: ' + (await texts('.ife-filters .ife-seg button')).join());
+  ok((await texts('.ife-filters .ife-seg button')).join() === 'Images,Quality,Added', 'sort options: ' + (await texts('.ife-filters .ife-seg button')).join());
+  ok((await texts('.ife-seg [aria-pressed="true"]')).join() === 'Added', 'only the current sort is on');
   ok((await page.$$('.ife-select')).length === 3, 'size, date and page filters');
   ok((await texts('.ife-results .ife-tile-title')).length === 16, 'every gallery is listed, also without thumbnails');
   ok(await page.getAttribute('.ife-gallery', 'data-gallery-id') === '3000', 'tiles know their gallery');

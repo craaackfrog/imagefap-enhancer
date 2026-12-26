@@ -1,7 +1,7 @@
 // ===================== [TILES] =====================
 // Every thumbnail grid uses these: same size, 4:5, caption at the bottom.
 
-function createTile(url, src, title, sub) {
+function createTile(url, src, title, sub, badgeText) {
   var tile = document.createElement('a');
   tile.className = 'ife-tile';
   tile.href = url;
@@ -10,7 +10,15 @@ function createTile(url, src, title, sub) {
   img.alt = '';
   img.loading = 'lazy';
   tile.append(img, createTileCaption(title, sub));
+  if (badgeText) tile.appendChild(createTileBadge(badgeText));
   return tile;
+}
+
+function createTileBadge(text) {
+  var badge = document.createElement('span');
+  badge.className = 'ife-badge';
+  badge.textContent = text;
+  return badge;
 }
 
 function createTileCaption(title, sub) {
@@ -65,9 +73,7 @@ function createGalleryTile(gallery) {
   tile.appendChild(caption);
 
   if (gallery.isHD || gallery.count) {
-    var badge = document.createElement('span');
-    badge.className = 'ife-badge';
-    badge.textContent = [gallery.count, gallery.isHD && 'HD'].filter(Boolean).join(' ');
+    var badge = createTileBadge([gallery.count, gallery.isHD && 'HD'].filter(Boolean).join(' '));
     badge.setAttribute('aria-label', [gallery.count && gallery.count + ' photos', gallery.isHD && 'high quality'].filter(Boolean).join(', '));
     tile.appendChild(badge);
   }

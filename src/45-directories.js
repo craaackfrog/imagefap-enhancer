@@ -1663,6 +1663,9 @@ function formatRelativeDate(rawDateStr) {
   }
 
   // 2. ISO/Calendar date string (e.g., "2026-08-19")
+  // The home page writes it as "August 19, 2026", the video list as "19 Aug, 2026".
+  var named = /^(?:[a-z]+ \d{1,2}|\d{1,2} [a-z]+), \d{4}$/i.test(str) ? new Date(str.replace(',', '')) : null;
+  if (named && !isNaN(named)) str = [named.getFullYear(), named.getMonth() + 1, named.getDate()].join('-');
   var dateMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
   if (dateMatch) {
     var year = parseInt(dateMatch[1], 10);
@@ -1744,10 +1747,10 @@ function cleanNichePicturesDOM() {
 
   if (searchVal && searchVal.toLowerCase().startsWith('tag:')) {
     rawTitle = 'Tag: ' + searchVal.replace(/^tag:\s*/i, '');
-  } else if (!rawTitle || rawTitle.toLowerCase().includes('free porn pictures')) {
-    if (searchVal) {
-      rawTitle = searchVal;
-    } else if (window.location.search.includes('tagid=')) {
+  } else if (searchVal) {
+    rawTitle = searchVal;
+  } else if (!rawTitle || /free\s+porn\s+pictures/i.test(rawTitle)) {
+    if (window.location.search.includes('tagid=')) {
       rawTitle = 'Tag';
     } else {
       rawTitle = 'Galleries';
@@ -1831,13 +1834,8 @@ function cleanNichePicturesDOM() {
         var linkSort = '';
         var sortMatch = href.match(/[?&]sort=([^&]+)/i);
         if (sortMatch) linkSort = sortMatch[1].toLowerCase();
-        var isActive = false;
-        if (currentSortParam) {
-          isActive = (linkSort === currentSortParam.toLowerCase());
-        } else {
-          // If no sort param in URL, default is date or whichever link is bold in native DOM
-          isActive = (linkSort === 'date' || a.querySelector('b') !== null || (a.parentNode && a.parentNode.tagName === 'B'));
-        }
+        // Without a sort in the address, the site sorts by date.
+        var isActive = linkSort === (currentSortParam.toLowerCase() || 'date');
         sortLinks.push({ text: txt, href: href, isActive: isActive });
       }
     }

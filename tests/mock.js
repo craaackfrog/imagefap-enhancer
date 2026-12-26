@@ -12,7 +12,7 @@ const HEADER = (signedIn) => `<table class="no-popunder"><tr><td><a href="/" tit
   <td>${signedIn ? '<a href="/logout.php">Logout</a><table><tr><td><span class="msgHover"><a href="/mailbox.php"><img src="/mail.gif"></a> 2 new</span></td></tr></table>' : '<a href="/login.php">Login</a>'}</td></tr>
   <tr>${NAV.map((n) => { const i = n.indexOf(' '); return `<td class="mnu0"><a href="${n.slice(i + 1)}"><b>${n.slice(0, i).toUpperCase()}</b></a></td>`; }).join('')}</tr></table>`;
 const HOME = `<table width="150">${NICHES.map((n, i) => `<tr><td><div class="changeCat"><a href="/pics/${i}">${n}</a><span>(${(i * 7919) % 90000})</span></div></td></tr>`).join('')}</table>
-  <center><table class="mainouter"><tr><td><h2>Hottest galleries</h2><table width="750">
+  <center><table class="mainouter"><tr><td><h2>Quick selection of the hottest porn galleries uploaded by our members</h2><table width="750">
   ${TITLES.map((t, i) => `<tr id="${1000 + i}" bgcolor="#E5E5E5"><td><a class="link3" href="/gallery/${1000 + i}"><font><span><b>${t}</b> by user_${i}</span></font></a>${i % 3 ? '' : '<img alt="High Definition" src="/huge_img.gif">'}</td><td>${20 + i}</td><td>2026-12-${10 + i}</td></tr>
     <tr><td>${[0, 1, 2, 3].map((n) => `<a href="/photo/${i}${n}00/"><img src="/img/${i * 5 + n}/160/${n % 2 ? 240 : 120}.svg"></a>`).join('')}</td></tr>`).join('')}
   <tr><td><h2>December 25, 2026</h2></td></tr>
@@ -23,7 +23,7 @@ const HOME = `<table width="150">${NICHES.map((n, i) => `<tr><td><div class="cha
 const SEARCH = `<table width="1000"><tr><td valign="top"><ul id="facets"><li class="selected"><a href="/gallery.php?search=film&gen=3">Portrait</a> <a href="/gallery.php?search=film">x</a></li>${NICHES.slice(0, 14).map((n) => `<li><a href="/gallery.php?search=film&gen=${n}">${n}</a></li>`).join('')}</ul></td>
   <td><form name="form" action="/gallery.php"><input name="search" value="film"><select name="filter_size"><option value="">Any size</option><option value="hd">High quality</option></select>
   <select name="filter_date"><option value="">Anytime</option><option value="week">This week</option></select><select name="perpage"><option>25</option><option>50</option></select></form>
-  <div class="gallerylist expp-container"><table><tr><td><a href="/gallery.php?search=film&sort=date"><b>Date</b></a> <a href="/gallery.php?search=film&sort=popular">Popular</a> <a href="/gallery.php?search=film&sort=views">Views</a></td></tr>
+  <div class="gallerylist expp-container"><table><tr><td><b><a href="/gallery.php?search=film&sort=pics">Images</a> <a href="/gallery.php?search=film&sort=quality">Quality</a> <a href="/gallery.php?search=film&sort=date"><b>Added</b></a></td></tr>
   ${[...TITLES, ...TITLES].map((t, i) => `<tr id="${3000 + i}"><td><a class="gal_title" href="/gallery.php?gid=${3000 + i}">${t}</a></td><td>${14 + i * 3}</td><td>${i % 2 ? '' : '<img alt="High Quality">'}</td><td>2026-12-${10 + i}</td></tr>
     <tr><td><table><tr>${i === 5 ? '' : [0, 1, 2, 3].map((n) => `<td width="148"><a href="/photo/9${i}${n}00/"><img src="/img/${i * 3 + n}/160/${n % 2 ? 240 : 120}.svg"></a></td>`).join('')}<td><div class="avatar"><a href="/profile/user_${i}">user_${i}</a></div></td></tr></table></td></tr>`).join('')}
   </table></div><center style="font-size: 16px"><div>:: <b>1</b> <a href="/gallery.php?search=film&page=1">2</a> <a href="/gallery.php?search=film&page=2">3</a> <a href="/gallery.php?search=film&page=1">:: next ::</a></div></center></td></tr></table>`;

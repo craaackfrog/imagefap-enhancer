@@ -780,6 +780,7 @@ function toAbsoluteUrl(url) {
     cleanRandomImagesDOM();
     cleanHottestGalleriesDOM();
     cleanCategoriesDOM();
+    arrangeHome();
     rearrangeGalleryLayout();
   }
 

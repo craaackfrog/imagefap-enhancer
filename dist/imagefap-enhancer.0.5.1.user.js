@@ -51,6 +51,7 @@ SOFTWARE.
 
 const head_inject = `
 <meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="content-language" content="en">
 <style id="pf-godmode-styles">
 /* Every visual value lives here, copied from docs/design-system/ds-tokens.css. */
@@ -14873,6 +14874,7 @@ body { margin: 0 !important; }
 /* =========================================================
    SEARCH RESULTS
    ========================================================= */
+.ife-home-top { padding: 0 10px; }
 .ife-results { padding: 24px 10px; font-family: var(--ife-font); text-align: left; }
 .ife-results > h1 { margin: 0; color: var(--ife-text-0) !important; font: 700 20px/1.2 var(--ife-font); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .ife-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
@@ -15976,70 +15978,18 @@ function cleanVideoDOM() {
       );
       var dateText = dateMatch ? dateMatch[1] : '';
 
-      var card = document.createElement('div');
-      card.className = 'pf-video-card';
-
-      var thumbWrap = document.createElement('div');
-      thumbWrap.className = 'pf-video-thumb-wrap';
-
-      var newThumbAnchor = document.createElement('a');
-      newThumbAnchor.className = 'pf-video-thumb-link';
-      newThumbAnchor.href = videoUrl;
-
-      var thumbImg = document.createElement('img');
-      thumbImg.className = 'pf-video-thumb';
-      thumbImg.src = imgSrc;
-      thumbImg.alt = titleText;
-      thumbImg.loading = 'lazy';
-      thumbImg.setAttribute('onerror', "this.onerror=null; this.style.opacity='0.4';");
-
-      if (img.getAttribute('onmouseover')) {
-        thumbImg.setAttribute('onmouseover', img.getAttribute('onmouseover'));
-      }
-      if (img.getAttribute('onmouseout')) {
-        thumbImg.setAttribute('onmouseout', img.getAttribute('onmouseout'));
-      }
-
-      newThumbAnchor.appendChild(thumbImg);
-      thumbWrap.appendChild(newThumbAnchor);
-
-      if (duration) {
-        var durBadge = document.createElement('span');
-        durBadge.className = 'pf-video-duration';
-        durBadge.textContent = duration;
-        thumbWrap.appendChild(durBadge);
-      }
-
-      card.appendChild(thumbWrap);
-
-      var infoDiv = document.createElement('div');
-      infoDiv.className = 'pf-video-info';
-
-      var newTitleAnchor = document.createElement('a');
-      newTitleAnchor.className = 'pf-video-title';
-      newTitleAnchor.href = videoUrl;
-      newTitleAnchor.textContent = titleText;
-      newTitleAnchor.title = titleText;
-      infoDiv.appendChild(newTitleAnchor);
-
-      if (dateText) {
-        var metaDiv = document.createElement('div');
-        metaDiv.className = 'pf-video-meta';
-        var dateSpan = document.createElement('span');
-        dateSpan.className = 'pf-video-date';
-        dateSpan.textContent = dateText;
-        metaDiv.appendChild(dateSpan);
-        infoDiv.appendChild(metaDiv);
-      }
-
-      card.appendChild(infoDiv);
+      var card = createTile(videoUrl, imgSrc, titleText, dateText ? formatRelativeDate(dateText) : '', duration);
+      // The site plays a preview by swapping the image while the pointer is over it.
+      ['onmouseover', 'onmouseout'].forEach(function (name) {
+        if (img.hasAttribute(name)) card.querySelector('img').setAttribute(name, img.getAttribute(name));
+      });
       cards.push(card);
     });
 
     if (cards.length > 0) {
       table.setAttribute('data-pf-cleaned', 'true');
       var grid = document.createElement('div');
-      grid.className = 'pf-videos-grid';
+      grid.className = 'ife-grid';
       cards.forEach(function (c) {
         grid.appendChild(c);
       });
@@ -18971,6 +18921,25 @@ function cleanHottestGalleriesDOM() {
   });
 }
 
+// Galleries come first on the home page, and the headings get shorter.
+function arrangeHome() {
+  if (location.pathname !== '/') return;
+  var names = [[/hottest/i, 'Hottest galleries'], [/featured member/i, 'Featured members'], [/interests/i, 'Interests'], [/latest porn videos/i, 'Latest videos']];
+  document.querySelectorAll('h2').forEach(function (heading) {
+    var match = names.find(function (entry) { return entry[0].test(heading.textContent); });
+    if (match) heading.textContent = match[1];
+  });
+  var grid = document.querySelector('.ife-home-grid');
+  var top = document.querySelector('.ife-chip-row');
+  if (!grid || !top) return;
+  var section = document.createElement('section');
+  section.className = 'ife-home-top';
+  var heading = Array.from(document.querySelectorAll('h2')).find(function (node) { return node.textContent === 'Hottest galleries'; });
+  if (heading) section.appendChild(heading);
+  section.appendChild(grid);
+  top.after(section);
+}
+
 function cleanCategoriesDOM() {
   var catCells = document.querySelectorAll('td#cat, [id="cat"]');
   if (!catCells || catCells.length === 0) return;
@@ -19071,7 +19040,7 @@ function upgradeThumbUrl(src) {
 // ===================== [TILES] =====================
 // Every thumbnail grid uses these: same size, 4:5, caption at the bottom.
 
-function createTile(url, src, title, sub) {
+function createTile(url, src, title, sub, badgeText) {
   var tile = document.createElement('a');
   tile.className = 'ife-tile';
   tile.href = url;
@@ -19080,7 +19049,15 @@ function createTile(url, src, title, sub) {
   img.alt = '';
   img.loading = 'lazy';
   tile.append(img, createTileCaption(title, sub));
+  if (badgeText) tile.appendChild(createTileBadge(badgeText));
   return tile;
+}
+
+function createTileBadge(text) {
+  var badge = document.createElement('span');
+  badge.className = 'ife-badge';
+  badge.textContent = text;
+  return badge;
 }
 
 function createTileCaption(title, sub) {
@@ -19135,9 +19112,7 @@ function createGalleryTile(gallery) {
   tile.appendChild(caption);
 
   if (gallery.isHD || gallery.count) {
-    var badge = document.createElement('span');
-    badge.className = 'ife-badge';
-    badge.textContent = [gallery.count, gallery.isHD && 'HD'].filter(Boolean).join(' ');
+    var badge = createTileBadge([gallery.count, gallery.isHD && 'HD'].filter(Boolean).join(' '));
     badge.setAttribute('aria-label', [gallery.count && gallery.count + ' photos', gallery.isHD && 'high quality'].filter(Boolean).join(', '));
     tile.appendChild(badge);
   }
@@ -26053,6 +26028,9 @@ function formatRelativeDate(rawDateStr) {
   }
 
   // 2. ISO/Calendar date string (e.g., "2026-08-19")
+  // The home page writes it as "August 19, 2026", the video list as "19 Aug, 2026".
+  var named = /^(?:[a-z]+ \d{1,2}|\d{1,2} [a-z]+), \d{4}$/i.test(str) ? new Date(str.replace(',', '')) : null;
+  if (named && !isNaN(named)) str = [named.getFullYear(), named.getMonth() + 1, named.getDate()].join('-');
   var dateMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
   if (dateMatch) {
     var year = parseInt(dateMatch[1], 10);
@@ -26134,10 +26112,10 @@ function cleanNichePicturesDOM() {
 
   if (searchVal && searchVal.toLowerCase().startsWith('tag:')) {
     rawTitle = 'Tag: ' + searchVal.replace(/^tag:\s*/i, '');
-  } else if (!rawTitle || rawTitle.toLowerCase().includes('free porn pictures')) {
-    if (searchVal) {
-      rawTitle = searchVal;
-    } else if (window.location.search.includes('tagid=')) {
+  } else if (searchVal) {
+    rawTitle = searchVal;
+  } else if (!rawTitle || /free\s+porn\s+pictures/i.test(rawTitle)) {
+    if (window.location.search.includes('tagid=')) {
       rawTitle = 'Tag';
     } else {
       rawTitle = 'Galleries';
@@ -26221,13 +26199,8 @@ function cleanNichePicturesDOM() {
         var linkSort = '';
         var sortMatch = href.match(/[?&]sort=([^&]+)/i);
         if (sortMatch) linkSort = sortMatch[1].toLowerCase();
-        var isActive = false;
-        if (currentSortParam) {
-          isActive = (linkSort === currentSortParam.toLowerCase());
-        } else {
-          // If no sort param in URL, default is date or whichever link is bold in native DOM
-          isActive = (linkSort === 'date' || a.querySelector('b') !== null || (a.parentNode && a.parentNode.tagName === 'B'));
-        }
+        // Without a sort in the address, the site sorts by date.
+        var isActive = linkSort === (currentSortParam.toLowerCase() || 'date');
         sortLinks.push({ text: txt, href: href, isActive: isActive });
       }
     }
@@ -27982,6 +27955,7 @@ function toAbsoluteUrl(url) {
     cleanRandomImagesDOM();
     cleanHottestGalleriesDOM();
     cleanCategoriesDOM();
+    arrangeHome();
     rearrangeGalleryLayout();
   }
 
