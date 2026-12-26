@@ -416,7 +416,8 @@ function toAbsoluteUrl(url) {
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initGODModeDOM);
   } else {
-    initGODModeDOM();
+    // Going back can start the script on a page that is already loaded. The files after this one must run first.
+    queueMicrotask(initGODModeDOM);
   }
 
   // Update colspan in gallery list
