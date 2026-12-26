@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.14.0
+// @version      0.15.0
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -10486,9 +10486,10 @@ function readTileKey(tile) {
   return photo?.dataset.photoId || tile.dataset.galleryId || (tile.href ? tile : tile.querySelector('a[href]'))?.href || '';
 }
 
-// `options` is { nextUrl, read, eagerPages, isWhole, getLabel }.
-// `read` takes a document and its address and returns { tiles, nextUrl }.
+// `options` is { nextUrl, read, eagerPages, isWhole, getLabel, onAdd }.
+// `read` takes a document and its address and returns { tiles, nextUrl, isEnd }.
 // `eagerPages` load at once, the others when the end of the grid comes near.
+// `onAdd` gets the new tiles of each page.
 // With `isWhole`, the loaded pages start at the first tile of the list and replace what the grid shows.
 function addMorePages(main, grid, options) {
   var nextUrl = options.nextUrl;
@@ -10539,9 +10540,10 @@ function addMorePages(main, grid, options) {
     hasFailed = false;
     loading = fetchPage(url).then(function (doc) {
       var next = options.read(doc, url);
-      // ImageFap linked to this page, so an empty one is an error page.
-      if (!next.tiles.length) throw new Error('No tiles in ' + url);
+      // ImageFap linked to this page, so an empty one is an error page, unless `read` knows better.
+      if (!next.tiles.length && !next.isEnd) throw new Error('No tiles in ' + url);
       place(next.tiles);
+      options.onAdd?.(next.tiles.filter(function (tile) { return tile.isConnected; }));
       loadedUrls.push(url);
       nextUrl = loadedUrls.includes(next.nextUrl) ? '' : next.nextUrl;
       fitGrids(main);
@@ -12410,6 +12412,21 @@ function createFolderTile(card) {
   return tile;
 }
 
+// The folders of the overview, or the galleries or photos of an open folder.
+function readFolderTiles(root, isOverview) {
+  if (isOverview) return readFolderCards(root).map(createFolderTile);
+  var galleries = readProfileGalleries({ body: root });
+  return galleries.length ? galleries.map(createGalleryTile) : readFolderPhotos(root).map(createPhotoTile);
+}
+
+// ImageFap shows "next" on the last page too, so this looks for the number. Pages count from 0, and the sort links have a page as well.
+function findNextFolderPage(root, address) {
+  var next = (Number(new URL(address).searchParams.get('page')) || 0) + 1;
+  return Array.from(root.querySelectorAll('a[href*="page="]')).find(function (link) {
+    return link.textContent.trim() === String(next + 1) && new URL(link.href).searchParams.get('page') === String(next);
+  })?.href || '';
+}
+
 function cleanFoldersPageDOM(isFavorites) {
   var root = document.querySelector('center.expp-container, .expp-container');
   if (!root || document.querySelector('.ife-folders-page')) return;
@@ -12421,17 +12438,17 @@ function cleanFoldersPageDOM(isFavorites) {
   var folders = readFolderLinks(root);
   var cards = readFolderCards(root);
   var folder = folderId && (cards.find(function (card) { return card.id === folderId; }) || folders.find(function (item) { return item.id === folderId; }));
-  var galleries = folderId || !cards.length ? readProfileGalleries({ body: root }) : [];
-  var photos = readFolderPhotos(root);
-  var tiles = galleries.length ? galleries.map(createGalleryTile)
-    : photos.length ? photos.map(createPhotoTile)
-    : folderId ? [] : cards.map(createFolderTile);
-
-  var isOverview = !folderId && tiles.length === cards.length && cards.length > 0;
+  var isOverview = !folderId && cards.length > 0 && !readFolderPhotos(root).length;
+  var tiles = readFolderTiles(root, isOverview);
+  var words = '';
+  var filter = function (list) {
+    list.forEach(function (tile) { tile.hidden = !tile.textContent.toLowerCase().includes(words); });
+  };
   var frame = createPage('folders', {
     placeholder: isOverview ? 'Find a folder' : 'Find in this folder',
     onInput: function (text) {
-      frame.main.querySelectorAll('.ife-grid > .ife-tile').forEach(function (tile) { tile.hidden = !tile.textContent.toLowerCase().includes(text); });
+      words = text;
+      filter(frame.main.querySelectorAll('.ife-grid > .ife-tile'));
     },
   });
   frame.page.dataset.owner = name;
@@ -12457,17 +12474,29 @@ function cleanFoldersPageDOM(isFavorites) {
     };
   });
   var end = head.querySelector('.ife-head-end');
-  if (sorts.length > 1 && galleries.length > 1) end.appendChild(createSortSegment(sorts));
+  if (sorts.length > 1 && tiles.length > 1 && tiles[0].dataset.galleryId) end.appendChild(createSortSegment(sorts));
 
   if (tiles.length) {
     var grid = createGrid(tiles);
-    if (galleries.length) setupGallerySelection(end, grid);
+    var addToSelection = setupGallerySelection(end, grid);
     frame.main.appendChild(grid);
+    addMorePages(frame.main, grid, {
+      nextUrl: findNextFolderPage(root, location.href),
+      read: function (doc, url) {
+        var next = doc.querySelector('.expp-container');
+        if (!next) return { tiles: [] };
+        var more = readFolderTiles(next, isOverview);
+        // The last number can lead to an empty page.
+        return { tiles: more, isEnd: !more.length, nextUrl: more.length ? findNextFolderPage(next, url) : '' };
+      },
+      onAdd: function (added) {
+        addToSelection?.(added);
+        filter(added);
+      },
+    });
   } else {
     frame.main.appendChild(createEmptyText(folderId ? 'This folder is empty.' : 'Nothing here yet.'));
   }
-  var pages = readPageLinks(root.querySelector('a[href*="page="]')?.parentElement);
-  if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
   mountPage(frame, root);
 }
 
@@ -17496,20 +17525,24 @@ function makeDownloadReview(title) {
 }
 
 // Lets the person pick several gallery tiles and send them to the download queue.
+// Returns a function that adds the tiles that load later.
 function setupGallerySelection(row, grid) {
-  var entries = Array.from(grid.querySelectorAll(':scope > .ife-gallery')).flatMap(function (tile) {
-    var title = tile.querySelector('.ife-tile-title').textContent.trim();
-    if (!tile.dataset.galleryId || !title) return [];
+  var entries = [];
+  var isSelecting = false;
+  function add(tile) {
+    var title = tile.querySelector('.ife-tile-title')?.textContent.trim();
+    if (!tile.dataset.galleryId || !title) return;
     var pick = document.createElement('label');
     pick.className = 'ife-pick';
-    pick.hidden = true;
+    pick.hidden = !isSelecting;
     var input = document.createElement('input');
     input.type = 'checkbox';
     input.setAttribute('aria-label', 'Select ' + title);
     pick.appendChild(input);
     tile.appendChild(pick);
-    return [{ galId: tile.dataset.galleryId, tile: tile, pick: pick, input: input }];
-  });
+    entries.push({ galId: tile.dataset.galleryId, tile: tile, pick: pick, input: input });
+  }
+  Array.from(grid.children).forEach(add);
   if (!entries.length) return;
 
   var getSelected = function () { return entries.filter(function (entry) { return entry.input.checked; }); };
@@ -17523,7 +17556,7 @@ function setupGallerySelection(row, grid) {
     review.disabled = !count;
   }
   var toggle = createActionChip('Select', function () {
-    var isSelecting = toggle.getAttribute('aria-pressed') === 'false';
+    isSelecting = !isSelecting;
     toggle.setAttribute('aria-pressed', String(isSelecting));
     review.hidden = !isSelecting;
     entries.forEach(function (entry) {
@@ -17540,6 +17573,7 @@ function setupGallerySelection(row, grid) {
     }), update);
   });
   row.append(toggle, review);
+  return function (tiles) { tiles.forEach(add); };
 }
 
 async function reviewCatalogDownloads(entries, onQueued) {

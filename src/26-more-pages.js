@@ -9,9 +9,10 @@ function readTileKey(tile) {
   return photo?.dataset.photoId || tile.dataset.galleryId || (tile.href ? tile : tile.querySelector('a[href]'))?.href || '';
 }
 
-// `options` is { nextUrl, read, eagerPages, isWhole, getLabel }.
-// `read` takes a document and its address and returns { tiles, nextUrl }.
+// `options` is { nextUrl, read, eagerPages, isWhole, getLabel, onAdd }.
+// `read` takes a document and its address and returns { tiles, nextUrl, isEnd }.
 // `eagerPages` load at once, the others when the end of the grid comes near.
+// `onAdd` gets the new tiles of each page.
 // With `isWhole`, the loaded pages start at the first tile of the list and replace what the grid shows.
 function addMorePages(main, grid, options) {
   var nextUrl = options.nextUrl;
@@ -62,9 +63,10 @@ function addMorePages(main, grid, options) {
     hasFailed = false;
     loading = fetchPage(url).then(function (doc) {
       var next = options.read(doc, url);
-      // ImageFap linked to this page, so an empty one is an error page.
-      if (!next.tiles.length) throw new Error('No tiles in ' + url);
+      // ImageFap linked to this page, so an empty one is an error page, unless `read` knows better.
+      if (!next.tiles.length && !next.isEnd) throw new Error('No tiles in ' + url);
       place(next.tiles);
+      options.onAdd?.(next.tiles.filter(function (tile) { return tile.isConnected; }));
       loadedUrls.push(url);
       nextUrl = loadedUrls.includes(next.nextUrl) ? '' : next.nextUrl;
       fitGrids(main);

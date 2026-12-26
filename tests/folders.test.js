@@ -10,7 +10,8 @@ require('./mock').run(async (open, ok) => {
   ok(await page.$$eval('.ife-tile-empty', (n) => n.length) === 1, 'a folder without a cover gets an icon');
   await page.shot('folders');
 
-  const galleries = await open({ viewport: desktop, url: url + '&folderid=11' });
+  let release;
+  const galleries = await open({ viewport: desktop, url: url + '&folderid=11', hold: new Promise((resolve) => { release = resolve; }) });
   ok(await texts(galleries, '.ife-page-head h1') === 'Film', 'the folder title');
   ok(await texts(galleries, '.ife-side-rows:first-child .ife-side-row:not(.ife-side-more)') === 'All folders3,Film,Photos,Later', 'the folders');
   await galleries.fill('.ife-search input', 'zzz');
@@ -26,14 +27,22 @@ require('./mock').run(async (open, ok) => {
   await galleries.click('.ife-gallery:nth-child(3)');
   ok(!(await galleries.evaluate(() => window.opened)), 'picking a gallery does not open it');
   ok(await texts(galleries, '.ife-head-end > .ife-btn') === 'Download 2 galleries', 'the number of picked galleries');
+  release();
+  await galleries.waitForSelector('.ife-gallery:nth-child(5) .ife-pick');
+  await galleries.click('.ife-gallery:nth-child(5)');
+  ok(await texts(galleries, '.ife-head-end > .ife-btn') === 'Download 3 galleries', 'galleries that load later can be picked too');
+  ok(!(await galleries.isVisible('.ife-more')), 'the folder ends after its last page');
+  await galleries.fill('.ife-search input', 'retro');
+  ok(await galleries.$$eval('.ife-gallery:not([hidden])', (n) => n.length) === 1, 'the search also filters the galleries that loaded later');
+  await galleries.fill('.ife-search input', '');
   await galleries.shot('folder-pick');
   await galleries.click('.ife-head-end > .ife-btn');
   ok(await galleries.isVisible('.pf-dl-review[open]'), 'the download review opens');
   ok(await galleries.evaluate(() => JSON.stringify(readCatalogDownloadAlbum(document.querySelector('.ife-gallery'))).includes('"owner":"user_1","fromFavorites":true')), 'downloads go under the profile name');
 
   const photos = await open({ viewport: desktop, url: url + '&folderid=12' });
-  ok(await photos.$$eval('.ife-photo', (n) => n.map((x) => x.dataset.photoId).join()) === '771,772,773,774', 'one tile per photo');
-  ok(await texts(photos, '.ife-pages > *') === '1,2,Next', 'pages');
+  await photos.waitForSelector('.ife-photo:nth-child(6)');
+  ok(await photos.$$eval('.ife-photo', (n) => n.map((x) => x.dataset.photoId).join()) === '771,772,773,774,775,776', 'one tile per photo');
   await photos.evaluate(() => { window.preRun = (photo, gallery) => { window.opened = [photo, gallery]; }; });
   await photos.click('.ife-photo:nth-child(2)');
   ok((await photos.evaluate(() => window.opened))?.[0] === '772', 'a photo opens in the viewer');

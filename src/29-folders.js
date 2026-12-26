@@ -43,6 +43,21 @@ function createFolderTile(card) {
   return tile;
 }
 
+// The folders of the overview, or the galleries or photos of an open folder.
+function readFolderTiles(root, isOverview) {
+  if (isOverview) return readFolderCards(root).map(createFolderTile);
+  var galleries = readProfileGalleries({ body: root });
+  return galleries.length ? galleries.map(createGalleryTile) : readFolderPhotos(root).map(createPhotoTile);
+}
+
+// ImageFap shows "next" on the last page too, so this looks for the number. Pages count from 0, and the sort links have a page as well.
+function findNextFolderPage(root, address) {
+  var next = (Number(new URL(address).searchParams.get('page')) || 0) + 1;
+  return Array.from(root.querySelectorAll('a[href*="page="]')).find(function (link) {
+    return link.textContent.trim() === String(next + 1) && new URL(link.href).searchParams.get('page') === String(next);
+  })?.href || '';
+}
+
 function cleanFoldersPageDOM(isFavorites) {
   var root = document.querySelector('center.expp-container, .expp-container');
   if (!root || document.querySelector('.ife-folders-page')) return;
@@ -54,17 +69,17 @@ function cleanFoldersPageDOM(isFavorites) {
   var folders = readFolderLinks(root);
   var cards = readFolderCards(root);
   var folder = folderId && (cards.find(function (card) { return card.id === folderId; }) || folders.find(function (item) { return item.id === folderId; }));
-  var galleries = folderId || !cards.length ? readProfileGalleries({ body: root }) : [];
-  var photos = readFolderPhotos(root);
-  var tiles = galleries.length ? galleries.map(createGalleryTile)
-    : photos.length ? photos.map(createPhotoTile)
-    : folderId ? [] : cards.map(createFolderTile);
-
-  var isOverview = !folderId && tiles.length === cards.length && cards.length > 0;
+  var isOverview = !folderId && cards.length > 0 && !readFolderPhotos(root).length;
+  var tiles = readFolderTiles(root, isOverview);
+  var words = '';
+  var filter = function (list) {
+    list.forEach(function (tile) { tile.hidden = !tile.textContent.toLowerCase().includes(words); });
+  };
   var frame = createPage('folders', {
     placeholder: isOverview ? 'Find a folder' : 'Find in this folder',
     onInput: function (text) {
-      frame.main.querySelectorAll('.ife-grid > .ife-tile').forEach(function (tile) { tile.hidden = !tile.textContent.toLowerCase().includes(text); });
+      words = text;
+      filter(frame.main.querySelectorAll('.ife-grid > .ife-tile'));
     },
   });
   frame.page.dataset.owner = name;
@@ -90,17 +105,29 @@ function cleanFoldersPageDOM(isFavorites) {
     };
   });
   var end = head.querySelector('.ife-head-end');
-  if (sorts.length > 1 && galleries.length > 1) end.appendChild(createSortSegment(sorts));
+  if (sorts.length > 1 && tiles.length > 1 && tiles[0].dataset.galleryId) end.appendChild(createSortSegment(sorts));
 
   if (tiles.length) {
     var grid = createGrid(tiles);
-    if (galleries.length) setupGallerySelection(end, grid);
+    var addToSelection = setupGallerySelection(end, grid);
     frame.main.appendChild(grid);
+    addMorePages(frame.main, grid, {
+      nextUrl: findNextFolderPage(root, location.href),
+      read: function (doc, url) {
+        var next = doc.querySelector('.expp-container');
+        if (!next) return { tiles: [] };
+        var more = readFolderTiles(next, isOverview);
+        // The last number can lead to an empty page.
+        return { tiles: more, isEnd: !more.length, nextUrl: more.length ? findNextFolderPage(next, url) : '' };
+      },
+      onAdd: function (added) {
+        addToSelection?.(added);
+        filter(added);
+      },
+    });
   } else {
     frame.main.appendChild(createEmptyText(folderId ? 'This folder is empty.' : 'Nothing here yet.'));
   }
-  var pages = readPageLinks(root.querySelector('a[href*="page="]')?.parentElement);
-  if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
   mountPage(frame, root);
 }
 
