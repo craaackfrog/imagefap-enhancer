@@ -8,7 +8,7 @@ const NAV = ['Home /', 'Pictures /gallery.php', 'Videos /videos.php', 'Members /
 const NICHES = ['Amateur', 'Art', 'Beach', 'Black and white', 'Cosplay', 'Couples', 'Curvy', 'Dance', 'Fashion', 'Fitness', 'Latex', 'Lingerie', 'Outdoor', 'Pin-up', 'Portrait', 'Retro', 'Studio', 'Tattoo', 'Travel', 'Vintage'];
 const TITLES = ['Summer studio set', 'Golden hour on the roof, the complete series with outtakes', 'Black and white portraits', 'Weekend at the lake', 'Retro pin-up collection', 'Film scans, volume 3', 'Red dress', 'Backstage'];
 const HEADER = (signedIn) => `<table class="no-popunder"><tr><td><a href="/" title="ImageFap"><img src="/img/0/200/60.svg"></a></td>
-  <td><form action="/gallery.php"><input type="text" name="search"><input type="submit" value="Search"></form></td>
+  <td><form action="/gallery.php"><input type="text" name="search"><input type="submit" name="submit" value="Search!"></form></td>
   <td>${signedIn ? '<a href="/logout.php">Logout</a><table><tr><td><span class="msgHover"><a href="/mailbox.php"><img src="/mail.gif"></a> 2 new</span></td></tr></table>' : '<a href="/login.php">Login</a>'}</td></tr>
   <tr>${NAV.map((n) => { const i = n.indexOf(' '); return `<td class="mnu0"><a href="${n.slice(i + 1)}"><b>${n.slice(0, i).toUpperCase()}</b></a></td>`; }).join('')}</tr></table>`;
 const HOME = `<table width="150">${NICHES.map((n, i) => `<tr><td><div class="changeCat"><a href="/pics/${i}">${n}</a><span>(${(i * 7919) % 90000})</span></div></td></tr>`).join('')}</table>
