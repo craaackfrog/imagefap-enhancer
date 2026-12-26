@@ -46,7 +46,7 @@ function initGalleryListeners() {
       var action = key === 'g' ? toggleGridModal : isLightboxOpen && !isGridOpen && {
         arrowleft: lightboxPrev, arrowright: lightboxNext,
         ' ': toggleSlideshow, p: toggleSlideshow,
-        f: favoriteCurrentPhoto, o: toggleViewerInfo, h: toggleViewerInfo,
+        f: favoriteCurrentPhoto, o: toggleViewerInfo, h: toggleViewerInfo, v: openPhotoGallery,
         s: downloadCurrentPhoto, d: downloadCurrentPhoto, '/': downloadCurrentPhoto, '\\': downloadCurrentPhoto,
         a: toggleOriginalSize, 0: function () { zoomViewer(1); },
         '+': function () { zoomViewer(currentZoomLevel * 1.4); }, '=': function () { zoomViewer(currentZoomLevel * 1.4); },

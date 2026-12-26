@@ -263,7 +263,7 @@ function renderFontPreview(font, isLogo) {
 
 const PALETTE_SHORTCUTS = [
   [['Shift', 'Space'], 'Open or close the palette'], [['Left', 'Right'], 'Previous or next photo'], [['Space'], 'Start or pause the slideshow'],
-  [['F'], 'Favorite'], [['O'], 'Photo info'], [['G'], 'All photos'], [['S'], 'Download'], [['A'], 'Original size'],
+  [['F'], 'Favorite'], [['O'], 'Photo info'], [['G'], 'All photos'], [['S'], 'Download'], [['A'], 'Original size'], [['V'], 'Gallery of a photo in a folder'],
   [['+', '-', '0'], 'Zoom in, out, reset'], [['Esc'], 'Back or close'],
 ];
 

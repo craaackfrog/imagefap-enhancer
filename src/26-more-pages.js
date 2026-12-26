@@ -13,6 +13,7 @@ function readTileKey(tile) {
 // `read` takes a document and its address and returns { tiles, nextUrl, isEnd }.
 // `eagerPages` load at once, the others when the end of the grid comes near.
 // `onAdd` gets the new tiles of each page.
+// Returns { hasMore, load } for a list with more pages. `load` resolves to false when the page fails.
 // With `isWhole`, the loaded pages start at the first tile of the list and replace what the grid shows.
 function addMorePages(main, grid, options) {
   var nextUrl = options.nextUrl;
@@ -77,6 +78,7 @@ function addMorePages(main, grid, options) {
       loading = null;
       update();
       proceed();
+      return !hasFailed;
     });
     update();
     return loading;
@@ -142,4 +144,5 @@ function addMorePages(main, grid, options) {
     if (place) restorePlace(place);
     else proceed();
   });
+  return { hasMore: function () { return Boolean(nextUrl); }, load: load };
 }

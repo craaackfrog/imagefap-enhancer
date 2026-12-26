@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.17.0
+// @version      0.18.0
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -8214,7 +8214,7 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 }
 </style>
 `;
-const IFE_VERSION = '0.17.0';
+const IFE_VERSION = '0.18.0';
 
 // ===================== [SHARED UI] =====================
 
@@ -8598,7 +8598,7 @@ function renderFontPreview(font, isLogo) {
 
 const PALETTE_SHORTCUTS = [
   [['Shift', 'Space'], 'Open or close the palette'], [['Left', 'Right'], 'Previous or next photo'], [['Space'], 'Start or pause the slideshow'],
-  [['F'], 'Favorite'], [['O'], 'Photo info'], [['G'], 'All photos'], [['S'], 'Download'], [['A'], 'Original size'],
+  [['F'], 'Favorite'], [['O'], 'Photo info'], [['G'], 'All photos'], [['S'], 'Download'], [['A'], 'Original size'], [['V'], 'Gallery of a photo in a folder'],
   [['+', '-', '0'], 'Zoom in, out, reset'], [['Esc'], 'Back or close'],
 ];
 
@@ -9045,6 +9045,9 @@ var preloadedImages = {};
 var preloadQueue = [];
 var isPreloading = false;
 var activeFetchContext = null;
+// The open folder of single photos: its list on the page, and what the viewer shows of it.
+var folderList = null;
+var folderAlbum = null;
 var triggerMode = GM_getValue('triggerMode', 'thumb_only');
 var pfSiteTheme = GM_getValue('pfSiteTheme', 'orange');
 var pfDensity = GM_getValue('pfDensity', 'comfortable');
@@ -10807,6 +10810,7 @@ function readTileKey(tile) {
 // `read` takes a document and its address and returns { tiles, nextUrl, isEnd }.
 // `eagerPages` load at once, the others when the end of the grid comes near.
 // `onAdd` gets the new tiles of each page.
+// Returns { hasMore, load } for a list with more pages. `load` resolves to false when the page fails.
 // With `isWhole`, the loaded pages start at the first tile of the list and replace what the grid shows.
 function addMorePages(main, grid, options) {
   var nextUrl = options.nextUrl;
@@ -10871,6 +10875,7 @@ function addMorePages(main, grid, options) {
       loading = null;
       update();
       proceed();
+      return !hasFailed;
     });
     update();
     return loading;
@@ -10936,6 +10941,7 @@ function addMorePages(main, grid, options) {
     if (place) restorePlace(place);
     else proceed();
   });
+  return { hasMore: function () { return Boolean(nextUrl); }, load: load };
 }
 // ===================== [PAGE FRAME] =====================
 // Every rewritten page has the same frame: the search bar, a sidebar and the content.
@@ -12841,17 +12847,13 @@ function cleanFoldersPageDOM(isFavorites) {
   var folder = folderId && (cards.find(function (card) { return card.id === folderId; }) || folders.find(function (item) { return item.id === folderId; }));
   var isOverview = !folderId && cards.length > 0 && !readFolderPhotos(root).length;
   var tiles = readFolderTiles(root, isOverview);
-  var words = '';
-  var filter = function (list) {
-    list.forEach(function (tile) { tile.hidden = !tile.textContent.toLowerCase().includes(words); });
-  };
-  var frame = createPage('folders', {
-    placeholder: isOverview ? 'Find a folder' : 'Find in this folder',
+  // An open folder keeps the search of the site.
+  var frame = createPage('folders', isOverview ? {
+    placeholder: 'Find a folder',
     onInput: function (text) {
-      words = text;
-      filter(frame.main.querySelectorAll('.ife-grid > .ife-tile'));
+      frame.main.querySelectorAll('.ife-grid > .ife-tile').forEach(function (tile) { tile.hidden = !tile.textContent.toLowerCase().includes(text); });
     },
-  });
+  } : undefined);
   frame.page.dataset.owner = name;
   if (isFavorites) frame.page.dataset.favorites = '';
   addFoldersHero(frame.page, name, section, folders.length);
@@ -12881,7 +12883,7 @@ function cleanFoldersPageDOM(isFavorites) {
     var grid = createGrid(tiles);
     var addToSelection = setupGallerySelection(end, grid);
     frame.main.appendChild(grid);
-    addMorePages(frame.main, grid, {
+    folderList = addMorePages(frame.main, grid, {
       nextUrl: findNextFolderPage(root, location.href),
       read: function (doc, url) {
         var next = doc.querySelector('.expp-container');
@@ -12892,7 +12894,7 @@ function cleanFoldersPageDOM(isFavorites) {
       },
       onAdd: function (added) {
         addToSelection?.(added);
-        filter(added);
+        addToFolderAlbum(added);
       },
     });
   } else {
@@ -16743,6 +16745,13 @@ function toAbsoluteUrl(url) {
         if (nativeGallery && /^[1-9]\d*$/.test(nativeGallery.value)) galId = nativeGallery.value;
       }
 
+      // A folder of single photos opens as an album of its own.
+      if (albumCard && photoId && albumCard.closest('.ife-folders-page')) {
+        e.preventDefault();
+        openFolderAlbum(photoId);
+        return;
+      }
+
       if (!photoId && !galId) return;
 
       var clickedImg = galThumb || (a ? a.querySelector('img') : null);
@@ -18071,6 +18080,8 @@ function startGridBatchDownload() {
     return createPhotoDownloadJob(batch, currentLightboxItems[index], index + (activeFetchContext?.resultOffset || 0));
   });
   batch.targets = batch.jobs.map(function (job) { return job.target; });
+  // The originals of a folder are read when the download starts.
+  if (folderAlbum) batch.jobs = null;
   enqueueDownloadBatch(batch);
 }
 
@@ -18094,7 +18105,7 @@ function createDownloadBatch(allOriginals) {
     destination: destination,
     count: ctx ? (ctx.totalVerified || ctx.isComplete ? ctx.expectedCount || ctx.result.length : 0) : currentLightboxItems.length,
     allOriginals: allOriginals,
-    gallery: /^\d+$/.test(photoId) ? { photoId: photoId, galId: /^\d+$/.test(galId) ? galId : '' } : null,
+    gallery: /^\d+$/.test(photoId) ? { photoId: photoId, galId: /^\d+$/.test(galId) ? galId : '', isFolder: Boolean(folderAlbum) } : null,
     context: allOriginals ? ctx : null,
     jobs: null,
     targets: null,
@@ -18738,15 +18749,19 @@ function sanitizeImageItems(items) {
   return valid;
 }
 
-function preRun(photoId, galId, titleHint, expectedCount, options) {
-  var launchId = ++galleryLaunchId;
+function resetGalleryLaunch() {
+  folderAlbum = null;
   cancelGalleryFetchContext(activeFetchContext);
   preloadedImages = {}; // Flush image preloader cache on new gallery load
   preloadQueue = [];
   isPreloading = false;
   isCurrentGalleryFullyLoaded = false;
   isGalleryShown = false;
+  return ++galleryLaunchId;
+}
 
+function preRun(photoId, galId, titleHint, expectedCount, options) {
+  var launchId = resetGalleryLaunch();
   options = options || {};
   currentGalleryTitle = titleHint || (galId && galId !== '0' ? 'Gallery ' + galId : extractPageTitleForElement(document.body));
   currentGalleryPageUrl = galId && galId !== '0' ? '/gallery/' + galId : '';
@@ -19747,7 +19762,14 @@ async function recoverQueuedPhotoJobs(batch, signal, onProgress) {
   for (var target of targets) {
     if (signal.aborted) return [];
     var item = null;
-    if (/^\d+$/.test(target.photoId) && Number.isSafeInteger(target.index) && target.index >= 0) {
+    if (batch.gallery?.isFolder) {
+      // The photos of a folder come from different galleries, so each has its own page.
+      var found = await readFolderPhoto(target.photoId, async function (url) {
+        await delay(PAGE_REQUEST_DELAY_MS, signal);
+        return requestDownloadDocument(url, signal);
+      }, true);
+      item = found.original ? { src: found.original, photoId: target.photoId } : null;
+    } else if (/^\d+$/.test(target.photoId) && Number.isSafeInteger(target.index) && target.index >= 0) {
       var match = function (candidate) { return readDownloadPhotoId(candidate) === target.photoId; };
       var offset = Math.floor(target.index / 24) * 24;
       item = (await readPage(batch.context, offset)).find(match);
@@ -19929,7 +19951,7 @@ function buildNativeLightboxDOM() {
       <button type="button" class="ife-view-step" id="pf-lightbox-next" aria-label="Next">${ifeIcon('right')}</button>
       <button type="button" class="ife-view-step touch" id="pf-tb-play-touch" aria-label="Play">${ifeIcon('play')}</button>
       <button type="button" class="ife-view-step touch" id="pf-tb-grid-touch" aria-label="Grid">${ifeIcon('grid')}</button>
-      ${hint('pf-tb-play', 'Space', 'Play')}${hint('ife-hint-heart', 'F', 'Favorite')}${hint('ife-hint-info', 'O', 'Info')}
+      ${hint('pf-tb-play', 'Space', 'Play')}${hint('ife-hint-heart', 'F', 'Favorite')}${hint('ife-hint-info', 'O', 'Info')}${hint('ife-hint-gallery', 'V', 'Go to gallery')}
       ${hint('pf-tb-grid', 'G', 'Grid')}${hint('ife-hint-save', 'S', 'Save')}${hint('ife-hint-close', 'Esc', 'Close')}
     </div>
     <aside id="ife-view-card" aria-label="Photo info" inert>
@@ -19974,6 +19996,7 @@ function buildNativeLightboxDOM() {
     'pf-tb-heart': favoriteCurrentPhoto, 'ife-hint-heart': favoriteCurrentPhoto,
     'pf-tb-save': downloadCurrentPhoto, 'ife-hint-save': downloadCurrentPhoto, 'ife-card-save': downloadCurrentPhoto,
     'pf-tb-info': toggleViewerInfo, 'ife-hint-info': toggleViewerInfo, 'ife-card-close': toggleViewerInfo,
+    'ife-hint-gallery': openPhotoGallery,
     'pf-tb-play': toggleSlideshow, 'pf-tb-play-touch': toggleSlideshow,
     'pf-tb-grid': toggleGridModal, 'pf-tb-grid-touch': toggleGridModal,
     'pf-tb-save-all': downloadAllImagesFromLightbox,
@@ -20043,8 +20066,8 @@ function updateLightboxGalleryTotal() {
   var total = Math.max(ctx?.expectedCount || 0, currentLightboxItems.length);
   var counter = document.getElementById('pf-lightbox-total');
   if (!counter) return;
-  counter.textContent = total.toLocaleString('en');
-  var isKnown = total > 0 && (!ctx || ctx.totalVerified || ctx.isComplete);
+  counter.textContent = total.toLocaleString('en') + (folderAlbum && folderList?.hasMore() ? '+' : '');
+  var isKnown = total > 0 && !(folderAlbum && folderList?.hasMore()) && (!ctx || ctx.totalVerified || ctx.isComplete);
   document.getElementById('pf-tb-save-all').textContent =
     (activeBatchDownload || pendingDownloadBatches.length ? 'Add all to queue' : 'Save all') + (isKnown ? ' ' + total.toLocaleString('en') : '');
 }
@@ -20110,17 +20133,24 @@ function renderViewerInfo() {
 
   var by = document.getElementById('ife-view-by');
   by.replaceChildren();
-  if (info?.author) {
+  if (folderAlbum) {
+    if (item.gallery) {
+      var gallery = document.createElement('a');
+      gallery.href = item.gallery.url;
+      gallery.textContent = item.gallery.title;
+      by.append('from ', gallery);
+    }
+  } else if (info?.author) {
     var author = document.createElement('a');
     author.href = info.authorUrl;
     author.textContent = info.author;
     by.append('by ', author);
   }
-  var isOriginal = img.naturalWidth && img.getAttribute('src') === item.src && item.src !== item.thumb;
+  var isOriginal = img.naturalWidth && img.getAttribute('src') === item.src && item.src !== item.thumb && (!folderAlbum || isFullSizeDownload(item.src));
   var photoId = readDownloadPhotoId(item);
   var tile = photoId && document.querySelector('.ife-photo[data-photo-id="' + photoId + '"]');
   document.getElementById('ife-view-facts').replaceChildren(createFactList([
-    ['Photo', tile?.getAttribute('aria-label') || photoId],
+    ['Photo', !folderAlbum && tile?.getAttribute('aria-label') || photoId],
     ['Size', isOriginal && img.naturalWidth + ' × ' + img.naturalHeight],
     ['Gallery rating', info?.rating && info.rating.score + ' from ' + info.rating.votes.toLocaleString('en')],
   ]));
@@ -20174,6 +20204,7 @@ function openNativeLightbox(items, startIndex) {
   currentLightboxItems = items;
   currentLightboxIndex = startIndex || 0;
   isLightboxOpen = true;
+  document.getElementById('ife-hint-gallery').hidden = !folderAlbum;
   viewerOrigin = isGridOpen ? null : findViewerOrigin(items[currentLightboxIndex]);
   document.getElementById('pf-lightbox-modal').classList.add('open');
   buildGliderThumbnails();
@@ -20261,13 +20292,14 @@ function renderLightboxSlide(index, transitionType) {
   queuePreloadImages(currentLightboxItems, index + 1, 5);
   // Ask for one more page of the gallery only near the loaded edge.
   checkAndFetchAhead(index);
+  if (folderAlbum) showFolderPhoto(index);
   updateLightboxNavigationAvailability();
   if (isSlideshowPlaying) startSlideshowWait();
 }
 
 // The thumbnail fills the same box as the full image, so nothing jumps when the full one arrives.
 function sizeLightboxPhoto(frame, imgEl, item) {
-  var isThumbnail = item.src !== item.thumb && imgEl.getAttribute('src') === item.thumb;
+  var isThumbnail = (item.isPreview || item.src !== item.thumb) && imgEl.getAttribute('src') === item.thumb;
   frame.style.setProperty('--ife-photo-ratio', String(imgEl.naturalWidth / imgEl.naturalHeight || 1));
   frame.style.setProperty('--ife-photo-width', isThumbnail || !imgEl.naturalWidth ? '100cqw' : imgEl.naturalWidth + 'px');
 }
@@ -20285,6 +20317,7 @@ function closeNativeLightbox() {
   clearTimeout(hudAutohideTimer);
   cancelGalleryFetchContext(activeFetchContext);
   closeGridModal();
+  folderAlbum = null;
   document.getElementById('ife-favorite-menu')?.remove();
 
   var imgEl = document.getElementById('pf-lightbox-img');
@@ -20421,12 +20454,15 @@ function lightboxNext() {
     renderLightboxSlide(currentLightboxIndex + 1, 'next');
   } else {
     var ctx = activeFetchContext;
-    if (canFetchLaterLightboxBatch(ctx)) {
+    if (folderAlbum && folderList?.hasMore()) {
+      showToast('Loading more images...');
+      loadMoreFolderPhotos();
+    } else if (canFetchLaterLightboxBatch(ctx)) {
       showToast('Loading more images...');
       checkAndFetchAhead(currentLightboxIndex);
     } else {
       updateLightboxNavigationAvailability();
-      var message = 'End of this gallery.';
+      var message = folderAlbum ? 'End of this folder.' : 'End of this gallery.';
       if (ctx && ctx.blocked) message = ctx.blockReason || 'ImageFap verification is required before more images can load.';
       else if (ctx && (ctx.stopped || ctx.cancelled)) message = 'Image loading stopped. Reopen the gallery to try again.';
       showToast(message);
@@ -20459,7 +20495,7 @@ function updateLightboxNavigationAvailability() {
   var ctx = activeFetchContext;
   var hasPrevious = currentLightboxIndex > 0;
   var hasLoadedNext = currentLightboxIndex < currentLightboxItems.length - 1;
-  var canLoadMore = canFetchLaterLightboxBatch(ctx);
+  var canLoadMore = canFetchLaterLightboxBatch(ctx) || Boolean(folderAlbum && folderList?.hasMore());
 
   if (prevBtn) prevBtn.disabled = !hasPrevious && !canFetchEarlierLightboxBatch(ctx);
   if (nextBtn) nextBtn.disabled = !hasLoadedNext && !canLoadMore;
@@ -20523,6 +20559,10 @@ function toggleSlideshow() {
 async function downloadCurrentPhoto() {
   var item = currentLightboxItems[currentLightboxIndex];
   if (!item?.src) return;
+  if (folderAlbum && !isFullSizeDownload(item.src)) {
+    await loadFolderOriginal(item);
+    if (!isFullSizeDownload(item.src)) return showToast('Could not find the full-size photo.');
+  }
   var filename = buildPhotoDownloadPath(item, currentLightboxIndex);
   var destination = filename.includes('/') ? filename.slice(0, filename.lastIndexOf('/')) : 'Browser Downloads';
   var photoId = readDownloadPhotoId(item);
@@ -20563,8 +20603,9 @@ async function downloadCurrentPhoto() {
   dialog.showModal();
 }
 
-function downloadAllImagesFromLightbox() {
+async function downloadAllImagesFromLightbox() {
   if (!isLightboxOpen || !currentLightboxItems.length) return;
+  if (folderAlbum && !await loadWholeFolder()) return;
   var batch = createDownloadBatch(true);
   var ctx = batch.context;
   if (!ctx || (ctx.isComplete && ctx.totalVerified)) {
@@ -20572,6 +20613,8 @@ function downloadAllImagesFromLightbox() {
     batch.jobs = items.map(function (item, index) { return createPhotoDownloadJob(batch, item, index); });
     batch.targets = batch.jobs.map(function (job) { return job.target; });
     batch.context = null;
+    // The originals of a folder are read when the download starts.
+    if (folderAlbum) batch.jobs = null;
   }
   enqueueDownloadBatch(batch);
 }
@@ -20998,6 +21041,137 @@ function toggleOriginalSize() {
   var photo = document.getElementById('pf-lightbox-img');
   zoomViewer(currentZoomLevel > 1 ? 1 : readOriginalZoom(photo));
 }
+// ===================== [FOLDER OF PHOTOS IN THE VIEWER] =====================
+// The photos of a favorites folder come from many galleries. The viewer shows the folder as one album.
+// The folder has only thumbnails, so the original and the gallery of a photo come from its own page.
+
+function createFolderItem(tile, album) {
+  var thumb = getImgSrc(tile.querySelector('img'));
+  return { src: thumb, thumb: thumb, photoId: tile.dataset.photoId, href: tile.href, isPreview: true, downloadAlbum: album };
+}
+
+function openFolderAlbum(photoId) {
+  var page = document.querySelector('.ife-folders-page');
+  var title = page.querySelector('.ife-page-head h1').textContent;
+  resetGalleryLaunch();
+  activeFetchContext = null;
+  currentGalleryTitle = title;
+  currentGalleryPageUrl = location.href;
+  selectedGridIndices.clear();
+  lastSelect10Index = 0;
+  folderAlbum = { title: title, owner: page.dataset.owner, fromFavorites: 'favorites' in page.dataset };
+  var items = Array.from(page.querySelectorAll('.ife-photo'), function (tile) { return createFolderItem(tile, folderAlbum); });
+  isGalleryShown = true;
+  isCurrentGalleryFullyLoaded = !folderList?.hasMore();
+  showGallery(items, Math.max(0, items.findIndex(function (item) { return item.photoId === photoId; })));
+}
+
+// The page also loads more photos by itself, while the viewer is open.
+function addToFolderAlbum(tiles) {
+  if (!folderAlbum) return;
+  updateActiveGalleryItems(currentLightboxItems.concat(tiles.map(function (tile) { return createFolderItem(tile, folderAlbum); })));
+}
+
+async function loadMoreFolderPhotos() {
+  var album = folderAlbum;
+  var isLoaded = await folderList.load();
+  if (folderAlbum !== album) return false;
+  isCurrentGalleryFullyLoaded = !folderList.hasMore();
+  updateLightboxGalleryTotal();
+  updateLightboxNavigationAvailability();
+  if (!isLoaded) showToast('Could not load more photos of this folder.');
+  return isLoaded;
+}
+
+async function loadWholeFolder() {
+  if (folderList?.hasMore()) showToast('Loading the whole folder...');
+  while (folderList?.hasMore()) {
+    if (!await loadMoreFolderPhotos()) return false;
+  }
+  return true;
+}
+
+// Returns { original, frame, gallery }: the addresses of the full and the screen-size image, and { url, title }.
+// `read` takes an address and resolves to its document.
+// The strip of 24 photos on the page often has the original, but not always. With `isForSaving`, this then looks
+// through the gallery, from the nearest part on.
+async function readFolderPhoto(photoId, read, isForSaving) {
+  var find = function (doc) {
+    var item = doc && readGalleryPhotoBatch(doc).items.find(function (candidate) { return candidate.photoId === photoId; });
+    return item && isFullSizeDownload(item.src) ? item.src : '';
+  };
+  var doc = await read('https://www.imagefap.com/photo/' + photoId + '/');
+  if (!doc) return {};
+  var link = Array.from(doc.querySelectorAll('a[href*="gallery.php?gid="]')).find(function (item) { return item.textContent.trim(); });
+  var gallery = link ? { url: link.href, title: link.textContent.trim().replace(/\\(['"])/g, '$1') } : null;
+  var original = find(doc);
+  if (!original && isForSaving && gallery) {
+    var strip = doc.querySelector('#_navi_cavi, ._navi_cavi');
+    var index = Number(strip?.getAttribute('data-idx')) || 0;
+    var offsets = Array.from({ length: Math.ceil((Number(strip?.getAttribute('data-total')) || 0) / 24) }, function (_, page) { return page * 24; });
+    offsets.sort(function (a, b) { return Math.abs(a - index) - Math.abs(b - index); });
+    var context = { photoId: photoId, galId: new URL(gallery.url).searchParams.get('gid') };
+    for (var offset of offsets.slice(0, 12)) {
+      original = find(await read(getNativeGalleryPhotoUrl(context, offset)));
+      if (original) break;
+    }
+  }
+  return { original: original, frame: doc.getElementById('mainPhoto')?.dataset.src || '', gallery: gallery };
+}
+
+async function loadFolderOriginal(item) {
+  try {
+    var photo = await readFolderPhoto(item.photoId, fetchPage, true);
+    if (photo.original) item.src = photo.original;
+  } catch (error) {
+    console.warn('[Imagefap Enhancer] Could not read the original of a photo:', error);
+  }
+}
+
+function loadFolderPhoto(item) {
+  if (!item.isPreview) return Promise.resolve();
+  item.loading = item.loading || readFolderPhoto(item.photoId, fetchPage).then(function (photo) {
+    item.gallery = photo.gallery;
+    if (!photo.original && !photo.frame) throw new Error('No image for photo ' + item.photoId);
+    item.src = photo.original || photo.frame;
+    item.isPreview = false;
+  }).catch(function (error) {
+    console.warn('[Imagefap Enhancer] Could not read a photo of the folder:', error);
+  }).then(function () { item.loading = null; });
+  return item.loading;
+}
+
+// Loads the original of the current photo, and then of the next two.
+async function showFolderPhoto(index) {
+  var request = lightboxSlideRequestId;
+  var isCurrent = function () { return folderAlbum && request === lightboxSlideRequestId; };
+  if (index + 8 >= currentLightboxItems.length && folderList?.hasMore()) loadMoreFolderPhotos();
+  // Going through the photos fast asks only for the one you stop at.
+  await delay(150);
+  if (!isCurrent()) return;
+  var item = currentLightboxItems[currentLightboxIndex];
+  await loadFolderPhoto(item);
+  if (!isCurrent()) return;
+  if (item.isPreview) showToast('Could not load the full-size photo.');
+  // It can also have arrived after the slide was drawn, while the photo before it was open.
+  else if (!lightboxFullImageLoading && document.getElementById('pf-lightbox-img').getAttribute('src') !== item.src) {
+    upgradeLightboxToFullImage(document.getElementById('pf-lightbox-img'), item.src);
+  }
+  renderViewerInfo();
+  for (var next of currentLightboxItems.slice(currentLightboxIndex + 1, currentLightboxIndex + 3)) {
+    await loadFolderPhoto(next);
+    if (!isCurrent()) return;
+  }
+  queuePreloadImages(currentLightboxItems, currentLightboxIndex + 1, 2);
+}
+
+async function openPhotoGallery() {
+  var item = currentLightboxItems[currentLightboxIndex];
+  if (!folderAlbum || !item) return;
+  if (!item.gallery) await loadFolderPhoto(item);
+  if (item.gallery) goTo(item.gallery.url);
+  else showToast('Could not find the gallery of this photo.');
+}
 function initGalleryListeners() {
   document.addEventListener(
     'keydown',
@@ -21046,7 +21220,7 @@ function initGalleryListeners() {
       var action = key === 'g' ? toggleGridModal : isLightboxOpen && !isGridOpen && {
         arrowleft: lightboxPrev, arrowright: lightboxNext,
         ' ': toggleSlideshow, p: toggleSlideshow,
-        f: favoriteCurrentPhoto, o: toggleViewerInfo, h: toggleViewerInfo,
+        f: favoriteCurrentPhoto, o: toggleViewerInfo, h: toggleViewerInfo, v: openPhotoGallery,
         s: downloadCurrentPhoto, d: downloadCurrentPhoto, '/': downloadCurrentPhoto, '\\': downloadCurrentPhoto,
         a: toggleOriginalSize, 0: function () { zoomViewer(1); },
         '+': function () { zoomViewer(currentZoomLevel * 1.4); }, '=': function () { zoomViewer(currentZoomLevel * 1.4); },

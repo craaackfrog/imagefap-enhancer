@@ -21,6 +21,8 @@ Tampermonkey checks the same address for updates.
 
 A gallery loads all of its photos by itself. Search, members, clubs and folders load more as you scroll, and going back returns you to the same place.
 
+A favorites folder of single photos opens in the viewer as one album. Press **V** to go to the gallery of a photo.
+
 ## Command palette
 
 Press **Shift+Space** on any page to go to a section, search or change a setting. Every setting is under **Settings**, and the search finds each one by name. On touch screens, use the round button in the corner. **Debug blur** in the palette blurs every image and video, so you can share a screenshot.

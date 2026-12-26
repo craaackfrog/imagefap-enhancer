@@ -69,15 +69,19 @@ function sanitizeImageItems(items) {
   return valid;
 }
 
-function preRun(photoId, galId, titleHint, expectedCount, options) {
-  var launchId = ++galleryLaunchId;
+function resetGalleryLaunch() {
+  folderAlbum = null;
   cancelGalleryFetchContext(activeFetchContext);
   preloadedImages = {}; // Flush image preloader cache on new gallery load
   preloadQueue = [];
   isPreloading = false;
   isCurrentGalleryFullyLoaded = false;
   isGalleryShown = false;
+  return ++galleryLaunchId;
+}
 
+function preRun(photoId, galId, titleHint, expectedCount, options) {
+  var launchId = resetGalleryLaunch();
   options = options || {};
   currentGalleryTitle = titleHint || (galId && galId !== '0' ? 'Gallery ' + galId : extractPageTitleForElement(document.body));
   currentGalleryPageUrl = galId && galId !== '0' ? '/gallery/' + galId : '';
@@ -1078,7 +1082,14 @@ async function recoverQueuedPhotoJobs(batch, signal, onProgress) {
   for (var target of targets) {
     if (signal.aborted) return [];
     var item = null;
-    if (/^\d+$/.test(target.photoId) && Number.isSafeInteger(target.index) && target.index >= 0) {
+    if (batch.gallery?.isFolder) {
+      // The photos of a folder come from different galleries, so each has its own page.
+      var found = await readFolderPhoto(target.photoId, async function (url) {
+        await delay(PAGE_REQUEST_DELAY_MS, signal);
+        return requestDownloadDocument(url, signal);
+      }, true);
+      item = found.original ? { src: found.original, photoId: target.photoId } : null;
+    } else if (/^\d+$/.test(target.photoId) && Number.isSafeInteger(target.index) && target.index >= 0) {
       var match = function (candidate) { return readDownloadPhotoId(candidate) === target.photoId; };
       var offset = Math.floor(target.index / 24) * 24;
       item = (await readPage(batch.context, offset)).find(match);

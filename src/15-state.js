@@ -37,6 +37,9 @@ var preloadedImages = {};
 var preloadQueue = [];
 var isPreloading = false;
 var activeFetchContext = null;
+// The open folder of single photos: its list on the page, and what the viewer shows of it.
+var folderList = null;
+var folderAlbum = null;
 var triggerMode = GM_getValue('triggerMode', 'thumb_only');
 var pfSiteTheme = GM_getValue('pfSiteTheme', 'orange');
 var pfDensity = GM_getValue('pfDensity', 'comfortable');

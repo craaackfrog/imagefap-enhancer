@@ -71,17 +71,13 @@ function cleanFoldersPageDOM(isFavorites) {
   var folder = folderId && (cards.find(function (card) { return card.id === folderId; }) || folders.find(function (item) { return item.id === folderId; }));
   var isOverview = !folderId && cards.length > 0 && !readFolderPhotos(root).length;
   var tiles = readFolderTiles(root, isOverview);
-  var words = '';
-  var filter = function (list) {
-    list.forEach(function (tile) { tile.hidden = !tile.textContent.toLowerCase().includes(words); });
-  };
-  var frame = createPage('folders', {
-    placeholder: isOverview ? 'Find a folder' : 'Find in this folder',
+  // An open folder keeps the search of the site.
+  var frame = createPage('folders', isOverview ? {
+    placeholder: 'Find a folder',
     onInput: function (text) {
-      words = text;
-      filter(frame.main.querySelectorAll('.ife-grid > .ife-tile'));
+      frame.main.querySelectorAll('.ife-grid > .ife-tile').forEach(function (tile) { tile.hidden = !tile.textContent.toLowerCase().includes(text); });
     },
-  });
+  } : undefined);
   frame.page.dataset.owner = name;
   if (isFavorites) frame.page.dataset.favorites = '';
   addFoldersHero(frame.page, name, section, folders.length);
@@ -111,7 +107,7 @@ function cleanFoldersPageDOM(isFavorites) {
     var grid = createGrid(tiles);
     var addToSelection = setupGallerySelection(end, grid);
     frame.main.appendChild(grid);
-    addMorePages(frame.main, grid, {
+    folderList = addMorePages(frame.main, grid, {
       nextUrl: findNextFolderPage(root, location.href),
       read: function (doc, url) {
         var next = doc.querySelector('.expp-container');
@@ -122,7 +118,7 @@ function cleanFoldersPageDOM(isFavorites) {
       },
       onAdd: function (added) {
         addToSelection?.(added);
-        filter(added);
+        addToFolderAlbum(added);
       },
     });
   } else {

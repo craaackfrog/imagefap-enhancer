@@ -965,6 +965,8 @@ function startGridBatchDownload() {
     return createPhotoDownloadJob(batch, currentLightboxItems[index], index + (activeFetchContext?.resultOffset || 0));
   });
   batch.targets = batch.jobs.map(function (job) { return job.target; });
+  // The originals of a folder are read when the download starts.
+  if (folderAlbum) batch.jobs = null;
   enqueueDownloadBatch(batch);
 }
 
@@ -988,7 +990,7 @@ function createDownloadBatch(allOriginals) {
     destination: destination,
     count: ctx ? (ctx.totalVerified || ctx.isComplete ? ctx.expectedCount || ctx.result.length : 0) : currentLightboxItems.length,
     allOriginals: allOriginals,
-    gallery: /^\d+$/.test(photoId) ? { photoId: photoId, galId: /^\d+$/.test(galId) ? galId : '' } : null,
+    gallery: /^\d+$/.test(photoId) ? { photoId: photoId, galId: /^\d+$/.test(galId) ? galId : '', isFolder: Boolean(folderAlbum) } : null,
     context: allOriginals ? ctx : null,
     jobs: null,
     targets: null,

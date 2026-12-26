@@ -755,6 +755,13 @@ function toAbsoluteUrl(url) {
         if (nativeGallery && /^[1-9]\d*$/.test(nativeGallery.value)) galId = nativeGallery.value;
       }
 
+      // A folder of single photos opens as an album of its own.
+      if (albumCard && photoId && albumCard.closest('.ife-folders-page')) {
+        e.preventDefault();
+        openFolderAlbum(photoId);
+        return;
+      }
+
       if (!photoId && !galId) return;
 
       var clickedImg = galThumb || (a ? a.querySelector('img') : null);
