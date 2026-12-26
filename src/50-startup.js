@@ -781,7 +781,7 @@ function toAbsoluteUrl(url) {
     cleanRandomImagesDOM();
     cleanHottestGalleriesDOM();
     cleanCategoriesDOM();
-    arrangeHome();
+    buildHomePage();
     rearrangeGalleryLayout();
   }
 

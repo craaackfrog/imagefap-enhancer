@@ -91,7 +91,7 @@ function buildHeader() {
     );
   } else {
     var login = document.createElement('a');
-    login.className = 'ife-btn';
+    login.className = 'ife-btn pill';
     login.href = 'https://www.imagefap.com/login.php';
     login.textContent = 'Log in';
     tools.append(login);

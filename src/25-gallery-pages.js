@@ -1327,7 +1327,8 @@ function cleanHottestGalleriesDOM() {
             title: titleText,
             url: galleryUrl,
             author: authorText,
-            date: formatRelativeDate(dateText),
+            // Nearly all of them are from today, so only other dates are worth showing.
+            date: formatRelativeDate(dateText).replace(/^Today$/, ''),
             isHD: isHD,
             photos: Array.from(thumbRow.querySelectorAll('a[href*="/photo/"]:has(img[src])')).map(function (a) {
               return { url: a.href, src: a.querySelector('img').getAttribute('src') };
@@ -1415,25 +1416,6 @@ function cleanHottestGalleriesDOM() {
       table.remove();
     }
   });
-}
-
-// Galleries come first on the home page, and the headings get shorter.
-function arrangeHome() {
-  if (location.pathname !== '/') return;
-  var names = [[/hottest/i, 'Hottest galleries'], [/featured member/i, 'Featured members'], [/interests/i, 'Interests'], [/latest porn videos/i, 'Latest videos']];
-  document.querySelectorAll('h2').forEach(function (heading) {
-    var match = names.find(function (entry) { return entry[0].test(heading.textContent); });
-    if (match) heading.textContent = match[1];
-  });
-  var grid = document.querySelector('.ife-home-grid');
-  var top = document.querySelector('.ife-chip-row');
-  if (!grid || !top) return;
-  var section = document.createElement('section');
-  section.className = 'ife-home-top';
-  var heading = Array.from(document.querySelectorAll('h2')).find(function (node) { return node.textContent === 'Hottest galleries'; });
-  if (heading) section.appendChild(heading);
-  section.appendChild(grid);
-  top.after(section);
 }
 
 function cleanCategoriesDOM() {

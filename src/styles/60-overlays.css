@@ -2086,8 +2086,8 @@ body.pf-density-cozy :is(.pf-logo-image, .pf-logo-fap),
 
 /* --- 9. UNIVERSAL & SECTION H2 HEADINGS --- */
 /* Compact */
-body.pf-density-compact :is(h2, .browse_videos_text h1),
-:root[data-density="compact"] :is(h2, .browse_videos_text h1) {
+body.pf-density-compact :is(h2:not(.ife-block h2, .ife-results h2), .browse_videos_text h1),
+:root[data-density="compact"] :is(h2:not(.ife-block h2, .ife-results h2), .browse_videos_text h1) {
     padding: 20px 0px !important;
     margin: 0px 0px 1.15rem 0px !important;
     font-size: calc(var(--fs-2xl) * 0.9) !important;
@@ -2100,8 +2100,8 @@ body.pf-density-compact :is(.album-name-title h2, h2.pf-profile-uh, .pf-random-h
 }
 
 /* Cozy (80% text floor) */
-body.pf-density-cozy :is(h2, .browse_videos_text h1),
-:root[data-density="cozy"] :is(h2, .browse_videos_text h1) {
+body.pf-density-cozy :is(h2:not(.ife-block h2, .ife-results h2), .browse_videos_text h1),
+:root[data-density="cozy"] :is(h2:not(.ife-block h2, .ife-results h2), .browse_videos_text h1) {
     padding: 10px 0px !important;
     margin: 0px 0px 0.65rem 0px !important;
     font-size: calc(var(--fs-2xl) * 0.8) !important;

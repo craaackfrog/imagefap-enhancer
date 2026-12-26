@@ -14,6 +14,8 @@ require('./mock').run(async (open, ok) => {
   ok(await page.css('table.no-popunder', 'display') === 'none', 'the old header is hidden');
   ok(await page.$$eval('.ife-home-grid > .ife-tile', (n) => n.length) === 8, 'one tile per gallery');
   ok(await page.evaluate(() => [...document.querySelectorAll('#ife-header, .ife-tile')].every((n) => n.getBoundingClientRect().right <= innerWidth)), 'nothing sticks out on the right');
+  const edges = await page.$$eval('.ife-logo, .ife-page h2, .ife-page .ife-grid, .ife-shelf', (n) => n.map((x) => Math.round(x.getBoundingClientRect().left)));
+  ok(new Set(edges).size === 1, 'the logo, titles and tiles share one left edge: ' + edges);
   await page.shot('home');
   await page.hover('.ife-tile >> nth=1', { position: { x: 120, y: 60 } });
   ok(await page.$eval('.ife-tile:nth-child(2) .ife-shot.on', (n) => n.getAttribute('aria-label').endsWith('photo 3')), 'moving across a tile shows its other photos');
