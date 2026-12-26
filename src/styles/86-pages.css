@@ -21,9 +21,10 @@ body { margin: 0 !important; }
   -webkit-backdrop-filter: blur(14px);
   text-align: left;
 }
-#ife-header, #ife-header * { font-family: var(--ife-font) !important; }
+#ife-header, #ife-header *:not(.ife-logo, .ife-logo b) { font-family: var(--ife-font) !important; }
 #ife-header a { text-decoration: none; }
-.ife-logo { flex: none; color: var(--ife-text-0) !important; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+.ife-logo { flex: none; color: var(--ife-text-0) !important; font-family: var(--ife-logo-font, var(--ife-font)) !important; font-size: 18px; font-weight: var(--ife-logo-weight, 700); letter-spacing: -.02em; }
+#ife-header .ife-logo b { font-family: inherit !important; }
 .ife-logo b { color: var(--ife-accent) !important; font-weight: inherit; }
 #ife-header nav { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 :is(#ife-header nav > a, .ife-niche-menu > summary) {

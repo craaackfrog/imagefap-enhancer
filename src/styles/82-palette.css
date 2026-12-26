@@ -105,6 +105,13 @@
 .ife-pal-detail p { margin: 6px 0 0; color: var(--ife-text-3); font-size: 12px; line-height: 1.4; }
 .ife-pal-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
+.ife-font-form { display: grid; gap: 10px; width: 100%; }
+.ife-font-form label { display: grid; gap: 4px; color: var(--ife-text-3); font-size: 12px; }
+.ife-font-form input { height: 40px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--ife-line-glass-strong); border-radius: var(--ife-r-md); outline: 0; background: var(--ife-bg-2) !important; color: var(--ife-text-0) !important; font: 400 14px/1 var(--ife-font); }
+.ife-font-form input:focus { border-color: var(--ife-accent); }
+.ife-font-form > p { min-height: 16px; margin: 0; color: var(--ife-error-text); }
+.ife-font-form > button { justify-self: start; }
+
 .ife-pal-foot { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--ife-line-1); color: var(--ife-text-4); font-size: 12px; }
 .ife-pal-foot .ife-kbd:not(:first-child) { margin-left: 6px; }
 

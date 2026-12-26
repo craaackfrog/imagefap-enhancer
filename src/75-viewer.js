@@ -1290,6 +1290,24 @@ function updateSpeedButtonStates() {
   });
 }
 
+// One setter for the palette and the viewer, so both show the same values.
+function setViewerSetting(key, value) {
+  if (key === 'pfSlideshowSpeed') pfSlideshowSpeed = value;
+  if (key === 'pfLightboxFilmstripView') pfLightboxFilmstripView = value;
+  if (key === 'pfLightboxFilmstripVisibility') pfLightboxFilmstripVisibility = value;
+  if (key === 'pfLightboxFilmstripPosition') pfLightboxFilmstripPosition = value;
+  if (key === 'pfLightboxFilmstripSize') pfLightboxFilmstripSize = value;
+  GM_setValue(key, value);
+  updateSpeedButtonStates();
+  if (key === 'pfSlideshowSpeed' && isSlideshowPlaying) startSlideshow();
+  var modal = document.getElementById('pf-lightbox-modal');
+  if (!modal) return;
+  applyLightboxFilmstripVisibility(modal);
+  applyLightboxFilmstripPosition(modal);
+  applyLightboxFilmstripSize(modal);
+  applyLightboxFilmstripView(modal);
+}
+
 function setSlideshowSpeed(seconds) {
   pfSlideshowSpeed = seconds;
   GM_setValue('pfSlideshowSpeed', seconds);

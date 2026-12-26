@@ -484,6 +484,7 @@ function toAbsoluteUrl(url) {
     document.documentElement.style.backgroundColor = '#0f0f0f';
     document.documentElement.style.colorScheme = 'dark';
     applyDebugBlur();
+    applyFonts();
   } catch (e) {}
 
   // Purge any stale legacy localStorage cache

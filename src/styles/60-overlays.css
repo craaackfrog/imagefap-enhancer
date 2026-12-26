@@ -58,6 +58,8 @@
     backdrop-filter: blur(16px);
     z-index: 2100 !important;
 }
+/* Another copy of the script, or a profile's own styles, must not bring an empty bar back. */
+#pf-grid-download-bar:not(.active) { display: none !important; }
 #pf-grid-download-bar.active {
     display: block;
     animation: pfDownloadAppear 0.2s ease-out;
