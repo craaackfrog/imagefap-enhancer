@@ -122,9 +122,7 @@ function addDirectoryGrid(frame, read, emptyText, className) {
   var grid = createGrid(first.tiles);
   if (className) grid.className = className;
   frame.main.appendChild(grid);
-  addLoadMore(frame.main, grid, first.nextUrl, read);
-  var pages = readDirectoryPages(document);
-  if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
+  addMorePages(frame.main, grid, { nextUrl: first.nextUrl, read: read });
 }
 
 // ===================== [CLUBS] =====================

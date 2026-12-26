@@ -17,6 +17,10 @@ ImageFap is an adult site. This script is for adults only, and it is not affilia
 
 Tampermonkey checks the same address for updates.
 
+## Endless lists
+
+A gallery loads all of its photos by itself. Search, members and clubs load more as you scroll, and going back returns you to the same place.
+
 ## Command palette
 
 Press **Shift+Space** on any page to go to a section, search or change a setting. On touch screens, use the round button in the corner. **Debug blur** in the palette blurs every image and video, so you can share a screenshot.

@@ -57,7 +57,7 @@ function readGalleryPhotos(gallery) {
       id: id,
       url: link.href,
       src: src,
-      name: document.getElementById('img_' + id + '_desc')?.textContent.trim() || cell?.querySelector('i')?.textContent.trim() || '',
+      name: gallery.ownerDocument.getElementById('img_' + id + '_desc')?.textContent.trim() || cell?.querySelector('i')?.textContent.trim() || '',
       size: size ? size[1] + ' × ' + size[2] : '',
       views: text.match(/([\d.,]+)\s*Views/i)?.[1] || '',
       total: Number(img.alt.match(/\d+ of (\d+) pics/i)?.[1]) || 0,
@@ -349,6 +349,30 @@ function loadMoreFromAuthor(frame, info, section) {
   }).catch(function () { console.warn('[Imagefap Enhancer] Could not read the profile of the uploader'); });
 }
 
+// ImageFap's "One page" view (view=2) still has pages, of 100 photos each. The first is page 0.
+function addAllPhotos(main, grid, pages, total, isEditing, createCell) {
+  var link = pages.find(function (page) { return page.href; });
+  if (!link) return;
+  var getUrl = function (page) {
+    var url = new URL(link.href);
+    url.searchParams.set('view', '2');
+    url.searchParams.set('page', page);
+    if (isEditing) url.searchParams.set('edit', '1');
+    return url.href;
+  };
+  addMorePages(main, grid, {
+    nextUrl: getUrl(0),
+    eagerPages: 10,
+    isWhole: true,
+    getLabel: function (count) { return 'Loading photos, ' + count.toLocaleString('en') + ' of ' + total.toLocaleString('en'); },
+    read: function (doc, url) {
+      var gallery = doc.getElementById('gallery');
+      var next = Number(new URL(url).searchParams.get('page')) + 1;
+      return { tiles: gallery ? readGalleryPhotos(gallery).map(createCell) : [], nextUrl: next * 100 < total ? getUrl(next) : '' };
+    },
+  });
+}
+
 function cleanGalleryPageDOM() {
   var gallery = document.getElementById('gallery');
   if (!gallery || document.querySelector('.ife-gallery-page')) return;
@@ -361,29 +385,22 @@ function cleanGalleryPageDOM() {
   var frame = createPage('gallery');
   addGalleryCard(frame.side, info, total);
 
-  var isOnePage = new URLSearchParams(location.search).get('view') === '2';
-  if (pages.length > 1 || (isOnePage && total > 24)) {
-    addSideRows(frame.side, 'Show', ['0', '2'].map(function (view) {
-      var url = new URL(location.href);
-      url.searchParams.set('view', view);
-      url.searchParams.delete('page');
-      return { text: view === '2' ? 'All photos' : 'Pages', href: url.href, isCurrent: (view === '2') === isOnePage };
-    }));
-  }
   addGalleryLinks(frame.side, info);
 
   // Read the owner's links before the native rows go away.
   var owner = buildGalleryOwnerTools(info);
   if (owner) frame.main.appendChild(owner);
   var isEditing = new URLSearchParams(location.search).get('edit') === '1';
-  frame.main.appendChild(createGrid(photos.map(function (photo) {
+  var createCell = function (photo) {
     var tile = createPhotoTile(photo);
     if (!isEditing || !photo.deleteUrl) return tile;
     var cell = document.createElement('div');
     cell.append(tile, createActionChip('Delete', photo.deleteUrl));
     return cell;
-  })));
-  if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
+  };
+  var grid = createGrid(photos.map(createCell));
+  frame.main.appendChild(grid);
+  addAllPhotos(frame.main, grid, pages, total, isEditing, createCell);
 
   if (info.author) {
     var others = createSection('More from ' + info.author, { url: info.galleriesUrl || info.authorUrl });

@@ -3,13 +3,12 @@ require('./mock').run(async (open, ok) => {
   const viewport = { width: 1400, height: 900 };
   const texts = (page, selector) => page.$$eval(selector, (n) => n.map((x) => x.textContent.trim()).join());
   const members = await open({ viewport, url: '/profiles.php?gender=0' });
-  ok(await texts(members, '.ife-tile .ife-caption') === 'user_11,485 fans,user_22,485 fans', 'members with their fans');
+  await members.waitForSelector('.ife-tile >> nth=3');
+  ok(await texts(members, '.ife-tile .ife-caption') === 'user_11,485 fans,user_22,485 fans,user_33,485 fans,user_44,485 fans', 'members with their fans, and the next page by itself');
   ok(await texts(members, '.ife-tile .ife-badge') === 'Online', 'who is online');
   ok((await texts(members, '.ife-side-row')).includes('Everywhere,Norway1.2K,All countries'), 'countries');
   await members.click('.ife-side-row:has-text("All countries")');
   ok((await texts(members, '.ife-side-row')).endsWith('Albania'), 'every country opens in place');
-  await members.click('.ife-more .ife-btn');
-  await members.waitForSelector('.ife-tile >> nth=3');
   ok(!(await members.isVisible('.ife-more')), 'the last page has no more to load');
   await members.shot('members');
   await members.click('.ife-seg button:text-is("City")');

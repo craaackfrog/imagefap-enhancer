@@ -65,6 +65,7 @@ function countColumns(count, columns) {
   return columns > 3 && count % columns && count % (columns - 1) === 0 ? columns - 1 : columns;
 }
 
+// A grid that still grows keeps its columns, so its tiles do not move while you scroll.
 // Every shelf and every full grid on a page has the same number of columns, so their tiles have one size.
 function fitGrids(main) {
   var isPhone = window.matchMedia(PHONE_QUERY).matches;
@@ -75,7 +76,7 @@ function fitGrids(main) {
     if ('teaser' in grid.dataset) {
       Array.from(grid.children).forEach(function (tile, i) { tile.hidden = i >= (isPhone ? 8 : columns * 2); });
     } else {
-      grid.style.setProperty('--ife-cols', isPhone ? 2 : countColumns(grid.childElementCount, columns));
+      grid.style.setProperty('--ife-cols', isPhone ? 2 : 'endless' in grid.dataset ? columns : countColumns(grid.childElementCount, columns));
     }
   });
 }
@@ -270,35 +271,8 @@ function addShelf(section, tiles) {
 // ===================== [MORE PAGES] =====================
 
 function fetchPage(url) {
-  return fetch(url).then(function (response) {
+  return fetch(url, { signal: AbortSignal.timeout(20000) }).then(function (response) {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     return response.text();
   }).then(function (html) { return new DOMParser().parseFromString(html, 'text/html'); });
-}
-
-// "Load more" adds the next page to the grid. `read` takes a document and returns { tiles, nextUrl }.
-function addLoadMore(main, grid, nextUrl, read) {
-  if (!nextUrl) return;
-  var row = document.createElement('div');
-  row.className = 'ife-more';
-  var button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'ife-btn pill';
-  button.textContent = 'Load more';
-  button.addEventListener('click', function () {
-    button.disabled = true;
-    button.textContent = 'Loading';
-    fetchPage(nextUrl).then(function (doc) {
-      var next = read(doc);
-      grid.append(...next.tiles);
-      fitGrids(main);
-      nextUrl = next.tiles.length ? next.nextUrl : '';
-      row.hidden = !nextUrl;
-      button.textContent = 'Load more';
-    }).catch(function () {
-      button.textContent = 'Try again';
-    }).then(function () { button.disabled = false; });
-  });
-  row.appendChild(button);
-  main.appendChild(row);
 }

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.13.0
+// @version      0.14.0
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -10475,6 +10475,149 @@ function upgradeThumbUrl(src) {
    #35 CSS: Section 5L (line 5226–6399)
    URL: https://www.imagefap.com/profile.php?user={username}
    ========================================================= */
+// ===================== [ENDLESS LISTS] =====================
+// Adds the next pages of a list to its grid, and finds the place again after going back.
+
+// After this many pages, the list waits for a click.
+const AUTO_PAGES = 20;
+
+function readTileKey(tile) {
+  var photo = tile.matches('[data-photo-id]') ? tile : tile.querySelector('[data-photo-id]');
+  return photo?.dataset.photoId || tile.dataset.galleryId || (tile.href ? tile : tile.querySelector('a[href]'))?.href || '';
+}
+
+// `options` is { nextUrl, read, eagerPages, isWhole, getLabel }.
+// `read` takes a document and its address and returns { tiles, nextUrl }.
+// `eagerPages` load at once, the others when the end of the grid comes near.
+// With `isWhole`, the loaded pages start at the first tile of the list and replace what the grid shows.
+function addMorePages(main, grid, options) {
+  var nextUrl = options.nextUrl;
+  if (!nextUrl) return;
+  var loadedUrls = [];
+  var autoLimit = AUTO_PAGES;
+  var hasFailed = false;
+  var loading = null;
+  var isRestoring = false;
+  var position = 0;
+  var tiles = new Map(Array.from(grid.children, function (tile) { return [readTileKey(tile), tile]; }));
+  grid.dataset.endless = '';
+
+  var row = document.createElement('div');
+  row.className = 'ife-more';
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'ife-btn pill';
+  row.appendChild(button);
+  grid.after(row);
+
+  function update() {
+    row.hidden = !nextUrl;
+    button.disabled = Boolean(loading);
+    button.textContent = loading ? options.getLabel?.(grid.childElementCount) || 'Loading' : hasFailed ? 'Could not load more. Try again' : 'Load more';
+  }
+
+  // Lists move while you read them, so a page can repeat tiles of the page before it.
+  function place(newTiles) {
+    newTiles.forEach(function (tile) {
+      var key = readTileKey(tile);
+      var known = tiles.get(key);
+      if (!known) tiles.set(key, tile);
+      if (!options.isWhole) {
+        if (!known) grid.appendChild(tile);
+        return;
+      }
+      var current = grid.children[position];
+      if (current !== (known || tile)) grid.insertBefore(known || tile, current || null);
+      position++;
+    });
+    while (options.isWhole && grid.childElementCount > position) grid.lastElementChild.remove();
+  }
+
+  function load() {
+    if (loading || !nextUrl) return loading || Promise.resolve();
+    var url = nextUrl;
+    hasFailed = false;
+    loading = fetchPage(url).then(function (doc) {
+      var next = options.read(doc, url);
+      // ImageFap linked to this page, so an empty one is an error page.
+      if (!next.tiles.length) throw new Error('No tiles in ' + url);
+      place(next.tiles);
+      loadedUrls.push(url);
+      nextUrl = loadedUrls.includes(next.nextUrl) ? '' : next.nextUrl;
+      fitGrids(main);
+    }).catch(function (error) {
+      hasFailed = true;
+      console.warn('[Imagefap Enhancer] Could not load the next page:', error);
+    }).then(function () {
+      loading = null;
+      update();
+      proceed();
+    });
+    update();
+    return loading;
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    if (entries[entries.length - 1].isIntersecting) load();
+  }, { rootMargin: '0px 0px 2000px' });
+
+  function proceed() {
+    observer.disconnect();
+    if (!nextUrl || hasFailed || isRestoring) return;
+    if (loadedUrls.length < (options.eagerPages || 0)) load();
+    // A new observation reports at once, also when the end of the grid is still near.
+    else if (loadedUrls.length < autoLimit) observer.observe(row);
+  }
+
+  button.addEventListener('click', function () {
+    autoLimit = loadedUrls.length + AUTO_PAGES;
+    load();
+  });
+
+  var storageKey = 'ife-place:' + location.pathname + location.search;
+
+  function savePlace() {
+    if (isRestoring) return;
+    try {
+      var tile = window.scrollY > 200 && Array.from(grid.children).find(function (item) { return item.getBoundingClientRect().bottom > 0; });
+      if (!tile) sessionStorage.removeItem(storageKey);
+      else sessionStorage.setItem(storageKey, JSON.stringify({ key: readTileKey(tile), top: tile.getBoundingClientRect().top, pages: loadedUrls.length }));
+    } catch (e) { /* The storage is full. */ }
+  }
+
+  function readPlace() {
+    if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') return null;
+    try { return JSON.parse(sessionStorage.getItem(storageKey)); } catch (e) { return null; }
+  }
+
+  // The browser restores the scroll position before the next pages are back, so this loads them first.
+  function restorePlace(place) {
+    var isCancelled = false;
+    var cancel = function () { isCancelled = true; };
+    var events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    events.forEach(function (name) { addEventListener(name, cancel, { passive: true, capture: true }); });
+    isRestoring = true;
+    history.scrollRestoration = 'manual';
+    (function step() {
+      var tile = tiles.get(place.key);
+      if (!isCancelled && !tile?.isConnected && nextUrl && !hasFailed && loadedUrls.length < place.pages) return load().then(step);
+      if (!isCancelled && tile?.isConnected) window.scrollBy({ top: tile.getBoundingClientRect().top - place.top, behavior: 'instant' });
+      events.forEach(function (name) { removeEventListener(name, cancel, { capture: true }); });
+      isRestoring = false;
+      history.scrollRestoration = 'auto';
+      proceed();
+    })();
+  }
+
+  update();
+  addEventListener('pagehide', savePlace);
+  // The page is not in the document yet.
+  setTimeout(function () {
+    var place = readPlace();
+    if (place) restorePlace(place);
+    else proceed();
+  });
+}
 // ===================== [PAGE FRAME] =====================
 // Every rewritten page has the same frame: the search bar, a sidebar and the content.
 
@@ -10542,6 +10685,7 @@ function countColumns(count, columns) {
   return columns > 3 && count % columns && count % (columns - 1) === 0 ? columns - 1 : columns;
 }
 
+// A grid that still grows keeps its columns, so its tiles do not move while you scroll.
 // Every shelf and every full grid on a page has the same number of columns, so their tiles have one size.
 function fitGrids(main) {
   var isPhone = window.matchMedia(PHONE_QUERY).matches;
@@ -10552,7 +10696,7 @@ function fitGrids(main) {
     if ('teaser' in grid.dataset) {
       Array.from(grid.children).forEach(function (tile, i) { tile.hidden = i >= (isPhone ? 8 : columns * 2); });
     } else {
-      grid.style.setProperty('--ife-cols', isPhone ? 2 : countColumns(grid.childElementCount, columns));
+      grid.style.setProperty('--ife-cols', isPhone ? 2 : 'endless' in grid.dataset ? columns : countColumns(grid.childElementCount, columns));
     }
   });
 }
@@ -10747,37 +10891,10 @@ function addShelf(section, tiles) {
 // ===================== [MORE PAGES] =====================
 
 function fetchPage(url) {
-  return fetch(url).then(function (response) {
+  return fetch(url, { signal: AbortSignal.timeout(20000) }).then(function (response) {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     return response.text();
   }).then(function (html) { return new DOMParser().parseFromString(html, 'text/html'); });
-}
-
-// "Load more" adds the next page to the grid. `read` takes a document and returns { tiles, nextUrl }.
-function addLoadMore(main, grid, nextUrl, read) {
-  if (!nextUrl) return;
-  var row = document.createElement('div');
-  row.className = 'ife-more';
-  var button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'ife-btn pill';
-  button.textContent = 'Load more';
-  button.addEventListener('click', function () {
-    button.disabled = true;
-    button.textContent = 'Loading';
-    fetchPage(nextUrl).then(function (doc) {
-      var next = read(doc);
-      grid.append(...next.tiles);
-      fitGrids(main);
-      nextUrl = next.tiles.length ? next.nextUrl : '';
-      row.hidden = !nextUrl;
-      button.textContent = 'Load more';
-    }).catch(function () {
-      button.textContent = 'Try again';
-    }).then(function () { button.disabled = false; });
-  });
-  row.appendChild(button);
-  main.appendChild(row);
 }
 // ===================== [TILES] =====================
 // Every thumbnail grid uses these: same size, 4:5, caption at the bottom.
@@ -11017,7 +11134,7 @@ function readGalleryPhotos(gallery) {
       id: id,
       url: link.href,
       src: src,
-      name: document.getElementById('img_' + id + '_desc')?.textContent.trim() || cell?.querySelector('i')?.textContent.trim() || '',
+      name: gallery.ownerDocument.getElementById('img_' + id + '_desc')?.textContent.trim() || cell?.querySelector('i')?.textContent.trim() || '',
       size: size ? size[1] + ' × ' + size[2] : '',
       views: text.match(/([\d.,]+)\s*Views/i)?.[1] || '',
       total: Number(img.alt.match(/\d+ of (\d+) pics/i)?.[1]) || 0,
@@ -11309,6 +11426,30 @@ function loadMoreFromAuthor(frame, info, section) {
   }).catch(function () { console.warn('[Imagefap Enhancer] Could not read the profile of the uploader'); });
 }
 
+// ImageFap's "One page" view (view=2) still has pages, of 100 photos each. The first is page 0.
+function addAllPhotos(main, grid, pages, total, isEditing, createCell) {
+  var link = pages.find(function (page) { return page.href; });
+  if (!link) return;
+  var getUrl = function (page) {
+    var url = new URL(link.href);
+    url.searchParams.set('view', '2');
+    url.searchParams.set('page', page);
+    if (isEditing) url.searchParams.set('edit', '1');
+    return url.href;
+  };
+  addMorePages(main, grid, {
+    nextUrl: getUrl(0),
+    eagerPages: 10,
+    isWhole: true,
+    getLabel: function (count) { return 'Loading photos, ' + count.toLocaleString('en') + ' of ' + total.toLocaleString('en'); },
+    read: function (doc, url) {
+      var gallery = doc.getElementById('gallery');
+      var next = Number(new URL(url).searchParams.get('page')) + 1;
+      return { tiles: gallery ? readGalleryPhotos(gallery).map(createCell) : [], nextUrl: next * 100 < total ? getUrl(next) : '' };
+    },
+  });
+}
+
 function cleanGalleryPageDOM() {
   var gallery = document.getElementById('gallery');
   if (!gallery || document.querySelector('.ife-gallery-page')) return;
@@ -11321,29 +11462,22 @@ function cleanGalleryPageDOM() {
   var frame = createPage('gallery');
   addGalleryCard(frame.side, info, total);
 
-  var isOnePage = new URLSearchParams(location.search).get('view') === '2';
-  if (pages.length > 1 || (isOnePage && total > 24)) {
-    addSideRows(frame.side, 'Show', ['0', '2'].map(function (view) {
-      var url = new URL(location.href);
-      url.searchParams.set('view', view);
-      url.searchParams.delete('page');
-      return { text: view === '2' ? 'All photos' : 'Pages', href: url.href, isCurrent: (view === '2') === isOnePage };
-    }));
-  }
   addGalleryLinks(frame.side, info);
 
   // Read the owner's links before the native rows go away.
   var owner = buildGalleryOwnerTools(info);
   if (owner) frame.main.appendChild(owner);
   var isEditing = new URLSearchParams(location.search).get('edit') === '1';
-  frame.main.appendChild(createGrid(photos.map(function (photo) {
+  var createCell = function (photo) {
     var tile = createPhotoTile(photo);
     if (!isEditing || !photo.deleteUrl) return tile;
     var cell = document.createElement('div');
     cell.append(tile, createActionChip('Delete', photo.deleteUrl));
     return cell;
-  })));
-  if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
+  };
+  var grid = createGrid(photos.map(createCell));
+  frame.main.appendChild(grid);
+  addAllPhotos(frame.main, grid, pages, total, isEditing, createCell);
 
   if (info.author) {
     var others = createSection('More from ' + info.author, { url: info.galleriesUrl || info.authorUrl });
@@ -12788,6 +12922,16 @@ function findNextPage(pages) {
   return (next || pages[pages.findIndex(function (page) { return page.isCurrent; }) + 1])?.href || '';
 }
 
+// From the first page on, one request brings 100 galleries. It repeats the ones that are already there.
+function findNextSearchPage(pages) {
+  var next = findNextPage(pages);
+  var url = new URL(location.href);
+  if (!next || Number(url.searchParams.get('page')) > 1 || Number(url.searchParams.get('perpage')) >= 100) return next;
+  url.searchParams.set('perpage', '100');
+  url.searchParams.set('page', '1');
+  return url.href;
+}
+
 function readSelectOptions(name) {
   return Array.from(document.querySelector('select[name="' + name + '"]')?.options || [], function (option) {
     return { text: option.textContent.trim().replace('Anytime', 'Any time'), value: option.value, selected: option.selected };
@@ -12843,16 +12987,17 @@ function buildSearchPage() {
   addSideFilter(frame.side, 'Photo size', 'filter_size', readSelectOptions('filter_size'));
   addSideRows(frame.side, 'Sort by', readSearchSorts());
   addSideRows(frame.side, 'Categories', facets);
-  addSideFilter(frame.side, 'Per page', 'perpage', readSelectOptions('perpage'));
 
   addPageHead(frame.main, readSearchTitle());
   if (tiles.length) {
     var grid = createGrid(tiles);
     frame.main.appendChild(grid);
-    addLoadMore(frame.main, grid, findNextPage(pages), function (doc) {
-      return { tiles: readSearchGalleries(doc).map(createGalleryTile), nextUrl: findNextPage(readSearchPages(doc)) };
+    addMorePages(frame.main, grid, {
+      nextUrl: findNextSearchPage(pages),
+      read: function (doc) {
+        return { tiles: readSearchGalleries(doc).map(createGalleryTile), nextUrl: findNextPage(readSearchPages(doc)) };
+      },
     });
-    if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
   } else {
     frame.main.appendChild(createEmptyText('No galleries found. Change the filters or search for something else.'));
   }
@@ -12982,9 +13127,7 @@ function addDirectoryGrid(frame, read, emptyText, className) {
   var grid = createGrid(first.tiles);
   if (className) grid.className = className;
   frame.main.appendChild(grid);
-  addLoadMore(frame.main, grid, first.nextUrl, read);
-  var pages = readDirectoryPages(document);
-  if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
+  addMorePages(frame.main, grid, { nextUrl: first.nextUrl, read: read });
 }
 
 // ===================== [CLUBS] =====================

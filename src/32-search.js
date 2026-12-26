@@ -41,6 +41,16 @@ function findNextPage(pages) {
   return (next || pages[pages.findIndex(function (page) { return page.isCurrent; }) + 1])?.href || '';
 }
 
+// From the first page on, one request brings 100 galleries. It repeats the ones that are already there.
+function findNextSearchPage(pages) {
+  var next = findNextPage(pages);
+  var url = new URL(location.href);
+  if (!next || Number(url.searchParams.get('page')) > 1 || Number(url.searchParams.get('perpage')) >= 100) return next;
+  url.searchParams.set('perpage', '100');
+  url.searchParams.set('page', '1');
+  return url.href;
+}
+
 function readSelectOptions(name) {
   return Array.from(document.querySelector('select[name="' + name + '"]')?.options || [], function (option) {
     return { text: option.textContent.trim().replace('Anytime', 'Any time'), value: option.value, selected: option.selected };
@@ -96,16 +106,17 @@ function buildSearchPage() {
   addSideFilter(frame.side, 'Photo size', 'filter_size', readSelectOptions('filter_size'));
   addSideRows(frame.side, 'Sort by', readSearchSorts());
   addSideRows(frame.side, 'Categories', facets);
-  addSideFilter(frame.side, 'Per page', 'perpage', readSelectOptions('perpage'));
 
   addPageHead(frame.main, readSearchTitle());
   if (tiles.length) {
     var grid = createGrid(tiles);
     frame.main.appendChild(grid);
-    addLoadMore(frame.main, grid, findNextPage(pages), function (doc) {
-      return { tiles: readSearchGalleries(doc).map(createGalleryTile), nextUrl: findNextPage(readSearchPages(doc)) };
+    addMorePages(frame.main, grid, {
+      nextUrl: findNextSearchPage(pages),
+      read: function (doc) {
+        return { tiles: readSearchGalleries(doc).map(createGalleryTile), nextUrl: findNextPage(readSearchPages(doc)) };
+      },
     });
-    if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
   } else {
     frame.main.appendChild(createEmptyText('No galleries found. Change the filters or search for something else.'));
   }
