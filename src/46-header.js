@@ -14,7 +14,7 @@ function readNiches() {
 
 function readHeaderLinks() {
   var seen = new Set();
-  return Array.from(document.querySelectorAll(HEADER_TABLE + ' td.mnu0 a[href], #menubar a[href]')).filter(function (link) {
+  return Array.from(document.querySelectorAll(HEADER_TABLE + ' td.mnu0 a[href]')).filter(function (link) {
     var text = link.textContent.trim();
     // Hookups, live sex and other partner links are ads.
     if (!text || !/(^|\.)imagefap\.com$/.test(link.hostname) || /hookup|dating|live sex|\/goto\//i.test(text + link.href)) return false;
