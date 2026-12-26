@@ -299,7 +299,7 @@ html, body {
     color-scheme: dark !important;
 }
 /* div { background: var(--if-bg-base) !important; } */
-h2, .browse_videos_text h1 {
+h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1 {
     margin: 32px 0 12px !important;
     font: 700 20px/1.2 var(--ife-font) !important;
     letter-spacing: -.02em !important;

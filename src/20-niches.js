@@ -9,16 +9,6 @@ function formatCount(num) {
   return num.toString();
 }
 
-// One row of the largest niches. The rest are in the header menu.
-function buildNicheRow(niches) {
-  var row = document.createElement('div');
-  row.className = 'ife-chip-row';
-  niches.slice().sort(function (a, b) { return b.count - a.count; }).slice(0, 24).forEach(function (niche) {
-    row.appendChild(createNicheChip(niche));
-  });
-  return row;
-}
-
 function cleanOurNichesDOM() {
   var foundCats = document.querySelectorAll('.changeCat');
   var outerNichesTable = null;
@@ -113,8 +103,6 @@ function cleanOurNichesDOM() {
       GM_setValue('pf_cached_niches', JSON.stringify(niches));
     } catch (e) {}
 
-    var wrapper = buildNicheRow(niches);
-
     // Clean up sidebar column and outer table completely
     if (!sidebarTd && outerNichesTable) {
       var candidateTd = outerNichesTable.closest('td');
@@ -144,24 +132,6 @@ function cleanOurNichesDOM() {
       sidebarTd.style.setProperty('width', '0px', 'important');
       sidebarTd.style.setProperty('padding', '0px', 'important');
       sidebarTd.style.setProperty('margin', '0px', 'important');
-    }
-
-    // Insert wrapper cleanly above outer table
-    var exppContainer = document.querySelector('td.expp-container');
-    if (exppContainer) {
-      var parentTable = exppContainer.closest('table');
-      if (parentTable) {
-        parentTable.parentNode.insertBefore(wrapper, parentTable);
-      } else {
-        exppContainer.insertBefore(wrapper, exppContainer.firstChild);
-      }
-    } else {
-      var mainEl = document.getElementById('main') || document.querySelector('#main table');
-      if (mainEl) {
-        mainEl.parentNode.insertBefore(wrapper, mainEl);
-      } else {
-        document.body.insertBefore(wrapper, document.body.firstChild);
-      }
     }
   }
 }
@@ -230,65 +200,6 @@ function cleanFeaturedMembersDOM() {
   });
 }
 
-function cleanMemberInterestsDOM() {
-  var h2s = document.querySelectorAll('h2');
-  var targetH2 = null;
-  h2s.forEach(function (h2) {
-    if ((h2.textContent || '').toLowerCase().includes('search members by their interests')) {
-      targetH2 = h2;
-    }
-  });
-
-  if (!targetH2 || targetH2.getAttribute('data-pf-cleaned') === 'true') return;
-  targetH2.setAttribute('data-pf-cleaned', 'true');
-
-  var parent = targetH2.parentNode;
-  if (!parent) return;
-
-  var nodesToCollect = [];
-  var links = [];
-  var node = targetH2.nextSibling;
-
-  while (node) {
-    if (node.nodeType === Node.ELEMENT_NODE) {
-      if (node.tagName === 'H2' || node.tagName === 'TABLE' || node.tagName === 'CENTER') {
-        break;
-      }
-      if (node.tagName === 'A' && node.href && node.href.includes('interest=')) {
-        var rawText = (node.textContent || '').trim();
-        if (rawText.length > 0) {
-          links.push({
-            text: rawText,
-            href: node.href,
-          });
-        }
-      }
-    }
-    nodesToCollect.push(node);
-    node = node.nextSibling;
-  }
-
-  if (links.length > 0) {
-    var grid = document.createElement('div');
-    grid.className = 'ife-chip-wrap';
-
-    links.forEach(function (item) {
-      var btn = document.createElement('a');
-      btn.className = 'ife-chip';
-      btn.href = item.href;
-      btn.textContent = item.text;
-      grid.appendChild(btn);
-    });
-
-    nodesToCollect.forEach(function (n) {
-      if (n.parentNode) {
-        n.parentNode.removeChild(n);
-      }
-    });
-
-    targetH2.insertAdjacentElement('afterend', grid);
-  }
-}
 
 /* =========================================================
    #28 JS: cleanVideoDOM() — #10 R2-R3 (also Profile Videos)

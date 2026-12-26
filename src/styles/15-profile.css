@@ -143,10 +143,6 @@ div.blk_header a.blk_header u {
    TABLE.MAINOUTER FULL-WIDTH & SECONDARY CELL COLLAPSE
    ========================================================= */
 body.pf-favorites-active table.mainouter,
-body.pf-newsfeed-active table.mainouter,
-body.pf-comments-active table.mainouter,
-body.pf-clubs-active table.mainouter,
-body.pf-fanbase-active table.mainouter,
 body.pf-videos-active table.mainouter,
 table.mainouter {
     width: 100% !important;
@@ -155,10 +151,6 @@ table.mainouter {
 
 body.pf-favorites-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-favorites-active table.mainouter > tr > td:not(:first-child),
-body.pf-newsfeed-active table.mainouter > tbody > tr > td:not(:first-child),
-body.pf-comments-active table.mainouter > tbody > tr > td:not(:first-child),
-body.pf-clubs-active table.mainouter > tbody > tr > td:not(:first-child),
-body.pf-fanbase-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-videos-active table.mainouter > tbody > tr > td:not(:first-child),
 td.outer table.mainouter > tbody > tr > td:last-child:not(:first-child) {
     display: none !important;
@@ -169,10 +161,6 @@ td.outer table.mainouter > tbody > tr > td:last-child:not(:first-child) {
 
 body.pf-favorites-active table.mainouter > tbody > tr > td:first-child,
 body.pf-favorites-active table.mainouter > tr > td:first-child,
-body.pf-newsfeed-active table.mainouter > tbody > tr > td:first-child,
-body.pf-comments-active table.mainouter > tbody > tr > td:first-child,
-body.pf-clubs-active table.mainouter > tbody > tr > td:first-child,
-body.pf-fanbase-active table.mainouter > tbody > tr > td:first-child,
 body.pf-videos-active table.mainouter > tbody > tr > td:first-child,
 td.outer table.mainouter > tbody > tr > td:first-child {
     width: 100% !important;
@@ -256,20 +244,6 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
    #12 Single Gallery — Filter HUD (unused on this page)
    URL: https://www.imagefap.com/pictures/{galleryID}/{title}
    ========================================================= */
-.pf-gallery-hud {
-    width: 100% !important;
-    max-width: 80vw !important;
-    margin: 0 auto 20px auto !important;
-    background: color-mix(in srgb, var(--if-bg-base) 96%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 16px 20px !important;
-    box-sizing: border-box !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
-    font-family: var(--if-font-main) !important;
-}
 
 @keyframes pfHudSweep {
     0% { transform: translateX(-100%); opacity: 0; }

@@ -50,10 +50,77 @@ function headerIconLink(icon, label, url, isNew) {
   var link = document.createElement('a');
   link.className = 'ife-icon-btn' + (isNew ? ' has-new' : '');
   link.href = url;
+  if (isCurrentPage(url)) link.setAttribute('aria-current', 'page');
   link.setAttribute('aria-label', isNew ? label + ', new' : label);
   link.dataset.ifeTip = label;
   link.innerHTML = ifeIcon(icon);
   return link;
+}
+
+// ImageFap's own menu names some of these pages differently, and Newsfeed needs the user's name.
+function readMenu(account) {
+  var site = 'https://www.imagefap.com';
+  var native = readHeaderLinks();
+  var find = function (label, url) { return native.find(function (link) { return link.label === label; })?.url || site + url; };
+  var browse = [
+    ['Home', site + '/'], ['Categories', find('Categories', '/categories.php')], ['Galleries', site + '/gallery.php'], ['Videos', find('Videos', '/browse-video.php')],
+    ['Random', find('Random', '/random.php')], ['Blogs', find('Blogs', '/latest.php')], ['Members', find('Members', '/profiles.php')], ['Clubs', find('Clubs', '/clubs.php')],
+    ['Forum', find('Forum', '/forum/')],
+  ];
+  if (!account) return [['Browse', browse], ['You', [['Log in', site + '/login.php']]]];
+  var own = readOwnLinks();
+  return [['Browse', browse], ['You', [
+    ['Profile', site + '/profile.php'], ['Newsfeed', own.newsfeed || site + '/profile.php'], ['Favorites', own.favorites || site + '/profile.php'],
+    ['Your galleries', site + '/organizer/'], ['Upload', find('Upload', '').includes('upload') ? find('Upload', '') : 'https://upload.imagefap.com'], ['Log out', account.logout],
+  ]]];
+}
+
+// The newsfeed and favorites addresses hold the user's name and number. They are on every page of the own profile, so they are read there once.
+function readOwnLinks() {
+  try {
+    return JSON.parse(GM_getValue('pfOwnLinks', '{}')) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveOwnLinks(root) {
+  var find = function (part) { return root.querySelector('td.blk_header a[href*="' + part + '"]')?.href || ''; };
+  var links = { newsfeed: find('newsfeed.php'), favorites: find('showfavorites.php') };
+  if (links.newsfeed) GM_setValue('pfOwnLinks', JSON.stringify(links));
+  return links;
+}
+
+function loadOwnLinks(account) {
+  if (!account) return GM_deleteValue('pfOwnLinks');
+  // This address without a name is always the own profile.
+  if (location.pathname === '/profile.php' && !location.search) return saveOwnLinks(document);
+  if (!readOwnLinks().newsfeed) {
+    fetchPage('/profile.php').then(saveOwnLinks).then(fillMenu).catch(function () { console.warn('[Imagefap Enhancer] Could not read the own profile'); });
+  }
+}
+
+function fillMenu() {
+  var menu = document.getElementById('ife-menu');
+  menu.replaceChildren(...readMenu(readHeaderAccount()).flatMap(function (group) {
+    var heading = document.createElement('h2');
+    heading.textContent = group[0];
+    return [heading].concat(group[1].map(function (item) {
+      var link = document.createElement('a');
+      link.href = item[1];
+      link.textContent = item[0];
+      if (isCurrentPage(item[1])) link.setAttribute('aria-current', 'page');
+      return link;
+    }));
+  }));
+  var favorites = readOwnLinks().favorites;
+  var heart = document.getElementById('ife-header-favorites');
+  if (heart && favorites) heart.href = favorites;
+}
+
+function setMenuOpen(open) {
+  document.getElementById('ife-menu').hidden = !open;
+  document.getElementById('ife-menu-button').setAttribute('aria-expanded', String(open));
 }
 
 function buildHeader() {
@@ -61,24 +128,12 @@ function buildHeader() {
   var header = document.createElement('header');
   header.id = 'ife-header';
   header.innerHTML = `
+    <button type="button" class="ife-icon-btn" id="ife-menu-button" aria-label="Menu" aria-expanded="false" aria-controls="ife-menu">${ifeIcon('menu')}</button>
     <a class="ife-logo" href="https://www.imagefap.com/">Image<b>Fap</b></a>
-    <nav aria-label="Main"></nav>
-    <form class="ife-search" role="search">
-      ${ifeIcon('search')}
-      <input type="search" name="search" placeholder="Search galleries" aria-label="Search galleries" autocomplete="off">
-    </form>
-    <div class="ife-header-tools">${ifeIconButton('ife-header-palette', 'command', 'Commands and settings')}</div>`;
-
-  var nav = header.querySelector('nav');
-  readHeaderLinks().forEach(function (item) {
-    var link = document.createElement('a');
-    link.href = item.url;
-    link.textContent = item.label;
-    if (isCurrentPage(item.url)) link.setAttribute('aria-current', 'page');
-    nav.appendChild(link);
-  });
-  var niches = readNiches();
-  if (niches.length) header.querySelector('nav').after(buildNicheMenu(niches));
+    <div class="ife-header-tools">
+      <button type="button" class="ife-keys" id="ife-header-palette" aria-label="Commands and settings">${ifeIcon('search', 15)}<kbd class="ife-kbd">Shift</kbd><kbd class="ife-kbd">Space</kbd></button>
+    </div>
+    <nav class="ife-menu" id="ife-menu" aria-label="Site" hidden></nav>`;
 
   var tools = header.querySelector('.ife-header-tools');
   var account = readHeaderAccount();
@@ -86,54 +141,42 @@ function buildHeader() {
     tools.append(
       headerIconLink('mail', 'Messages', account.messages, account.newMessages),
       headerIconLink('bell', 'Alerts', 'https://www.imagefap.com/myalerts.php', account.newAlerts),
+      headerIconLink('heart', 'Favorites', readOwnLinks().favorites || 'https://www.imagefap.com/profile.php'),
       headerIconLink('user', 'Profile', 'https://www.imagefap.com/profile.php'),
-      headerIconLink('logout', 'Log out', account.logout),
     );
+    tools.children[3].id = 'ife-header-favorites';
   } else {
     var login = document.createElement('a');
-    login.className = 'ife-btn';
+    login.className = 'ife-btn pill';
     login.href = 'https://www.imagefap.com/login.php';
     login.textContent = 'Log in';
     tools.append(login);
   }
-
-  var input = header.querySelector('input');
-  input.value = new URLSearchParams(location.search).get('search') || '';
-  header.querySelector('form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (input.value.trim()) searchImageFap(input.value.trim());
-  });
-  header.querySelector('#ife-header-palette').addEventListener('click', openPalette);
   document.body.prepend(header);
-}
-
-// <details> opens by click and by keyboard, also on touch screens.
-function buildNicheMenu(niches) {
-  var menu = document.createElement('details');
-  menu.className = 'ife-niche-menu';
-  menu.innerHTML = '<summary>Niches</summary><div class="ife-menu"></div>';
-  niches.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (niche) {
-    menu.lastElementChild.appendChild(createNicheChip(niche));
-  });
-  document.addEventListener('pointerdown', function (e) { if (!menu.contains(e.target)) menu.open = false; });
-  menu.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || !menu.open) return;
-    e.stopPropagation();
-    menu.open = false;
-    menu.firstElementChild.focus();
-  });
-  return menu;
-}
-
-function createNicheChip(niche) {
-  var chip = document.createElement('a');
-  chip.className = 'ife-chip';
-  chip.href = niche.href;
-  chip.textContent = niche.name;
-  if (niche.count > 0) {
-    var count = document.createElement('small');
-    count.textContent = formatCount(niche.count);
-    chip.appendChild(count);
+  loadOwnLinks(account);
+  fillMenu();
+  // Rewritten pages bring their own search bar.
+  if (!document.querySelector('.ife-page')) {
+    var search = createSearchBar(getGallerySearch());
+    search.classList.add('is-alone');
+    header.after(search);
   }
-  return chip;
+
+  header.querySelector('#ife-header-palette').addEventListener('click', openPalette);
+  header.querySelector('#ife-menu-button').addEventListener('click', function () {
+    setMenuOpen(document.getElementById('ife-menu').hidden);
+  });
+  document.addEventListener('pointerdown', function (event) {
+    if (!event.target.closest('#ife-menu, #ife-menu-button')) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !document.getElementById('ife-menu').hidden) {
+      setMenuOpen(false);
+      document.getElementById('ife-menu-button').focus();
+    }
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !isGridOpen && !isLightboxOpen && !event.target.closest('input, textarea, select, [contenteditable="true"]')) {
+      event.preventDefault();
+      document.querySelector('.ife-search input')?.focus();
+    }
+  });
 }

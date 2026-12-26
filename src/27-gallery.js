@@ -38,9 +38,7 @@ function readGalleryInfo() {
     rating: rating && Number(rating[2]) ? { score: rating[1].replace(',', '.'), votes: Number(rating[2]) } : null,
     categories: readLinks('cnt_cats'),
     tags: readLinks('cnt_tags'),
-    tabs: Array.from(menu?.querySelectorAll('td.mnu0 a[href]') || [], function (link) {
-      return { text: clean(link.textContent), href: link.href, isActive: /^galleries$/i.test(clean(link.textContent)) };
-    }).filter(function (tab) { return tab.text; }),
+    galleriesUrl: menu?.querySelector('td.mnu0 a[href*="usergallery.php"]')?.href || '',
   };
 }
 
@@ -92,20 +90,6 @@ function createPhotoTile(photo) {
   return tile;
 }
 
-function createProfileTabs(tabs) {
-  var row = document.createElement('nav');
-  row.className = 'ife-tabs';
-  row.setAttribute('aria-label', 'Profile');
-  tabs.forEach(function (tab) {
-    var link = document.createElement('a');
-    link.href = tab.href;
-    link.textContent = tab.text;
-    if (tab.isActive) link.setAttribute('aria-current', 'page');
-    row.appendChild(link);
-  });
-  return row;
-}
-
 function createActionChip(label, onClick) {
   var chip = document.createElement(typeof onClick === 'string' ? 'a' : 'button');
   chip.className = 'ife-chip';
@@ -119,36 +103,29 @@ function createActionChip(label, onClick) {
   return chip;
 }
 
-function buildGalleryHead(info, photoCount) {
-  var head = document.createElement('header');
-  head.className = 'ife-page-head';
+function addGalleryCard(side, info, photoCount) {
+  var card = addSideCard(side);
   var title = document.createElement('h1');
   title.className = 'ife-gallery-title';
   title.textContent = info.title;
-
-  var meta = document.createElement('p');
+  card.appendChild(title);
   if (info.author) {
     var author = document.createElement('a');
+    author.className = 'ife-side-by';
     author.href = info.authorUrl;
-    author.textContent = info.author;
-    meta.append(author, ' · ');
+    var name = document.createElement('span');
+    name.textContent = info.author;
+    author.append(createFace(''), name);
+    card.appendChild(author);
   }
-  meta.append(photoCount.toLocaleString('en') + (photoCount === 1 ? ' photo' : ' photos'));
-  if (info.rating) {
-    meta.append(' · rated ' + info.rating.score + ' by ' + info.rating.votes.toLocaleString('en') + (info.rating.votes === 1 ? ' person' : ' people'));
-  }
-
-  var text = document.createElement('div');
-  text.append(title, meta);
-  if (info.description) {
-    var description = document.createElement('p');
-    description.className = 'ife-gallery-text';
-    description.textContent = info.description;
-    text.appendChild(description);
-  }
+  if (info.description) card.appendChild(createCollapsedText(info.description));
+  card.appendChild(createFactList([
+    ['Photos', photoCount.toLocaleString('en')],
+    ['Rating', info.rating && info.rating.score + ' from ' + info.rating.votes.toLocaleString('en')],
+  ]));
 
   var actions = document.createElement('div');
-  actions.className = 'ife-page-actions';
+  actions.className = 'ife-side-actions';
   var favorites = document.getElementById('favorites_container');
   if (favorites) {
     setupGalleryFavorites(favorites);
@@ -161,9 +138,15 @@ function buildGalleryHead(info, photoCount) {
   setIfeButton(grid, 'Grid', 'grid');
   grid.addEventListener('click', function () { openGalleryGrid(info.id, title.textContent); });
   actions.appendChild(grid);
+  card.appendChild(actions);
 
-  head.append(text, actions);
-  return head;
+  var links = info.categories.concat(info.tags);
+  if (links.length) {
+    var chips = document.createElement('div');
+    chips.className = 'ife-chips';
+    links.forEach(function (link) { chips.appendChild(createActionChip(link.text, link.href)); });
+    card.appendChild(chips);
+  }
 }
 
 // ImageFap swaps this node's content: a link, then a folder form, then "Gallery added to your favorites".
@@ -175,7 +158,6 @@ function setupGalleryFavorites(container) {
     var link = container.querySelector(':scope > a');
     var form = container.querySelector(':scope > table');
     if (form) {
-      form.classList.add('ife-menu');
       form.querySelector('input[type="text"]')?.setAttribute('placeholder', 'New folder');
       return;
     }
@@ -184,7 +166,7 @@ function setupGalleryFavorites(container) {
     var label = /added to/i.test(container.textContent) ? 'In your favorites' : 'Add to favorites';
     if (link.textContent === label) return;
     if (/login\.php/.test(link.getAttribute('href'))) link.dataset.ifeTip = 'Log in to save galleries';
-    link.className = 'ife-btn';
+    link.className = 'ife-btn pill';
     link.textContent = label;
     container.replaceChildren(link);
   }
@@ -211,7 +193,7 @@ function createGalleryEditor(options) {
   var form = document.createElement('form');
   form.className = 'ife-editor';
   form.hidden = true;
-  form.innerHTML = '<label></label><div class="ife-page-actions"><button type="submit" class="ife-btn">Save</button><span role="status"></span></div>';
+  form.innerHTML = '<label></label><div><button type="submit" class="ife-btn pill">Save</button><span role="status"></span></div>';
   var field = document.createElement(options.rows ? 'textarea' : 'input');
   if (options.rows) field.rows = options.rows;
   field.value = native.value;
@@ -262,7 +244,7 @@ function buildGalleryOwnerTools(info) {
 
   var tools = document.createElement('div');
   var row = document.createElement('div');
-  row.className = 'ife-filters';
+  row.className = 'ife-tools';
   row.setAttribute('role', 'group');
   row.setAttribute('aria-label', 'Your gallery');
   tools.appendChild(row);
@@ -315,22 +297,18 @@ function buildGalleryOwnerTools(info) {
   return tools;
 }
 
-function buildGalleryFooter(info) {
-  var row = document.createElement('div');
-  row.className = 'ife-filters';
-  row.appendChild(createActionChip('Copy link', function () {
-    navigator.clipboard.writeText('https://www.imagefap.com/gallery/' + info.id).then(function () { showToast('Link copied'); }, function () { showToast('Could not copy the link'); });
-  }));
-  row.appendChild(createActionChip('BBCode', function () {
-    window.open('/links.php?gid=' + info.id, 'links', 'width=680,height=720');
-  }));
+function addGalleryLinks(side, info) {
+  var rows = [
+    { text: 'Copy link', onClick: function () {
+      navigator.clipboard.writeText('https://www.imagefap.com/gallery/' + info.id).then(function () { showToast('Link copied'); }, function () { showToast('Could not copy the link'); });
+    } },
+    { text: 'BBCode', onClick: function () { window.open('/links.php?gid=' + info.id, 'links', 'width=680,height=720'); } },
+  ];
   // Signed out, this link only shows an alert.
   var share = document.getElementById('share_lnk');
-  if (share && !/alert\(/.test(share.getAttribute('onclick') || '')) {
-    row.appendChild(createActionChip('Send to a friend', function () { share.click(); }));
-  }
-  row.appendChild(createActionChip('Report', '/contact.php?abuse=2&gid=' + info.id));
-  return row;
+  if (share && !/alert\(/.test(share.getAttribute('onclick') || '')) rows.push({ text: 'Send to a friend', onClick: function () { share.click(); } });
+  rows.push({ text: 'Report', href: '/contact.php?abuse=2&gid=' + info.id });
+  addSideRows(side, '', rows);
 }
 
 // ImageFap loads this list later, and again for each of its pages, as nested tables.
@@ -338,21 +316,37 @@ function setupGalleryFans(list) {
   function refresh() {
     var table = list.querySelector(':scope > table');
     if (!table) return;
-    var grid = document.createElement('div');
-    grid.className = 'ife-grid';
+    var tiles = [];
     table.querySelectorAll('a[href*="profile.php"]:has(img)').forEach(function (link) {
       var name = new URL(link.href).searchParams.get('user') || '';
-      grid.appendChild(createTile(link.href, link.querySelector('img').getAttribute('src'), name));
+      tiles.push(createTile(link.href, upgradeThumbUrl(link.querySelector('img').getAttribute('src')), name));
     });
     var more = Array.from(table.querySelectorAll('a[onclick*="loadFavoritesPage"]'));
     more.forEach(function (link) {
       link.className = 'ife-chip';
       link.textContent = link.textContent.replace(/::/g, '').trim();
     });
-    list.replaceChildren(...(grid.childElementCount ? [grid] : []), ...more);
+    var section = list.closest('.ife-block');
+    section.hidden = !tiles.length;
+    section.querySelector('.ife-shelf-arrows')?.remove();
+    list.replaceChildren(...more);
+    addShelf(section, tiles);
+    list.before(section.querySelector('.ife-shelf:last-of-type'));
+    section.querySelectorAll('.ife-shelf').forEach(function (shelf, i) { if (i) shelf.remove(); });
   }
   new MutationObserver(refresh).observe(list, { childList: true });
   refresh();
+}
+
+// The uploader's photo and other galleries come from the profile page.
+function loadMoreFromAuthor(frame, info, section) {
+  fetchProfile(info.author).then(function (profile) {
+    if (profile.src) frame.side.querySelector('.ife-side-by > .ife-face').replaceWith(createFace(profile.src));
+    var galleries = profile.galleries.filter(function (gallery) { return !gallery.url.includes(info.id); });
+    if (!galleries.length) return;
+    addShelf(section, galleries.map(createGalleryTile));
+    section.hidden = false;
+  }).catch(function () { console.warn('[Imagefap Enhancer] Could not read the profile of the uploader'); });
 }
 
 function cleanGalleryPageDOM() {
@@ -363,61 +357,49 @@ function cleanGalleryPageDOM() {
   var info = readGalleryInfo();
   var pages = readGalleryPages(gallery);
   var total = Math.max(photos.length, photos[0].total);
+  var frame = createPage('gallery');
+  addGalleryCard(frame.side, info, total);
 
-  var container = document.createElement('div');
-  container.className = 'ife-results ife-gallery-page';
-  if (info.tabs.length) container.appendChild(createProfileTabs(info.tabs));
-  container.appendChild(buildGalleryHead(info, total));
-
-  // Read the owner's links before the native rows go away.
-  var owner = buildGalleryOwnerTools(info);
-  if (owner) container.appendChild(owner);
-
-  var filters = document.createElement('div');
-  filters.className = 'ife-filters';
   var isOnePage = new URLSearchParams(location.search).get('view') === '2';
   if (pages.length > 1 || (isOnePage && total > 24)) {
-    filters.appendChild(createSortSegment(['0', '2'].map(function (view) {
+    addSideRows(frame.side, 'Show', ['0', '2'].map(function (view) {
       var url = new URL(location.href);
       url.searchParams.set('view', view);
       url.searchParams.delete('page');
-      return { text: view === '2' ? 'All' : 'Pages', href: url.href, isActive: (view === '2') === isOnePage };
-    }), 'Show'));
+      return { text: view === '2' ? 'All photos' : 'Pages', href: url.href, isCurrent: (view === '2') === isOnePage };
+    }));
   }
-  info.categories.concat(info.tags).forEach(function (link) { filters.appendChild(createActionChip(link.text, link.href)); });
-  if (filters.childElementCount) container.appendChild(filters);
+  addGalleryLinks(frame.side, info);
 
+  // Read the owner's links before the native rows go away.
+  var owner = buildGalleryOwnerTools(info);
+  if (owner) frame.main.appendChild(owner);
   var isEditing = new URLSearchParams(location.search).get('edit') === '1';
-  var grid = document.createElement('div');
-  grid.className = 'ife-grid';
-  photos.forEach(function (photo) {
+  frame.main.appendChild(createGrid(photos.map(function (photo) {
     var tile = createPhotoTile(photo);
-    if (!isEditing || !photo.deleteUrl) return grid.appendChild(tile);
+    if (!isEditing || !photo.deleteUrl) return tile;
     var cell = document.createElement('div');
-    var remove = createActionChip('Delete', photo.deleteUrl);
-    cell.append(tile, remove);
-    grid.appendChild(cell);
-  });
-  container.appendChild(grid);
-  if (pages.length > 1) container.appendChild(createPageLinks(pages));
-  container.appendChild(buildGalleryFooter(info));
+    cell.append(tile, createActionChip('Delete', photo.deleteUrl));
+    return cell;
+  })));
+  if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
 
+  if (info.author) {
+    var others = createSection('More from ' + info.author, { url: info.galleriesUrl || info.authorUrl });
+    others.hidden = true;
+    frame.main.appendChild(others);
+    loadMoreFromAuthor(frame, info, others);
+  }
   var fans = document.getElementById('galleryUsersFavorites');
   if (fans) {
-    var section = document.createElement('section');
-    section.className = 'ife-fans';
-    section.innerHTML = '<h2>In the favorites of</h2>';
+    var section = createSection('In the favorites of');
     section.appendChild(fans);
+    frame.main.appendChild(section);
     setupGalleryFans(fans);
-    container.appendChild(section);
+    section.hidden = !section.querySelector('.ife-tile');
   }
 
   // ImageFap's own forms stay in the page, hidden, because the editors use them.
-  var host = document.getElementById('main') || gallery.parentElement;
-  var old = document.createElement('div');
-  old.hidden = true;
-  old.append(...host.childNodes);
-  host.append(container, old);
+  mountPage(frame, document.getElementById('main') || gallery);
   gallery.remove();
 }
-

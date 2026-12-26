@@ -839,7 +839,7 @@ function setupGallerySelection(row, grid) {
   var getSelected = function () { return entries.filter(function (entry) { return entry.input.checked; }); };
   var review = document.createElement('button');
   review.type = 'button';
-  review.className = 'ife-btn';
+  review.className = 'ife-btn pill';
   review.hidden = true;
   function update() {
     var count = getSelected().length;

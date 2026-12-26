@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.9.0
+// @version      0.10.0
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -456,7 +456,7 @@ html, body {
     color-scheme: dark !important;
 }
 /* div { background: var(--if-bg-base) !important; } */
-h2, .browse_videos_text h1 {
+h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1 {
     margin: 32px 0 12px !important;
     font: 700 20px/1.2 var(--ife-font) !important;
     letter-spacing: -.02em !important;
@@ -2006,10 +2006,6 @@ div.blk_header a.blk_header u {
    TABLE.MAINOUTER FULL-WIDTH & SECONDARY CELL COLLAPSE
    ========================================================= */
 body.pf-favorites-active table.mainouter,
-body.pf-newsfeed-active table.mainouter,
-body.pf-comments-active table.mainouter,
-body.pf-clubs-active table.mainouter,
-body.pf-fanbase-active table.mainouter,
 body.pf-videos-active table.mainouter,
 table.mainouter {
     width: 100% !important;
@@ -2018,10 +2014,6 @@ table.mainouter {
 
 body.pf-favorites-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-favorites-active table.mainouter > tr > td:not(:first-child),
-body.pf-newsfeed-active table.mainouter > tbody > tr > td:not(:first-child),
-body.pf-comments-active table.mainouter > tbody > tr > td:not(:first-child),
-body.pf-clubs-active table.mainouter > tbody > tr > td:not(:first-child),
-body.pf-fanbase-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-videos-active table.mainouter > tbody > tr > td:not(:first-child),
 td.outer table.mainouter > tbody > tr > td:last-child:not(:first-child) {
     display: none !important;
@@ -2032,10 +2024,6 @@ td.outer table.mainouter > tbody > tr > td:last-child:not(:first-child) {
 
 body.pf-favorites-active table.mainouter > tbody > tr > td:first-child,
 body.pf-favorites-active table.mainouter > tr > td:first-child,
-body.pf-newsfeed-active table.mainouter > tbody > tr > td:first-child,
-body.pf-comments-active table.mainouter > tbody > tr > td:first-child,
-body.pf-clubs-active table.mainouter > tbody > tr > td:first-child,
-body.pf-fanbase-active table.mainouter > tbody > tr > td:first-child,
 body.pf-videos-active table.mainouter > tbody > tr > td:first-child,
 td.outer table.mainouter > tbody > tr > td:first-child {
     width: 100% !important;
@@ -2119,20 +2107,6 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
    #12 Single Gallery — Filter HUD (unused on this page)
    URL: https://www.imagefap.com/pictures/{galleryID}/{title}
    ========================================================= */
-.pf-gallery-hud {
-    width: 100% !important;
-    max-width: 80vw !important;
-    margin: 0 auto 20px auto !important;
-    background: color-mix(in srgb, var(--if-bg-base) 96%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 16px 20px !important;
-    box-sizing: border-box !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
-    font-family: var(--if-font-main) !important;
-}
 
 @keyframes pfHudSweep {
     0% { transform: translateX(-100%); opacity: 0; }
@@ -4288,13 +4262,6 @@ body:has(.profilegallery) #main center > table:has(h1){
 
 /* Two-Column Responsive Layout */
 
-.pf-comments-list,
-.pf-comment-header,
-.pf-comment-body {
-    background: transparent !important;
-    background-color: transparent !important;
-}
-
 /* Generic Profile Card */
 
 /* Hero Profile Card */
@@ -4356,71 +4323,13 @@ pf-profile-card-action:hover {
 /* Relations List */
 
 /* Recent Comments List */
-.pf-comments-list {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-}
-.pf-comment-item {
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 12px !important;
-    box-sizing: border-box !important;
-}
-.pf-comment-header {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    margin-bottom: 8px !important;
-}
+
 .pf-comment-author-avatar {
     width: 36px !important;
     height: 36px !important;
     border-radius: var(--ife-r-sm) !important;
     object-fit: cover !important;
     flex-shrink: 0 !important;
-}
-.pf-comment-author-name {
-    font-size: var(--fs-base) !important;
-    font-weight: 700 !important;
-    color: var(--if-color-primary) !important;
-    text-decoration: none !important;
-}
-.pf-comment-date {
-    font-size: var(--fs-sm) !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    margin-left: auto !important;
-}
-.pf-comment-body {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 8px !important;
-}
-.pf-comment-photo-thumb {
-    width: auto !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: 250px !important;
-    object-fit: contain !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    flex-shrink: 0 !important;
-    margin: 0 auto !important;
-    display: block !important;
-    image-rendering: -webkit-optimize-contrast !important;
-    image-rendering: crisp-edges !important;
-    filter: contrast(106%) saturate(106%) brightness(102%) !important;
-    transform: translateZ(0) !important;
-    backface-visibility: hidden !important;
-}
-.pf-comment-text {
-    font-size: var(--fs-sm) !important;
-    line-height: 1.45 !important;
-    color: var(--if-text-main) !important;
-    font-style: italic;
-    font-family: var(--if-font-mono) !important;
-    word-break: break-word !important;
 }
 
 /* Galleries & Favorites Cards in Right Column */
@@ -4544,28 +4453,8 @@ body.pf-profile-wallpaper-masked {
    ========================================================= */
 
 /* Global suppression of white backgrounds & legacy table formatting on Newsfeed & Comments */
-body.pf-newsfeed-active #main,
-body.pf-comments-active #main,
-body.pf-newsfeed-active #main center,
-body.pf-comments-active #main center,
-body.pf-newsfeed-active #postswrapper,
-body.pf-comments-active .expp-container {
-    background: transparent !important;
-    background-color: transparent !important;
-    color: var(--if-color-primary) !important;
-}
-
-body.pf-newsfeed-active #postswrapper > table,
-body.pf-comments-active .expp-container > table {
-    background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
-}
 
 /* Hide raw legacy table elements once converted */
-body.pf-newsfeed-active .pf-legacy-feed-table {
-    display: none !important;
-}
 
 /* Unified Gallery Wrapper Container */
 div#gallery {
@@ -4593,252 +4482,21 @@ h2.pf-profile-uh {
 }
 
 /* Feed Wrapper & Stream */
-.pf-feed-stream-container {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 auto 40px auto !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-}
 
 /* Newsfeed Filter Toolbar */
-.pf-feed-filter-bar {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 16px !important;
-    margin: 0 auto 20px auto !important;
-    padding: 10px 18px !important;
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    width: fit-content !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-}
-.pf-feed-filter-pill {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    cursor: pointer !important;
-    font-size: var(--fs-base) !important;
-    font-weight: 600 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    user-select: none !important;
-    transition: color 0.15s var(--ife-ease) !important;
-}
-.pf-feed-filter-pill:hover {
-    color: var(--if-color-primary) !important;
-}
-.pf-feed-filter-pill input[type="checkbox"] {
-    accent-color: var(--if-color-primary) !important;
-    width: 16px !important;
-    height: 16px !important;
-    cursor: pointer !important;
-    margin: 0 !important;
-}
 
 /* Comments View Switcher Toolbar */
-.pf-comments-view-bar {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 12px !important;
-    margin: 0 auto 20px auto !important;
-    padding: 6px !important;
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    width: fit-content !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-}
-.pf-comments-view-btn {
-    display: inline-block !important;
-    padding: 8px 16px !important;
-    font-size: var(--fs-base) !important;
-    font-weight: 700 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    border-radius: var(--ife-r-sm) !important;
-    text-decoration: none !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-.pf-comments-view-btn:hover {
-    color: var(--if-color-primary) !important;
-    background: color-mix(in oklch, var(--if-bg-surface) 76%, var(--if-bg-base)) !important;
-}
-.pf-comments-view-btn.pf-view-active {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-}
 
 /* Comments Grid on comments.php (Side-by-Side Multi-Column Grid) */
-body.pf-comments-active .pf-comments-list {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
-    gap: 16px !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    margin-bottom: 24px !important;
-}
-
-body.pf-comments-active .pf-comment-item {
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 12px !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    transition: transform 0.25s var(--ife-ease), border-color 0.25s var(--ife-ease), box-shadow 0.25s var(--ife-ease) !important;
-    width: 100% !important;
-}
-
-body.pf-comments-active .pf-comment-item:hover {
-    border-color: var(--if-color-primary) !important;
-    background: var(--if-bg-base) !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--if-color-primary) 22%, transparent) !important;
-}
-
-body.pf-comments-active .pf-comment-photo-thumb {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 240px !important;
-    object-fit: cover !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid rgba(0, 0, 0, 0.4) !important;
-    display: block !important;
-    margin: 0 auto 6px auto !important;
-    transform: scale(1.001) translateZ(0) !important;
-    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s var(--ife-ease) !important;
-    backface-visibility: hidden !important;
-}
-
-body.pf-comments-active .pf-comment-item:hover .pf-comment-photo-thumb {
-    transform: scale(1.04) translateZ(0) !important;
-    filter: contrast(108%) saturate(110%) brightness(104%) !important;
-}
-
-body.pf-comments-active .pf-comment-text {
-    font-size: var(--fs-sm) !important;
-    line-height: 1.45 !important;
-    color: var(--if-text-main) !important;
-    font-style: italic !important;
-    font-family: var(--if-font-mono) !important;
-    word-break: break-word !important;
-    margin-top: auto !important;
-}
 
 /* Newsfeed Feed Card Component */
-.pf-feed-card {
-    display: flex !important;
-    gap: 16px !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 16px !important;
-    margin-bottom: 16px !important;
-    box-shadow: 0 6px 18px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-    transition: transform 0.2s var(--ife-ease), border-color 0.2s var(--ife-ease), box-shadow 0.2s var(--ife-ease) !important;
-    box-sizing: border-box !important;
-    text-align: left !important;
-}
-.pf-feed-card:hover {
-    border-color: color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
-}
 
 /* Feed Author Sidebar / Column */
-.pf-feed-author-col {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    width: 200px !important;
-    flex-shrink: 0 !important;
-    text-align: center !important;
-}
-.pf-feed-author-avatar-wrap {
-    position: relative !important;
-    width: 200px !important;
-    height: 300px !important;
-    margin-bottom: 8px !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-}
-.pf-feed-author-avatar {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    display: block !important;
-}
-.pf-feed-online-dot {
-    position: absolute !important;
-    bottom: 4px !important;
-    right: 4px !important;
-    width: 10px !important;
-    height: 10px !important;
-    background: #50fa7b !important;
-    border-radius: 50% !important;
-    border: 2px solid var(--if-bg-surface) !important;
-    box-shadow: 0 0 6px #50fa7b !important;
-}
-.pf-feed-author-name, .pf-feed-gallery-title {
-    font-size: var(--fs-sm) !important;
-    text-decoration: none !important;
-    transition: transform 0.15s var(--ife-ease) !important;
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-    font-weight: 700 !important;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-    padding: 5px 30px;
-    border-radius: var(--ife-r-sm);
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-}
-.pf-feed-author-name:hover, .pf-feed-gallery-title:hover {
-    transform: translateY(-1px) !important;
-}
 
 /* Feed Content Main Area */
-.pf-feed-content-col {
-    flex: 1 !important;
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 8px !important;
-}
-.pf-feed-content-header {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    border-bottom: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    padding-bottom: 8px !important;
-}
-.pf-feed-action-tag, .pf-feed-author-badge, .pf-feed-timestamp{
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    color: var(--if-color-primary) !important;
-    background: color-mix(in srgb, var(--if-color-primary) 12%, transparent) !important;
-    padding: 3px 8px !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-}
 
 /* Gallery Upload Activity */
-.pf-feed-gallery-strip {
-    display: flex !important;
-    gap: 12px !important;
-    overflow-x: auto !important;
-    padding: 6px 2px !important;
-    scroll-snap-type: x mandatory !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: thin !important;
-    scrollbar-color: color-mix(in srgb, var(--if-color-primary) 40%, transparent) transparent !important;
-}
+
 .pf-feed-thumb-link {
     display: block !important;
     width: 300px !important;
@@ -4868,15 +4526,7 @@ body.pf-comments-active .pf-comment-text {
 }
 
 /* Comment Activity in Feed */
-.pf-feed-comment-row {
-    display: flex !important;
-    gap: 16px !important;
-    align-items: flex-start !important;
-    background: var(--if-bg-surface) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 14px !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-}
+
 .pf-feed-comment-photo {
     width: 300px !important;
     height: 250px !important;
@@ -4890,73 +4540,10 @@ body.pf-comments-active .pf-comment-text {
     transform: translateZ(0) !important;
     backface-visibility: hidden !important;
 }
-.pf-feed-comment-text {
-    font-size: var(--fs-base) !important;
-    line-height: 1.45 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    font-style: italic !important;
-    word-break: break-word !important;
-}
 
 /* Status Update Activity in Feed */
-.pf-feed-status-text {
-    font-size: var(--fs-base) !important;
-    line-height: 1.5 !important;
-    color: var(--if-text-main) !important;
-    background: var(--if-bg-surface) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 12px 14px !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-}
 
 /* Modern Feed Dynamic Loader & End Badge */
-.pf-feed-loader {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 12px !important;
-    padding: 16px 20px !important;
-    margin: 16px auto 30px auto !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.3px !important;
-    background: transparent !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid transparent !important;
-    min-height: 48px !important;
-    box-sizing: border-box !important;
-    transition: all 0.2s var(--ife-ease) !important;
-}
-
-.pf-feed-loader.pf-feed-loading {
-    background: var(--if-bg-base) !important;
-    border-color: color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    max-width: 320px !important;
-}
-
-.pf-feed-spinner {
-    display: none;
-}
-
-.pf-feed-loader.pf-feed-loading .pf-feed-spinner {
-    display: block !important;
-}
-
-.pf-feed-loader-text {
-    display: none;
-}
-
-.pf-feed-loader.pf-feed-loading .pf-feed-loader-text {
-    display: inline !important;
-}
-
-.pf-feed-end-badge {
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    font-size: var(--fs-xs) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.6px !important;
-}
 
 /* Infinite Scroll / Loading State */
 div#loadmoreajaxloader {
@@ -5025,63 +4612,8 @@ div#loadmoreajaxloader {
     border-radius: var(--ife-r-sm) !important;
     border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
 }
-.pf-blog-post-title {
-    font-size: 20px !important;
-    font-weight: 700 !important;
-    color: var(--if-color-primary) !important;
-    margin: 0 0 12px 0 !important;
-}
-.pf-blog-post-text {
-    white-space: normal !important;
-    color: var(--if-text-main) !important;
-    letter-spacing: 0.2px !important;
-    text-align: justify !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    margin-top: 12px !important;
-    font-size: 14px !important;
-    line-height: 1.75 !important;
-    word-wrap: break-word !important;
-    overflow-wrap: break-word !important;
-}
-.pf-blog-post-date {
-    font-size: 12px !important;
-    color: var(--if-text-main) !important;
-    margin-top: 16px !important;
-    padding-top: 12px !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-}
 
 /* Comment Form */
-.pf-comments-form {
-    margin-top: 20px !important;
-    padding: 20px !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-.pf-comments-form textarea:focus {
-    outline: none !important;
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
-}
-.pf-comments-form button[type="submit"],
-.pf-comments-form input[type="submit"] {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border: none !important;
-    padding: 8px 24px !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-weight: 600 !important;
-    font-size: 14px !important;
-    cursor: pointer !important;
-    transition: background 0.2s var(--ife-ease) !important;
-}
-.pf-comments-form button[type="submit"]:hover,
-.pf-comments-form input[type="submit"]:hover {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-}
 
 /* =========================================================
    #20 ✅ Distinct class names from #20 Clubs (.pf-catalog-member-*)
@@ -5089,149 +4621,11 @@ div#loadmoreajaxloader {
    ========================================================= */
 
 /* Global suppression of white backgrounds & legacy table formatting on Clubs & Fanbase */
-body.pf-clubs-active,
-body.pf-fanbase-active,
-body.pf-clubs-active #main,
-body.pf-fanbase-active #main,
-body.pf-clubs-active #main center,
-body.pf-fanbase-active #main center,
-body.pf-clubs-active .expp-container,
-body.pf-fanbase-active .expp-container {
-    background: transparent !important;
-    background-color: transparent !important;
-    color: var(--if-color-primary) !important;
-}
 
 /* Clubs Catalog Grid (Compact 160px–180px Tiles) */
-.pf-clubs-catalog-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important;
-    gap: 14px !important;
-    margin: 0 auto 30px auto !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-}
-
-.pf-catalog-club-card {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 8px !important;
-    text-decoration: none !important;
-    transition: transform 0.25s var(--ife-ease), border-color 0.25s var(--ife-ease), box-shadow 0.25s var(--ife-ease), background 0.25s var(--ife-ease) !important;
-    text-align: center !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-    width: 100% !important;
-}
-
-.pf-catalog-club-card:hover {
-    border-color: var(--if-color-primary) !important;
-    background: var(--if-bg-base) !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--if-color-primary) 22%, transparent) !important;
-}
-
-.pf-catalog-club-avatar {
-    width: 100% !important;
-    max-width: 100% !important;
-    aspect-ratio: 1 / 1 !important;
-    height: auto !important;
-    border-radius: var(--ife-r-sm) !important;
-    object-fit: cover !important;
-    margin-bottom: 8px !important;
-    border: 1px solid rgba(0, 0, 0, 0.4) !important;
-    background: var(--if-bg-surface) !important;
-    display: block !important;
-    image-rendering: -webkit-optimize-contrast !important;
-    image-rendering: crisp-edges !important;
-    filter: contrast(106%) saturate(106%) brightness(102%) !important;
-    transform: scale(1.001) translateZ(0) !important;
-    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s var(--ife-ease) !important;
-    will-change: transform !important;
-    backface-visibility: hidden !important;
-    box-sizing: border-box !important;
-}
-
-.pf-catalog-club-card:hover .pf-catalog-club-avatar {
-    transform: scale(1.06) translateZ(0) !important;
-    filter: contrast(108%) saturate(110%) brightness(104%) !important;
-}
-
-.pf-catalog-club-name {
-    font-family: var(--ife-font) !important;
-    font-size: 13px !important;
-    font-weight: 300 !important;
-    color: var(--if-text-main) !important;
-    line-height: 1.35 !important;
-    word-break: break-word !important;
-    text-decoration: none !important;
-    transition: color 0.15s var(--ife-ease) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.4px !important;
-    width: 100% !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    display: block !important;
-}
-
-.pf-catalog-club-card:hover .pf-catalog-club-name {
-    color: var(--if-color-primary) !important;
-}
 
 /* Fanbase Catalog Grid (Option 1: Compact Floating-Badge Tiles) */
-.pf-fanbase-catalog-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important;
-    gap: 14px !important;
-    margin: 0 auto 30px auto !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-}
-.pf-fanbase-switcher {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-wrap: wrap !important;
-    gap: 6px !important;
-    margin: 0 0 14px !important;
-    padding: 15px 50px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    width: max-content;
-}
-.pf-fanbase-switcher-tab {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-height: 32px !important;
-    padding: 0 12px !important;
-    border: 1px solid transparent !important;
-    border-radius: var(--ife-r-sm) !important;
-    background: transparent !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    text-decoration: none !important;
-    transition: background .15s var(--ife-ease), border-color .15s var(--ife-ease), color .15s var(--ife-ease) !important;
-}
-.pf-fanbase-switcher-tab:hover {
-    border-color: color-mix(in srgb, var(--if-color-primary) 42%, transparent) !important;
-    background: color-mix(in srgb, var(--if-color-primary) 10%, transparent) !important;
-    color: var(--if-color-primary) !important;
-}
-.pf-fanbase-switcher-tab.is-active {
-    border-color: var(--if-color-primary) !important;
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    cursor: default !important;
-}
+
 .pf-organizer-header-actions {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -5300,154 +4694,8 @@ body.pf-fanbase-active .expp-container {
     font: 700 var(--fs-sm) var(--if-font-main) !important;
     cursor: pointer !important;
 }
-.pf-catalog-member-card {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 8px !important;
-    text-decoration: none !important;
-    transition: transform 0.25s var(--ife-ease), border-color 0.25s var(--ife-ease), box-shadow 0.25s var(--ife-ease), background 0.25s var(--ife-ease) !important;
-    text-align: center !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-    box-sizing: border-box !important;
-    position: relative !important;
-}
-.pf-catalog-member-card:hover {
-    border-color: var(--if-color-primary) !important;
-    background: var(--if-bg-base) !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--if-color-primary) 22%, transparent) !important;
-}
-.pf-catalog-member-avatar-wrap {
-    position: relative !important;
-    width: 100% !important;
-    aspect-ratio: 1 / 1 !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-    border: 1px solid rgba(0, 0, 0, 0.4) !important;
-    background: var(--if-bg-surface) !important;
-    margin-bottom: 6px !important;
-}
-.pf-catalog-member-avatar-link {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    overflow: hidden !important;
-}
-.pf-catalog-member-avatar {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    display: block !important;
-    image-rendering: -webkit-optimize-contrast !important;
-    image-rendering: crisp-edges !important;
-    filter: contrast(106%) saturate(106%) brightness(102%) !important;
-    transform: scale(1.001) translateZ(0) !important;
-    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s var(--ife-ease) !important;
-    will-change: transform !important;
-    backface-visibility: hidden !important;
-}
-.pf-catalog-member-card:hover .pf-catalog-member-avatar {
-    transform: scale(1.08) translateZ(0) !important;
-    filter: contrast(108%) saturate(110%) brightness(104%) !important;
-}
-
-.pf-catalog-member-name {
-    font-family: var(--if-font-cutive) !important;
-    font-size: 15px !important;
-    font-weight: 300 !important;
-    color: var(--if-text-main) !important;
-    line-height: 1.3 !important;
-    text-decoration: none !important;
-    transition: color 0.15s var(--ife-ease) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.4px !important;
-    margin-bottom: 6px !important;
-    width: 100% !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    display: block !important;
-}
-.pf-catalog-member-card:hover .pf-catalog-member-name {
-    color: var(--if-color-primary) !important;
-}
 
 /* Fanbase member cards: native Flag, Message, and Sex actions in one fixed layout. */
-.pf-fanbase-catalog-grid {
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
-    gap: 18px !important;
-}
-.pf-catalog-member-card {
-    padding: 14px !important;
-    border-radius: var(--ife-r-md) !important;
-    background: var(--if-bg-base) !important;
-}
-.pf-catalog-member-avatar-wrap {
-    margin-bottom: 12px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-.pf-catalog-member-name {
-    margin-bottom: 12px !important;
-    font-family: var(--if-font-mono) !important;
-    font-size: var(--fs-lg) !important;
-    font-weight: 400 !important;
-    letter-spacing: 1.5px !important;
-}
-.pf-fanbase-actions {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    width: 100% !important;
-}
-.pf-fanbase-action {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-height: 36px !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    background: color-mix(in oklch, var(--if-bg-surface) 76%, var(--if-bg-base)) !important;
-    color: var(--if-text-main) !important;
-    text-decoration: none !important;
-    box-sizing: border-box !important;
-    transition: border-color 0.16s var(--ife-ease), background 0.16s var(--ife-ease), color 0.16s var(--ife-ease), transform 0.16s var(--ife-ease) !important;
-}
-a.pf-fanbase-action:hover {
-    border-color: var(--if-color-primary) !important;
-    background: var(--if-bg-base) !important;
-    color: var(--if-color-primary) !important;
-    transform: translateY(-1px) !important;
-}
-.pf-fanbase-action.is-static {
-    cursor: default !important;
-}
-.pf-fanbase-action.is-muted {
-    opacity: 0.45 !important;
-}
-.pf-fanbase-action img {
-    display: block !important;
-    width: 24px !important;
-    height: 16px !important;
-    object-fit: contain !important;
-}
-.pf-fanbase-action svg {
-    width: 18px !important;
-    height: 18px !important;
-    stroke: currentColor !important;
-}
-.pf-fanbase-action-sex {
-    font-size: 21px !important;
-    font-weight: 500 !important;
-    line-height: 1 !important;
-}
-.pf-fanbase-action-sex.is-M { color: #81a1c1 !important; }
-.pf-fanbase-action-sex.is-F { color: #b48ead !important; }
-.pf-fanbase-action-sex.is-C { color: #ebcb8b !important; }
-.pf-fanbase-action-sex.is-S { color: #88c0d0 !important; }
 
 /* =========================================================
    #22 ✅ RESOLVED: Compound selectors (.pf-fav.pf-favorites)
@@ -6933,18 +6181,6 @@ body.pf-density-cozy .pf-club-index-gallery-preview-link,
 /* 1. Dynamic Hero Banner */
 
 /* 2. Consolidated Control HUD — Command Deck (Linear/Raycast Style) */
-.pf-niche-hud {
-    background: var(--if-bg-base) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 7px 12px !important;
-    margin: 18px 0 24px 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-    box-sizing: border-box !important;
-    min-height: 48px !important;
-}
 
 /* Tactile Filter Chips */
 
@@ -7111,16 +6347,6 @@ Gallery discovery button prototype — adapted from the backup's two control fam
     transform: none !important;
 }
 */
-
-@media (max-width: 980px) {
-    .pf-niche-hud {
-        flex-wrap: wrap !important;
-        padding: 10px 12px !important;
-    }
-    
-    
-    
-}
 
 /* 3. Niche Gallery Cards Feed */
 
@@ -7535,13 +6761,6 @@ Gallery discovery button prototype — adapted from the backup's two control fam
     background: var(--if-color-primary) !important;
 }
 
-.pf-blog-post-content-wrap {
-    display: flex !important;
-    gap: 16px !important;
-    align-items: flex-start !important;
-    flex-wrap: wrap !important;
-}
-
 /* Latest Blog Directory — source-backed feed hierarchy. */
 body.pf-blog-directory-active .pf-blog-feed-container {
     width: min(100%, 1160px) !important;
@@ -7881,7 +7100,6 @@ body.pf-blog-directory-active .pf-blog-read-btn:focus-visible {
 }
 
 /* Profile Blog Multi-Column Grid & Card Styling */
-body.pf-profile-blog-active .pf-blog-feed-container,
 .blog-gallery .pf-blog-feed-container {
     width: 100% !important;
     max-width: 100% !important;
@@ -7890,18 +7108,6 @@ body.pf-profile-blog-active .pf-blog-feed-container,
     display: block !important;
 }
 
-body.pf-profile-blog-active .pf-blog-post-content-wrap,
-.blog-gallery .pf-blog-post-content-wrap {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 24px !important;
-    width: 100% !important;
-    max-width: 900px !important;
-    margin: 0 auto !important;
-    box-sizing: border-box !important;
-}
-
-body.pf-profile-blog-active .pf-blog-card-excerpt,
 .blog-gallery .pf-blog-card-excerpt {
     background: var(--if-bg-base) !important;
     border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
@@ -7917,14 +7123,12 @@ body.pf-profile-blog-active .pf-blog-card-excerpt,
     width: 100% !important;
 }
 
-body.pf-profile-blog-active .pf-blog-card-excerpt:hover,
 .blog-gallery .pf-blog-card-excerpt:hover {
     transform: translateY(-2px) !important;
     border-color: var(--if-color-primary) !important;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 12px rgba(254, 127, 190, 0.25) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-post-thumb,
 .blog-gallery .pf-blog-post-thumb {
     float: left !important;
     margin: 0 16px 10px 0 !important;
@@ -7938,13 +7142,11 @@ body.pf-profile-blog-active .pf-blog-post-thumb,
     transition: transform 0.2s var(--ife-ease), border-color 0.2s var(--ife-ease) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-post-thumb:hover,
 .blog-gallery .pf-blog-post-thumb:hover {
     transform: scale(1.03) !important;
     border-color: var(--if-color-primary) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-post-thumb img,
 .blog-gallery .pf-blog-post-thumb img {
     width: 100% !important;
     height: 100% !important;
@@ -7953,41 +7155,6 @@ body.pf-profile-blog-active .pf-blog-post-thumb img,
     border-radius: var(--ife-r-sm) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-card-header,
-.blog-gallery .pf-blog-card-header {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 8px !important;
-    margin-bottom: 8px !important;
-    border: none !important;
-    padding: 0 !important;
-}
-
-body.pf-profile-blog-active .pf-blog-card-title-line,
-.blog-gallery .pf-blog-card-title-line {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex-wrap: wrap !important;
-}
-
-body.pf-profile-blog-active .pf-blog-index-badge,
-.blog-gallery .pf-blog-index-badge {
-    font-family: var(--ife-font) !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-    color: var(--if-color-primary) !important;
-    background: rgba(254, 127, 190, 0.15) !important;
-    border: 1px solid rgba(254, 127, 190, 0.4) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 2px 7px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    letter-spacing: 0.5px !important;
-}
-
-body.pf-profile-blog-active .pf-blog-card-title,
 .blog-gallery .pf-blog-card-title {
     font-size: 16px !important;
     font-weight: 800 !important;
@@ -7998,27 +7165,11 @@ body.pf-profile-blog-active .pf-blog-card-title,
     word-break: break-word !important;
 }
 
-body.pf-profile-blog-active .pf-blog-card-title:hover,
 .blog-gallery .pf-blog-card-title:hover {
     color: var(--if-color-primary) !important;
     text-shadow: 0 0 10px rgba(254, 127, 190, 0.5) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-date-badge,
-.blog-gallery .pf-blog-date-badge {
-    font-size: 12px !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    background: var(--if-bg-surface) !important;
-    padding: 3px 8px !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    white-space: nowrap !important;
-}
-
-body.pf-profile-blog-active .bloggallerytext,
 .blog-gallery .bloggallerytext {
     font-size: 13px !important;
     line-height: 1.55 !important;
@@ -8028,7 +7179,6 @@ body.pf-profile-blog-active .bloggallerytext,
     flex-grow: 1 !important;
 }
 
-body.pf-profile-blog-active .pf-blog-card-footer,
 .blog-gallery .pf-blog-card-footer {
     width: 100% !important;
     margin-top: auto !important;
@@ -8036,7 +7186,6 @@ body.pf-profile-blog-active .pf-blog-card-footer,
     border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-read-btn,
 .blog-gallery .pf-blog-read-btn {
     display: flex !important;
     align-items: center !important;
@@ -8057,22 +7206,11 @@ body.pf-profile-blog-active .pf-blog-read-btn,
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-read-btn:hover,
 .blog-gallery .pf-blog-read-btn:hover {
     background: var(--if-color-secondary) !important;
     color: #ffffff !important;
     transform: translateY(-1px) !important;
     box-shadow: 0 4px 14px rgba(254, 127, 190, 0.5) !important;
-}
-
-.pf-blog-empty-state {
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 30px 20px !important;
-    text-align: center !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    font-size: var(--fs-md) !important;
 }
 
 /* ===== Loading: a 34px accent spinner, and a flat line at the top for background work ===== */
@@ -9990,50 +9128,12 @@ body.pf-density-compact .pf-fan-avatar,
     height: 188px !important;
     border-radius: var(--ife-r-sm) !important;
 }
-body.pf-density-compact .pf-comments-list,
-:root[data-density="compact"] .pf-comments-list {
-    gap: 10px !important;
-}
-body.pf-density-compact .pf-comment-item,
-:root[data-density="compact"] .pf-comment-item {
-    padding: 9px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-comment-header,
-:root[data-density="compact"] .pf-comment-header {
-    gap: 7px !important;
-    margin-bottom: 6px !important;
-}
+
 body.pf-density-compact .pf-comment-author-avatar,
 :root[data-density="compact"] .pf-comment-author-avatar {
     width: 27px !important;
     height: 27px !important;
     border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-comment-author-name,
-:root[data-density="compact"] .pf-comment-author-name {
-    font-size: 12px !important;
-}
-body.pf-density-compact .pf-comment-date,
-:root[data-density="compact"] .pf-comment-date {
-    font-size: 12px !important;
-}
-body.pf-density-compact .pf-comment-body,
-:root[data-density="compact"] .pf-comment-body {
-    gap: 6px !important;
-}
-body.pf-density-compact .pf-comment-photo-thumb,
-:root[data-density="compact"] .pf-comment-photo-thumb {
-    width: auto !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: 188px !important;
-    object-fit: contain !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-comment-text,
-:root[data-density="compact"] .pf-comment-text {
-    font-size: 12px !important;
 }
 
 /* Cozy (65%-70%) */
@@ -10135,50 +9235,12 @@ body.pf-density-cozy .pf-fan-avatar,
     height: 125px !important;
     border-radius: var(--ife-r-sm) !important;
 }
-body.pf-density-cozy .pf-comments-list,
-:root[data-density="cozy"] .pf-comments-list {
-    gap: 7px !important;
-}
-body.pf-density-cozy .pf-comment-item,
-:root[data-density="cozy"] .pf-comment-item {
-    padding: 6px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-comment-header,
-:root[data-density="cozy"] .pf-comment-header {
-    gap: 5px !important;
-    margin-bottom: 4px !important;
-}
+
 body.pf-density-cozy .pf-comment-author-avatar,
 :root[data-density="cozy"] .pf-comment-author-avatar {
     width: 18px !important;
     height: 18px !important;
     border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-comment-author-name,
-:root[data-density="cozy"] .pf-comment-author-name {
-    font-size: 12px !important;
-}
-body.pf-density-cozy .pf-comment-date,
-:root[data-density="cozy"] .pf-comment-date {
-    font-size: 12px !important;
-}
-body.pf-density-cozy .pf-comment-body,
-:root[data-density="cozy"] .pf-comment-body {
-    gap: 4px !important;
-}
-body.pf-density-cozy .pf-comment-photo-thumb,
-:root[data-density="cozy"] .pf-comment-photo-thumb {
-    width: auto !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: 125px !important;
-    object-fit: contain !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-comment-text,
-:root[data-density="cozy"] .pf-comment-text {
-    font-size: 12px !important;
 }
 
 /* Homepage Widgets Density Scaling */
@@ -10341,23 +9403,7 @@ body.pf-density-cozy .pf-fan-avatar,
 /* --- 4. NICHES & PREVIEW STRIPS --- */
 /* Compact */
 
-body.pf-density-compact .pf-niche-hud,
-:root[data-density="compact"] .pf-niche-hud {
-    padding: 5px 10px !important;
-    min-height: 40px !important;
-    gap: 8px !important;
-    margin: 12px 0 18px 0 !important;
-}
-
 /* Cozy */
-
-body.pf-density-cozy .pf-niche-hud,
-:root[data-density="cozy"] .pf-niche-hud {
-    padding: 4px 8px !important;
-    min-height: 36px !important;
-    gap: 6px !important;
-    margin: 8px 0 14px 0 !important;
-}
 
 /* --- 5. DIRECTORIES, CLUBS & CATEGORIES --- */
 /* Compact */
@@ -10370,11 +9416,7 @@ body.pf-density-compact .pf-directory-member-card,
 :root[data-density="compact"] .pf-directory-member-card {
     border-radius: var(--ife-r-sm) !important;
 }
-body.pf-density-compact .pf-clubs-catalog-grid,
-:root[data-density="compact"] .pf-clubs-catalog-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
-    gap: 10px !important;
-}
+
 body.pf-density-compact :is(.pf-categories-grid, .pf-category-grid),
 :root[data-density="compact"] :is(.pf-categories-grid, .pf-category-grid) {
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
@@ -10408,11 +9450,7 @@ body.pf-density-cozy .pf-directory-member-card,
 :root[data-density="cozy"] .pf-directory-member-card {
     border-radius: var(--ife-r-sm) !important;
 }
-body.pf-density-cozy .pf-clubs-catalog-grid,
-:root[data-density="cozy"] .pf-clubs-catalog-grid {
-    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)) !important;
-    gap: 7px !important;
-}
+
 body.pf-density-cozy :is(.pf-categories-grid, .pf-category-grid),
 :root[data-density="cozy"] :is(.pf-categories-grid, .pf-category-grid) {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
@@ -10438,28 +9476,7 @@ body.pf-density-cozy .pf-category-title,
 
 /* --- 6. NEWSFEEDS, BLOGS, COMMENTS & RELATIONS --- */
 /* Compact */
-body.pf-density-compact .pf-feed-card,
-:root[data-density="compact"] .pf-feed-card {
-    padding: 10px !important;
-    gap: 10px !important;
-    margin-bottom: 10px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-feed-author-col,
-:root[data-density="compact"] .pf-feed-author-col {
-    width: 150px !important;
-}
-body.pf-density-compact .pf-feed-author-avatar-wrap,
-:root[data-density="compact"] .pf-feed-author-avatar-wrap {
-    width: 150px !important;
-    height: 220px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-comment-item,
-:root[data-density="compact"] .pf-comment-item {
-    padding: 8px 10px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
+
 body.pf-density-compact .pf-comment-author-avatar,
 :root[data-density="compact"] .pf-comment-author-avatar {
     width: 28px !important;
@@ -10472,28 +9489,7 @@ body.pf-density-compact .pf-blog-avatar-link,
 }
 
 /* Cozy */
-body.pf-density-cozy .pf-feed-card,
-:root[data-density="cozy"] .pf-feed-card {
-    padding: 7px !important;
-    gap: 7px !important;
-    margin-bottom: 7px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-feed-author-col,
-:root[data-density="cozy"] .pf-feed-author-col {
-    width: 110px !important;
-}
-body.pf-density-cozy .pf-feed-author-avatar-wrap,
-:root[data-density="cozy"] .pf-feed-author-avatar-wrap {
-    width: 110px !important;
-    height: 160px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-comment-item,
-:root[data-density="cozy"] .pf-comment-item {
-    padding: 6px 8px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
+
 body.pf-density-cozy .pf-comment-author-avatar,
 :root[data-density="cozy"] .pf-comment-author-avatar {
     width: 22px !important;
@@ -10526,8 +9522,8 @@ body.pf-density-cozy :is(.pf-logo-image, .pf-logo-fap),
 
 /* --- 9. UNIVERSAL & SECTION H2 HEADINGS --- */
 /* Compact */
-body.pf-density-compact :is(h2, .browse_videos_text h1),
-:root[data-density="compact"] :is(h2, .browse_videos_text h1) {
+body.pf-density-compact :is(h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1),
+:root[data-density="compact"] :is(h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1) {
     padding: 20px 0px !important;
     margin: 0px 0px 1.15rem 0px !important;
     font-size: calc(var(--fs-2xl) * 0.9) !important;
@@ -10540,8 +9536,8 @@ body.pf-density-compact :is(.album-name-title h2, h2.pf-profile-uh, .pf-random-h
 }
 
 /* Cozy (80% text floor) */
-body.pf-density-cozy :is(h2, .browse_videos_text h1),
-:root[data-density="cozy"] :is(h2, .browse_videos_text h1) {
+body.pf-density-cozy :is(h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1),
+:root[data-density="cozy"] :is(h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1) {
     padding: 10px 0px !important;
     margin: 0px 0px 0.65rem 0px !important;
     font-size: calc(var(--fs-2xl) * 0.8) !important;
@@ -10933,6 +9929,7 @@ img.pf-gulaboo-fallback {
 }
 .ife-btn:hover { filter: brightness(1.1); }
 .ife-btn:active { transform: scale(.97); }
+.ife-btn.pill { height: 36px; padding: 0 18px; border-radius: var(--ife-r-pill); }  /* on pages; plain .ife-btn inside panels */
 .ife-btn.danger { background: var(--ife-error-bg) !important; border: 1px solid var(--ife-error-line); color: var(--ife-text-0) !important; }
 
 .ife-chip {
@@ -11639,15 +10636,17 @@ img.pf-gulaboo-fallback {
 table.no-popunder:not(.blk_header, .blk_header *) { display: none !important; }
 body { margin: 0 !important; }
 
+/* The header, the search bar and the content share one left and one right edge. */
 #ife-header {
+  --edge: max(20px, calc(50% - 920px));
   position: sticky;
   top: 0;
   z-index: 400;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   height: 60px;
-  padding: 0 20px;
+  padding: 0 var(--edge);
   box-sizing: border-box;
   border-bottom: 1px solid var(--ife-line-glass);
   background: rgba(15, 15, 15, .78);
@@ -11657,109 +10656,124 @@ body { margin: 0 !important; }
 }
 #ife-header, #ife-header *:not(.ife-logo, .ife-logo b) { font-family: var(--ife-font) !important; }
 #ife-header a { text-decoration: none; }
-.ife-logo { flex: none; color: var(--ife-text-0) !important; font-family: var(--ife-logo-font, var(--ife-font)) !important; font-size: 18px; font-weight: var(--ife-logo-weight, 700); letter-spacing: -.02em; }
+#ife-header [hidden] { display: none !important; }
+.ife-logo { flex: none; color: var(--ife-text-0) !important; font-family: var(--ife-logo-font, var(--ife-font)) !important; font-size: 20px; font-weight: var(--ife-logo-weight, 700); letter-spacing: -.02em; }
 #ife-header .ife-logo b { font-family: inherit !important; }
 .ife-logo b { color: var(--ife-accent) !important; font-weight: inherit; }
-#ife-header nav { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-:is(#ife-header nav > a, .ife-niche-menu > summary) {
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: var(--ife-r-pill);
-  background: transparent !important;
-  color: var(--ife-text-2) !important;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  list-style: none;
-  transition: background var(--ife-t-hover), color var(--ife-t-hover);
-}
-.ife-niche-menu > summary::-webkit-details-marker { display: none; }
-:is(#ife-header nav > a, .ife-niche-menu > summary):hover, .ife-niche-menu[open] > summary { background: var(--ife-veil-2) !important; color: var(--ife-text-0) !important; }
-#ife-header nav > a[aria-current] { background: var(--ife-accent-soft) !important; color: var(--ife-text-0) !important; }
-:is(#ife-header a, .ife-niche-menu > summary, .ife-tile, .ife-shot, .ife-archive-row):focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
-.ife-niche-menu { flex: none; margin-left: -14px; }
-.ife-niche-menu > .ife-menu {
-  position: fixed;
-  top: 64px;
-  left: 20px;
-  right: 20px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: 1100px;
-  max-height: calc(100vh - 90px);
-  margin: 0 auto;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
+.ife-header-tools { flex: none; display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.ife-keys { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 9px 0 12px !important; border: 1px solid var(--ife-line-glass-strong); border-radius: var(--ife-r-pill); background: transparent !important; color: var(--ife-text-2) !important; cursor: pointer; transition: border-color var(--ife-t-hover), color var(--ife-t-hover); }
+.ife-keys:hover { border-color: var(--ife-accent); color: var(--ife-text-0) !important; }
+.ife-icon-btn.has-new::after { content: ''; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--ife-accent); box-shadow: 0 0 0 2px var(--ife-bg-0); }
+#ife-menu { position: absolute; top: 68px; left: var(--edge); display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 380px; max-width: calc(100vw - 40px); max-height: calc(100vh - 88px); padding: 6px; overflow-y: auto; }
+#ife-menu > h2 { grid-column: 1 / -1; display: flex; align-items: center; height: 26px; margin: 0 !important; padding: 0 12px !important; border: 0; background: none; color: var(--ife-text-4) !important; font-size: 11px !important; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; }
+#ife-menu > a { display: flex; align-items: center; height: 36px; padding: 0 12px; border-radius: var(--ife-r-md); color: var(--ife-text-1) !important; font-size: 13px; font-weight: 500; transition: background var(--ife-t-hover), color var(--ife-t-hover); }
+#ife-menu > a:hover { background: var(--ife-veil-2); color: var(--ife-text-0) !important; }
+#ife-menu > a[aria-current] { background: var(--ife-accent-soft); color: var(--ife-text-0) !important; }
+:is(#ife-header a, .ife-keys, .ife-tile, .ife-shot, .ife-day a, .ife-side-row, .ife-face, .ife-club):focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
+
 .ife-search {
-  flex: 1 1 200px;
+  position: sticky;
+  top: 72px;
+  z-index: 300;
   display: flex;
   align-items: center;
-  gap: 10px;
-  max-width: 420px;
-  min-width: 120px;
-  height: 36px;
-  margin: 0 0 0 auto;
-  padding: 0 14px;
+  gap: 12px;
+  width: 100%;
+  max-width: 920px;
+  height: 64px;
+  margin: 24px auto;
+  padding: 0 12px 0 22px;
   box-sizing: border-box;
-  border: 1px solid var(--ife-line-3);
+  border: 1px solid var(--ife-line-glass-strong);
   border-radius: var(--ife-r-pill);
-  background: var(--ife-bg-input);
+  background: var(--ife-glass-bar);
+  box-shadow: var(--ife-shadow-bar);
   color: var(--ife-text-4);
+  backdrop-filter: blur(var(--ife-blur));
+  -webkit-backdrop-filter: blur(var(--ife-blur));
+  font-family: var(--ife-font);
   transition: border-color var(--ife-t-hover);
 }
+.ife-search.is-alone { width: calc(100% - 40px); }
 .ife-search > svg { flex: none; }
 .ife-search:focus-within { border-color: var(--ife-accent); }
-.ife-search input {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  box-shadow: none;
-  background: transparent !important;
-  color: var(--ife-text-1) !important;
-  font-size: 14px;
-}
-.ife-search input::placeholder { color: var(--ife-text-5); }
-.ife-header-tools { flex: none; display: flex; align-items: center; gap: 8px; }
-.ife-icon-btn.has-new::after { content: ''; position: absolute; top: 0; right: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--ife-accent); }
+.ife-search input { flex: 1; width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; box-shadow: none; background: transparent !important; color: var(--ife-text-0) !important; font: 400 17px/1 var(--ife-font) !important; }
+.ife-search input::placeholder { color: var(--ife-text-4); }
+.ife-search .ife-btn { height: 44px; padding: 0 24px; box-shadow: 0 0 24px color-mix(in srgb, var(--ife-accent) 35%, transparent); font-size: 14px; }
+.ife-search .ife-kbd { margin-right: 10px; }
 
 /* =========================================================
-   SEARCH RESULTS
+   PAGE FRAME
    ========================================================= */
-.ife-home-top { padding: 0 10px; }
-.ife-results { padding: 24px 10px; font-family: var(--ife-font); text-align: left; }
-.ife-results [hidden] { display: none !important; }
-.ife-results > h1 { margin: 0; color: var(--ife-text-0) !important; font: 700 20px/1.2 var(--ife-font); letter-spacing: -.02em; overflow-wrap: anywhere; }
-.ife-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
-.ife-results > .ife-chip-row { padding: 12px 0 0; }
-.ife-select { position: relative; color: var(--ife-text-4) !important; }
-.ife-select > select { height: 100%; margin: 0 -8px 0 0; padding: 0; border: 0; outline: 0; background: transparent !important; color: var(--ife-text-1) !important; font: 500 12px/1 var(--ife-font); }
-.ife-select > select option { background: var(--ife-bg-2); }
-.ife-select:focus-within { border-color: var(--ife-accent); }
+.ife-old-page { display: none !important; }
+.ife-page { display: block; max-width: 1880px; margin: 0 auto; padding: 0 20px 120px; box-sizing: border-box; color: var(--ife-text-1); font: 400 13px/1.45 var(--ife-font); text-align: left; }
+.ife-page [hidden] { display: none !important; }
+.ife-page a { text-decoration: none; }
+.ife-page :is(h1, h2, h3, p, dl, dd) { margin: 0; padding: 0; }
+.ife-layout { display: flex; align-items: flex-start; gap: 20px; }
+.ife-layout > main { flex: 1; min-width: 0; }
+
+.ife-side { position: sticky; top: 148px; flex: none; width: 232px; max-height: calc(100vh - 164px); padding: 8px; box-sizing: border-box; overflow-y: auto; scrollbar-width: thin; border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-box); background: var(--ife-glass-card); }
+.ife-side:empty { display: none; }
+.ife-side > * + * { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--ife-line-glass); }
+.ife-side-rows > h2 { display: flex; align-items: center; height: 30px; padding: 0 10px; color: var(--ife-text-3) !important; font: 600 12px/1 var(--ife-font); }
+.ife-side-row { display: flex; align-items: center; gap: 10px; width: 100%; height: 32px; padding: 0 10px !important; box-sizing: border-box; border: 0; border-radius: var(--ife-r-sm); background: transparent !important; color: var(--ife-text-1) !important; font: 500 13px/1.3 var(--ife-font); text-align: left; cursor: pointer; transition: background var(--ife-t-hover), color var(--ife-t-hover); }
+.ife-side-row:hover { background: var(--ife-veil-2) !important; color: var(--ife-text-0) !important; }
+.ife-side-row[aria-current] { background: var(--ife-accent-sel) !important; color: var(--ife-text-0) !important; font-weight: 600; }
+.ife-side-row > svg { flex: none; color: var(--ife-text-3); }
+.ife-side-row[aria-current] > svg { color: var(--ife-accent); }
+.ife-side-row > span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ife-side-row > small { flex: none; color: var(--ife-text-4); font-size: 11px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.ife-side-more { display: none; }
+.ife-side-card { padding: 10px; }
+.ife-side-card[hidden] { display: none; }
+.ife-side > [hidden]:first-child + * { margin-top: 0; padding-top: 0; border-top: 0; }
+.ife-side > .ife-side-card:not(:first-child) { padding-top: 18px; }
+.ife-side-card h1 { color: var(--ife-text-0) !important; font: 700 20px/1.2 var(--ife-font); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ife-side-card p { margin-top: 8px; color: var(--ife-text-3); overflow-wrap: anywhere; }
+.ife-face { flex: none; display: grid; place-items: center; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: var(--ife-bg-2); color: var(--ife-text-4); }
+.ife-face > img { display: block; width: 100% !important; height: 100% !important; border: 0; object-fit: cover; }
+.ife-side-card .ife-face.lg { width: 88px; height: 88px; }
+.ife-side-card .ife-face.lg + h1 { margin-top: 12px; }
+.ife-side-by { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--ife-text-0) !important; font-weight: 600; }
+.ife-side-by > .ife-face { width: 32px; height: 32px; }
+.ife-side-by:hover > span:last-child { text-decoration: underline; }
+.ife-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+.ife-side-card > .ife-facts { margin-top: 14px; }
+.ife-facts dt { color: var(--ife-text-4); }
+.ife-facts dd { color: var(--ife-text-1); text-align: right; font-variant-numeric: tabular-nums; }
+.ife-side-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ife-side-actions > :is(.ife-btn, #favorites_container) { flex: 1 1 auto; }
+.ife-side-actions .ife-btn { white-space: nowrap; }
+.ife-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ife-side-card > .ife-chips { margin-top: 14px; }
+
+.ife-page-head, .ife-block > header { display: flex; align-items: center; gap: 10px; min-height: 36px; margin-bottom: 10px; }
+.ife-page-head h1 { min-width: 0; color: var(--ife-text-0) !important; font: 700 26px/1.2 var(--ife-font); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ife-block > header h2 { color: var(--ife-text-0) !important; font: 700 20px/1.2 var(--ife-font); letter-spacing: -.02em; }
+:is(.ife-page-head, .ife-block > header) small { white-space: nowrap; color: var(--ife-text-4) !important; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ife-head-end { flex: none; display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.ife-head-end > a:not([class]) { color: var(--ife-text-3) !important; font-weight: 500; }
+.ife-head-end > a:not([class]):hover { color: var(--ife-text-0) !important; }
+.ife-layout > main > * + .ife-block { margin-top: 32px; }
+.ife-empty { padding: 80px 0 !important; color: var(--ife-text-3); font-size: 14px; text-align: center; }
+.ife-more { display: flex; justify-content: center; margin-top: 24px; }
+.ife-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 16px; }
+.ife-chip { text-decoration: none; white-space: nowrap; box-sizing: border-box; }
 .ife-chip[aria-current] { border-color: var(--ife-accent-line); background: var(--ife-accent-sel) !important; color: var(--ife-text-0) !important; }
-.ife-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.ife-empty { margin: 80px 0; color: var(--ife-text-3); font-size: 14px; text-align: center; }
 
 /* =========================================================
-   TILES, CHIPS AND LISTS
+   TILES
    ========================================================= */
-/* ImageFap lays its pages out in fixed-width tables with white cells. */
-:is(table, td):has(.ife-grid, .ife-archive, .ife-chip-wrap) { width: 100% !important; background: transparent !important; }
-td:has(> .ife-home-grid) + td[valign="top"] { display: none !important; }
-.ife-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--ife-tile-w), 1fr)); gap: 6px; margin: 12px 0 32px; text-align: left; }
+.ife-grid { display: grid; grid-template-columns: repeat(var(--ife-cols, 6), minmax(0, 1fr)); gap: 6px; }
+.ife-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 6px * (var(--ife-cols, 6) - 1)) / var(--ife-cols, 6)); gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--ife-r-lg); }
+.ife-shelf > * { scroll-snap-align: start; }
+.ife-shelf-arrows { display: flex; gap: 6px; }
+.ife-shelf-arrows > :disabled { opacity: .4; cursor: default; }
 .ife-tile { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--ife-r-lg); background: var(--ife-bg-2); color: var(--ife-text-0); text-decoration: none; }
 .ife-tile::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); pointer-events: none; transition: box-shadow var(--ife-t-hover); }
 .ife-tile:hover::after { box-shadow: inset 0 0 0 1px var(--ife-accent-line); }
-.ife-tile img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover; border: 0; border-radius: 0; }
+.ife-tile img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; margin: 0; object-fit: cover; border: 0; border-radius: 0; }
 .ife-tile-empty > svg { position: absolute; inset: 0; margin: auto; color: var(--ife-text-5); }
 .ife-shot { position: absolute; inset: 0; visibility: hidden; }
 .ife-shot.on { visibility: visible; }
@@ -11770,156 +10784,114 @@ td:has(> .ife-home-grid) + td[valign="top"] { display: none !important; }
 .ife-tile > .ife-icon-btn { position: absolute; top: 18px; right: 8px; opacity: 0; transition: opacity var(--ife-t-hover), color var(--ife-t-hover), border-color var(--ife-t-hover); }
 .ife-tile:hover > .ife-icon-btn, .ife-tile > .ife-icon-btn:focus-visible { opacity: 1; }
 @media (hover: none) { .ife-tile > .ife-icon-btn { top: 8px; width: 36px; height: 36px; opacity: 1; } }
-.ife-badge {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  display: grid;
-  place-items: center;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 7px;
-  box-sizing: border-box;
-  border: 1px solid var(--ife-line-glass-strong);
-  border-radius: var(--ife-r-pill);
-  background: rgba(16, 16, 19, .72) !important;
-  color: var(--ife-text-0);
-  font: 700 10px/1 var(--ife-font);
-  pointer-events: none;
-  transition: opacity var(--ife-t-hover);
-}
+.ife-badge { position: absolute; top: 8px; left: 8px; display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; border: 1px solid var(--ife-line-glass-strong); border-radius: var(--ife-r-pill); background: rgba(16, 16, 19, .72) !important; color: var(--ife-text-0); font: 700 10px/1 var(--ife-font); pointer-events: none; transition: opacity var(--ife-t-hover); }
 .ife-tile:hover .ife-shot-bar ~ .ife-badge, .ife-tile:hover .ife-badge:has(~ .ife-shot-bar) { opacity: 0; }
-.ife-caption { position: absolute; inset: auto 0 0; display: grid; gap: 2px; padding: 36px 10px 10px; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); font: 400 12px/1.3 var(--ife-font); pointer-events: none; }
-.ife-caption .ife-tile-author { color: inherit !important; text-decoration: none; }
-.ife-caption > * { min-width: 0; overflow: hidden; color: var(--ife-text-2) !important; white-space: nowrap; text-overflow: ellipsis; }
-.ife-caption > :first-child { color: var(--ife-text-0) !important; font-size: 13px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+.ife-caption { position: absolute; inset: auto 0 0; padding: 36px 10px 10px; background: linear-gradient(transparent, rgba(0, 0, 0, .78)); font: 400 12px/1.35 var(--ife-font); pointer-events: none; }
+.ife-caption > * { display: block; overflow: hidden; color: var(--ife-text-1) !important; white-space: nowrap; text-overflow: ellipsis; }
+.ife-caption > :first-child { color: var(--ife-text-0) !important; font-size: 13px; font-weight: 600; }
+.ife-caption .ife-tile-author { color: inherit !important; }
 .ife-caption a { pointer-events: auto; }
 .ife-caption a:hover { text-decoration: underline; }
-
-.ife-chip { text-decoration: none; white-space: nowrap; box-sizing: border-box; }
-.ife-chip small { color: var(--ife-text-4); font-size: 11px; font-variant-numeric: tabular-nums; }
-.ife-chip-wrap { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px; margin: 12px 0 32px; }
-.ife-chip-row { display: flex; gap: 6px; padding: 16px 10px 4px; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 60px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 60px), transparent); }
-.ife-chip-row > .ife-chip { flex: none; }
-
-.ife-archive { margin-bottom: 24px; text-align: left; }
-.ife-archive > .ife-section { padding: 0 10px; font-family: var(--ife-font); }
-.ife-archive-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); column-gap: 16px; }
-.ife-archive-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; align-items: center; gap: 12px; height: 36px; padding: 0 10px; border-radius: var(--ife-r-sm); font: 500 13px/1 var(--ife-font); text-decoration: none; transition: background var(--ife-t-hover); }
-.ife-archive-row:hover { background: var(--ife-veil-2); }
-.ife-archive-row > span { overflow: hidden; color: var(--ife-text-4) !important; font-size: 12px; line-height: 1.4; white-space: nowrap; text-overflow: ellipsis; }
-.ife-archive-row > :first-child { color: var(--ife-text-1) !important; font-size: 13px; }
-.ife-archive-row > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
-
-@media (max-width: 1100px) {
-  #ife-header nav { flex: 1 1 0; mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
-  .ife-search { flex: 0 1 220px; }
-}
-@media (max-width: 760px) {
-  #ife-header { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 4px 8px; }
-  .ife-header-tools { margin-left: auto; }
-  .ife-header-tools .ife-icon-btn, .ife-header-tools .ife-btn { height: 44px; }
-  .ife-header-tools .ife-icon-btn { width: 44px; }
-  #ife-header nav { order: 3; }
-  .ife-niche-menu { order: 4; margin: 0; }
-  :is(#ife-header nav > a, .ife-niche-menu > summary) { height: 44px; }
-  .ife-search { order: 2; flex: 1 1 100%; max-width: none; height: 44px; }
-  .ife-search input { font-size: 16px; }
-  .ife-niche-menu > .ife-menu { inset: auto 0 0; max-height: 78vh; border-radius: var(--ife-r-sheet) var(--ife-r-sheet) 0 0; }
-  .ife-chip { height: 36px; }
-  .ife-grid { grid-template-columns: 1fr 1fr; gap: 4px; }
-  .ife-tile { aspect-ratio: 3 / 4; }
-  .ife-archive-row { height: 44px; }
-}
-
-/* =========================================================
-   GALLERY PAGE
-   ========================================================= */
-:is(table, tbody, tr, td, #main):has(.ife-gallery-page) { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
-td:has(.ife-gallery-page) ~ td { display: none !important; }
-.ife-tabs { display: flex; gap: 2px; margin: 0 0 16px; overflow-x: auto; scrollbar-width: none; }
-.ife-tabs > a { flex: none; display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: var(--ife-r-pill); color: var(--ife-text-3) !important; font: 500 13px/1 var(--ife-font); text-decoration: none; transition: background var(--ife-t-hover), color var(--ife-t-hover); }
-.ife-tabs > a:hover { background: var(--ife-veil-2); color: var(--ife-text-0) !important; }
-.ife-tabs > a[aria-current] { background: var(--ife-accent-soft); color: var(--ife-text-0) !important; }
-.ife-tabs > a:focus-visible { outline: 2px solid var(--ife-accent); outline-offset: -2px; }
-.ife-page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.ife-page-head > :first-child { min-width: 0; }
-.ife-page-head h1 { margin: 0; color: var(--ife-text-0) !important; font: 700 20px/1.2 var(--ife-font); letter-spacing: -.02em; overflow-wrap: anywhere; }
-.ife-page-head p { margin: 6px 0 0; color: var(--ife-text-3); font: 400 13px/1.45 var(--ife-font); overflow-wrap: anywhere; }
-.ife-page-head p > a { color: var(--ife-text-1) !important; font-weight: 600; text-decoration: none; }
-.ife-page-head p > a:hover { text-decoration: underline; }
-.ife-page-head .ife-gallery-text { max-width: 70ch; color: var(--ife-text-2); }
-.ife-page-actions { flex: none; display: flex; align-items: center; gap: 8px; }
-.ife-page-actions a.ife-btn { text-decoration: none; white-space: nowrap; }
-.ife-gallery-page .ife-filters > .ife-chip { text-decoration: none; }
-/* Details show on hover only, so the photos stay clean. */
+/* Details of a photo show on hover only, so the photos stay clean. */
 .ife-photo > .ife-caption { opacity: 0; transition: opacity var(--ife-t-hover); }
 .ife-photo:is(:hover, :focus-visible) > .ife-caption { opacity: 1; }
 
+/* =========================================================
+   HOME: NEW GALLERIES
+   ========================================================= */
+.ife-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 12px; align-items: start; }
+.ife-day { padding: 8px; border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-box); background: var(--ife-veil-1); }
+.ife-page .ife-day > h3 { padding: 6px 10px 8px; color: var(--ife-text-3) !important; font: 600 12px/1.4 var(--ife-font); }
+.ife-day > a { display: grid; grid-template-columns: minmax(0, 1fr) auto 36px; align-items: center; gap: 12px; height: 34px; padding: 0 10px; border-radius: var(--ife-r-sm); color: var(--ife-text-1) !important; font-weight: 500; transition: background var(--ife-t-hover); }
+.ife-day > a:hover { background: var(--ife-veil-2); color: var(--ife-text-0) !important; }
+.ife-day span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ife-day small { color: var(--ife-text-4); font-size: 12px; font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* =========================================================
+   CARDS: COMMENTS AND CLUBS
+   ========================================================= */
+.ife-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 12px; }
+:is(.ife-comment, .ife-club) { border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-box); background: var(--ife-veil-1); }
+.ife-comment { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 14px; }
+.ife-comment:has(> .ife-tile) { grid-template-columns: 36px minmax(0, 1fr) 52px; }
+.ife-comment > .ife-face { width: 36px; height: 36px; }
+.ife-comment > .ife-tile { width: 52px; border-radius: var(--ife-r-sm); }
+.ife-comment > .ife-tile > .ife-caption { display: none; }
+.ife-comment p { color: var(--ife-text-4); font-size: 12px; }
+.ife-comment p a { color: var(--ife-text-0) !important; font-weight: 600; }
+.ife-comment p a + a, .ife-comment p a:hover { text-decoration: underline; }
+.ife-comment .ife-comment-text { margin-top: 4px; color: var(--ife-text-1); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.ife-replies { margin-top: 10px; padding-left: 12px; border-left: 2px solid var(--ife-line-2); color: var(--ife-text-2); line-height: 1.45; }
+.ife-replies :is(a, b, span, font) { background: transparent !important; color: var(--ife-text-3) !important; font-weight: 500; }
+.ife-club { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 12px; color: var(--ife-text-3) !important; transition: background var(--ife-t-hover), border-color var(--ife-t-hover); }
+.ife-club:hover { border-color: var(--ife-line-glass-strong); background: rgba(255, 255, 255, .07); }
+.ife-club > .ife-tile { width: 96px; }
+.ife-club > div:last-child { display: flex; flex-direction: column; min-width: 0; }
+.ife-page .ife-club h3 { color: var(--ife-text-0) !important; font: 600 14px/1.35 var(--ife-font); overflow-wrap: anywhere; }
+.ife-page .ife-club p { display: -webkit-box; margin-top: 4px; overflow: hidden; font-size: 12.5px; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.ife-club-foot { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: auto; padding-top: 10px; color: var(--ife-text-4); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* =========================================================
+   NEWSFEED
+   ========================================================= */
+/* A post is as wide as four tiles, so its photos line up with every other page. */
+.ife-feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(700px, 100%), 1fr)); gap: 28px 6px; grid-auto-flow: dense; }
+.ife-post > header { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; margin-bottom: 10px; padding-right: 14px; }
+.ife-page .ife-post h2 { overflow: hidden; color: var(--ife-text-0) !important; font: 600 15px/1.35 var(--ife-font); white-space: nowrap; text-overflow: ellipsis; }
+.ife-post h2 a { color: inherit !important; }
+.ife-post header p { overflow: hidden; color: var(--ife-text-3); white-space: nowrap; text-overflow: ellipsis; }
+.ife-post header p a { color: var(--ife-text-1) !important; font-weight: 600; }
+.ife-post header :is(h2, p) a:hover { text-decoration: underline; }
+.ife-post-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+/* Words take one full row, so they never leave a hole beside a gallery. */
+.ife-post:has(> .ife-post-text) { grid-column: 1 / -1; padding: 14px; border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-box); background: var(--ife-veil-1); }
+.ife-post:has(> .ife-post-text) > header { margin: 0; padding: 0; }
+.ife-post header > .ife-tile { width: 44px; border-radius: var(--ife-r-sm); }
+.ife-post header > .ife-tile > .ife-caption { display: none; }
+.ife-page .ife-post-text { margin: 8px 0 0 52px; color: var(--ife-text-1); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+#ife-favorite-menu { position: fixed; inset: auto; width: 280px; max-height: min(420px, calc(100vh - 24px)); margin: 0; padding: 8px; overflow-y: auto; font-family: var(--ife-font); }
+#ife-favorite-menu > form { display: flex; gap: 8px; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--ife-line-glass); }
+#ife-favorite-menu > form > input { flex: 1; min-width: 0; }
+.ife-blog-text { max-width: 760px; margin-bottom: 32px; color: var(--ife-text-1); font: 400 16px/1.6 var(--ife-font); overflow-wrap: anywhere; }
+.ife-blog-text * { font: inherit !important; color: inherit !important; }
+.ife-post-photos .ife-caption { display: none; }
+.ife-seen { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; color: var(--ife-text-3); font-size: 12px; font-weight: 600; }
+.ife-seen::before, .ife-seen::after { content: ''; flex: 1; height: 1px; background: var(--ife-line-3); }
+.ife-icon-btn[aria-pressed="true"] { border-color: var(--ife-pink); color: var(--ife-pink) !important; }
+.ife-icon-btn[aria-pressed="true"] > svg { fill: currentColor; }
+
+/* =========================================================
+   GALLERY, PROFILE AND FOLDERS
+   ========================================================= */
 #favorites_container { position: relative; color: var(--ife-text-3); font: 400 13px/1.4 var(--ife-font); }
-#favorites_container > table { position: absolute; top: 0; right: 0; z-index: 20; width: 260px; }
-#favorites_container :is(table, tbody, tr, td) { border-color: var(--ife-line-glass); text-align: left; }
+#favorites_container > .ife-btn { width: 100%; box-sizing: border-box; }
+#favorites_container > table { width: 100%; border: 0; }
+#favorites_container :is(table, tbody, tr, td) { display: block; padding: 0; border: 0; text-align: left; }
+#favorites_container td[style*="none"] { display: none; }
 #favorites_container > table :is(td, font, b) { background: transparent !important; color: var(--ife-text-1) !important; }
 :is(#favorites_container :is(select, input[type="text"]), .ife-editor :is(input, textarea)) { width: 100%; box-sizing: border-box; margin: 4px 0; padding: 9px 12px; border: 1px solid var(--ife-line-3); border-radius: var(--ife-r-lg); outline: 0; background: var(--ife-bg-input) !important; color: var(--ife-text-1) !important; font: 400 14px/1.4 var(--ife-font); }
 :is(#favorites_container :is(select, input[type="text"]), .ife-editor :is(input, textarea)):focus { border-color: var(--ife-accent); }
-#favorites_container :is(input[type="button"], input[type="submit"]) { height: var(--ife-btn-h); margin-top: 8px; padding: 0 14px; border: 0; border-radius: var(--ife-r-sm); background: var(--ife-accent) !important; color: var(--ife-on-accent) !important; font: 600 13px/1 var(--ife-font); cursor: pointer; }
-.ife-editor { max-width: 560px; margin: 12px 0 0; color: var(--ife-text-3); font: 400 13px/1.4 var(--ife-font); }
-
-.ife-fans { margin-top: 32px; }
-.ife-fans:not(:has(#galleryUsersFavorites a)) { display: none; }
-.ife-fans > h2 { margin: 0 0 12px; color: var(--ife-text-0) !important; font: 700 16px/1.2 var(--ife-font); letter-spacing: -.02em; text-align: left; }
-#galleryUsersFavorites { --ife-tile-w: 110px; font: 500 13px/1.4 var(--ife-font); text-align: left; }
-#galleryUsersFavorites > .ife-grid { margin-bottom: 12px; }
-#galleryUsersFavorites a.ife-chip { display: inline-flex; margin-right: 6px; }
-@media (max-width: 760px) {
-  .ife-page-head { flex-wrap: wrap; }
-  .ife-page-actions :is(.ife-btn, .ife-icon-btn), .ife-tabs > a { height: 44px; }
-  .ife-page-actions .ife-icon-btn { width: 44px; }
-}
-
-/* =========================================================
-   PROFILE PAGE
-   ========================================================= */
-:is(table, tbody, tr, td, #main):has(.ife-profile-page) { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
-.ife-avatar { flex: none; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: var(--ife-bg-2); }
-.ife-avatar.lg { width: 72px; height: 72px; }
-.ife-avatar > img { display: block; width: 100% !important; height: 100% !important; border: 0; object-fit: cover; }
-a.ife-avatar:focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
-.ife-page-head > .ife-avatar + div { flex: 1; min-width: 0; }
-.ife-profile-page .ife-page-actions { flex-wrap: wrap; justify-content: flex-end; }
-.ife-about { max-width: 70ch; margin: 16px 0 8px; color: var(--ife-text-2); font: 400 14px/1.5 var(--ife-font); white-space: pre-line; overflow-wrap: anywhere; }
+:is(#favorites_container, .ife-editor) :is(input[type="button"], input[type="submit"]) { width: auto; height: 36px; margin-top: 8px; padding: 0 18px; border: 0; border-radius: var(--ife-r-pill); background: var(--ife-accent) !important; color: var(--ife-on-accent) !important; font: 600 13px/1 var(--ife-font); cursor: pointer; }
+.ife-editor { max-width: 560px; margin: 0 0 16px; color: var(--ife-text-3); font: 400 13px/1.4 var(--ife-font); }
+.ife-editor > div { display: flex; align-items: center; gap: 12px; }
+.ife-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.ife-select { color: var(--ife-text-4) !important; }
+.ife-select > select { height: 100%; margin: 0 -8px 0 0; padding: 0; border: 0; outline: 0; background: transparent !important; color: var(--ife-text-1) !important; font: 500 12px/1 var(--ife-font); }
+.ife-select > select option { background: var(--ife-bg-2); }
+.ife-select:focus-within { border-color: var(--ife-accent); }
+#galleryUsersFavorites a.ife-chip { display: inline-flex; margin: 12px 6px 0 0; }
+.ife-about { white-space: pre-line; }
 .ife-about.is-short { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
-.ife-block { margin-top: 32px; }
-.ife-block > header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
-.ife-block h2 { margin: 0; color: var(--ife-text-0) !important; font: 700 16px/1.2 var(--ife-font); letter-spacing: -.02em; }
-.ife-block > header small { color: var(--ife-text-4) !important; font: 500 13px/1.2 var(--ife-font); letter-spacing: 0; }
-.ife-block > header > a { margin-left: auto; color: var(--ife-text-3) !important; font: 500 13px/1.2 var(--ife-font); text-decoration: none; }
-.ife-block > header > a:hover { color: var(--ife-text-0) !important; }
-.ife-block > .ife-grid { margin: 0; }
-.ife-people { --ife-tile-w: 110px; }
-.ife-comment { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; max-width: 760px; padding: 12px 0; }
-.ife-comment + .ife-comment { border-top: 1px solid var(--ife-line-1); }
-.ife-comment p { margin: 0; color: var(--ife-text-4); font: 400 12px/1.4 var(--ife-font); }
-.ife-comment p a { color: var(--ife-text-2) !important; font-weight: 600; text-decoration: none; }
-.ife-comment p a:hover { color: var(--ife-text-0) !important; }
-.ife-comment .ife-comment-text { margin-top: 4px; color: var(--ife-text-1); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-.ife-comment > .ife-tile { width: 64px; }
-.ife-comment > .ife-tile > .ife-caption { display: none; }
-.ife-replies { margin-top: 10px; padding-left: 12px; border-left: 2px solid var(--ife-line-2); color: var(--ife-text-2); font: 400 13px/1.45 var(--ife-font); }
-.ife-replies :is(a, b, span, font) { background: transparent !important; text-decoration: none; color: var(--ife-text-3) !important; font-weight: 500; }
-.ife-replies br { line-height: 1.2; }
-@media (max-width: 760px) {
-  .ife-people { grid-template-columns: repeat(3, 1fr); }
-  .ife-profile-page .ife-page-actions { flex: 1 1 100%; justify-content: flex-start; }
-  .ife-page-actions .ife-chip { height: 44px; }
-}
+.ife-side-card .ife-about + .ife-chip { margin-top: 8px; }
+.ife-status { display: flex; align-items: center; gap: 8px; max-width: none; margin-bottom: 24px; }
 
-/* =========================================================
-   GALLERY AND FAVORITES FOLDERS
-   ========================================================= */
-.ife-folders-page > .ife-page-head { margin-top: 24px; }
-.ife-folders-page > .ife-chip-row { margin-top: 12px; }
-.ife-folders-page .ife-btn:disabled { opacity: .5; cursor: default; }
+/* Favorites: the only page with display type. */
+.ife-hero { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 40px; padding: 32px 0 24px; }
+.ife-hero strong { color: var(--ife-accent); font: 800 clamp(96px, 11vw, 200px)/.86 var(--ife-font); letter-spacing: -.07em; }
+.ife-page .ife-hero h1 { color: var(--ife-text-0) !important; font: 800 clamp(40px, 4.4vw, 76px)/.98 var(--ife-font); letter-spacing: -.04em; }
+.ife-hero h1 span { display: block; color: #8a8a94; }
+.ife-hero + .ife-search { max-width: none; margin: 24px 0 16px; }
+.ife-page-head .ife-btn:disabled { opacity: .5; cursor: default; }
 /* While you pick galleries, the whole tile is the checkbox. */
 .ife-pick { position: absolute; inset: 0; z-index: 2; display: block; border-radius: inherit; background: rgba(16, 16, 19, .35); cursor: pointer; }
 .ife-pick:hover { background: transparent; }
@@ -11927,6 +10899,56 @@ a.ife-avatar:focus-visible { outline: 2px solid var(--ife-accent); outline-offse
 .ife-pick:has(:checked) { background: transparent; box-shadow: inset 0 0 0 2px var(--ife-accent); }
 .ife-pick:has(:focus-visible) { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
 .ife-tile:has(> .ife-pick:not([hidden])) > .ife-icon-btn { visibility: hidden; }
+
+/* =========================================================
+   PHONES
+   The sidebar turns into rows of chips. A person or gallery card keeps its place on top.
+   ========================================================= */
+@media (max-width: 860px) {
+  #ife-header { --edge: 12px; height: 54px; }
+  .ife-header-tools { gap: 6px; }
+  .ife-keys, #ife-header-favorites, #ife-header .ife-icon-btn[data-ife-tip="Profile"] { display: none; }
+  #ife-header :is(.ife-icon-btn, .ife-btn) { height: 44px; }
+  #ife-header .ife-icon-btn { width: 44px; }
+  #ife-menu { top: 60px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 72px); }
+  #ife-menu > a { height: 44px; }
+  .ife-search, .ife-hero + .ife-search { top: 60px; height: 52px; margin: 12px 0; padding: 0 6px 0 16px; }
+  .ife-search.is-alone { width: calc(100% - 24px); margin: 12px; }
+  .ife-search input { font-size: 16px !important; }
+  .ife-search .ife-btn { height: 40px; padding: 0 16px; font-size: 13px; }
+  .ife-page { padding: 0 12px 96px; }
+  .ife-layout { display: block; }
+  .ife-side { position: static; width: auto; max-height: none; margin-bottom: 16px; padding: 0; overflow: visible; border: 0; background: none; }
+  .ife-side > * + * { margin-top: 12px; padding-top: 0; border: 0; }
+  .ife-side > .ife-side-rows { display: flex; gap: 6px; margin-inline: -12px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .ife-side > .ife-side-rows + .ife-side-rows { margin-top: 8px; }
+  .ife-side:not(.is-open) > .ife-side-rows ~ .ife-side-rows { display: none; }
+  .ife-side-rows > h2 { display: none; }
+  .ife-side.is-open .ife-side-rows > h2 { display: flex; flex: none; height: 44px; padding: 0 4px; }
+  .ife-side-row { flex: none; width: auto; height: 44px; padding: 0 14px !important; border: 1px solid var(--ife-line-3); border-radius: var(--ife-r-pill); background: var(--ife-bg-3) !important; }
+  .ife-side-row > svg { display: none; }
+  .ife-side-row[aria-current] { border-color: var(--ife-accent-line); }
+  .ife-side-more { display: flex; }
+  .ife-side > .ife-side-card:not(:first-child), .ife-side-card { padding: 0; }
+  .ife-side-card .ife-face.lg { float: left; width: 64px; height: 64px; margin-right: 14px; }
+  .ife-side-card .ife-face.lg + h1 { min-height: 64px; margin: 0; display: flex; align-items: center; }
+  .ife-facts { grid-template-columns: repeat(2, auto 1fr); gap: 6px 10px; }
+  .ife-facts dd { text-align: left; }
+  .ife-side-actions .ife-btn, .ife-more .ife-btn { height: 44px; }
+  .ife-chip { height: 36px; }
+  .ife-page-head { flex-wrap: wrap; }
+  .ife-page-head .ife-head-end:has(.ife-chip) { flex-wrap: wrap; width: 100%; margin: 0; }
+  .ife-page-head .ife-chip { height: 44px; padding: 0 16px; }
+  .ife-grid { gap: 4px; }
+  .ife-shelf { grid-auto-columns: 42%; gap: 4px; }
+  .ife-shelf-arrows { display: none; }
+  .ife-tile { aspect-ratio: 3 / 4; }
+  .ife-day > a { height: 44px; }
+  .ife-post > header { padding-right: 0; }
+  .ife-post-photos { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 42%; gap: 4px; margin: 0 -12px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .ife-post header .ife-icon-btn { width: 44px; height: 44px; }
+  .ife-hero { padding-top: 20px; }
+}
 /* Maps the variables that upstream styles read to the design tokens. Pages not rewritten yet get their look from here. */
 :root {
   --if-bg-base: var(--ife-bg-0);
@@ -12017,6 +11039,11 @@ const IFE_ICONS = {
   blur: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61M2 2l20 20"/>',
   type: '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
   plus: '<path d="M5 12h14M12 5v14"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
+  feed: '<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>',
+  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',
+  pen: '<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   reset: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
 };
 
@@ -12713,16 +11740,6 @@ function formatCount(num) {
   return num.toString();
 }
 
-// One row of the largest niches. The rest are in the header menu.
-function buildNicheRow(niches) {
-  var row = document.createElement('div');
-  row.className = 'ife-chip-row';
-  niches.slice().sort(function (a, b) { return b.count - a.count; }).slice(0, 24).forEach(function (niche) {
-    row.appendChild(createNicheChip(niche));
-  });
-  return row;
-}
-
 function cleanOurNichesDOM() {
   var foundCats = document.querySelectorAll('.changeCat');
   var outerNichesTable = null;
@@ -12817,8 +11834,6 @@ function cleanOurNichesDOM() {
       GM_setValue('pf_cached_niches', JSON.stringify(niches));
     } catch (e) {}
 
-    var wrapper = buildNicheRow(niches);
-
     // Clean up sidebar column and outer table completely
     if (!sidebarTd && outerNichesTable) {
       var candidateTd = outerNichesTable.closest('td');
@@ -12848,24 +11863,6 @@ function cleanOurNichesDOM() {
       sidebarTd.style.setProperty('width', '0px', 'important');
       sidebarTd.style.setProperty('padding', '0px', 'important');
       sidebarTd.style.setProperty('margin', '0px', 'important');
-    }
-
-    // Insert wrapper cleanly above outer table
-    var exppContainer = document.querySelector('td.expp-container');
-    if (exppContainer) {
-      var parentTable = exppContainer.closest('table');
-      if (parentTable) {
-        parentTable.parentNode.insertBefore(wrapper, parentTable);
-      } else {
-        exppContainer.insertBefore(wrapper, exppContainer.firstChild);
-      }
-    } else {
-      var mainEl = document.getElementById('main') || document.querySelector('#main table');
-      if (mainEl) {
-        mainEl.parentNode.insertBefore(wrapper, mainEl);
-      } else {
-        document.body.insertBefore(wrapper, document.body.firstChild);
-      }
     }
   }
 }
@@ -12934,65 +11931,6 @@ function cleanFeaturedMembersDOM() {
   });
 }
 
-function cleanMemberInterestsDOM() {
-  var h2s = document.querySelectorAll('h2');
-  var targetH2 = null;
-  h2s.forEach(function (h2) {
-    if ((h2.textContent || '').toLowerCase().includes('search members by their interests')) {
-      targetH2 = h2;
-    }
-  });
-
-  if (!targetH2 || targetH2.getAttribute('data-pf-cleaned') === 'true') return;
-  targetH2.setAttribute('data-pf-cleaned', 'true');
-
-  var parent = targetH2.parentNode;
-  if (!parent) return;
-
-  var nodesToCollect = [];
-  var links = [];
-  var node = targetH2.nextSibling;
-
-  while (node) {
-    if (node.nodeType === Node.ELEMENT_NODE) {
-      if (node.tagName === 'H2' || node.tagName === 'TABLE' || node.tagName === 'CENTER') {
-        break;
-      }
-      if (node.tagName === 'A' && node.href && node.href.includes('interest=')) {
-        var rawText = (node.textContent || '').trim();
-        if (rawText.length > 0) {
-          links.push({
-            text: rawText,
-            href: node.href,
-          });
-        }
-      }
-    }
-    nodesToCollect.push(node);
-    node = node.nextSibling;
-  }
-
-  if (links.length > 0) {
-    var grid = document.createElement('div');
-    grid.className = 'ife-chip-wrap';
-
-    links.forEach(function (item) {
-      var btn = document.createElement('a');
-      btn.className = 'ife-chip';
-      btn.href = item.href;
-      btn.textContent = item.text;
-      grid.appendChild(btn);
-    });
-
-    nodesToCollect.forEach(function (n) {
-      if (n.parentNode) {
-        n.parentNode.removeChild(n);
-      }
-    });
-
-    targetH2.insertAdjacentElement('afterend', grid);
-  }
-}
 
 /* =========================================================
    #28 JS: cleanVideoDOM() — #10 R2-R3 (also Profile Videos)
@@ -14327,7 +13265,8 @@ function cleanHottestGalleriesDOM() {
             title: titleText,
             url: galleryUrl,
             author: authorText,
-            date: formatRelativeDate(dateText),
+            // Nearly all of them are from today, so only other dates are worth showing.
+            date: formatRelativeDate(dateText).replace(/^Today$/, ''),
             isHD: isHD,
             photos: Array.from(thumbRow.querySelectorAll('a[href*="/photo/"]:has(img[src])')).map(function (a) {
               return { url: a.href, src: a.querySelector('img').getAttribute('src') };
@@ -14390,22 +13329,21 @@ function cleanHottestGalleriesDOM() {
       if (dateGroups.length > 0) {
         var archiveContainer = document.createElement('div');
         dateGroups.forEach(function (group) {
-          var section = document.createElement('section');
-          section.className = 'ife-archive';
-          section.innerHTML = '<div class="ife-section"></div><div class="ife-archive-list"></div>';
-          section.firstElementChild.textContent = group.date;
+          var day = document.createElement('div');
+          day.className = 'ife-day';
+          day.innerHTML = '<h3></h3>';
+          day.firstElementChild.textContent = group.date;
           group.items.forEach(function (item) {
             var row = document.createElement('a');
-            row.className = 'ife-archive-row';
             row.href = item.url;
-            [item.title, item.category, item.picsCount].forEach(function (text) {
-              var cell = document.createElement('span');
-              cell.textContent = text || '';
+            [['span', item.title], ['small', item.category], ['small', item.picsCount]].forEach(function (part) {
+              var cell = document.createElement(part[0]);
+              cell.textContent = part[1] || '';
               row.appendChild(cell);
             });
-            section.lastElementChild.appendChild(row);
+            day.appendChild(row);
           });
-          archiveContainer.appendChild(section);
+          archiveContainer.appendChild(day);
         });
 
         fragment.appendChild(archiveContainer);
@@ -14415,25 +13353,6 @@ function cleanHottestGalleriesDOM() {
       table.remove();
     }
   });
-}
-
-// Galleries come first on the home page, and the headings get shorter.
-function arrangeHome() {
-  if (location.pathname !== '/') return;
-  var names = [[/hottest/i, 'Hottest galleries'], [/featured member/i, 'Featured members'], [/interests/i, 'Interests'], [/latest porn videos/i, 'Latest videos']];
-  document.querySelectorAll('h2').forEach(function (heading) {
-    var match = names.find(function (entry) { return entry[0].test(heading.textContent); });
-    if (match) heading.textContent = match[1];
-  });
-  var grid = document.querySelector('.ife-home-grid');
-  var top = document.querySelector('.ife-chip-row');
-  if (!grid || !top) return;
-  var section = document.createElement('section');
-  section.className = 'ife-home-top';
-  var heading = Array.from(document.querySelectorAll('h2')).find(function (node) { return node.textContent === 'Hottest galleries'; });
-  if (heading) section.appendChild(heading);
-  section.appendChild(grid);
-  top.after(section);
 }
 
 function cleanCategoriesDOM() {
@@ -14533,6 +13452,304 @@ function upgradeThumbUrl(src) {
    #35 CSS: Section 5L (line 5226–6399)
    URL: https://www.imagefap.com/profile.php?user={username}
    ========================================================= */
+// ===================== [PAGE FRAME] =====================
+// Every rewritten page has the same frame: the search bar, a sidebar and the content.
+
+const PHONE_QUERY = '(max-width: 860px)';
+
+// `search` is { placeholder, value, onSubmit } or, to filter the page while you type, { placeholder, onInput }.
+function createSearchBar(search) {
+  var form = document.createElement('form');
+  form.className = 'ife-search';
+  form.setAttribute('role', 'search');
+  form.innerHTML = ifeIcon('search', 20) + '<input type="search" name="search" autocomplete="off">' +
+    (search.onInput ? '<kbd class="ife-kbd">/</kbd>' : '<button type="submit" class="ife-btn pill">Search</button>');
+  var input = form.querySelector('input');
+  input.placeholder = search.placeholder;
+  input.setAttribute('aria-label', search.placeholder);
+  input.value = search.value || '';
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (search.onSubmit && input.value.trim()) search.onSubmit(input.value.trim());
+  });
+  if (search.onInput) input.addEventListener('input', function () { search.onInput(input.value.trim().toLowerCase()); });
+  return form;
+}
+
+function getGallerySearch() {
+  return {
+    placeholder: 'Search galleries',
+    value: /gallery\.php|\/pics\//.test(location.pathname) ? new URLSearchParams(location.search).get('search') || '' : '',
+    onSubmit: searchImageFap,
+  };
+}
+
+// Returns { page, side, main }. `side` stays hidden while it is empty.
+function createPage(name, search = getGallerySearch()) {
+  var page = document.createElement('div');
+  page.className = 'ife-page ife-' + name + '-page';
+  var layout = document.createElement('div');
+  layout.className = 'ife-layout';
+  var side = document.createElement('aside');
+  side.className = 'ife-side';
+  var main = document.createElement('main');
+  layout.append(side, main);
+  page.append(createSearchBar(search), layout);
+  return { page: page, side: side, main: main };
+}
+
+// The page is a direct child of <body>. ImageFap's nested tables cannot change its width or its margins there.
+function mountPage(frame, host) {
+  var old = host;
+  while (old.parentElement && old.parentElement !== document.body) old = old.parentElement;
+  old.before(frame.page);
+  // The old page stays hidden, because ImageFap's scripts still use parts of it.
+  for (var node = frame.page.nextElementSibling; node; node = node.nextElementSibling) {
+    if (!node.matches('script, style, link, dialog, [id^="pf-"], [id^="ife-"], [class^="pf-"]')) node.classList.add('ife-old-page');
+  }
+  for (var before = frame.page.previousElementSibling; before; before = before.previousElementSibling) {
+    if (!before.matches('script, style, link, dialog, table, [id^="pf-"], [id^="ife-"], [class^="pf-"]')) before.classList.add('ife-old-page');
+  }
+  new ResizeObserver(function () { fitGrids(frame.main); }).observe(frame.main);
+}
+
+// A tile is about 190px wide. Few tiles get wider, so a grid has no hole in its last row.
+function countColumns(count, columns) {
+  if (columns > 5 && count < columns) return Math.max(5, count);
+  return columns > 3 && count % columns && count % (columns - 1) === 0 ? columns - 1 : columns;
+}
+
+// Every shelf and every full grid on a page has the same number of columns, so their tiles have one size.
+function fitGrids(main) {
+  var isPhone = window.matchMedia(PHONE_QUERY).matches;
+  var columns = isPhone ? 2 : Math.max(3, Math.floor((main.clientWidth + 6) / 196));
+  main.style.setProperty('--ife-cols', columns);
+  main.querySelectorAll('.ife-grid').forEach(function (grid) {
+    // A teaser shows two full rows, or eight tiles on a phone.
+    if ('teaser' in grid.dataset) {
+      Array.from(grid.children).forEach(function (tile, i) { tile.hidden = i >= (isPhone ? 8 : columns * 2); });
+    } else {
+      grid.style.setProperty('--ife-cols', isPhone ? 2 : countColumns(grid.childElementCount, columns));
+    }
+  });
+}
+
+// ===================== [SIDEBAR] =====================
+
+// `item` is { text, note, icon, href or onClick, isCurrent }.
+function createSideRow(item) {
+  var row = document.createElement(item.href ? 'a' : 'button');
+  row.className = 'ife-side-row';
+  if (item.href) row.href = item.href;
+  else row.type = 'button';
+  if (item.onClick) row.addEventListener('click', item.onClick);
+  if (item.icon) row.innerHTML = ifeIcon(item.icon);
+  var text = document.createElement('span');
+  text.textContent = item.text;
+  row.appendChild(text);
+  if (item.note) {
+    var note = document.createElement('small');
+    note.textContent = item.note;
+    row.appendChild(note);
+  }
+  if (item.isCurrent) row.setAttribute('aria-current', 'true');
+  return row;
+}
+
+function addSideRows(side, title, items) {
+  if (!items.length) return null;
+  var box = document.createElement('div');
+  box.className = 'ife-side-rows';
+  if (title) {
+    var heading = document.createElement('h2');
+    heading.textContent = title;
+    box.appendChild(heading);
+  }
+  box.append(...items.map(createSideRow));
+  side.appendChild(box);
+  addMoreRow(side);
+  return box;
+}
+
+// A phone shows the first group. The others open with this button.
+function addMoreRow(side) {
+  if (side.querySelectorAll('.ife-side-rows').length > 1 && !side.querySelector('.ife-side-more')) {
+    var more = createSideRow({ text: 'More', onClick: function () { more.hidden = side.classList.toggle('is-open'); } });
+    more.classList.add('ife-side-more');
+    side.querySelector('.ife-side-rows').prepend(more);
+  }
+}
+
+// Rows that set one search parameter and reload the page.
+function addSideFilter(side, title, param, options) {
+  return addSideRows(side, title, options.map(function (option) {
+    var url = new URL(location.href);
+    url.searchParams.set(param, option.value);
+    url.searchParams.delete('page');
+    return { text: option.text, note: option.note, href: url.href, isCurrent: option.selected };
+  }));
+}
+
+function addSideCard(side) {
+  var card = document.createElement('div');
+  card.className = 'ife-side-card';
+  side.appendChild(card);
+  return card;
+}
+
+function createFactList(facts) {
+  var list = document.createElement('dl');
+  list.className = 'ife-facts';
+  facts.forEach(function (fact) {
+    if (!fact[1]) return;
+    var term = document.createElement('dt');
+    term.textContent = fact[0];
+    var value = document.createElement('dd');
+    value.textContent = fact[1];
+    list.append(term, value);
+  });
+  return list;
+}
+
+function createFace(src, url, label) {
+  var face = document.createElement(url ? 'a' : 'span');
+  face.className = 'ife-face';
+  if (url) {
+    face.href = url;
+    face.setAttribute('aria-label', label);
+  }
+  if (src) {
+    var img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    face.appendChild(img);
+  } else {
+    face.innerHTML = ifeIcon('user', 18);
+  }
+  return face;
+}
+
+// ===================== [CONTENT] =====================
+
+function addPageHead(main, title, note) {
+  var head = document.createElement('header');
+  head.className = 'ife-page-head';
+  var heading = document.createElement('h1');
+  heading.textContent = title;
+  var count = document.createElement('small');
+  count.textContent = note || '';
+  var end = document.createElement('div');
+  end.className = 'ife-head-end';
+  head.append(heading, count, end);
+  main.appendChild(head);
+  return head;
+}
+
+// `options` is { count, note, url }.
+function createSection(title, options) {
+  var section = document.createElement('section');
+  section.className = 'ife-block';
+  var head = document.createElement('header');
+  var heading = document.createElement('h2');
+  heading.textContent = title;
+  head.appendChild(heading);
+  var count = Number((options?.count || '').replace(/,/g, ''));
+  [count && count.toLocaleString('en'), options?.note && options.note.charAt(0).toUpperCase() + options.note.slice(1).toLowerCase()].filter(Boolean).forEach(function (text) {
+    var small = document.createElement('small');
+    small.textContent = text;
+    head.appendChild(small);
+  });
+  var end = document.createElement('div');
+  end.className = 'ife-head-end';
+  if (options?.url) {
+    var all = document.createElement('a');
+    all.href = options.url;
+    all.textContent = 'See all';
+    end.appendChild(all);
+  }
+  head.appendChild(end);
+  section.appendChild(head);
+  return section;
+}
+
+function createGrid(tiles) {
+  var grid = document.createElement('div');
+  grid.className = 'ife-grid';
+  grid.append(...tiles);
+  return grid;
+}
+
+function createEmptyText(text) {
+  var empty = document.createElement('p');
+  empty.className = 'ife-empty';
+  empty.textContent = text;
+  return empty;
+}
+
+// One row of tiles that scrolls sideways, with arrows in the section header.
+function addShelf(section, tiles) {
+  var title = section.querySelector('h2').textContent.toLowerCase();
+  var shelf = document.createElement('div');
+  shelf.className = 'ife-shelf';
+  shelf.append(...tiles);
+  var arrows = [['Previous', 'left', -1], ['Next', 'right', 1]].map(function (item) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ife-icon-btn sm';
+    setIfeButton(button, item[0] + ' ' + title, item[1]);
+    button.addEventListener('click', function () { shelf.scrollBy({ left: item[2] * shelf.clientWidth, behavior: 'smooth' }); });
+    return button;
+  });
+  var group = document.createElement('div');
+  group.className = 'ife-shelf-arrows';
+  group.append(...arrows);
+  section.querySelector('.ife-head-end').appendChild(group);
+  function update() {
+    var room = shelf.scrollWidth - shelf.clientWidth;
+    group.hidden = room < 2;
+    arrows[0].disabled = shelf.scrollLeft < 2;
+    arrows[1].disabled = shelf.scrollLeft > room - 2;
+  }
+  shelf.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(shelf);
+  section.appendChild(shelf);
+}
+
+// ===================== [MORE PAGES] =====================
+
+function fetchPage(url) {
+  return fetch(url).then(function (response) {
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.text();
+  }).then(function (html) { return new DOMParser().parseFromString(html, 'text/html'); });
+}
+
+// "Load more" adds the next page to the grid. `read` takes a document and returns { tiles, nextUrl }.
+function addLoadMore(main, grid, nextUrl, read) {
+  if (!nextUrl) return;
+  var row = document.createElement('div');
+  row.className = 'ife-more';
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'ife-btn pill';
+  button.textContent = 'Load more';
+  button.addEventListener('click', function () {
+    button.disabled = true;
+    button.textContent = 'Loading';
+    fetchPage(nextUrl).then(function (doc) {
+      var next = read(doc);
+      grid.append(...next.tiles);
+      fitGrids(main);
+      nextUrl = next.tiles.length ? next.nextUrl : '';
+      row.hidden = !nextUrl;
+      button.textContent = 'Load more';
+    }).catch(function () {
+      button.textContent = 'Try again';
+    }).then(function () { button.disabled = false; });
+  });
+  row.appendChild(button);
+  main.appendChild(row);
+}
 // ===================== [TILES] =====================
 // Every thumbnail grid uses these: same size, 4:5, caption at the bottom.
 
@@ -14666,44 +13883,6 @@ function createSortSegment(links, label = 'Sort by') {
   return segment;
 }
 
-function createFilterSelect(label, param, options) {
-  var chip = document.createElement('label');
-  chip.className = 'ife-chip ife-select';
-  chip.textContent = label;
-  var select = document.createElement('select');
-  options.forEach(function (item) {
-    select.add(new Option(item.text, item.value, item.selected, item.selected));
-  });
-  select.addEventListener('change', function () {
-    var url = new URL(location.href);
-    url.searchParams.set(param, select.value);
-    url.searchParams.delete('page');
-    goTo(url.href);
-  });
-  chip.appendChild(select);
-  return chip;
-}
-
-function createFacetRow(facets) {
-  var row = document.createElement('div');
-  row.className = 'ife-chip-row';
-  facets.slice().sort(function (a, b) { return b.isSelected - a.isSelected; }).forEach(function (facet) {
-    var chip = document.createElement('a');
-    chip.className = 'ife-chip';
-    chip.textContent = facet.text;
-    chip.href = facet.isSelected && facet.removeHref ? facet.removeHref : facet.href;
-    if (facet.isSelected) {
-      chip.setAttribute('aria-current', 'true');
-      if (facet.removeHref) {
-        chip.insertAdjacentHTML('beforeend', ifeIcon('x', 12));
-        chip.dataset.ifeTip = 'Remove filter';
-      }
-    }
-    row.appendChild(chip);
-  });
-  return row;
-}
-
 function createPageLinks(items) {
   var pages = document.createElement('nav');
   pages.className = 'ife-pages';
@@ -14711,7 +13890,7 @@ function createPageLinks(items) {
   items.forEach(function (item) {
     var page = document.createElement(item.isCurrent ? 'span' : 'a');
     page.className = 'ife-chip';
-    page.textContent = item.text;
+    page.textContent = item.text.charAt(0).toUpperCase() + item.text.slice(1);
     if (item.isCurrent) page.setAttribute('aria-current', 'page');
     else page.href = item.href;
     pages.appendChild(page);
@@ -14758,9 +13937,7 @@ function readGalleryInfo() {
     rating: rating && Number(rating[2]) ? { score: rating[1].replace(',', '.'), votes: Number(rating[2]) } : null,
     categories: readLinks('cnt_cats'),
     tags: readLinks('cnt_tags'),
-    tabs: Array.from(menu?.querySelectorAll('td.mnu0 a[href]') || [], function (link) {
-      return { text: clean(link.textContent), href: link.href, isActive: /^galleries$/i.test(clean(link.textContent)) };
-    }).filter(function (tab) { return tab.text; }),
+    galleriesUrl: menu?.querySelector('td.mnu0 a[href*="usergallery.php"]')?.href || '',
   };
 }
 
@@ -14812,20 +13989,6 @@ function createPhotoTile(photo) {
   return tile;
 }
 
-function createProfileTabs(tabs) {
-  var row = document.createElement('nav');
-  row.className = 'ife-tabs';
-  row.setAttribute('aria-label', 'Profile');
-  tabs.forEach(function (tab) {
-    var link = document.createElement('a');
-    link.href = tab.href;
-    link.textContent = tab.text;
-    if (tab.isActive) link.setAttribute('aria-current', 'page');
-    row.appendChild(link);
-  });
-  return row;
-}
-
 function createActionChip(label, onClick) {
   var chip = document.createElement(typeof onClick === 'string' ? 'a' : 'button');
   chip.className = 'ife-chip';
@@ -14839,36 +14002,29 @@ function createActionChip(label, onClick) {
   return chip;
 }
 
-function buildGalleryHead(info, photoCount) {
-  var head = document.createElement('header');
-  head.className = 'ife-page-head';
+function addGalleryCard(side, info, photoCount) {
+  var card = addSideCard(side);
   var title = document.createElement('h1');
   title.className = 'ife-gallery-title';
   title.textContent = info.title;
-
-  var meta = document.createElement('p');
+  card.appendChild(title);
   if (info.author) {
     var author = document.createElement('a');
+    author.className = 'ife-side-by';
     author.href = info.authorUrl;
-    author.textContent = info.author;
-    meta.append(author, ' · ');
+    var name = document.createElement('span');
+    name.textContent = info.author;
+    author.append(createFace(''), name);
+    card.appendChild(author);
   }
-  meta.append(photoCount.toLocaleString('en') + (photoCount === 1 ? ' photo' : ' photos'));
-  if (info.rating) {
-    meta.append(' · rated ' + info.rating.score + ' by ' + info.rating.votes.toLocaleString('en') + (info.rating.votes === 1 ? ' person' : ' people'));
-  }
-
-  var text = document.createElement('div');
-  text.append(title, meta);
-  if (info.description) {
-    var description = document.createElement('p');
-    description.className = 'ife-gallery-text';
-    description.textContent = info.description;
-    text.appendChild(description);
-  }
+  if (info.description) card.appendChild(createCollapsedText(info.description));
+  card.appendChild(createFactList([
+    ['Photos', photoCount.toLocaleString('en')],
+    ['Rating', info.rating && info.rating.score + ' from ' + info.rating.votes.toLocaleString('en')],
+  ]));
 
   var actions = document.createElement('div');
-  actions.className = 'ife-page-actions';
+  actions.className = 'ife-side-actions';
   var favorites = document.getElementById('favorites_container');
   if (favorites) {
     setupGalleryFavorites(favorites);
@@ -14881,9 +14037,15 @@ function buildGalleryHead(info, photoCount) {
   setIfeButton(grid, 'Grid', 'grid');
   grid.addEventListener('click', function () { openGalleryGrid(info.id, title.textContent); });
   actions.appendChild(grid);
+  card.appendChild(actions);
 
-  head.append(text, actions);
-  return head;
+  var links = info.categories.concat(info.tags);
+  if (links.length) {
+    var chips = document.createElement('div');
+    chips.className = 'ife-chips';
+    links.forEach(function (link) { chips.appendChild(createActionChip(link.text, link.href)); });
+    card.appendChild(chips);
+  }
 }
 
 // ImageFap swaps this node's content: a link, then a folder form, then "Gallery added to your favorites".
@@ -14895,7 +14057,6 @@ function setupGalleryFavorites(container) {
     var link = container.querySelector(':scope > a');
     var form = container.querySelector(':scope > table');
     if (form) {
-      form.classList.add('ife-menu');
       form.querySelector('input[type="text"]')?.setAttribute('placeholder', 'New folder');
       return;
     }
@@ -14904,7 +14065,7 @@ function setupGalleryFavorites(container) {
     var label = /added to/i.test(container.textContent) ? 'In your favorites' : 'Add to favorites';
     if (link.textContent === label) return;
     if (/login\.php/.test(link.getAttribute('href'))) link.dataset.ifeTip = 'Log in to save galleries';
-    link.className = 'ife-btn';
+    link.className = 'ife-btn pill';
     link.textContent = label;
     container.replaceChildren(link);
   }
@@ -14931,7 +14092,7 @@ function createGalleryEditor(options) {
   var form = document.createElement('form');
   form.className = 'ife-editor';
   form.hidden = true;
-  form.innerHTML = '<label></label><div class="ife-page-actions"><button type="submit" class="ife-btn">Save</button><span role="status"></span></div>';
+  form.innerHTML = '<label></label><div><button type="submit" class="ife-btn pill">Save</button><span role="status"></span></div>';
   var field = document.createElement(options.rows ? 'textarea' : 'input');
   if (options.rows) field.rows = options.rows;
   field.value = native.value;
@@ -14982,7 +14143,7 @@ function buildGalleryOwnerTools(info) {
 
   var tools = document.createElement('div');
   var row = document.createElement('div');
-  row.className = 'ife-filters';
+  row.className = 'ife-tools';
   row.setAttribute('role', 'group');
   row.setAttribute('aria-label', 'Your gallery');
   tools.appendChild(row);
@@ -15035,22 +14196,18 @@ function buildGalleryOwnerTools(info) {
   return tools;
 }
 
-function buildGalleryFooter(info) {
-  var row = document.createElement('div');
-  row.className = 'ife-filters';
-  row.appendChild(createActionChip('Copy link', function () {
-    navigator.clipboard.writeText('https://www.imagefap.com/gallery/' + info.id).then(function () { showToast('Link copied'); }, function () { showToast('Could not copy the link'); });
-  }));
-  row.appendChild(createActionChip('BBCode', function () {
-    window.open('/links.php?gid=' + info.id, 'links', 'width=680,height=720');
-  }));
+function addGalleryLinks(side, info) {
+  var rows = [
+    { text: 'Copy link', onClick: function () {
+      navigator.clipboard.writeText('https://www.imagefap.com/gallery/' + info.id).then(function () { showToast('Link copied'); }, function () { showToast('Could not copy the link'); });
+    } },
+    { text: 'BBCode', onClick: function () { window.open('/links.php?gid=' + info.id, 'links', 'width=680,height=720'); } },
+  ];
   // Signed out, this link only shows an alert.
   var share = document.getElementById('share_lnk');
-  if (share && !/alert\(/.test(share.getAttribute('onclick') || '')) {
-    row.appendChild(createActionChip('Send to a friend', function () { share.click(); }));
-  }
-  row.appendChild(createActionChip('Report', '/contact.php?abuse=2&gid=' + info.id));
-  return row;
+  if (share && !/alert\(/.test(share.getAttribute('onclick') || '')) rows.push({ text: 'Send to a friend', onClick: function () { share.click(); } });
+  rows.push({ text: 'Report', href: '/contact.php?abuse=2&gid=' + info.id });
+  addSideRows(side, '', rows);
 }
 
 // ImageFap loads this list later, and again for each of its pages, as nested tables.
@@ -15058,21 +14215,37 @@ function setupGalleryFans(list) {
   function refresh() {
     var table = list.querySelector(':scope > table');
     if (!table) return;
-    var grid = document.createElement('div');
-    grid.className = 'ife-grid';
+    var tiles = [];
     table.querySelectorAll('a[href*="profile.php"]:has(img)').forEach(function (link) {
       var name = new URL(link.href).searchParams.get('user') || '';
-      grid.appendChild(createTile(link.href, link.querySelector('img').getAttribute('src'), name));
+      tiles.push(createTile(link.href, upgradeThumbUrl(link.querySelector('img').getAttribute('src')), name));
     });
     var more = Array.from(table.querySelectorAll('a[onclick*="loadFavoritesPage"]'));
     more.forEach(function (link) {
       link.className = 'ife-chip';
       link.textContent = link.textContent.replace(/::/g, '').trim();
     });
-    list.replaceChildren(...(grid.childElementCount ? [grid] : []), ...more);
+    var section = list.closest('.ife-block');
+    section.hidden = !tiles.length;
+    section.querySelector('.ife-shelf-arrows')?.remove();
+    list.replaceChildren(...more);
+    addShelf(section, tiles);
+    list.before(section.querySelector('.ife-shelf:last-of-type'));
+    section.querySelectorAll('.ife-shelf').forEach(function (shelf, i) { if (i) shelf.remove(); });
   }
   new MutationObserver(refresh).observe(list, { childList: true });
   refresh();
+}
+
+// The uploader's photo and other galleries come from the profile page.
+function loadMoreFromAuthor(frame, info, section) {
+  fetchProfile(info.author).then(function (profile) {
+    if (profile.src) frame.side.querySelector('.ife-side-by > .ife-face').replaceWith(createFace(profile.src));
+    var galleries = profile.galleries.filter(function (gallery) { return !gallery.url.includes(info.id); });
+    if (!galleries.length) return;
+    addShelf(section, galleries.map(createGalleryTile));
+    section.hidden = false;
+  }).catch(function () { console.warn('[Imagefap Enhancer] Could not read the profile of the uploader'); });
 }
 
 function cleanGalleryPageDOM() {
@@ -15083,64 +14256,52 @@ function cleanGalleryPageDOM() {
   var info = readGalleryInfo();
   var pages = readGalleryPages(gallery);
   var total = Math.max(photos.length, photos[0].total);
+  var frame = createPage('gallery');
+  addGalleryCard(frame.side, info, total);
 
-  var container = document.createElement('div');
-  container.className = 'ife-results ife-gallery-page';
-  if (info.tabs.length) container.appendChild(createProfileTabs(info.tabs));
-  container.appendChild(buildGalleryHead(info, total));
-
-  // Read the owner's links before the native rows go away.
-  var owner = buildGalleryOwnerTools(info);
-  if (owner) container.appendChild(owner);
-
-  var filters = document.createElement('div');
-  filters.className = 'ife-filters';
   var isOnePage = new URLSearchParams(location.search).get('view') === '2';
   if (pages.length > 1 || (isOnePage && total > 24)) {
-    filters.appendChild(createSortSegment(['0', '2'].map(function (view) {
+    addSideRows(frame.side, 'Show', ['0', '2'].map(function (view) {
       var url = new URL(location.href);
       url.searchParams.set('view', view);
       url.searchParams.delete('page');
-      return { text: view === '2' ? 'All' : 'Pages', href: url.href, isActive: (view === '2') === isOnePage };
-    }), 'Show'));
+      return { text: view === '2' ? 'All photos' : 'Pages', href: url.href, isCurrent: (view === '2') === isOnePage };
+    }));
   }
-  info.categories.concat(info.tags).forEach(function (link) { filters.appendChild(createActionChip(link.text, link.href)); });
-  if (filters.childElementCount) container.appendChild(filters);
+  addGalleryLinks(frame.side, info);
 
+  // Read the owner's links before the native rows go away.
+  var owner = buildGalleryOwnerTools(info);
+  if (owner) frame.main.appendChild(owner);
   var isEditing = new URLSearchParams(location.search).get('edit') === '1';
-  var grid = document.createElement('div');
-  grid.className = 'ife-grid';
-  photos.forEach(function (photo) {
+  frame.main.appendChild(createGrid(photos.map(function (photo) {
     var tile = createPhotoTile(photo);
-    if (!isEditing || !photo.deleteUrl) return grid.appendChild(tile);
+    if (!isEditing || !photo.deleteUrl) return tile;
     var cell = document.createElement('div');
-    var remove = createActionChip('Delete', photo.deleteUrl);
-    cell.append(tile, remove);
-    grid.appendChild(cell);
-  });
-  container.appendChild(grid);
-  if (pages.length > 1) container.appendChild(createPageLinks(pages));
-  container.appendChild(buildGalleryFooter(info));
+    cell.append(tile, createActionChip('Delete', photo.deleteUrl));
+    return cell;
+  })));
+  if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
 
+  if (info.author) {
+    var others = createSection('More from ' + info.author, { url: info.galleriesUrl || info.authorUrl });
+    others.hidden = true;
+    frame.main.appendChild(others);
+    loadMoreFromAuthor(frame, info, others);
+  }
   var fans = document.getElementById('galleryUsersFavorites');
   if (fans) {
-    var section = document.createElement('section');
-    section.className = 'ife-fans';
-    section.innerHTML = '<h2>In the favorites of</h2>';
+    var section = createSection('In the favorites of');
     section.appendChild(fans);
+    frame.main.appendChild(section);
     setupGalleryFans(fans);
-    container.appendChild(section);
+    section.hidden = !section.querySelector('.ife-tile');
   }
 
   // ImageFap's own forms stay in the page, hidden, because the editors use them.
-  var host = document.getElementById('main') || gallery.parentElement;
-  var old = document.createElement('div');
-  old.hidden = true;
-  old.append(...host.childNodes);
-  host.append(container, old);
+  mountPage(frame, document.getElementById('main') || gallery);
   gallery.remove();
 }
-
 // ===================== [PROFILE PAGE] =====================
 // /profile.php?user={name} and /profile/{name}
 
@@ -15212,7 +14373,8 @@ function readProfileGalleries(box) {
     return {
       title: link.textContent.trim(),
       url: link.href,
-      count: cells.find(function (text) { return /^\d+$/.test(text); }) || '',
+      // The first cell is the title, which can be a number too.
+      count: cells.slice(1).find(function (text) { return /^\d+$/.test(text); }) || '',
       date: date ? formatRelativeDate(date) : '',
       isHD: Boolean(row.querySelector('img[alt*="High" i]')),
       note: [
@@ -15237,43 +14399,11 @@ function readProfilePeople(root) {
   }).filter(Boolean);
 }
 
-function createProfileSection(title, box) {
-  var section = document.createElement('section');
-  section.className = 'ife-block';
-  var head = document.createElement('header');
-  var heading = document.createElement('h2');
-  heading.textContent = title;
-  head.appendChild(heading);
-  if (box?.count && box.count !== '0') {
-    var count = document.createElement('small');
-    count.textContent = Number(box.count.replace(/,/g, '')).toLocaleString('en');
-    heading.append(' ', count);
-  }
-  if (box?.note) {
-    var note = document.createElement('small');
-    note.textContent = box.note.charAt(0).toUpperCase() + box.note.slice(1).toLowerCase();
-    head.appendChild(note);
-  }
-  if (box?.url) {
-    var all = document.createElement('a');
-    all.href = box.url;
-    all.textContent = 'See all';
-    head.appendChild(all);
-  }
-  section.appendChild(head);
-  return section;
-}
-
-function createPeopleGrid(people) {
-  var grid = document.createElement('div');
-  grid.className = 'ife-grid ife-people';
-  people.slice(0, 18).forEach(function (person) {
-    var tile = createTile(person.url, upgradeThumbUrl(person.src), person.name);
-    var img = tile.querySelector('img');
-    img.addEventListener('error', function () { img.src = person.src; }, { once: true });
-    grid.appendChild(tile);
-  });
-  return grid;
+function createPersonTile(person) {
+  var tile = createTile(person.url, upgradeThumbUrl(person.src), person.name);
+  var img = tile.querySelector('img');
+  img.addEventListener('error', function () { img.src = person.src; }, { once: true });
+  return tile;
 }
 
 // Fans and followed people are not in the page: ImageFap loads them as a list of HTML pieces.
@@ -15288,7 +14418,7 @@ function loadProfilePeople(section, action, name) {
     parsed.head.appendChild(base);
     var people = readProfilePeople(parsed);
     if (!people.length) return;
-    section.appendChild(createPeopleGrid(people));
+    addShelf(section, people.map(createPersonTile));
     section.hidden = false;
   }).catch(function () {
     console.warn('[Imagefap Enhancer] Could not load ' + action);
@@ -15336,13 +14466,7 @@ function createProfileComment(row) {
 
   var item = document.createElement('article');
   item.className = 'ife-comment';
-  var avatar = document.createElement('a');
-  avatar.className = 'ife-avatar';
-  avatar.href = person.url;
-  var face = document.createElement('img');
-  face.src = person.src;
-  face.alt = '';
-  avatar.appendChild(face);
+  var avatar = createFace(person.src, person.url, person.name);
   var main = document.createElement('div');
   var meta = document.createElement('p');
   var name = document.createElement('a');
@@ -15394,153 +14518,205 @@ function createCollapsedText(text) {
   return box;
 }
 
-function buildProfileHead(root, name, facts) {
-  var head = document.createElement('header');
-  head.className = 'ife-page-head';
-  var avatarImage = root.querySelector('td.blk_profile img[width="130"], td.blk_profile img[src*="/images/"], td.blk_profile img[src*="unknown"]');
-  if (avatarImage) {
-    var full = root.querySelector('td.blk_profile a[href*="/images/full/"]');
-    var avatar = document.createElement(full ? 'a' : 'span');
-    avatar.className = 'ife-avatar lg';
-    if (full) {
-      avatar.href = full.href;
-      avatar.target = '_blank';
-      avatar.dataset.ifeTip = 'Open the full photo';
-      avatar.setAttribute('aria-label', 'Open the full photo');
+// What the sidebar shows about a person. `doc` is their profile page.
+function readProfileCard(doc) {
+  var root = doc.querySelector('table.expp-container:has(.blk_profile)');
+  if (!root) throw new Error('No profile');
+  var cell = Array.from(root.querySelectorAll('td.blk_profile')).find(function (node) { return node.querySelector(':scope > b, :scope > strong'); });
+  var facts = readProfileFacts(cell);
+  var number = function (value) { return /^\d+$/.test(value || '') ? Number(value).toLocaleString('en') : ''; };
+  var certified = root.querySelector('img[src*="real_tstv"], img[title*="certified" i]');
+  var about = facts['about me'] || '';
+  var counts = {};
+  [['Galleries', 'blk_galleries'], ['Favorites', 'blk_favorites'], ['Clubs', 'blk_clubs']].forEach(function (item) { counts[item[0]] = readProfileBox(root, item[1]).count; });
+  counts.Comments = readProfileBox(root, 'blk_comments', function (node) { return /^\s*comments/i.test(node.textContent); }).count;
+  counts.Following = readFollowingBox(root).count;
+  counts.Fanbase = readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.subscriber_extra_block'); }).count || facts.fanbase || '';
+  return {
+    src: root.querySelector('td.blk_profile img[width="130"], td.blk_profile img[src*="/images/"], td.blk_profile img[src*="unknown"]')?.src || '',
+    fullUrl: root.querySelector('td.blk_profile a[href*="/images/full/"]')?.href || '',
+    about: /write your ['"]?about me/i.test(about) ? '' : about,
+    facts: [
+      ['Online', facts['last online'] && facts['last online'].charAt(0).toUpperCase() + facts['last online'].slice(1).toLowerCase()],
+      ['Gender', facts.gender], ['Orientation', facts['sexual orientation']], ['Born', facts.birth],
+      ['From', facts.location?.replace(/\s+/g, ' ')], ['Joined', facts['signed up']],
+      ['Views', number(facts['profile views'])], ['Uploads', number(facts['images uploaded'])], ['Seen', number(facts['images viewed'])],
+      ['Status', certified && (certified.title || 'Certified')],
+    ],
+    counts: counts,
+    followingUrl: readFollowingBox(root).url,
+    galleries: readProfileGalleries(readProfileBox(root, 'blk_galleries')),
+  };
+}
+
+function readFollowingBox(root) {
+  return readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.fanbase_block_ext') || node.querySelector('a[href*="myfanlist.php"]'); });
+}
+
+// The other pages of a person do not have this data. It is read from their profile and kept until the tab closes.
+function fetchProfile(name) {
+  var key = 'ife-profile-' + name;
+  try {
+    var saved = JSON.parse(sessionStorage.getItem(key));
+    if (saved && Date.now() - saved.time < 3600000) return Promise.resolve(saved.card);
+  } catch (e) { /* Read it again. */ }
+  return fetchPage('/profile.php?user=' + encodeURIComponent(name)).then(readProfileCard).then(function (card) {
+    try { sessionStorage.setItem(key, JSON.stringify({ time: Date.now(), card: card })); } catch (e) { /* The storage is full. */ }
+    return card;
+  });
+}
+
+const PROFILE_ICONS = { Profile: 'user', Newsfeed: 'feed', Galleries: 'images', Videos: 'video', Favorites: 'heart', Fanbase: 'users', Following: 'users', Clubs: 'home', Comments: 'chat', Blog: 'pen' };
+
+// The same sidebar on every page of a person. `actions` are nodes for the card. The folder pages show only the menu.
+function addProfileSide(side, name, current, actions, isMenuOnly) {
+  var tabs = readProfileTabs(current);
+  var box = document.createElement('div');
+  box.className = 'ife-side-card';
+  box.hidden = Boolean(isMenuOnly);
+  side.appendChild(box);
+  var nav = null;
+
+  function render(profile) {
+    var face = createFace(profile?.src, profile?.fullUrl, 'Open the full photo');
+    face.classList.add('lg');
+    if (profile?.fullUrl) face.target = '_blank';
+    var title = document.createElement('h1');
+    title.textContent = name;
+    box.replaceChildren(face, title);
+    if (profile?.about) box.appendChild(createCollapsedText(profile.about));
+    if (profile) box.appendChild(createFactList(profile.facts));
+    if (actions?.length) {
+      var row = document.createElement('div');
+      row.className = 'ife-side-actions';
+      row.append(...actions);
+      box.appendChild(row);
     }
-    var image = document.createElement('img');
-    image.src = avatarImage.src;
-    image.alt = '';
-    avatar.appendChild(image);
-    head.appendChild(avatar);
+    var items = tabs.map(function (tab) {
+      var count = Number((profile?.counts[tab.text] || '').replace(/,/g, ''));
+      return { text: tab.text === 'Fanbase' ? 'Fans' : tab.text, icon: PROFILE_ICONS[tab.text], href: tab.href, note: count ? count.toLocaleString('en') : '', isCurrent: tab.isActive };
+    });
+    if (profile?.followingUrl) {
+      items.splice(items.findIndex(function (item) { return item.text === 'Fans'; }) + 1, 0, { text: 'Following', icon: 'users', href: profile.followingUrl, note: profile.counts.Following });
+    }
+    var old = nav;
+    nav = document.createElement('div');
+    nav.className = 'ife-side-rows';
+    if (isMenuOnly && name) {
+      var heading = document.createElement('h2');
+      heading.textContent = name;
+      nav.appendChild(heading);
+    }
+    nav.append(...items.map(createSideRow));
+    if (old) old.replaceWith(nav);
+    else if (items.length) box.after(nav);
+    addMoreRow(side);
   }
 
-  var count = function (value) { return /^\d+$/.test(value || '') ? Number(value).toLocaleString('en') : ''; };
-  var text = document.createElement('div');
-  var title = document.createElement('h1');
-  title.textContent = name;
-  text.appendChild(title);
-  var certified = root.querySelector('img[src*="real_tstv"], img[title*="certified" i]');
-  [
-    [facts['last online'] && (/ago/.test(facts['last online']) ? 'Online ' : '') + facts['last online'].toLowerCase(), facts.gender, facts['sexual orientation'], facts.birth && 'born ' + facts.birth, facts.location, certified && (certified.title || 'Certified')],
-    [count(facts.fanbase) && count(facts.fanbase) + ' fans', count(facts['images uploaded']) && count(facts['images uploaded']) + ' uploads', count(facts['profile views']) && count(facts['profile views']) + ' profile views', count(facts['images viewed']) && count(facts['images viewed']) + ' images viewed', facts['signed up'] && 'joined ' + facts['signed up']],
-  ].forEach(function (parts) {
-    var line = document.createElement('p');
-    line.textContent = parts.filter(Boolean).join(' · ').replace(/\s+/g, ' ');
-    if (line.textContent) text.appendChild(line);
-  });
+  if (current === 'Profile') {
+    render(readProfileCard(document));
+  } else {
+    render(null);
+    if (name) fetchProfile(name).then(render).catch(function () { console.warn('[Imagefap Enhancer] Could not read the profile'); });
+  }
+}
 
-  var actions = document.createElement('div');
-  actions.className = 'ife-page-actions';
+function readProfileActions(root) {
   var used = new Set();
-  Array.from(root.querySelectorAll('.blk_contact a[href]')).forEach(function (link) {
+  var actions = Array.from(root.querySelectorAll('.blk_contact a[href]')).map(function (link) {
     var label = link.textContent.replace(/\s+/g, ' ').trim();
-    if (!label || used.has(label)) return;
+    if (!label || used.has(label)) return null;
     used.add(label);
     var isMessage = /message/i.test(label);
     var action = createActionChip(isMessage ? 'Message' : label.charAt(0).toUpperCase() + label.slice(1).toLowerCase(), link.href);
-    if (isMessage) action.className = 'ife-btn';
-    actions.appendChild(action);
-  });
+    if (isMessage) action.className = 'ife-btn pill';
+    return action;
+  }).filter(Boolean);
   // The block link keeps ImageFap's own node, because its script handles the click.
   var block = root.querySelector('#userblockwidget');
-  if (block?.querySelector('a')) actions.appendChild(block);
-
-  head.append(text, actions);
-  return head;
+  if (block?.querySelector('a')) {
+    block.querySelector('a').className = 'ife-chip';
+    actions.push(block);
+  }
+  [
+    ['Verify your account', 'a[href*="verify_account.php"]'],
+    ['Edit profile', 'a[href*="myprofile.php?tab=account"]'],
+    ['Edit interests', 'a[href*="myprofile.php?tab=interests"]'],
+    ['Write a blog post', 'a[href*="blogedit.php"]'],
+  ].forEach(function (item) {
+    var link = root.querySelector(item[1]);
+    if (!link) return;
+    var action = createActionChip(item[0], link.href);
+    if (item[0] === 'Edit profile') action.className = 'ife-btn pill';
+    actions.push(action);
+  });
+  return actions;
 }
 
 function cleanUserProfileDOM() {
   var root = document.querySelector('table.expp-container:has(.blk_profile)');
   if (!root || document.querySelector('.ife-profile-page')) return;
   var name = readProfileName(root);
-  var cell = Array.from(root.querySelectorAll('td.blk_profile')).find(function (node) { return node.querySelector(':scope > b, :scope > strong'); });
-  var facts = readProfileFacts(cell);
+  var frame = createPage('profile');
+  addProfileSide(frame.side, name, 'Profile', readProfileActions(root));
 
-  var container = document.createElement('div');
-  container.className = 'ife-results ife-profile-page';
-  var verify = root.querySelector('a[href*="verify_account.php"]');
-  var tabs = readProfileTabs('Profile');
-  if (tabs.length) container.appendChild(createProfileTabs(tabs));
-  container.appendChild(buildProfileHead(root, name, facts));
-
-  var own = document.createElement('div');
-  own.className = 'ife-filters';
-  if (verify) own.appendChild(createActionChip('Verify your account', verify.href));
-  [
-    ['Edit profile', 'a[href*="myprofile.php?tab=account"]'],
-    ['Edit interests', 'a[href*="myprofile.php?tab=interests"]'],
-    ['Write a blog post', 'a[href*="blogedit.php"]'],
-    ['People you follow', 'a[href*="myfanlist.php"]'],
-  ].forEach(function (item) {
-    var link = root.querySelector(item[1]);
-    if (link) own.appendChild(createActionChip(item[0], link.href));
-  });
-  if (own.childElementCount) container.appendChild(own);
-
-  var about = facts['about me'] || '';
-  if (about && !/write your ['"]?about me/i.test(about)) container.appendChild(createCollapsedText(about));
-  var interests = document.createElement('div');
-  interests.className = 'ife-filters';
-  root.querySelectorAll('td.blk_profile a[href*="interest="], td.blk_profile a[href*="search.php?inter="]').forEach(function (link) {
-    interests.appendChild(createActionChip(link.textContent.trim(), link.href));
-  });
-  if (interests.childElementCount) container.appendChild(interests);
+  var addComments = function (title, pattern, field) {
+    var box = readProfileBox(root, 'blk_comments', function (node) { return pattern.test(node.textContent); });
+    var comments = Array.from(box.body?.querySelectorAll('tr') || [], createProfileComment).filter(Boolean);
+    var form = Array.from(root.querySelectorAll('form')).find(function (node) { return node.querySelector(field); });
+    if (!comments.length && !form) return;
+    var section = createSection(title, box);
+    if (form) {
+      form.classList.add('ife-editor');
+      section.appendChild(form);
+    }
+    var cards = document.createElement('div');
+    cards.className = 'ife-cards';
+    cards.append(...comments.slice(0, 12));
+    section.appendChild(cards);
+    frame.main.appendChild(section);
+  };
+  addComments('Status updates', /status update/i, 'textarea[name="shout"]');
 
   [['Galleries', 'blk_galleries'], ['Favorites', 'blk_favorites']].forEach(function (item) {
     var box = readProfileBox(root, item[1]);
     var galleries = readProfileGalleries(box);
     // A box can have a count but no rows. The link is still useful then.
     if (!galleries.length && (!box.url || !Number(box.count.replace(/,/g, '')))) return;
-    var section = createProfileSection(item[0], box);
-    var grid = document.createElement('div');
-    grid.className = 'ife-grid';
-    galleries.forEach(function (gallery) {
-      grid.appendChild(createGalleryTile(gallery));
-    });
-    if (galleries.length) section.appendChild(grid);
-    container.appendChild(section);
+    var section = createSection(item[0], box);
+    if (galleries.length) addShelf(section, galleries.map(createGalleryTile));
+    frame.main.appendChild(section);
   });
 
-  var fans = readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.subscriber_extra_block'); });
-  var fanSection = createProfileSection('Fans', fans);
-  container.appendChild(fanSection);
-  loadProfilePeople(fanSection, 'subscribers', name);
-  var following = readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.fanbase_block_ext') || node.querySelector('a[href*="myfanlist.php"]'); });
-  if (following.head) {
-    var followingSection = createProfileSection('Following', following);
-    container.appendChild(followingSection);
-    loadProfilePeople(followingSection, 'fanlist', name);
+  var fans = createSection('Fans', readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.subscriber_extra_block'); }));
+  frame.main.appendChild(fans);
+  loadProfilePeople(fans, 'subscribers', name);
+  var box = readFollowingBox(root);
+  if (box.head) {
+    var following = createSection('Following', box);
+    frame.main.appendChild(following);
+    loadProfilePeople(following, 'fanlist', name);
   }
   [['Clubs', 'blk_clubs'], ['Relations', 'blk_relations']].forEach(function (item) {
-    var box = readProfileBox(root, item[1]);
-    var people = readProfilePeople(box.body);
+    var group = readProfileBox(root, item[1]);
+    var people = readProfilePeople(group.body);
     if (!people.length) return;
-    var section = createProfileSection(item[0], box);
-    section.appendChild(createPeopleGrid(people));
-    container.appendChild(section);
+    var section = createSection(item[0], group);
+    addShelf(section, people.map(createPersonTile));
+    frame.main.appendChild(section);
   });
+  addComments('Comments', /^\s*comments/i, 'textarea[name="message"]');
 
-  [['Status updates', /status update/i, 'textarea[name="shout"]'], ['Comments', /^\s*comments/i, 'textarea[name="message"]']].forEach(function (item) {
-    var box = readProfileBox(root, 'blk_comments', function (node) { return item[1].test(node.textContent); });
-    var comments = Array.from(box.body?.querySelectorAll('tr') || [], createProfileComment).filter(Boolean);
-    var form = Array.from(root.querySelectorAll('form')).find(function (node) { return node.querySelector(item[2]); });
-    if (!comments.length && !form) return;
-    var section = createProfileSection(item[0], box);
-    if (form) {
-      form.classList.add('ife-editor');
-      section.appendChild(form);
-    }
-    comments.slice(0, 10).forEach(function (comment) { section.appendChild(comment); });
-    container.appendChild(section);
-  });
-
-  // The old page stays hidden, because ImageFap's scripts still use parts of it.
-  var host = document.getElementById('main') || root.parentElement;
-  var old = document.createElement('div');
-  old.hidden = true;
-  old.append(...host.childNodes);
-  host.append(container, old);
+  var interests = Array.from(root.querySelectorAll('td.blk_profile a[href*="interest="], td.blk_profile a[href*="search.php?inter="]'));
+  if (interests.length) {
+    var section = createSection('Interests');
+    var chips = document.createElement('div');
+    chips.className = 'ife-chips';
+    interests.forEach(function (link) { chips.appendChild(createActionChip(link.textContent.trim(), link.href)); });
+    section.appendChild(chips);
+    frame.main.appendChild(section);
+  }
+  mountPage(frame, root);
 }
 // ===================== [FOLDERS] =====================
 // A profile's galleries and favorites: the folder overview, one folder of galleries and one folder of photos.
@@ -15591,48 +14767,40 @@ function cleanFoldersPageDOM(isFavorites) {
   var root = document.querySelector('center.expp-container, .expp-container');
   if (!root || document.querySelector('.ife-folders-page')) return;
   var name = readProfileName(root);
+  if (name === 'Profile') name = '';
   var section = isFavorites ? 'Favorites' : 'Galleries';
   var folderId = getFolderId(location.href);
   if (folderId === '0') folderId = '';
   var folders = readFolderLinks(root);
   var cards = readFolderCards(root);
-  var tabs = readProfileTabs(section);
-  var overview = tabs.find(function (tab) { return tab.isActive; })?.href || '';
-
-  var container = document.createElement('div');
-  container.className = 'ife-results ife-folders-page';
-  container.dataset.owner = name === 'Profile' ? '' : name;
-  if (isFavorites) container.dataset.favorites = '';
-  if (tabs.length) container.appendChild(createProfileTabs(tabs));
-
   var folder = folderId && (cards.find(function (card) { return card.id === folderId; }) || folders.find(function (item) { return item.id === folderId; }));
-  var head = document.createElement('header');
-  head.className = 'ife-page-head';
-  var text = document.createElement('div');
-  var title = document.createElement('h1');
-  title.textContent = folder ? folder.title || folder.text : container.dataset.owner ? container.dataset.owner + "'s " + section.toLowerCase() : section;
-  text.appendChild(title);
-  var about = document.createElement('p');
-  about.textContent = folderId ? folder?.about || '' : folders.length + (folders.length === 1 ? ' folder' : ' folders');
-  if (about.textContent && (folderId || folders.length)) text.appendChild(about);
-  head.appendChild(text);
-  container.appendChild(head);
-
-  if (folderId && folders.length > 1) {
-    container.appendChild(createFacetRow(folders.map(function (item) {
-      var isSelected = item.id === folderId;
-      return { text: item.text, href: item.href, isSelected: isSelected, removeHref: isSelected ? overview : '' };
-    })));
-  }
-
   var galleries = folderId || !cards.length ? readProfileGalleries({ body: root }) : [];
   var photos = readFolderPhotos(root);
   var tiles = galleries.length ? galleries.map(createGalleryTile)
     : photos.length ? photos.map(createPhotoTile)
     : folderId ? [] : cards.map(createFolderTile);
 
-  var filters = document.createElement('div');
-  filters.className = 'ife-filters';
+  var isOverview = !folderId && tiles.length === cards.length && cards.length > 0;
+  var frame = createPage('folders', {
+    placeholder: isOverview ? 'Find a folder' : 'Find in this folder',
+    onInput: function (text) {
+      frame.main.querySelectorAll('.ife-grid > .ife-tile').forEach(function (tile) { tile.hidden = !tile.textContent.toLowerCase().includes(text); });
+    },
+  });
+  frame.page.dataset.owner = name;
+  if (isFavorites) frame.page.dataset.favorites = '';
+  addFoldersHero(frame.page, name, section, folders.length);
+
+  var overview = readProfileTabs(section).find(function (tab) { return tab.isActive; })?.href || '';
+  if (folders.length) {
+    addSideRows(frame.side, 'Folders', [{ text: 'All folders', icon: 'folder', note: String(folders.length), href: overview, isCurrent: !folderId }].concat(folders.map(function (item) {
+      return { text: item.text, icon: 'folder', href: item.href, isCurrent: item.id === folderId };
+    })));
+  }
+
+  addProfileSide(frame.side, name, section, null, true);
+
+  var head = addPageHead(frame.main, folder ? folder.title || folder.text : folders.length ? 'All folders' : section, folder?.about || (!folderId && folders.length ? folders.length + (folders.length === 1 ? ' folder' : ' folders') : ''));
   var sorts = Array.from(root.querySelectorAll('td.blk_galleries_hdr a[href*="sort="]'), function (link) {
     var key = new URL(link.href).searchParams.get('sort');
     return {
@@ -15641,38 +14809,571 @@ function cleanFoldersPageDOM(isFavorites) {
       isActive: new URLSearchParams(location.search).get('sort') === key,
     };
   });
-  if (sorts.length > 1 && galleries.length > 1) filters.appendChild(createSortSegment(sorts));
+  var end = head.querySelector('.ife-head-end');
+  if (sorts.length > 1 && galleries.length > 1) end.appendChild(createSortSegment(sorts));
 
   if (tiles.length) {
-    var grid = document.createElement('div');
-    grid.className = 'ife-grid';
-    grid.append(...tiles);
-    if (galleries.length) setupGallerySelection(filters, grid);
-    if (filters.childElementCount) container.appendChild(filters);
-    container.appendChild(grid);
+    var grid = createGrid(tiles);
+    if (galleries.length) setupGallerySelection(end, grid);
+    frame.main.appendChild(grid);
   } else {
-    var empty = document.createElement('p');
-    empty.className = 'ife-empty';
-    empty.textContent = folderId ? 'This folder is empty.' : 'Nothing here yet.';
-    container.appendChild(empty);
+    frame.main.appendChild(createEmptyText(folderId ? 'This folder is empty.' : 'Nothing here yet.'));
+  }
+  var pages = readPageLinks(root.querySelector('a[href*="page="]')?.parentElement);
+  if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
+  mountPage(frame, root);
+}
+
+// The page itself has no total, so the number comes from the profile. Until then it counts the folders.
+function addFoldersHero(page, name, section, folderCount) {
+  var hero = document.createElement('div');
+  hero.className = 'ife-hero';
+  hero.innerHTML = '<strong></strong><h1><b></b><span></span></h1>';
+  hero.querySelector('span').textContent = section === 'Favorites' ? 'All filed. Allegedly.' : 'All hung. Mostly straight.';
+  var set = function (count, one, many) {
+    hero.hidden = !count;
+    hero.querySelector('strong').textContent = count.toLocaleString('en');
+    hero.querySelector('b').textContent = (count === 1 ? one : many) + '.';
+  };
+  set(folderCount, 'folder', 'folders');
+  page.prepend(hero);
+  if (!name) return;
+  fetchProfile(name).then(function (profile) {
+    var total = Number((profile.counts[section] || '').replace(/,/g, ''));
+    if (!total) return;
+    if (section === 'Favorites') set(total, 'favorite', 'favorites');
+    else set(total, 'gallery', 'galleries');
+  }).catch(function () { /* The sidebar reports it. */ });
+}
+// ===================== [PROFILE PAGES] =====================
+// The pages behind the profile's menu. They share its sidebar.
+
+function buildProfileSubpage(current, title) {
+  var root = document.getElementById('postswrapper') || document.querySelector('center.expp-container, .expp-container, div.blk_videos');
+  if (!root || document.querySelector('.ife-page')) return null;
+  var frame = createPage(current.toLowerCase());
+  // A blog post has no profile menu, so its writer is unknown.
+  if (readProfileTabs(current).length) addProfileSide(frame.side, readProfileName(root), current);
+  frame.root = root;
+  frame.head = addPageHead(frame.main, title || current);
+  return frame;
+}
+
+function addProfilePages(frame) {
+  var link = frame.root.querySelector('a[href*="page="]');
+  var pages = readPageLinks(link?.parentElement);
+  if (!pages.length) return;
+  frame.main.appendChild(createPageLinks(pages));
+}
+
+// ===================== [NEWSFEED] =====================
+// /newsfeed.php?user={name}
+
+const FEED_KINDS = { gallery: 'Galleries', status: 'Status updates', comment: 'Comments' };
+
+function readFeedPosts(root) {
+  return Array.from(root.querySelectorAll('table')).filter(function (table) {
+    return table.querySelector('div.avatar') && !table.querySelector(':scope table div.avatar');
+  }).map(function (table) {
+    var person = readProfilePeople(table.querySelector('div.avatar'))[0];
+    var body = table.querySelector('div.avatar').closest('td').nextElementSibling;
+    if (!person || !body) return null;
+    var link = body.querySelector('a[href*="/gallery/"]:has(b), a[href*="gallery.php?gid="]:has(b)');
+    var photos = Array.from(body.querySelectorAll('a[href*="/photo/"]:has(img)'), function (photo) {
+      return { url: photo.href, src: photo.querySelector('img').getAttribute('src') };
+    });
+    var text = '';
+    if (!link) {
+      var copy = body.cloneNode(true);
+      copy.querySelectorAll('div.blk_comments, a:has(img), script').forEach(function (node) { node.remove(); });
+      text = (copy.querySelector('i') || copy).textContent.replace(/\s+/g, ' ').trim().replace(/^"(.*)"$/, '$1');
+    }
+    // The page cuts long names in the text of the link, not in its address.
+    var name = decodeURIComponent(person.url.match(/\/profile\/([^/?#]+)/)?.[1] || '') || person.name;
+    return {
+      kind: link ? 'gallery' : photos.length ? 'comment' : 'status',
+      key: link ? link.getAttribute('href') : name + ' ' + (photos[0]?.url || '') + ' ' + text.slice(0, 60),
+      person: { name: name, url: person.url, src: person.src },
+      date: body.querySelector('span.blk_comments')?.textContent.trim() || '',
+      title: link?.textContent.trim() || '',
+      url: link?.href || '',
+      photos: photos,
+      text: text,
+    };
+  }).filter(function (post) { return post && (post.url || post.text || post.photos.length); });
+}
+
+function createFeedPost(post) {
+  var item = document.createElement('article');
+  item.className = 'ife-post';
+  item.dataset.kind = post.kind;
+  var head = document.createElement('header');
+  var words = document.createElement('div');
+  var title = document.createElement('h2');
+  var titleLink = document.createElement('a');
+  titleLink.href = post.url || post.person.url;
+  titleLink.textContent = post.title || post.person.name;
+  title.appendChild(titleLink);
+  var meta = document.createElement('p');
+  if (post.kind === 'gallery') {
+    var author = document.createElement('a');
+    author.href = post.person.url;
+    author.textContent = post.person.name;
+    meta.append(author, post.date ? ', ' + post.date : '');
+  } else {
+    meta.textContent = [post.kind === 'comment' ? 'Commented on a photo' : 'Status', post.date].filter(Boolean).join(', ');
+  }
+  words.append(title, meta);
+  head.append(createFace(post.person.src, post.person.url, post.person.name), words);
+  item.appendChild(head);
+
+  var photos = post.photos.slice(0, post.kind === 'gallery' ? 4 : 1).map(function (photo, i) {
+    var tile = createPersonTile({ url: photo.url, src: photo.src, name: '' });
+    tile.setAttribute('aria-label', post.kind === 'gallery' ? post.title + ', photo ' + (i + 1) : 'The photo');
+    return tile;
+  });
+  if (post.kind === 'gallery') {
+    var id = post.url.match(/(?:gid=|\/gallery\/)(\d+)/)?.[1];
+    if (id) head.appendChild(createFavoriteButton('gallery', id, post.title));
+    var strip = document.createElement('div');
+    strip.className = 'ife-post-photos';
+    strip.append(...photos);
+    item.appendChild(strip);
+  } else {
+    head.append(...photos);
+    var text = document.createElement('p');
+    text.className = 'ife-post-text';
+    text.textContent = post.text;
+    item.appendChild(text);
+  }
+  return item;
+}
+
+// Remembers the newest post of the last visit. Reloads within half an hour count as the same visit.
+function readFeedVisit(name, newestKey) {
+  var store = 'pfFeedVisit:' + name.toLowerCase();
+  var saved = null;
+  try { saved = JSON.parse(GM_getValue(store, 'null')); } catch (e) { /* Start again. */ }
+  var last = saved && Date.now() - saved.time < 1800000 ? saved.last : saved && { key: saved.key, time: saved.time };
+  GM_setValue(store, JSON.stringify({ key: newestKey, time: Date.now(), last: last || null }));
+  return last;
+}
+
+function formatTimeAgo(time) {
+  var hours = Math.floor((Date.now() - time) / 3600000);
+  if (hours < 1) return 'less than an hour ago';
+  if (hours < 24) return hours === 1 ? 'an hour ago' : hours + ' hours ago';
+  var days = Math.floor(hours / 24);
+  return days === 1 ? 'yesterday' : days + ' days ago';
+}
+
+function cleanNewsfeedDOM() {
+  if (!document.getElementById('postswrapper')) return;
+  var frame = buildProfileSubpage('Newsfeed');
+  if (!frame) return;
+  var posts = readFeedPosts(frame.root);
+  var name = readProfileName(frame.root);
+  var visit = posts.length ? readFeedVisit(name, posts[0].key) : null;
+  var shown = new Set();
+  var feed = document.createElement('div');
+  feed.className = 'ife-feed';
+
+  var hidden = GM_getValue('pfFeedHidden', '').split(' ').filter(Boolean);
+  Object.keys(FEED_KINDS).forEach(function (kind) {
+    var chip = createActionChip(FEED_KINDS[kind], function () {
+      hidden = hidden.includes(kind) ? hidden.filter(function (other) { return other !== kind; }) : hidden.concat(kind);
+      GM_setValue('pfFeedHidden', hidden.join(' '));
+      filter();
+      watch();
+    });
+    chip.dataset.kind = kind;
+    frame.head.querySelector('.ife-head-end').appendChild(chip);
+  });
+  var status = createEmptyText('');
+  status.setAttribute('role', 'status');
+
+  function filter() {
+    frame.head.querySelectorAll('[data-kind]').forEach(function (chip) { chip.setAttribute('aria-pressed', String(!hidden.includes(chip.dataset.kind))); });
+    feed.querySelectorAll('.ife-post').forEach(function (item) { item.hidden = hidden.includes(item.dataset.kind); });
+    var isEmpty = !feed.querySelector('.ife-post:not([hidden])');
+    status.textContent = isEmpty && shown.size ? 'Everything is filtered out. Turn a filter back on.'
+      : isDone ? (shown.size ? 'That is all of it.' : 'Nothing here yet. Become a fan of someone to fill it.') : 'Loading';
+  }
+  function add(list) {
+    list.forEach(function (post) {
+      if (shown.has(post.key)) return;
+      if (visit && post.key === visit.key && shown.size) {
+        var seen = document.createElement('div');
+        seen.className = 'ife-seen';
+        seen.textContent = 'You were here ' + formatTimeAgo(visit.time);
+        feed.appendChild(seen);
+      }
+      shown.add(post.key);
+      feed.appendChild(createFeedPost(post));
+    });
+    filter();
   }
 
-  var pages = readPageLinks(root.querySelector('a[href*="page="]')?.parentElement);
-  if (pages.length > 1) container.appendChild(createPageLinks(pages));
+  // Each batch of older posts comes with the time of its last post, in a script.
+  var source = Array.from(document.scripts, function (script) { return script.textContent; }).join('\n');
+  var userId = source.match(/newsdata\.php\?userid=(\d+)/)?.[1];
+  var time = source.match(/var ts = (\d+)/)?.[1];
+  var isDone = !userId || !time;
+  var isLoading = false;
+  // The script of the page would load the same posts again. Without a time it does not.
+  if (typeof unsafeWindow !== 'undefined') unsafeWindow.ts = 0;
 
-  // The old page stays hidden, because ImageFap's scripts still use parts of it.
-  var host = document.getElementById('main') || root.parentElement;
-  var old = document.createElement('div');
-  old.hidden = true;
-  old.append(...host.childNodes);
-  host.append(container, old);
+  function load() {
+    if (isDone || isLoading || hidden.length === Object.keys(FEED_KINDS).length) return;
+    isLoading = true;
+    fetch('/ajax/newsdata.php?userid=' + userId + '&status=&galleries=&comments=&ts=' + time).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.text();
+    }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var base = doc.createElement('base');
+      base.href = location.origin;
+      doc.head.appendChild(base);
+      var next = html.match(/\bts\s*=\s*['"]?(\d+)/)?.[1];
+      var older = readFeedPosts(doc);
+      isDone = !older.length || !next || next === time;
+      time = next;
+      isLoading = false;
+      add(older);
+      watch();
+    }).catch(function () {
+      isLoading = false;
+      status.textContent = 'Could not load older posts. Scroll to try again.';
+    });
+  }
+  var observer = new IntersectionObserver(function (entries) { if (entries[0].isIntersecting) load(); }, { rootMargin: '0px 0px 1200px' });
+  // A new observation reports at once, also when the end of the feed is still on the screen.
+  function watch() {
+    observer.unobserve(status);
+    if (!isDone) observer.observe(status);
+  }
+
+  frame.main.append(feed, status);
+  mountPage(frame, frame.root);
+  add(posts);
+  watch();
+}
+
+// ===================== [VIDEOS, COMMENTS, CLUBS, FANS, BLOG] =====================
+
+function readProfileVideos(root) {
+  var seen = new Set();
+  return Array.from(root.querySelectorAll('.blk_videos a:has(img)')).map(function (link) {
+    if (!/video/.test(link.href) || seen.has(link.href)) return null;
+    seen.add(link.href);
+    var cell = link.closest('td') || link.parentElement;
+    var img = link.querySelector('img');
+    var name = Array.from(root.querySelectorAll('a[href]')).find(function (other) { return other.href === link.href && other.textContent.trim(); });
+    var date = cell.textContent.match(/\b(\d{1,2} [A-Za-z]{3},? \d{4}|\d+ \w+ ago)\b/)?.[1];
+    return createTile(link.href, img.getAttribute('src'), name?.textContent.trim() || img.alt || 'Video', date ? formatRelativeDate(date) : '', cell.textContent.match(/\b\d{1,2}:\d{2}(?::\d{2})?\b/)?.[0]);
+  }).filter(Boolean);
+}
+
+function cleanProfileVideosDOM() {
+  var frame = buildProfileSubpage('Videos');
+  if (!frame) return;
+  var tiles = readProfileVideos(document);
+  frame.main.appendChild(tiles.length ? createGrid(tiles) : createEmptyText('No videos yet.'));
+  addProfilePages(frame);
+  mountPage(frame, frame.root);
+}
+
+// Also /blogcomments.php?topicid={id}: one blog post with its comments.
+function cleanProfileCommentsDOM() {
+  var isBlog = location.pathname.includes('blogcomments.php');
+  var frame = buildProfileSubpage(isBlog ? 'Blog' : 'Comments');
+  if (!frame) return;
+  var root = frame.root;
+  if (isBlog) {
+    var post = readBlogPosts(root)[0];
+    if (post) {
+      frame.head.querySelector('h1').textContent = post.title;
+      frame.head.querySelector('small').textContent = post.date;
+      var story = document.createElement('div');
+      story.className = 'ife-blog-text';
+      story.append(...post.body);
+      frame.main.appendChild(story);
+    }
+  } else {
+    var isPhotos = new URLSearchParams(location.search).get('view') === 'image';
+    frame.head.querySelector('.ife-head-end').appendChild(createSortSegment([['On the profile', ''], ['On photos', 'image']].map(function (item) {
+      var url = new URL(location.href);
+      url.searchParams.set('view', item[1]);
+      url.searchParams.delete('page');
+      return { text: item[0], href: url.href, isActive: isPhotos === Boolean(item[1]) };
+    }), 'Which comments'));
+  }
+
+  var comments = Array.from(root.querySelectorAll('tr:has(> td div.avatar)')).filter(function (row) { return !row.querySelector(':scope tr div.avatar'); }).map(createProfileComment).filter(Boolean);
+  var form = root.querySelector('textarea[name="message"]')?.form;
+  var write = root.querySelector('a[href*="addcomment"]');
+  if (form) {
+    form.classList.add('ife-editor');
+    frame.main.appendChild(form);
+  } else if (write) {
+    var chip = createActionChip('Add a comment', write.href);
+    chip.className = 'ife-btn pill';
+    frame.main.appendChild(chip);
+  }
+  if (comments.length) {
+    var cards = document.createElement('div');
+    cards.className = 'ife-cards';
+    cards.append(...comments);
+    frame.main.appendChild(cards);
+  } else {
+    frame.main.appendChild(createEmptyText('No comments yet.'));
+  }
+  addProfilePages(frame);
+  mountPage(frame, root);
+}
+
+function cleanProfileClubsDOM() {
+  buildPeoplePage('Clubs', 'Clubs', 'Not in any club yet.');
+}
+
+function cleanProfileFanbaseDOM() {
+  if (location.pathname.includes('myfanlist.php')) buildPeoplePage('Following', 'Following', 'Not following anyone yet.');
+  else buildPeoplePage('Fanbase', 'Fans', 'No fans yet.');
+}
+
+function buildPeoplePage(current, title, emptyText) {
+  var frame = buildProfileSubpage(current, title);
+  if (!frame) return;
+  var people = readProfilePeople(frame.root);
+  frame.main.appendChild(people.length ? createGrid(people.map(createPersonTile)) : createEmptyText(emptyText));
+  addProfilePages(frame);
+  mountPage(frame, frame.root);
+}
+
+// All posts share one table. A post ends with its "Posted on" row.
+function readBlogPosts(root) {
+  var ends = Array.from(root.querySelectorAll('tr')).filter(function (row) { return !row.querySelector('tr') && /Posted on\s*:/.test(row.textContent); });
+  return ends.map(function (end) {
+    var rows = [];
+    for (var row = end.previousElementSibling; row && !ends.includes(row); row = row.previousElementSibling) rows.unshift(row);
+    var title = rows.map(function (item) { return item.querySelector('b'); }).find(Boolean);
+    var comments = end.querySelector('a[href*="blogcomments.php"]');
+    // The words are in the row after the title.
+    var body = rows.slice(rows.indexOf(title?.closest('tr')) + 1).find(function (item) { return item.textContent.trim(); });
+    return {
+      title: title?.textContent.trim() || 'Blog post',
+      date: end.textContent.match(/Posted on\s*:\s*([^|]+)/)?.[1].trim() || '',
+      src: rows.map(function (item) { return item.querySelector('img'); }).find(Boolean)?.getAttribute('src') || '',
+      url: comments?.href || '',
+      comments: Number(comments?.textContent.match(/\((\d+)\)/)?.[1] || 0),
+      text: body?.textContent.replace(/\s+/g, ' ').trim() || '',
+      body: Array.from(body?.querySelector('td:last-child')?.childNodes || []),
+    };
+  });
+}
+
+function cleanProfileBlogDOM() {
+  var frame = buildProfileSubpage('Blog');
+  if (!frame) return;
+  var posts = readBlogPosts(frame.root);
+  var feed = document.createElement('div');
+  feed.className = 'ife-cards';
+  posts.forEach(function (post) {
+    var card = document.createElement('a');
+    card.className = 'ife-club';
+    card.href = post.url;
+    var tile = document.createElement('span');
+    tile.className = 'ife-tile';
+    if (post.src) {
+      var img = document.createElement('img');
+      img.src = post.src;
+      img.alt = '';
+      tile.appendChild(img);
+    }
+    var words = document.createElement('div');
+    var title = document.createElement('h3');
+    title.textContent = post.title;
+    var text = document.createElement('p');
+    text.textContent = post.text;
+    var foot = document.createElement('div');
+    foot.className = 'ife-club-foot';
+    [post.date, post.comments === 1 ? '1 comment' : post.comments + ' comments'].forEach(function (fact) {
+      var part = document.createElement('span');
+      part.textContent = fact;
+      foot.appendChild(part);
+    });
+    words.append(title, text, foot);
+    card.append(tile, words);
+    feed.appendChild(card);
+  });
+  frame.main.appendChild(posts.length ? feed : createEmptyText('No blog posts yet.'));
+  addProfilePages(frame);
+  mountPage(frame, frame.root);
+}
+// ===================== [HOME] =====================
+// Takes the tiles and lists that the readers made from ImageFap's tables and lays them out as one page.
+
+function buildHomePage() {
+  if (location.pathname !== '/') return;
+  var galleries = document.querySelector('.ife-home-grid');
+  if (!galleries || document.querySelector('.ife-home-page')) return;
+  var host = galleries.closest('table') || galleries;
+  var findGroup = function (heading) {
+    var node = Array.from(document.querySelectorAll('h2')).find(function (item) { return heading.test(item.textContent); });
+    var group = node && Array.from(document.querySelectorAll('.ife-grid')).find(function (item) {
+      return node.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING;
+    });
+    return group && group !== galleries ? group : null;
+  };
+  var shelves = [
+    ['Latest videos', findGroup(/latest porn videos/i), 'https://www.imagefap.com/browse-video.php'],
+    ['Featured members', findGroup(/featured member/i), 'https://www.imagefap.com/profiles.php'],
+  ];
+  var days = Array.from(document.querySelectorAll('.ife-day'));
+
+  var frame = createPage('home');
+  var niches = readNiches().sort(function (a, b) { return b.count - a.count; });
+  addSideRows(frame.side, 'Categories', niches.map(function (niche) {
+    return { text: niche.name, note: formatCount(niche.count), href: niche.href };
+  }).concat({ text: 'All categories', href: 'https://www.imagefap.com/categories.php' }));
+
+  var hottest = createSection('Hottest galleries', { url: 'https://www.imagefap.com/gallery.php' });
+  galleries.dataset.teaser = '';
+  hottest.appendChild(galleries);
+  frame.main.appendChild(hottest);
+  shelves.forEach(function (item) {
+    if (!item[1]) return;
+    var section = createSection(item[0], { url: item[2] });
+    addShelf(section, Array.from(item[1].children));
+    frame.main.appendChild(section);
+  });
+  if (days.length) {
+    var archive = createSection('New galleries');
+    var list = document.createElement('div');
+    list.className = 'ife-days';
+    list.append(...days);
+    archive.appendChild(list);
+    frame.main.appendChild(archive);
+  }
+  mountPage(frame, host);
+}
+// ===================== [SEARCH AND CATEGORIES] =====================
+// /gallery.php (search and all galleries) and /pics/{id} (one category)
+
+// Each gallery is a row with its title, photo count, quality and date, and a row with four photos and its uploader.
+function readSearchGalleries(root) {
+  var seen = new Set();
+  return Array.from(root.querySelectorAll('a.gal_title, a[href*="gallery.php?gid="], a[href*="/gallery/"]')).map(function (link) {
+    var href = link.getAttribute('href') || '';
+    var id = href.match(/(?:gid=|\/(?:gallery|pictures)\/)(\d+)/i)?.[1];
+    var title = link.textContent.trim();
+    var row = link.closest('tr');
+    if (!id || !title || !row || seen.has(id) || link.closest('.avatar')) return null;
+    seen.add(id);
+    var cells = Array.from(row.children, function (cell) { return cell.textContent.trim(); });
+    var next = row.nextElementSibling;
+    var author = next?.querySelector('.avatar a[href*="/profile"], a.gal_title[href*="/profile"], a[href*="/profile/"], a[href*="profile.php"]');
+    return {
+      title: title,
+      url: link.href,
+      count: /^[\d,]+$/.test(cells[1] || '') ? cells[1] : '',
+      isHD: /high/i.test(row.children[2]?.querySelector('img')?.alt || ''),
+      date: (cells[3] || '').length < 30 ? formatRelativeDate(cells[3]) : '',
+      author: author?.textContent.trim() || '',
+      authorUrl: author?.href || '',
+      note: next?.querySelector('div[style*="FCFFE0" i]')?.textContent.trim() || '',
+      photos: Array.from(next?.querySelectorAll('a[href*="/photo/"]:has(img)') || []).slice(0, 4).map(function (photo) {
+        var img = photo.querySelector('img');
+        return { url: photo.href, src: upgradeThumbUrl(img.dataset.original || img.dataset.src || img.getAttribute('src') || '') };
+      }),
+    };
+  }).filter(Boolean);
+}
+
+function readSearchPages(root) {
+  return readPageLinks(root.querySelector('center[style*="font-size: 16px"] div, center > div[style*="text-align:center"]'));
+}
+
+function findNextPage(pages) {
+  return pages.find(function (page) { return /^next$/i.test(page.text); })?.href || '';
+}
+
+function readSelectOptions(name) {
+  return Array.from(document.querySelector('select[name="' + name + '"]')?.options || [], function (option) {
+    return { text: option.textContent.trim().replace('Anytime', 'Any time'), value: option.value, selected: option.selected };
+  });
+}
+
+function readSearchSorts() {
+  var current = new URLSearchParams(location.search).get('sort')?.toLowerCase() || 'date';
+  return Array.from(document.querySelectorAll('.gallerylist a[href*="sort="], form[name="form"] ~ * a[href*="sort="]')).map(function (link) {
+    var sort = new URL(link.href).searchParams.get('sort')?.toLowerCase();
+    var text = link.textContent.trim();
+    if (!sort || !text || /^\d+$|prev|next/i.test(text)) return null;
+    return { text: text, href: link.href, isCurrent: sort === current };
+  }).filter(Boolean);
+}
+
+// The "Narrow selection" list. A selected category has a second link that removes it.
+function readSearchFacets() {
+  return Array.from(document.querySelectorAll('ul#facets li')).map(function (item) {
+    var links = item.querySelectorAll('a[href]');
+    var text = links[0]?.textContent.replace(/\s+/g, ' ').trim();
+    if (!text || /show more/i.test(text)) return null;
+    var isCurrent = item.classList.contains('selected');
+    var count = text.match(/^(.*?)\s*\(([\d,]+)\)$/);
+    return { text: count ? count[1] : text, note: count ? formatCount(Number(count[2].replace(/,/g, ''))) : '', href: (isCurrent && links[1] || links[0]).href, isCurrent: isCurrent };
+  }).filter(Boolean).sort(function (a, b) { return b.isCurrent - a.isCurrent; });
+}
+
+function readSearchTitle() {
+  var search = new URLSearchParams(location.search).get('search') || '';
+  if (/^tag:/i.test(search)) return 'Tag: ' + search.replace(/^tag:\s*/i, '');
+  if (search) return search;
+  var heading = document.querySelector('h1')?.textContent.trim() || '';
+  if (!heading || /free\s+porn\s+pictures/i.test(heading)) return location.search.includes('tagid=') ? 'Tag' : 'Galleries';
+  return heading === heading.toUpperCase() ? heading.charAt(0) + heading.slice(1).toLowerCase() : heading;
+}
+
+function buildSearchPage() {
+  if (document.querySelector('.ife-search-page')) return;
+  var host = document.querySelector('.gallerylist, form[name="form"], table[width="745"]') || document.getElementById('main');
+  if (!host) return;
+  var tiles = readSearchGalleries(document).map(createGalleryTile);
+  var pages = readSearchPages(document);
+
+  var frame = createPage('search');
+  var facets = readSearchFacets();
+  if (!facets.length) {
+    facets = readNiches().sort(function (a, b) { return b.count - a.count; }).map(function (niche) {
+      return { text: niche.name, note: formatCount(niche.count), href: niche.href, isCurrent: isCurrentPage(niche.href) };
+    });
+  }
+  addSideFilter(frame.side, 'Added', 'filter_date', readSelectOptions('filter_date'));
+  addSideFilter(frame.side, 'Photo size', 'filter_size', readSelectOptions('filter_size'));
+  addSideRows(frame.side, 'Sort by', readSearchSorts());
+  addSideRows(frame.side, 'Categories', facets);
+  addSideFilter(frame.side, 'Per page', 'perpage', readSelectOptions('perpage'));
+
+  addPageHead(frame.main, readSearchTitle());
+  if (tiles.length) {
+    var grid = createGrid(tiles);
+    frame.main.appendChild(grid);
+    addLoadMore(frame.main, grid, findNextPage(pages), function (doc) {
+      return { tiles: readSearchGalleries(doc).map(createGalleryTile), nextUrl: findNextPage(readSearchPages(doc)) };
+    });
+    if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
+  } else {
+    frame.main.appendChild(createEmptyText('No galleries found. Change the filters or search for something else.'));
+  }
+  mountPage(frame, host);
 }
 function buildProfileSubnav(activeTabOverride) {
   var blkHeader = document.querySelector('div.blk_header');
   var blkHeaderHdr = document.querySelector('div.blk_header_hdr');
 
   // Guard against duplicate creation
-  var existingNav = document.querySelector('.ife-tabs[data-pf-nav-built="true"]');
+  var existingNav = document.querySelector('.ife-pages[data-pf-nav-built="true"]');
   if (existingNav) return existingNav;
 
   // 1. Extract subnavigation links from legacy tables
@@ -15712,7 +15413,7 @@ function buildProfileSubnav(activeTabOverride) {
   if (subnavLinks.length === 0) return null;
 
   // 2. Build the tabs
-  var subnavRow = createProfileTabs(subnavLinks);
+  var subnavRow = createPageLinks(subnavLinks.map(function (link) { return { text: link.text, href: link.href, isCurrent: link.isActive }; }));
   subnavRow.setAttribute('data-pf-nav-built', 'true');
 
   // 3. Place exactly where div.blk_header was located and hide old tables
@@ -16050,684 +15751,6 @@ function buildProfileFolderSidebar(overviewLink, foldersList, sectionTitle, show
   return sidebar;
 }
 
-/* =========================================================
-   #36 ✅ RESOLVED: Newsfeed-exclusive classes, only wrapper shared
-   URL: https://www.imagefap.com/profile/{username}/newsfeed
-   ========================================================= */
-function cleanNewsfeedDOM() {
-  var path = window.location.pathname.toLowerCase();
-  var isNewsfeed =
-    path.includes('newsfeed.php') ||
-    path.includes('newsfeed.html') ||
-    path.includes('newsfeedog.html') ||
-    path.includes('newsfeednew.html') ||
-    /\/profile\/[^\/]+\/newsfeed/i.test(path) ||
-    path.endsWith('/newsfeed');
-  if (!isNewsfeed) return;
-
-  var postsWrapper = document.getElementById('postswrapper');
-  if (!postsWrapper || postsWrapper.getAttribute('data-pf-newsfeed-cleaned') === 'true') return;
-  postsWrapper.setAttribute('data-pf-newsfeed-cleaned', 'true');
-  document.body.classList.add('pf-newsfeed-active');
-
-  // Unified Profile Gallery Wrapper
-  var pWrap = createProfileGalleryWrapper('Newsfeed', 'newsfeed-gallery');
-
-  // 3. STYLE FILTER TOOLBAR
-  var statusCb = document.getElementById('status') || document.querySelector('input[name="status"]');
-  var updatesCb = document.getElementById('updates') || document.querySelector('input[name="updates"]');
-  var galleriesCb = document.getElementById('galleries') || document.querySelector('input[name="galleries"]');
-  var commentsCb = document.getElementById('comments') || document.querySelector('input[name="comments"]');
-  var filterBar = null;
-
-  if (!document.querySelector('.pf-feed-filter-bar') && (statusCb || galleriesCb || commentsCb)) {
-    filterBar = document.createElement('div');
-    filterBar.className = 'pf-feed-filter-bar';
-
-    function makeFilterPill(cb, label) {
-      if (!cb) return null;
-      // Before moving cb, remove adjacent text node from original parent
-      var nextNode = cb.nextSibling;
-      while (nextNode && nextNode.nodeType === 3) {
-        var t = nextNode.textContent.trim().toLowerCase();
-        if (
-          t.includes('status') ||
-          t.includes('update') ||
-          t.includes('galleries') ||
-          t.includes('comments') ||
-          t.length === 0
-        ) {
-          var toRemove = nextNode;
-          nextNode = nextNode.nextSibling;
-          if (toRemove.parentNode) toRemove.parentNode.removeChild(toRemove);
-        } else {
-          break;
-        }
-      }
-
-      var pill = document.createElement('label');
-      pill.className = 'pf-feed-filter-pill';
-      pill.appendChild(cb);
-      var span = document.createElement('span');
-      span.textContent = label;
-      pill.appendChild(span);
-      return pill;
-    }
-
-    var pStatus = makeFilterPill(statusCb, 'Status');
-    var pUpdates = makeFilterPill(updatesCb, 'Updates');
-    var pGalleries = makeFilterPill(galleriesCb, 'Galleries');
-    var pComments = makeFilterPill(commentsCb, 'Comments');
-
-    if (pStatus) filterBar.appendChild(pStatus);
-    if (pGalleries) filterBar.appendChild(pGalleries);
-    if (pComments) filterBar.appendChild(pComments);
-
-    // Deep clean any residual orphan text nodes in parent container
-    var navDiv = document.querySelector('div.blk_header');
-    if (navDiv && navDiv.parentElement) {
-      Array.from(navDiv.parentElement.childNodes).forEach(function (n) {
-        if (n.nodeType === 3 && n.textContent.trim().length > 0) {
-          var txt = n.textContent.trim().toLowerCase();
-          if (
-            txt.includes('status') ||
-            txt.includes('update') ||
-            txt.includes('galleries') ||
-            txt.includes('comments')
-          ) {
-            n.textContent = '';
-          }
-        }
-      });
-    }
-
-    // Direct event controller to guarantee seamless filter reloads on all 3 checkboxes
-    function handleFeedFilterChange() {
-      var s = document.getElementById('status');
-      var g = document.getElementById('galleries');
-      var c = document.getElementById('comments');
-      var user = new URLSearchParams(window.location.search).get('user') || '';
-      var url = window.location.pathname + '?';
-      if (user) url += 'user=' + encodeURIComponent(user) + '&';
-      url += 'status=' + (s && s.checked ? '1' : 'no') + '&';
-      url += 'galleries=' + (g && g.checked ? '1' : 'no') + '&';
-      url += 'comments=' + (c && c.checked ? '1' : 'no');
-      window.location.href = url;
-    }
-
-    [statusCb, galleriesCb, commentsCb].forEach(function (cb) {
-      if (!cb) return;
-      cb.removeAttribute('onchange');
-      cb.onchange = null;
-      cb.addEventListener('change', function (e) {
-        e.stopPropagation();
-        handleFeedFilterChange();
-      });
-    });
-  }
-
-  // 2. TRANSFORM POST TABLES INTO CARDS
-  var feedContainer = document.createElement('div');
-  feedContainer.className = 'pf-feed-stream-container';
-
-  function parsePostTable(table) {
-    if (
-      !table ||
-      table.classList.contains('pf-feed-card') ||
-      table.classList.contains('mainouter') ||
-      table.classList.contains('no-popunder') ||
-      table.getAttribute('data-pf-converted') === 'true' ||
-      table.querySelector('table:has(div.avatar)') !== null
-    ) {
-      return null;
-    }
-    table.setAttribute('data-pf-converted', 'true');
-    table.classList.add('pf-legacy-feed-table');
-
-    var avatarDiv = table.querySelector('div.avatar');
-    var rightTd = table.querySelector('td:last-child');
-    if (!avatarDiv || !rightTd || avatarDiv === rightTd) return null;
-
-    // Author details
-    var uLink = avatarDiv.querySelector('a.gal_title, a[href*="/profile/"], a');
-    var uImg = avatarDiv.querySelector('img:not([src*="online.png"]):not([src*="pm.gif"])');
-    var isOnline = avatarDiv.querySelector('img.uonline, img[src*="online.png"]') != null;
-    var subDiv = avatarDiv.querySelector('div.subscribers');
-    var subText = subDiv ? (subDiv.textContent || '').replace(/[<>]/g, '').trim() : '';
-
-    var authorName = uLink ? uLink.textContent.trim() : 'User';
-    var authorHref = uLink ? uLink.getAttribute('href') : '#';
-    var authorAvatar = uImg ? uImg.src : ifFallBackImage;
-
-    // Activity Details
-    var timeSpan = rightTd.querySelector('span.blk_comments');
-    var timestamp = timeSpan ? timeSpan.textContent.trim() : '';
-
-    var galLink = rightTd.querySelector('a.blk_galleries[href*="/gallery/"]');
-    var galTitle = galLink ? galLink.textContent.trim() : '';
-    var galHref = galLink ? galLink.getAttribute('href') : '';
-
-    // Gallery Thumbs
-    var thumbs = [];
-    rightTd.querySelectorAll('table.blk_galleries a[href*="/photo/"]').forEach(function (a) {
-      var img = a.querySelector('img');
-      if (img && img.src) {
-        thumbs.push({
-          href: a.getAttribute('href'),
-          src: img.src,
-        });
-      }
-    });
-
-    // Comment Photo & Text
-    var commentPhotoLink = rightTd.querySelector('a[href*="/photo/"] img');
-    var commentPhotoSrc = commentPhotoLink ? commentPhotoLink.src : '';
-    var commentQuote = rightTd.querySelector('i, div[style*="word-wrap"]');
-    var commentText = '';
-    if (rightTd.textContent.includes('Commented')) {
-      if (commentQuote) commentText = commentQuote.textContent.trim();
-    }
-
-    // Status Text
-    var statusText = '';
-    if (!galTitle && !commentText) {
-      var mainTextDiv = rightTd.querySelector('div[style*="word-wrap"]');
-      if (mainTextDiv) statusText = mainTextDiv.textContent.trim();
-    }
-
-    // Create Card
-    var card = document.createElement('div');
-    card.className = 'pf-feed-card';
-
-    // Author Col
-    var authCol = document.createElement('div');
-    authCol.className = 'pf-feed-author-col';
-    authCol.innerHTML =
-      '<div class="pf-feed-author-avatar-wrap"><img class="pf-feed-author-avatar" src="' +
-      authorAvatar +
-      '" alt="' +
-      authorName +
-      '" loading="lazy">' +
-      (isOnline ? '<div class="pf-feed-online-dot" title="Online"></div>' : '') +
-      '</div>';
-    card.appendChild(authCol);
-
-    // Content Col
-    var contCol = document.createElement('div');
-    contCol.className = 'pf-feed-content-col';
-
-    var headerRow = document.createElement('div');
-    headerRow.className = 'pf-feed-content-header';
-
-    var actionType = 'Activity';
-    if (galTitle) actionType = 'Uploaded Gallery';
-    else if (commentText || rightTd.textContent.includes('Commented')) actionType = 'Comment';
-    else actionType = 'Status Update';
-
-    headerRow.innerHTML =
-      '<a href="' +
-      authorHref +
-      '" class="pf-feed-author-name">' +
-      authorName +
-      '</a>' +
-      (subText ? '<div class="pf-feed-author-badge">' + subText + '</div>' : '') +
-      '<span class="pf-feed-action-tag">' +
-      actionType +
-      '</span><span class="pf-feed-timestamp">' +
-      timestamp +
-      '</span>';
-    contCol.appendChild(headerRow);
-
-    if (galTitle) {
-      var gTitleLink = document.createElement('a');
-      gTitleLink.className = 'pf-feed-gallery-title';
-      gTitleLink.href = galHref;
-      gTitleLink.innerHTML =
-        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> ' +
-        galTitle;
-      headerRow.appendChild(gTitleLink);
-
-      if (thumbs.length > 0) {
-        var gStrip = document.createElement('div');
-        gStrip.className = 'pf-feed-gallery-strip';
-        thumbs.forEach(function (th) {
-          var tA = document.createElement('a');
-          tA.className = 'pf-feed-thumb-link';
-          tA.href = th.href;
-          var upSrc = upgradeThumbUrl(th.src);
-          tA.innerHTML =
-            '<img class="pf-feed-thumb-img" src="' +
-            upSrc +
-            '" data-orig-src="' +
-            th.src +
-            '" loading="lazy" alt="" onerror="this.onerror=null; if(this.getAttribute(\'data-orig-src\')){ this.src = this.getAttribute(\'data-orig-src\'); } else { this.style.opacity=\'0.4\'; }">';
-          gStrip.appendChild(tA);
-        });
-        contCol.appendChild(gStrip);
-      }
-    } else if (commentText) {
-      var cRow = document.createElement('div');
-      cRow.className = 'pf-feed-comment-row';
-      if (commentPhotoSrc) {
-        var cImg = document.createElement('img');
-        cImg.className = 'pf-feed-comment-photo';
-        var upPhoto = upgradeThumbUrl(commentPhotoSrc);
-        cImg.src = upPhoto;
-        cImg.setAttribute('data-orig-src', commentPhotoSrc);
-        cImg.setAttribute(
-          'onerror',
-          "this.onerror=null; if(this.getAttribute('data-orig-src')){ this.src = this.getAttribute('data-orig-src'); } else { this.style.opacity='0.4'; }",
-        );
-        cRow.appendChild(cImg);
-      }
-      var cTxt = document.createElement('div');
-      cTxt.className = 'pf-feed-comment-text';
-      cTxt.textContent = commentText;
-      cRow.appendChild(cTxt);
-      contCol.appendChild(cRow);
-    } else if (statusText) {
-      var sBox = document.createElement('div');
-      sBox.className = 'pf-feed-status-text';
-      sBox.textContent = statusText;
-      contCol.appendChild(sBox);
-    }
-
-    card.appendChild(contCol);
-    return card;
-  }
-
-  // Convert all initial post tables (handling any nested postswrapper structures while strictly excluding layout wrappers)
-  var allInitialPostTables = Array.from(document.querySelectorAll('table:not(.mainouter):not(.no-popunder)')).filter(
-    function (t) {
-      return (
-        t.querySelector('td > div.avatar') !== null &&
-        !t.classList.contains('pf-feed-card') &&
-        !t.classList.contains('mainouter') &&
-        !t.classList.contains('no-popunder') &&
-        t.querySelector('table:has(div.avatar)') === null
-      );
-    },
-  );
-  allInitialPostTables.forEach(function (tbl) {
-    var c = parsePostTable(tbl);
-    if (c) feedContainer.appendChild(c);
-  });
-
-  postsWrapper.appendChild(feedContainer);
-
-  // Assemble components into gallery wrapper
-  if (filterBar) pWrap.wrapper.appendChild(filterBar);
-  pWrap.wrapper.appendChild(postsWrapper);
-  pWrap.mount(document.getElementById('main') || postsWrapper.parentElement);
-
-  // 3. EXTRACT FEED METADATA FOR AUTONOMOUS DYNAMIC LOADING
-  var currentUserId = '';
-  var userParam = new URLSearchParams(window.location.search).get('userid');
-  if (userParam) {
-    currentUserId = userParam;
-  } else {
-    var uLnk = document.querySelector(
-      'a[href*="usergallery.php?userid="], a[href*="showfavorites.php?userid="], a[href*="fanbase.php?userid="], a[href*="comments.php?userid="]',
-    );
-    if (uLnk) {
-      var uMatch = uLnk.getAttribute('href').match(/userid=(\d+)/i);
-      if (uMatch) currentUserId = uMatch[1];
-    }
-  }
-  if (!currentUserId) {
-    Array.from(document.querySelectorAll('script')).forEach(function (s) {
-      var t = s.textContent || '';
-      var m = t.match(/userid=(\d+)/i);
-      if (m && !currentUserId) currentUserId = m[1];
-    });
-  }
-
-  // Extract starting timestamp ts
-  var currentTs = '';
-  if (typeof window.ts !== 'undefined' && window.ts) {
-    currentTs = String(window.ts);
-  } else {
-    Array.from(document.querySelectorAll('script')).forEach(function (s) {
-      var t = s.textContent || '';
-      var m = t.match(/var\s+ts\s*=\s*(\d+)/i) || t.match(/ts\s*=\s*(\d+)/i);
-      if (m && !currentTs) currentTs = m[1];
-    });
-  }
-
-  // 4. AUTONOMOUS SCRIPT-DRIVEN AUTO-LOAD ENGINE
-  var feedLoader = document.createElement('div');
-  feedLoader.className = 'pf-feed-loader';
-  feedLoader.innerHTML =
-    '<div class="pf-feed-spinner pf-loader-bar-inline"></div><span class="pf-feed-loader-text">Loading more updates...</span>';
-  feedContainer.appendChild(feedLoader);
-
-  var isLoadingFeed = false;
-  var isFeedEnd = false;
-
-  function resetLoaderIdle() {
-    feedLoader.classList.remove('pf-feed-loading');
-  }
-
-  function handleBatchHtml(html) {
-    if (!html || html.trim().length === 0 || html.includes('No more posts') || html.includes('no more posts')) {
-      isFeedEnd = true;
-      feedLoader.classList.add('pf-feed-loading');
-      feedLoader.innerHTML = '<span class="pf-feed-end-badge">No more updates to show</span>';
-      isLoadingFeed = false;
-      return;
-    }
-
-    // Parse returned HTML
-    var parser = new DOMParser();
-    var doc = parser.parseFromString('<div>' + html + '</div>', 'text/html');
-
-    // Extract next timestamp from response scripts or text
-    var nextTs = '';
-    var tsMatch = html.match(/ts\s*=\s*['"]?(\d+)['"]?/i);
-    if (tsMatch && tsMatch[1]) {
-      nextTs = tsMatch[1];
-    } else {
-      Array.from(doc.querySelectorAll('script')).forEach(function (s) {
-        var t = s.textContent || '';
-        var m = t.match(/ts\s*=\s*(\d+)/i) || t.match(/var\s+ts\s*=\s*(\d+)/i);
-        if (m && !nextTs) nextTs = m[1];
-      });
-    }
-
-    if (nextTs) {
-      currentTs = nextTs;
-      if (typeof unsafeWindow !== 'undefined') {
-        try {
-          unsafeWindow.ts = parseInt(nextTs, 10);
-        } catch (e) {}
-      }
-    }
-
-    var newPostTables = Array.from(doc.querySelectorAll('table:not(.mainouter):not(.no-popunder)')).filter(
-      function (t) {
-        return (
-          t.querySelector('td > div.avatar') !== null &&
-          !t.classList.contains('mainouter') &&
-          !t.classList.contains('no-popunder') &&
-          t.querySelector('table:has(div.avatar)') === null
-        );
-      },
-    );
-
-    var cardsAdded = 0;
-    newPostTables.forEach(function (tbl) {
-      var c = parsePostTable(tbl);
-      if (c) {
-        feedContainer.insertBefore(c, feedLoader);
-        cardsAdded++;
-      }
-    });
-
-    if (cardsAdded === 0) {
-      isFeedEnd = true;
-      feedLoader.classList.add('pf-feed-loading');
-      feedLoader.innerHTML = '<span class="pf-feed-end-badge">No more updates to show</span>';
-    } else {
-      resetLoaderIdle();
-    }
-
-    isLoadingFeed = false;
-  }
-
-  function loadNextNewsfeedBatch() {
-    if (isLoadingFeed || isFeedEnd || !currentUserId) return;
-    isLoadingFeed = true;
-    feedLoader.classList.add('pf-feed-loading');
-
-    // Sync latest ts from page scope if present
-    if (typeof unsafeWindow !== 'undefined' && unsafeWindow.ts) {
-      currentTs = String(unsafeWindow.ts);
-    }
-
-    var sVal = statusCb && !statusCb.checked ? 'no' : '1';
-    var gVal = galleriesCb && !galleriesCb.checked ? 'no' : '1';
-    var cVal = commentsCb && !commentsCb.checked ? 'no' : '1';
-
-    var ajaxUrl =
-      '/ajax/newsdata.php?userid=' +
-      encodeURIComponent(currentUserId) +
-      '&status=' +
-      sVal +
-      '&galleries=' +
-      gVal +
-      '&comments=' +
-      cVal +
-      (currentTs ? '&ts=' + encodeURIComponent(currentTs) : '');
-
-    var fullTargetUrl = window.location.protocol === 'file:' ? 'https://www.imagefap.com' + ajaxUrl : ajaxUrl;
-
-    if (typeof GM_xmlhttpRequest !== 'undefined') {
-      GM_xmlhttpRequest({
-        method: 'GET',
-        url: fullTargetUrl,
-        onload: function (res) {
-          handleBatchHtml(res.responseText || '');
-        },
-        onerror: function (err) {
-          console.warn('[GOD Mode] GM_xmlhttpRequest newsfeed error:', err);
-          isLoadingFeed = false;
-          resetLoaderIdle();
-        },
-      });
-    } else {
-      fetch(fullTargetUrl, { credentials: 'same-origin' })
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.text();
-        })
-        .then(handleBatchHtml)
-        .catch(function (err) {
-          console.warn('[GOD Mode] Newsfeed fetch error:', err);
-          isLoadingFeed = false;
-          resetLoaderIdle();
-        });
-    }
-  }
-
-  // Dual-trigger auto-load (IntersectionObserver + Scroll fallback)
-  try {
-    if ('IntersectionObserver' in window) {
-      var feedIO = new IntersectionObserver(
-        function (entries) {
-          if (entries[0] && entries[0].isIntersecting) {
-            loadNextNewsfeedBatch();
-          }
-        },
-        { rootMargin: '600px' },
-      );
-      feedIO.observe(feedLoader);
-    }
-
-    window.addEventListener(
-      'scroll',
-      function () {
-        if (document.documentElement.scrollHeight - window.innerHeight - window.scrollY < 800) {
-          loadNextNewsfeedBatch();
-        }
-      },
-      { passive: true },
-    );
-  } catch (e) {}
-
-  // Hide legacy GIF loader non-destructively
-  var oldLoader = document.getElementById('loadmoreajaxloader');
-  if (oldLoader) {
-    oldLoader.style.setProperty('display', 'none', 'important');
-  }
-}
-
-/* =========================================================
-   #37 ⚠️ NO AUTO-LOADER — needs infinite scroll
-   URL: https://www.imagefap.com/showvideos.php?userid={uid}
-   ========================================================= */
-function cleanProfileVideosDOM() {
-  var path = window.location.pathname.toLowerCase();
-  var isProfileVideos =
-    path.includes('showvideos.php') || path.includes('profile.video.html') || path.includes('profile.video');
-  if (!isProfileVideos) return;
-
-  var mainEl = document.getElementById('main') || document.body;
-  if (!mainEl || mainEl.getAttribute('data-pf-videos-cleaned') === 'true') return;
-  mainEl.setAttribute('data-pf-videos-cleaned', 'true');
-  document.body.classList.add('pf-videos-active');
-
-  // Unified Profile Gallery Wrapper
-  var pWrap = createProfileGalleryWrapper('Videos', 'videogallery');
-
-  // 3. TRANSFORM VIDEOS INTO MODERN CARDS GRID
-  var videoSourceEl = document.querySelector('div.blk_videos, table.blk_videos');
-  var cards = [];
-  var seenVids = new Set();
-
-  if (videoSourceEl) {
-    var existingCards = videoSourceEl.querySelectorAll('.pf-video-card');
-    if (existingCards && existingCards.length > 0) {
-      Array.from(existingCards).forEach(function (c) {
-        cards.push(c);
-      });
-    } else {
-      var thumbImgs = videoSourceEl.querySelectorAll('img');
-      thumbImgs.forEach(function (img) {
-        var thumbAnchor = img.closest('a');
-        if (!thumbAnchor) return;
-        var videoUrl = thumbAnchor.href || '';
-        if (!videoUrl || videoUrl.includes('javascript:') || videoUrl.includes('#')) return;
-
-        var imgSrc = img.getAttribute('src') || img.src || '';
-        if (!imgSrc || imgSrc.includes('data:image')) return;
-
-        var vidMatch = videoUrl.match(/(?:vid|id|video)=(\d+)/i) || imgSrc.match(/\/(\d{5,})\//);
-        var vidKey = vidMatch ? vidMatch[1] : videoUrl;
-
-        if (seenVids.has(vidKey)) return;
-        seenVids.add(vidKey);
-
-        var cell = thumbAnchor.closest('td') || thumbAnchor.parentElement;
-
-        // Title Extraction
-        var titleText = '';
-        if (vidKey && vidKey.length >= 3) {
-          var vidLinks = document.querySelectorAll('a[href*="' + vidKey + '"]');
-          vidLinks.forEach(function (a) {
-            if (!titleText || titleText.toLowerCase() === 'video') {
-              var t = a.textContent.trim();
-              if (t && t.toLowerCase() !== 'video' && !a.querySelector('img')) {
-                titleText = t;
-              }
-            }
-          });
-        }
-        if (!titleText) {
-          titleText = img.getAttribute('alt') || img.getAttribute('title') || 'Video';
-        }
-
-        // Duration Extraction
-        var duration = '';
-        var durEl = cell ? cell.querySelector('.pf-video-duration, font[color="#999999"], span.duration') : null;
-        if (durEl) {
-          duration = durEl.textContent.trim().replace(/[()]/g, '');
-        } else if (cell) {
-          var durMatch = cell.textContent.match(/\b(\d{1,2}:\d{2}(?::\d{2})?)\b/);
-          if (durMatch) duration = durMatch[1];
-        }
-
-        // Date / Meta Extraction
-        var dateText = '';
-        var dateMatch = (cell ? cell.textContent : '').match(
-          /\b(\d{1,2}\s+[A-Za-z]{3},?\s+\d{4}|\d+\s+(?:days?|hours?|mins?|weeks?|months?|years?|secs?)\s+ago)\b/i,
-        );
-        if (dateMatch) dateText = dateMatch[1];
-
-        var card = document.createElement('div');
-        card.className = 'pf-video-card';
-
-        var thumbWrap = document.createElement('div');
-        thumbWrap.className = 'pf-video-thumb-wrap';
-
-        var newThumbAnchor = document.createElement('a');
-        newThumbAnchor.className = 'pf-video-thumb-link';
-        newThumbAnchor.href = videoUrl;
-
-        var thumbImg = document.createElement('img');
-        thumbImg.className = 'pf-video-thumb';
-        thumbImg.src = imgSrc;
-        thumbImg.alt = titleText;
-        thumbImg.loading = 'lazy';
-        thumbImg.setAttribute('onerror', "this.onerror=null; this.style.opacity='0.4';");
-
-        if (img.getAttribute('onmouseover')) {
-          thumbImg.setAttribute('onmouseover', img.getAttribute('onmouseover'));
-        }
-        if (img.getAttribute('onmouseout')) {
-          thumbImg.setAttribute('onmouseout', img.getAttribute('onmouseout'));
-        }
-
-        newThumbAnchor.appendChild(thumbImg);
-        thumbWrap.appendChild(newThumbAnchor);
-
-        if (duration) {
-          var durBadge = document.createElement('span');
-          durBadge.className = 'pf-video-duration';
-          durBadge.textContent = duration;
-          thumbWrap.appendChild(durBadge);
-        }
-
-        card.appendChild(thumbWrap);
-
-        var infoDiv = document.createElement('div');
-        infoDiv.className = 'pf-video-info';
-
-        var newTitleAnchor = document.createElement('a');
-        newTitleAnchor.className = 'pf-video-title';
-        newTitleAnchor.href = videoUrl;
-        newTitleAnchor.textContent = titleText;
-        newTitleAnchor.title = titleText;
-        infoDiv.appendChild(newTitleAnchor);
-
-        if (dateText) {
-          var metaDiv = document.createElement('div');
-          metaDiv.className = 'pf-video-meta';
-          var dateSpan = document.createElement('span');
-          dateSpan.className = 'pf-video-date';
-          dateSpan.textContent = dateText;
-          metaDiv.appendChild(dateSpan);
-          infoDiv.appendChild(metaDiv);
-        }
-
-        card.appendChild(infoDiv);
-        cards.push(card);
-      });
-    }
-  }
-
-  var videosMainContainer = document.createElement('div');
-  videosMainContainer.className = 'pf-videos-main-container';
-  var videosGrid = document.createElement('div');
-  videosGrid.className = 'pf-videos-grid';
-
-  if (cards.length > 0) {
-    cards.forEach(function (c) {
-      videosGrid.appendChild(c);
-    });
-  } else {
-    var emptyBadge = document.createElement('div');
-    emptyBadge.className = 'pf-feed-end-badge';
-    emptyBadge.style.cssText = 'padding: 40px; text-align: center; width: 100%;';
-    emptyBadge.textContent = 'No videos found on this profile.';
-    videosGrid.appendChild(emptyBadge);
-  }
-  videosMainContainer.appendChild(videosGrid);
-
-  // Assemble and mount
-  pWrap.wrapper.appendChild(videosMainContainer);
-  pWrap.mount(mainEl);
-}
-
 function extractPaginationNav(container) {
   if (!container) return null;
 
@@ -16772,594 +15795,6 @@ function extractPaginationNav(container) {
   return pagNav.children.length > 0 ? pagNav : null;
 }
 
-/* =========================================================
-   #38 #14 Blog Comments View R1-R3 — Comments Gallery Engine
-   URL: https://www.imagefap.com/blogcomments.php?topicid=146094
-   ========================================================= */
-function cleanProfileCommentsDOM() {
-  var path = window.location.pathname.toLowerCase();
-  var isBlogComments = path.includes('blogcomments.php');
-  var isComments =
-    path.includes('comments.php') ||
-    path.includes('comments.html') ||
-    path.includes('profile.comments') ||
-    isBlogComments;
-  if (!isComments) return;
-
-  var mainEl = document.getElementById('main') || document.body;
-  if (!mainEl || mainEl.getAttribute('data-pf-comments-cleaned') === 'true') return;
-  mainEl.setAttribute('data-pf-comments-cleaned', 'true');
-  document.body.classList.add('pf-comments-active');
-
-  var exppContainer = document.querySelector('center.expp-container, .expp-container');
-
-  // 1. EXTRACT & RE-RENDER VIEW SWITCHER (Profile comments vs Image comments)
-  var isImageView = window.location.search.includes('view=image');
-  var viewLinks = exppContainer ? Array.from(exppContainer.querySelectorAll('a[href*="comments.php"]')) : [];
-  var imgViewLink = viewLinks.find(function (a) {
-    return a.href.includes('view=image');
-  });
-  var profViewLink = viewLinks.find(function (a) {
-    return !a.href.includes('view=image');
-  });
-
-  var imgHref = imgViewLink ? imgViewLink.getAttribute('href') : '?view=image';
-  var profHref = profViewLink ? profViewLink.getAttribute('href') : '?view=profile';
-
-  var viewBar = document.createElement('div');
-  viewBar.className = 'pf-comments-view-bar';
-  viewBar.innerHTML =
-    '<a href="' +
-    profHref +
-    '" class="pf-comments-view-btn ' +
-    (!isImageView ? 'pf-view-active' : '') +
-    '">Profile Comments</a><a href="' +
-    imgHref +
-    '" class="pf-comments-view-btn ' +
-    (isImageView ? 'pf-view-active' : '') +
-    '">Image Comments</a>';
-
-  var feedContainer = document.createElement('div');
-  feedContainer.className = 'pf-feed-stream-container';
-  feedContainer.appendChild(viewBar);
-
-  // 1B. EXTRACT BLOG POST CONTENT (blogcomments.php only)
-  if (isBlogComments && exppContainer) {
-    var blogTable = exppContainer.querySelector(
-      'table[width="740"], table[width="100%"] > tbody > tr > td > table[width="740"]',
-    );
-    if (blogTable) {
-      var blogTitleEl = blogTable.querySelector('font[color="#4691F7"] b, font b');
-      var blogTitle = blogTitleEl ? blogTitleEl.textContent.trim() : '';
-      var blogThumb = blogTable.querySelector('img[width="90"]');
-      var blogThumbSrc = blogThumb ? blogThumb.getAttribute('src') : '';
-      var blogRows = Array.from(blogTable.querySelectorAll('tr'));
-      var blogTextTd = null;
-      var blogDateTd = null;
-      blogRows.forEach(function (r) {
-        var tds = r.querySelectorAll('td');
-        var lastTd = tds.length > 0 ? tds[tds.length - 1] : null;
-        if (!lastTd) return;
-        var txt = lastTd.textContent.trim();
-        if (txt.match(/Posted on/i)) {
-          blogDateTd = lastTd;
-        } else if (txt.length > 50 && !blogTextTd) {
-          blogTextTd = lastTd;
-        }
-      });
-      var blogDateText = '';
-      if (blogDateTd) {
-        blogDateText = blogDateTd.textContent.replace(/Posted on\s*:\s*/i, '').trim();
-      }
-      var blogText = blogTextTd ? blogTextTd.textContent.trim() : '';
-
-      if (blogTitle || blogText) {
-        var blogPost = document.createElement('div');
-        blogPost.className = 'pf-blog-post';
-        blogPost.innerHTML =
-          (blogThumbSrc ?
-            '<div class="pf-blog-post-thumb"><img src="' +
-            blogThumbSrc +
-            '" alt="' +
-            blogTitle +
-            '" loading="lazy"></div>'
-          : '') +
-          (blogTitle ? '<h3 class="pf-blog-post-title">' + blogTitle + '</h3>' : '') +
-          (blogText ? '<div class="pf-blog-post-text">' + blogText + '</div>' : '') +
-          (blogDateText ? '<div class="pf-blog-post-date">Posted on ' + blogDateText + '</div>' : '');
-        feedContainer.appendChild(blogPost);
-      }
-    }
-  }
-
-  // 2. PARSE COMMENT ROWS
-  var commentRows = exppContainer ? exppContainer.querySelectorAll('table table tr:has(div.avatar)') : [];
-  if (commentRows.length === 0 && exppContainer) {
-    commentRows = exppContainer.querySelectorAll('tr:has(div.avatar)');
-  }
-
-  var cmtListEl = document.createElement('div');
-  cmtListEl.className = 'pf-comments-list';
-
-  var seenComments = {};
-  commentRows.forEach(function (row) {
-    var avatarDiv = row.querySelector('div.avatar');
-    var rightTd = row.querySelector('td:last-child');
-    if (!avatarDiv || !rightTd || avatarDiv === rightTd) return;
-    if (rightTd.getAttribute('colspan')) return;
-
-    var uLink = avatarDiv.querySelector('a.gal_title, a[href*="/profile/"], a');
-    var uImg = avatarDiv.querySelector('img:not([src*="online.png"]):not([src*="pm.gif"])');
-    var authorName = uLink ? uLink.textContent.trim() : 'User';
-    var authorHref = uLink ? uLink.getAttribute('href') : '#';
-    var authorAvatar = uImg ? uImg.src : ifFallBackImage;
-
-    var dateHeader = rightTd.querySelector('div.blk_comments');
-    var dateLabel = rightTd.querySelector('span.labels');
-    var dateText =
-      dateLabel ? dateLabel.textContent.trim()
-      : dateHeader ? dateHeader.textContent.replace(/Wrote on|Commented on/i, '').trim()
-      : '';
-    if (!dateHeader && !dateLabel) return;
-
-    var photoImg = rightTd.querySelector('a[href*="/photo/"] img');
-    var photoHref = photoImg && photoImg.closest('a') ? photoImg.closest('a').getAttribute('href') : '';
-    var photoSrc = photoImg ? photoImg.src : '';
-
-    var textWrap = rightTd.querySelector('div[style*="word-wrap"]');
-    var rawCommentText =
-      textWrap ? textWrap.textContent.trim()
-      : rightTd.querySelector('i') ? rightTd.querySelector('i').textContent.trim()
-      : '';
-    if (!rawCommentText) {
-      var dateEl = rightTd.querySelector('div[style*="font-weight: bold"], div.blk_comments');
-      if (dateEl) {
-        var sibling = dateEl.nextSibling;
-        var parts = [];
-        while (sibling) {
-          if (sibling.nodeType === 3) {
-            var t = sibling.textContent.trim();
-            if (t) parts.push(t);
-          } else if (sibling.nodeType === 1 && sibling.tagName !== 'DIV') {
-            var t = sibling.textContent.trim();
-            if (t) parts.push(t);
-          }
-          sibling = sibling.nextSibling;
-        }
-        rawCommentText = parts.join(' ').trim();
-      } else {
-        var clone = rightTd.cloneNode(true);
-        clone.querySelectorAll('div').forEach(function (d) {
-          d.remove();
-        });
-        rawCommentText = clone.textContent.replace(/\s+/g, ' ').trim();
-      }
-    }
-
-    var commentText = rawCommentText;
-    if (commentText && !commentText.startsWith('"') && !commentText.startsWith('\u201C')) {
-      commentText = '"' + commentText + '"';
-    }
-
-    var commentKey = authorName + '|' + dateText + '|' + commentText.substring(0, 80);
-    if (seenComments[commentKey]) return;
-    seenComments[commentKey] = true;
-
-    var cItem = document.createElement('div');
-    cItem.className = 'pf-comment-item';
-
-    var photoHtml = '';
-    if (photoSrc) {
-      var upPhoto = typeof upgradeThumbUrl === 'function' ? upgradeThumbUrl(photoSrc) : photoSrc;
-      var linkWrapStart =
-        photoHref ?
-          '<a href="' + photoHref + '" class="pf-comment-photo-link" style="display:block; width:100%;">'
-        : '';
-      var linkWrapEnd = photoHref ? '</a>' : '';
-      photoHtml =
-        linkWrapStart +
-        '<img class="pf-comment-photo-thumb" src="' +
-        upPhoto +
-        '" data-orig-src="' +
-        photoSrc +
-        '" loading="lazy" alt="" onerror="this.onerror=null; if(this.getAttribute(\'data-orig-src\')){ this.src = this.getAttribute(\'data-orig-src\'); } else { this.style.opacity=\'0.4\'; }">' +
-        linkWrapEnd;
-    }
-
-    cItem.innerHTML =
-      '<div class="pf-comment-header">' +
-      '<img class="pf-comment-author-avatar" src="' +
-      authorAvatar +
-      '" alt="' +
-      authorName +
-      '" onerror="this.onerror=null;">' +
-      '<a href="' +
-      authorHref +
-      '" class="pf-comment-author-name">' +
-      authorName +
-      '</a>' +
-      '<div class="pf-comment-date">' +
-      dateText +
-      '</div>' +
-      '</div>' +
-      '<div class="pf-comment-body">' +
-      photoHtml +
-      '<div class="pf-comment-text">' +
-      commentText +
-      '</div>' +
-      '</div>';
-
-    cmtListEl.appendChild(cItem);
-  });
-
-  if (commentRows.length > 0) {
-    feedContainer.appendChild(cmtListEl);
-  } else {
-    var origText = exppContainer ? (exppContainer.textContent || '').replace(/[\r\n\t]+/g, ' ').trim() : '';
-    var msg = origText && origText.toLowerCase().includes('no comments') ? origText : 'No comments yet';
-    var emptyState = document.createElement('div');
-    emptyState.className = 'pf-feed-empty-state';
-    emptyState.innerHTML =
-      '<div style="text-align:center; padding: 50px 20px; color: var(--if-text-main); opacity: 0.85;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom:12px; opacity:0.5;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><div style="font-size: 15px; font-weight: 600;">' +
-      msg +
-      '</div></div>';
-    feedContainer.appendChild(emptyState);
-  }
-
-  // 3. EXTRACT COMMENT FORM — find original form with input[type="submit"], not reconstructed button
-  var submitInput = exppContainer ? exppContainer.querySelector('input[type="submit"][name="submit"]') : null;
-  var legacyForm = submitInput ? submitInput.closest('form') : null;
-  if (!legacyForm) {
-    legacyForm =
-      exppContainer ? exppContainer.querySelector('form[action*="comment"], form textarea[name="message"]') : null;
-    if (legacyForm && legacyForm.tagName !== 'FORM') legacyForm = legacyForm.closest('form');
-    if (legacyForm && legacyForm.querySelector('button[type="submit"]')) legacyForm = null;
-  }
-  if (legacyForm) {
-    var formAction = legacyForm.getAttribute('action') || '';
-    var hiddenInputs = Array.from(legacyForm.querySelectorAll('input[type="hidden"]'))
-      .map(function (i) {
-        return '<input type="hidden" name="' + i.name + '" value="' + i.value + '">';
-      })
-      .join('');
-    var commentForm = document.createElement('div');
-    commentForm.className = 'pf-comments-form';
-    commentForm.innerHTML =
-      '<form action="' +
-      formAction +
-      '" method="POST" style="width: 100%;">' +
-      hiddenInputs +
-      '<textarea name="message" rows="5" placeholder="Write a comment..." style="width: 100%; padding: 12px 16px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent); background: var(--if-bg-base); color: var(--if-color-primary); font-family: inherit; font-size: 14px; resize: vertical; box-sizing: border-box;"></textarea>' +
-      '<div style="display: flex; justify-content: flex-end; margin-top: 8px;">' +
-      '<input type="submit" name="submit" value="Send comment" style="padding: 8px 24px; border-radius: 8px; border: none; background: var(--if-color-primary); color: var(--if-bg-base); font-weight: 600; font-size: 14px; cursor: pointer;">' +
-      '</div></form>';
-    feedContainer.appendChild(commentForm);
-  }
-
-  // 4. EXTRACT PAGINATION
-  var pagNav = exppContainer ? extractPaginationNav(exppContainer) : null;
-  if (pagNav) feedContainer.appendChild(pagNav);
-
-  // 5. ASSEMBLE AND MOUNT
-  var pWrap = createProfileGalleryWrapper('Comments', 'comments-gallery');
-  pWrap.wrapper.appendChild(feedContainer);
-  pWrap.mount(mainEl);
-}
-
-/* =========================================================
-   #39 ✅ Distinct class names from #19 Fanbase (.pf-catalog-club-*)
-   URL: https://www.imagefap.com/showclubs.php?userid={uid}
-   ========================================================= */
-function cleanProfileClubsDOM() {
-  var path = window.location.pathname.toLowerCase();
-  var isClubs = path.includes('showclubs.php') || path.includes('clubs.html') || path.includes('profile.clubs');
-  if (!isClubs) return;
-
-  var mainEl = document.getElementById('main') || document.body;
-  if (!mainEl || mainEl.getAttribute('data-pf-clubs-cleaned') === 'true') return;
-  mainEl.setAttribute('data-pf-clubs-cleaned', 'true');
-  document.body.classList.add('pf-clubs-active');
-
-  var exppContainer = document.querySelector('center.expp-container, .expp-container');
-
-  // 1. EXTRACT CLUBS
-  var clubsList = [];
-  var clubDivs =
-    exppContainer ?
-      Array.from(exppContainer.querySelectorAll('div[style*="float: left;"], td.blk_clubs:has(img)'))
-    : [];
-  clubDivs.forEach(function (el) {
-    var cImg = el.querySelector('img[src*="/images/"], img');
-    var cLinks = Array.from(el.querySelectorAll('a'));
-    var cTextLink = cLinks.find(function (a) {
-      var t = (a.textContent || '').trim();
-      return t.length > 0 && !a.querySelector('img');
-    });
-    var imgLink = cLinks.find(function (a) {
-      return a.querySelector('img');
-    });
-    var cHref =
-      cTextLink ? cTextLink.getAttribute('href')
-      : imgLink ? imgLink.getAttribute('href')
-      : '#';
-    var cName =
-      cTextLink ? cTextLink.textContent.trim()
-      : cImg && cImg.alt ? cImg.alt.trim()
-      : 'Club';
-    var cAvatar = cImg ? cImg.src : ifFallBackImage;
-
-    if (
-      cName &&
-      !clubsList.some(function (x) {
-        return x.href === cHref && x.name === cName;
-      })
-    ) {
-      clubsList.push({
-        name: cName,
-        href: cHref,
-        avatar: cAvatar,
-      });
-    }
-  });
-
-  // 2. EXTRACT PAGINATION
-  var pagNav = exppContainer ? extractPaginationNav(exppContainer) : null;
-
-  // 3. BUILD MODERN CLUBS CONTAINER
-  var feedContainer = document.createElement('div');
-  feedContainer.className = 'pf-feed-stream-container';
-
-  if (clubsList.length === 0) {
-    var origText = exppContainer ? (exppContainer.textContent || '').replace(/[\r\n\t]+/g, ' ').trim() : '';
-    var msg =
-      origText && origText.toLowerCase().includes('not a member') ? 'This user is not a member of any clubs'
-      : origText && origText.length > 0 && origText.length < 80 ? origText
-      : 'This user is not a member of any clubs';
-
-    var emptyState = document.createElement('div');
-    emptyState.className = 'pf-clubs-empty-state';
-    emptyState.innerHTML =
-      '<div style="text-align:center; padding: 50px 20px; color: var(--if-text-main); opacity: 0.85;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom:12px; opacity:0.5;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><div style="font-size: 15px; font-weight: 600;">' +
-      msg +
-      '</div></div>';
-    feedContainer.appendChild(emptyState);
-  } else {
-    var grid = document.createElement('div');
-    grid.className = 'pf-clubs-catalog-grid';
-
-    clubsList.forEach(function (cl) {
-      var card = document.createElement('a');
-      card.className = 'pf-catalog-club-card';
-      card.href = cl.href;
-      var upAvatar = typeof upgradeThumbUrl === 'function' ? upgradeThumbUrl(cl.avatar) : cl.avatar;
-      card.innerHTML =
-        '<img class="pf-catalog-club-avatar" src="' +
-        upAvatar +
-        '" data-orig-src="' +
-        cl.avatar +
-        '" alt="' +
-        cl.name +
-        '" loading="lazy" onerror="this.onerror=null; if(this.getAttribute(\'data-orig-src\')){ this.src = this.getAttribute(\'data-orig-src\'); } else { this.style.opacity=\'0.4\'; }"><div class="pf-catalog-club-name">' +
-        cl.name +
-        '</div>';
-      grid.appendChild(card);
-    });
-
-    feedContainer.appendChild(grid);
-  }
-
-  if (pagNav) feedContainer.appendChild(pagNav);
-
-  var pWrap = createProfileGalleryWrapper('Clubs', 'clubs-gallery');
-  pWrap.wrapper.appendChild(feedContainer);
-  pWrap.mount(mainEl);
-}
-
-/* =========================================================
-   #40 CSS: Section 5N (line 6894–7153)
-   URL: https://www.imagefap.com/fanbase.php?userid={uid}
-   ========================================================= */
-function cleanProfileFanbaseDOM() {
-  var path = window.location.pathname.toLowerCase();
-  var isFollowing = path.includes('myfanlist.php');
-  var isFanbase = path.includes('fanbase.php') || path.includes('fanbase.html') || path.includes('profile.fanbase');
-  if (!isFanbase && !isFollowing) return;
-
-  var mainEl = document.getElementById('main') || document.body;
-  if (!mainEl || mainEl.getAttribute('data-pf-fanbase-cleaned') === 'true') return;
-  mainEl.setAttribute('data-pf-fanbase-cleaned', 'true');
-  document.body.classList.add('pf-fanbase-active');
-
-  var exppContainer = document.querySelector('center.expp-container, .expp-container');
-  var nativeFanbaseLink = document.querySelector('a[href*="fanbase.php"]');
-  var nativeFollowingLink = document.querySelector('a[href*="myfanlist.php"]');
-  var fanbaseHref = nativeFanbaseLink ? nativeFanbaseLink.getAttribute('href') : '';
-  var followingHref = nativeFollowingLink ? nativeFollowingLink.getAttribute('href') : '';
-  if (!fanbaseHref && isFanbase) fanbaseHref = window.location.pathname + window.location.search;
-  if (!followingHref && isFollowing) followingHref = window.location.pathname + window.location.search;
-
-  // 1. EXTRACT FANS
-  var fansList = [];
-  var fanCells = exppContainer ? Array.from(exppContainer.querySelectorAll('td.blk_fanbase, td:has(div.avatar)')) : [];
-  fanCells.forEach(function (td) {
-    var avatarDiv = td.querySelector('div.avatar');
-    if (!avatarDiv) return;
-
-    var uLink = avatarDiv.querySelector('a.gal_title, a[href*="/profile/"], a');
-    var uImg = avatarDiv.querySelector('img:not([src*="pm.gif"]):not([src*="online.png"])');
-    var countryDiv = avatarDiv.querySelector('.iconCountry, [style*="/images/country/"]');
-    var countrySrc = '';
-    if (countryDiv) {
-      var match = countryDiv.style.backgroundImage || countryDiv.getAttribute('style') || '';
-      var urlMatch = match.match(/url\(['"]?([^'")]+)['"]?\)/);
-      if (urlMatch) countrySrc = urlMatch[1];
-    }
-    var pmLink = avatarDiv.querySelector('a[href*="message.php"]');
-    var pmHref = pmLink ? pmLink.getAttribute('href') : '';
-
-    var sexDiv = avatarDiv.querySelector('div.sex, .iconSex');
-    var gender = null;
-    if (sexDiv) {
-      var sClass = sexDiv.className || '';
-      if (sClass.includes('sexM')) {
-        gender = { code: 'M', symbol: '♂', label: 'Male' };
-      } else if (sClass.includes('sexF') || sClass.includes('sexW')) {
-        gender = { code: 'F', symbol: '♀', label: 'Female' };
-      } else if (sClass.includes('sexC')) {
-        gender = { code: 'C', symbol: '👥', label: 'Couple' };
-      } else if (sClass.includes('sexS')) {
-        gender = { code: 'S', symbol: '⚧', label: 'Transsexual' };
-      }
-    }
-
-    var name = uLink ? uLink.textContent.trim() : 'User';
-    var href = uLink ? uLink.getAttribute('href') : '#';
-    var avatar = uImg ? uImg.src : ifFallBackImage;
-
-    if (
-      name &&
-      !fansList.some(function (x) {
-        return x.name === name;
-      })
-    ) {
-      fansList.push({
-        name: name,
-        href: href,
-        avatar: avatar,
-        countrySrc: countrySrc,
-        gender: gender,
-        pmHref: pmHref,
-      });
-    }
-  });
-
-  // 2. EXTRACT PAGINATION
-  var pagNav = exppContainer ? extractPaginationNav(exppContainer) : null;
-
-  // 3. BUILD MODERN FANBASE CONTAINER
-  var feedContainer = document.createElement('div');
-  feedContainer.className = 'pf-feed-stream-container';
-
-  if (fansList.length === 0) {
-    var origText = exppContainer ? (exppContainer.textContent || '').replace(/[\r\n\t]+/g, ' ').trim() : '';
-    var msg =
-      origText && origText.toLowerCase().includes(isFollowing ? 'following' : 'fanbase') ? origText
-      : isFollowing ? 'Not following anyone yet'
-      : 'This user has no fanbase members yet';
-    var emptyState = document.createElement('div');
-    emptyState.className = 'pf-fanbase-empty-state';
-    emptyState.innerHTML =
-      '<div style="text-align:center; padding: 50px 20px; color: var(--if-text-main); opacity: 0.85;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom:12px; opacity:0.5;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><div style="font-size: 15px; font-weight: 600;">' +
-      msg +
-      '</div></div>';
-    feedContainer.appendChild(emptyState);
-  } else {
-    var grid = document.createElement('div');
-    grid.className = 'pf-fanbase-catalog-grid';
-
-    fansList.forEach(function (fan) {
-      var card = document.createElement('div');
-      card.className = 'pf-catalog-member-card';
-      var upAvatar = typeof upgradeThumbUrl === 'function' ? upgradeThumbUrl(fan.avatar) : fan.avatar;
-
-      var avatarWrap = document.createElement('div');
-      avatarWrap.className = 'pf-catalog-member-avatar-wrap';
-      var avatarLink = document.createElement('a');
-      avatarLink.className = 'pf-catalog-member-avatar-link';
-      avatarLink.href = fan.href;
-      var avatarImage = document.createElement('img');
-      avatarImage.className = 'pf-catalog-member-avatar';
-      avatarImage.src = upAvatar;
-      avatarImage.setAttribute('data-orig-src', fan.avatar);
-      avatarImage.alt = fan.name + "'s profile";
-      avatarImage.loading = 'lazy';
-      avatarImage.onerror = function () {
-        var originalSource = this.getAttribute('data-orig-src');
-        if (originalSource && this.src !== originalSource) {
-          this.src = originalSource;
-        } else {
-          this.onerror = null;
-          this.style.opacity = '0.4';
-        }
-      };
-      avatarLink.appendChild(avatarImage);
-      avatarWrap.appendChild(avatarLink);
-      card.appendChild(avatarWrap);
-
-      var nameLink = document.createElement('a');
-      nameLink.className = 'pf-catalog-member-name';
-      nameLink.href = fan.href;
-      nameLink.title = fan.name;
-      nameLink.textContent = fan.name;
-      card.appendChild(nameLink);
-
-      var actions = document.createElement('div');
-      actions.className = 'pf-fanbase-actions';
-
-      var flagAction = document.createElement('span');
-      flagAction.className = 'pf-fanbase-action is-static' + (fan.countrySrc ? '' : ' is-muted');
-      flagAction.title = fan.countrySrc ? 'Country' : 'Country not specified';
-      flagAction.innerHTML = fan.countrySrc
-        ? '<img src="' + fan.countrySrc + '" alt="">'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>';
-      actions.appendChild(flagAction);
-
-      var messageAction = document.createElement(fan.pmHref ? 'a' : 'span');
-      messageAction.className = 'pf-fanbase-action' + (fan.pmHref ? '' : ' is-static is-muted');
-      messageAction.title = fan.pmHref ? 'Send message' : 'Messaging unavailable';
-      if (fan.pmHref) messageAction.href = fan.pmHref;
-      messageAction.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>';
-      actions.appendChild(messageAction);
-
-      var sexAction = document.createElement('span');
-      sexAction.className = 'pf-fanbase-action pf-fanbase-action-sex is-static' +
-        (fan.gender ? ' is-' + fan.gender.code : ' is-muted');
-      sexAction.title = fan.gender ? fan.gender.label : 'Sex not specified';
-      sexAction.textContent = fan.gender ? fan.gender.symbol : '—';
-      actions.appendChild(sexAction);
-
-      card.appendChild(actions);
-
-      grid.appendChild(card);
-    });
-
-    feedContainer.appendChild(grid);
-  }
-
-  if (pagNav) feedContainer.appendChild(pagNav);
-
-  var pWrap = createProfileGalleryWrapper(isFollowing ? "People I'm Following" : 'My Fanbase', 'fanbase-gallery');
-  var fanbaseSwitcher = document.createElement('nav');
-  fanbaseSwitcher.className = 'pf-fanbase-switcher';
-  fanbaseSwitcher.setAttribute('aria-label', 'Fanbase sections');
-  [
-    { label: 'My Fanbase', href: fanbaseHref, active: !isFollowing },
-    { label: "People I'm Following", href: followingHref, active: isFollowing },
-  ].forEach(function (tab) {
-    if (!tab.href) return;
-    var tabLink = document.createElement('a');
-    tabLink.className = 'pf-fanbase-switcher-tab' + (tab.active ? ' is-active' : '');
-    tabLink.href = tab.href;
-    tabLink.textContent = tab.label;
-    if (tab.active) tabLink.setAttribute('aria-current', 'page');
-    fanbaseSwitcher.appendChild(tabLink);
-  });
-  if (fanbaseSwitcher.children.length > 0) pWrap.wrapper.appendChild(fanbaseSwitcher);
-  pWrap.wrapper.appendChild(feedContainer);
-  // Hide only the exact legacy Fanbase container after its replacement is ready.
-  // Do not hide broader profile/page containers that may hold other functionality.
-  if (exppContainer && exppContainer.parentNode) {
-    exppContainer.parentNode.insertBefore(pWrap.wrapper, exppContainer);
-    exppContainer.style.setProperty('display', 'none', 'important');
-  } else {
-    pWrap.mount(mainEl);
-  }
-}
-
-/* =========================================================
-   #42 ✅ RESOLVED: Compound selectors (.pf-fav.pf-favorites)
-   URL: https://www.imagefap.com/profile/{username}/favorites
-   ========================================================= */
 /* =========================================================
    #43 ✅ RESOLVED: Compound selectors (.pf-fav.pf-organizer)
    URL: https://www.imagefap.com/organizer/{galleryID}/{username}
@@ -18187,6 +16622,87 @@ function cleanOrganizerPageDOM() {
   pWrap.mount(mainEl);
 }
 
+// ===================== [FAVORITE MENU] =====================
+// Saves a gallery or a photo to one of the user's favorite folders, without leaving the page.
+// ImageFap's own request does both jobs: alone it returns the folder list, with a folder or a new name it saves.
+
+function requestFavorite(type, id, extra) {
+  return fetch('/gallery_add_favorites.php?gid=' + id + '&type=' + type + (extra || '')).then(function (response) {
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.text();
+  });
+}
+
+function createFavoriteButton(type, id, title) {
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'ife-icon-btn';
+  setIfeButton(button, 'Add ' + title + ' to favorites', 'heart');
+  button.dataset.ifeTip = 'Add to favorites';
+  button.addEventListener('click', function () {
+    openFavoriteMenu(button, type, id, function () { button.classList.add('on'); });
+  });
+  return button;
+}
+
+function openFavoriteMenu(anchor, type, id, onSaved) {
+  document.getElementById('ife-favorite-menu')?.remove();
+  requestFavorite(type, id).then(function (html) {
+    var select = new DOMParser().parseFromString(html, 'text/html').querySelector('#user_favorite_maps, select');
+    if (!select) return showToast('Log in to save to your favorites');
+    var menu = document.createElement('div');
+    menu.id = 'ife-favorite-menu';
+    menu.className = 'ife-menu';
+    // The browser closes a popover on Esc and on a click outside.
+    menu.popover = 'auto';
+    menu.setAttribute('aria-label', 'Favorite folders');
+
+    function save(extra, folder) {
+      requestFavorite(type, id, extra).then(function (reply) {
+        menu.remove();
+        var isRepeat = reply.trim() === '502';
+        showToast(isRepeat ? 'Already in ' + folder : 'Saved to ' + folder);
+        onSaved();
+      }).catch(function () { showToast('Could not save it. Try again.', { variant: 'error' }); });
+    }
+
+    var list = document.createElement('div');
+    Array.from(select.options).forEach(function (option) {
+      // 0 stands for a new folder.
+      if (!Number(option.value)) return;
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'ife-menu-row';
+      row.textContent = option.textContent.trim();
+      row.addEventListener('click', function () { save('&folder=' + encodeURIComponent(option.value), row.textContent); });
+      list.appendChild(row);
+    });
+    var form = document.createElement('form');
+    form.className = 'ife-editor';
+    form.innerHTML = '<input type="text" placeholder="New folder" aria-label="New folder"><button type="submit" class="ife-btn pill">Create</button>';
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var name = form.querySelector('input').value.trim();
+      if (name) save('&name=' + encodeURIComponent(name), name);
+    });
+    menu.append(list, form);
+    menu.addEventListener('toggle', function (event) {
+      if (event.newState === 'closed') {
+        menu.remove();
+        anchor.focus();
+      }
+    });
+    // Keys typed here must not reach the viewer behind it.
+    menu.addEventListener('keydown', function (event) { event.stopPropagation(); });
+    (anchor.closest('dialog') || document.body).appendChild(menu);
+    menu.showPopover();
+    var box = anchor.getBoundingClientRect();
+    var room = window.innerHeight - box.bottom - 8;
+    menu.style.left = Math.max(12, Math.min(window.innerWidth - menu.offsetWidth - 12, box.right - menu.offsetWidth)) + 'px';
+    menu.style.top = Math.max(12, room >= menu.offsetHeight ? box.bottom + 8 : box.top - menu.offsetHeight - 8) + 'px';
+    (list.querySelector('button') || form.querySelector('input')).focus();
+  }).catch(function () { showToast('Could not reach your favorites. Try again.', { variant: 'error' }); });
+}
 // Accent presets. Every other color is a token in styles/00-tokens.css.
 var PF_THEMES = {
   orange: { name: 'Orange', color: '#f97316' },
@@ -19988,380 +18504,6 @@ function formatRelativeDate(rawDateStr) {
 }
 
 /* =========================================================
-   #47 JS: cleanNichePicturesDOM() — Galleries R2-R5
-   URL: https://www.imagefap.com/gallery.php
-   ========================================================= */
-function cleanNichePicturesDOM() {
-  var path = window.location.pathname.toLowerCase();
-  var isGalleryCatalog =
-    path.includes('/pics/') ||
-    path.includes('picture.niches.html') ||
-    path.includes('gallery.html') ||
-    path.includes('maingallerypage.html') ||
-    path.includes('niche.php') ||
-    (path.includes('gallery.php') && !window.location.search.includes('gid=')) ||
-    window.location.search.includes('tagid=') ||
-    window.location.search.includes('search=');
-  if (!isGalleryCatalog) return;
-  if (document.querySelector('.ife-results')) return;
-
-  var contentContainer = document.querySelector(
-    '.gallerylist.expp-container, .gallerylist, form[name="form"], table[width="745"], table:has(a.gal_title), table:has(a[href*="gallery.php?gid="])',
-  );
-  if (!contentContainer) {
-    contentContainer = document.getElementById('main') || document.body;
-  }
-
-  // 1. Extract Niche / Search Title
-  var rawTitle = '';
-  var h1 = document.querySelector('h1 font, h1');
-  if (h1) {
-    rawTitle = h1.textContent.trim();
-  }
-
-  // 2. Extract Search and Filters
-  var searchVal = '';
-  try {
-    searchVal = (new URLSearchParams(window.location.search)).get('search') || '';
-  } catch (e) {}
-  if (!searchVal) {
-    var searchInput =
-      document.querySelector('input#search_val') ||
-      document.querySelector('form[name="form"] input[name="search"]') ||
-      document.querySelector('input[name="search"]:not([value=""])') ||
-      document.querySelector('input[name="search"]');
-    if (searchInput) searchVal = searchInput.value || '';
-  }
-
-  if (searchVal && searchVal.toLowerCase().startsWith('tag:')) {
-    rawTitle = 'Tag: ' + searchVal.replace(/^tag:\s*/i, '');
-  } else if (searchVal) {
-    rawTitle = searchVal;
-  } else if (!rawTitle || /free\s+porn\s+pictures/i.test(rawTitle)) {
-    if (window.location.search.includes('tagid=')) {
-      rawTitle = 'Tag';
-    } else {
-      rawTitle = 'Galleries';
-    }
-  }
-
-  var sizeOptions = [];
-  var currentSize = '';
-  var sizeSelect = document.querySelector('select[name="filter_size"]');
-  if (sizeSelect) {
-    currentSize = sizeSelect.value || '';
-    sizeSelect.querySelectorAll('option').forEach(function (opt) {
-      sizeOptions.push({ value: opt.value, text: opt.textContent.trim(), selected: opt.value === currentSize });
-    });
-  }
-
-  var dateOptions = [];
-  var currentDate = '';
-  var dateSelect = document.querySelector('select[name="filter_date"]');
-  if (dateSelect) {
-    currentDate = dateSelect.value || '';
-    dateSelect.querySelectorAll('option').forEach(function (opt) {
-      dateOptions.push({ value: opt.value, text: opt.textContent.trim(), selected: opt.value === currentDate });
-    });
-  }
-
-  var perPageOptions = [];
-  var currentPerPage = '25';
-  var perPageSelect = document.querySelector('select[name="perpage"]');
-  if (perPageSelect) {
-    currentPerPage = perPageSelect.value || '25';
-    perPageSelect.querySelectorAll('option').forEach(function (opt) {
-      perPageOptions.push({ value: opt.value, text: opt.textContent.trim(), selected: opt.value === currentPerPage });
-    });
-  }
-
-  // 3. Extract Category Facets ("Narrow selection")
-  var facets = [];
-  var facetItems = document.querySelectorAll('ul#facets li');
-  facetItems.forEach(function (item) {
-    var links = Array.from(item.querySelectorAll('a'));
-    var primaryLink = links[0];
-    if (!primaryLink) return;
-    var txt = primaryLink.textContent.replace(/\s+/g, ' ').trim();
-    var href = primaryLink.getAttribute('href') || '';
-    if (!txt || txt.length < 2 || txt.toLowerCase().includes('show more') || !href) return;
-    var removeLink = links.slice(1).find(function (link) {
-      return /^(?:x|×)$/i.test((link.textContent || '').trim());
-    });
-    if (!facets.some(function (f) { return f.text.toLowerCase() === txt.toLowerCase(); })) {
-      facets.push({
-        text: txt,
-        href: href,
-        isSelected: item.classList.contains('selected'),
-        removeHref: removeLink ? (removeLink.getAttribute('href') || '') : ''
-      });
-    }
-  });
-
-  // 4. Extract Sort Options (Strictly actual sort parameters, exclude niches & pagination)
-  var sortLinks = [];
-  var currentSortParam = '';
-  try {
-    currentSortParam = (new URLSearchParams(window.location.search)).get('sort') || '';
-  } catch (e) {}
-  var allSortA = (contentContainer || document).querySelectorAll('a[href*="sort="], a[href*="order="]');
-  allSortA.forEach(function (a) {
-    var href = a.getAttribute('href') || '';
-    if (
-      !href.includes('/pics/') &&
-      !href.includes('?gen=') &&
-      !href.includes('niche.php') &&
-      !href.includes('category')
-    ) {
-      var txt = a.textContent.trim();
-      // Never treat pagination numbers/prev-next as sort pills (fixes Quality sort leak into .pf-niche-hud-bottom)
-      if (/^\d+$/.test(txt) || txt.includes('::') || /prev|next/i.test(txt)) return;
-      if (href.includes('page=') && (/^\d+$/.test(txt) || txt.includes('::'))) return;
-      if (a.closest('.pagination_area')) return;
-      if (txt && txt.length < 25 && !txt.toLowerCase().includes('search')) {
-        var linkSort = '';
-        var sortMatch = href.match(/[?&]sort=([^&]+)/i);
-        if (sortMatch) linkSort = sortMatch[1].toLowerCase();
-        // Without a sort in the address, the site sorts by date.
-        var isActive = linkSort === (currentSortParam.toLowerCase() || 'date');
-        sortLinks.push({ text: txt, href: href, isActive: isActive });
-      }
-    }
-  });
-
-  // 4. Extract Galleries (Strictly actual gallery links, excluding profile/avatar links)
-  var galleries = [];
-  var seenGids = new Set();
-  var titleAnchors = Array.from(
-    (contentContainer || document).querySelectorAll('a.gal_title, a[href*="gallery.php?gid="], a[href*="/gallery/"]'),
-  ).filter(function (a) {
-    var href = a.getAttribute('href') || '';
-    if (
-      href.includes('/profile/') ||
-      href.includes('profile.php') ||
-      href.includes('/user/') ||
-      a.closest('.avatar') ||
-      a.closest('div.avatar') ||
-      a.closest('.pf-gallery-hud')
-    ) {
-      return false;
-    }
-    var isGidLink = href.includes('gid=') || href.includes('/gallery/') || href.includes('/pictures/');
-    var isGalTitleInHeader =
-      a.classList.contains('gal_title') && !a.closest('td:has(.avatar)') && !a.closest('div.avatar');
-    return isGidLink || isGalTitleInHeader;
-  });
-
-  titleAnchors.forEach(function (galTitleA) {
-    var href = galTitleA.getAttribute('href') || '';
-    var gidMatch = href.match(/gid=(\d+)/i) || href.match(/\/gallery\/(\d+)/i) || href.match(/\/pictures\/(\d+)/i);
-    var gid = gidMatch ? gidMatch[1] : '';
-    if (gid && seenGids.has(gid)) return;
-    if (gid) seenGids.add(gid);
-
-    var title = galTitleA.textContent.trim();
-    if (!title || title.length > 200) return;
-
-    var hRow = galTitleA.closest('tr');
-    if (!hRow) return;
-
-    var cells = Array.from(hRow.children).filter(function (c) {
-      return c.tagName === 'TD' || c.tagName === 'TH';
-    });
-    var imgCount = '';
-    var qualityText = '';
-    var dateText = '';
-
-    if (cells.length >= 2) {
-      imgCount = cells[1].textContent.trim();
-    }
-    if (cells.length >= 3) {
-      var qImg = cells[2].querySelector('img');
-      qualityText = qImg ? qImg.getAttribute('alt') || 'High Quality' : cells[2].textContent.trim();
-    }
-    if (cells.length >= 4) {
-      dateText = cells[3].textContent.trim();
-    }
-
-    if (imgCount && isNaN(parseInt(imgCount, 10))) imgCount = '';
-    if (qualityText && qualityText.length > 20) qualityText = 'High Quality';
-    if (dateText && dateText.length > 30) dateText = '';
-
-    var galObj = {
-      gid: gid,
-      title: title,
-      url: href || (gid ? '/gallery.php?gid=' + gid : '#'),
-      imageCount: imgCount,
-      quality: qualityText,
-      date: dateText,
-      thumbs: [],
-      uploader: null,
-    };
-
-    // Find thumbnail row directly following this header row
-    var nextRow = hRow.nextElementSibling;
-    if (nextRow) {
-      // 1. Extract Preview Thumbnails (querying specific thumbnail containers)
-      var thumbLinks = nextRow.querySelectorAll(
-        'td[width="148"] a[href*="/photo/"], td:not(:has(.avatar)):not(:has(a[href*="/profile/"])) a[href*="/photo/"]',
-      );
-      if (thumbLinks.length === 0) {
-        thumbLinks = nextRow.querySelectorAll('a[href*="/photo/"]');
-      }
-      thumbLinks.forEach(function (a) {
-        if (galObj.thumbs.length >= 4) return;
-        var img = a.querySelector('img');
-        if (!img) return;
-        var src =
-          img.getAttribute('data-original') ||
-          img.getAttribute('data-src') ||
-          img.getAttribute('data-pf-src') ||
-          img.getAttribute('src') ||
-          '';
-        if (
-          src &&
-          !src.includes('flag') &&
-          !src.includes('gender') &&
-          !src.includes('email') &&
-          !src.includes('arrow') &&
-          !src.includes('online')
-        ) {
-          var upSrc = upgradeThumbUrl(src);
-          galObj.thumbs.push({
-            photoUrl: a.getAttribute('href') || '#',
-            thumbSrc: upSrc,
-            origSrc: src,
-            alt: img.getAttribute('alt') || galObj.title,
-          });
-        }
-      });
-
-      // 2. Extract Uploader Details
-      var avatarContainer = nextRow.querySelector(
-        'div.avatar, td:has(a[href*="/profile/"]), td:has(a[href*="profile.php"]), td.avatar',
-      );
-      if (avatarContainer) {
-        var uLink = avatarContainer.querySelector('a[href*="/profile/"], a[href*="profile.php"], a.gal_title');
-        if (uLink && uLink.textContent.trim()) {
-          galObj.uploader = { name: uLink.textContent.trim(), url: uLink.getAttribute('href') || '#' };
-        }
-      }
-
-      // 3. Extract Gallery Description / Caption Note (if present)
-      var descEl = nextRow.querySelector(
-        'div[style*="#FCFFE0"], div[style*="background-color:#FCFFE0"], div[style*="background-color: #FCFFE0"]'
-      );
-      var descText = descEl ? descEl.textContent.trim() : '';
-      if (descText) {
-        galObj.description = descText;
-      }
-    }
-
-    galleries.push(galObj);
-  });
-
-  // 5. Extract Pagination
-  var pageItems = [];
-  var paginationContainer = document.querySelector(
-    'center[style*="font-size: 16px"] div, center > div[style*="text-align:center"]',
-  );
-  if (paginationContainer) {
-    paginationContainer.childNodes.forEach(function (node) {
-      if (node.nodeType === 3) {
-        // text node
-        var txt = node.textContent.replace(/\s+/g, ' ').replace(/^::\s*/, '').replace(/\s*::$/, '').trim();
-        if (txt && txt !== '|' && !isNaN(txt)) {
-          pageItems.push({ text: txt, href: '#', isCurrent: true });
-        }
-      } else if (node.nodeType === 1) {
-        // element
-        var txt = node.textContent.replace(/\s+/g, ' ').replace(/^::\s*/, '').replace(/\s*::$/, '').trim();
-        if (/^next$/i.test(txt)) txt = 'Next';
-        if (/^prev(ious)?$/i.test(txt)) txt = 'Previous';
-        if (node.tagName === 'B') {
-          pageItems.push({ text: txt, href: '#', isCurrent: true });
-        } else if (node.tagName === 'A') {
-          pageItems.push({
-            text: txt,
-            href: node.getAttribute('href') || '#',
-            isCurrent: false,
-          });
-        }
-      }
-    });
-  }
-
-  // 6. Build the page
-  var container = document.createElement('div');
-  container.className = 'ife-results';
-
-  var heading = document.createElement('h1');
-  heading.textContent = rawTitle === rawTitle.toUpperCase() ? rawTitle.charAt(0) + rawTitle.slice(1).toLowerCase() : rawTitle;
-  container.appendChild(heading);
-
-  var filters = document.createElement('div');
-  filters.className = 'ife-filters';
-  if (sortLinks.length > 1) filters.appendChild(createSortSegment(sortLinks.slice(0, 6)));
-  [['Size', 'filter_size', sizeOptions], ['Date', 'filter_date', dateOptions], ['Per page', 'perpage', perPageOptions]].forEach(function (filter) {
-    if (filter[2].length) filters.appendChild(createFilterSelect(filter[0], filter[1], filter[2]));
-  });
-  if (filters.childElementCount) container.appendChild(filters);
-  if (facets.length) container.appendChild(createFacetRow(facets));
-
-  if (galleries.length) {
-    var feed = document.createElement('div');
-    feed.className = 'ife-grid';
-    galleries.forEach(function (gal) {
-      feed.appendChild(createGalleryTile({
-        title: gal.title,
-        url: gal.url,
-        author: gal.uploader?.name,
-        authorUrl: gal.uploader?.url,
-        date: gal.date ? formatRelativeDate(gal.date) : '',
-        count: gal.imageCount,
-        isHD: /high/i.test(gal.quality),
-        note: gal.description,
-        photos: gal.thumbs.map(function (thumb) { return { url: thumb.photoUrl, src: thumb.thumbSrc }; }),
-      }));
-    });
-    container.appendChild(feed);
-  } else {
-    var empty = document.createElement('p');
-    empty.className = 'ife-empty';
-    empty.textContent = 'No galleries found. Change the filters or search for something else.';
-    container.appendChild(empty);
-  }
-
-  if (pageItems.length > 1) {
-    container.appendChild(createPageLinks(pageItems));
-  }
-
-  // Hide legacy content and mount container
-  var legacy1000Table = document.querySelector(
-    'table[width="1000"]:has(form[name="form"]), table[width="1000"]:has(a.gal_title), table[width="1000"]:has(.gallerylist)',
-  );
-  var legacyForm = document.querySelector('form[name="form"]');
-  var legacy745 = document.querySelector('table[width="745"]');
-
-  if (legacy1000Table && legacy1000Table.parentNode) {
-    legacy1000Table.style.setProperty('display', 'none', 'important');
-    legacy1000Table.parentNode.insertBefore(container, legacy1000Table);
-  } else if (legacyForm && legacyForm.parentNode) {
-    legacyForm.style.setProperty('display', 'none', 'important');
-    legacyForm.parentNode.insertBefore(container, legacyForm);
-  } else if (legacy745 && legacy745.parentNode) {
-    legacy745.style.setProperty('display', 'none', 'important');
-    legacy745.parentNode.insertBefore(container, legacy745);
-  } else if (contentContainer && contentContainer.parentNode) {
-    contentContainer.style.setProperty('display', 'none', 'important');
-    contentContainer.parentNode.insertBefore(container, contentContainer);
-  } else {
-    var mainEl = document.getElementById('main') || document.body;
-    mainEl.appendChild(container);
-  }
-}
-
-/* =========================================================
    #48 ⚠️ NEEDS WORK — some undesigned elements
    URL: https://www.imagefap.com/latest.php
    ========================================================= */
@@ -20764,182 +18906,6 @@ function cleanBlogDirectoryDOM() {
 }
 
 // =========================================================
-function cleanProfileBlogDOM() {
-  var path = window.location.pathname.toLowerCase();
-  var isBlog =
-    path.includes('profile.blog.html') ||
-    path.includes('profile.blog') ||
-    (path.includes('blog.php') &&
-      (window.location.search.includes('userid=') || window.location.search.includes('uid='))) ||
-    /\/profile\/[^\/]+\/blog/i.test(path) ||
-    path.endsWith('/blog');
-  if (!isBlog) return;
-
-  var mainEl = document.getElementById('main') || document.body;
-  if (!mainEl || mainEl.getAttribute('data-pf-profile-blog-cleaned') === 'true') return;
-  mainEl.setAttribute('data-pf-profile-blog-cleaned', 'true');
-  document.body.classList.add('pf-profile-blog-active');
-
-  // Query all comment links to extract 100% of blog posts from legacy single-table DOM
-  var commentLinks = Array.from(document.querySelectorAll('a[href*="blogcomments.php"]'));
-  var blogEntries = [];
-
-  if (commentLinks.length > 0) {
-    commentLinks.forEach(function (commentLink) {
-      var topicUrl = commentLink.getAttribute('href') || '#';
-      var commentMatch = commentLink.textContent.match(/Comments\s*\((\d+)\)/i);
-      var commentsCount = commentMatch ? commentMatch[1] : '0';
-
-      var footerRow = commentLink.closest('tr');
-      var dateText = '';
-      if (footerRow) {
-        var dMatch = footerRow.textContent.match(/Posted on\s*:\s*([^|\n\r]+)/i);
-        if (dMatch) dateText = dMatch[1].trim();
-      }
-
-      // Walk backwards through previous sibling rows belonging to this post chunk
-      var title = '';
-      var thumbSrc = '';
-      var textParts = [];
-
-      var currRow = footerRow ? footerRow.previousElementSibling : null;
-      while (currRow) {
-        // Stop walking back if we hit another post's footer
-        if (currRow.querySelector('a[href*="blogcomments.php"]') || /Posted on\s*:/i.test(currRow.textContent)) {
-          break;
-        }
-
-        // Check for attached thumbnail
-        var img = currRow.querySelector(
-          'img[src*="cdnc.imagefap.com"], img[src*="/thumb/"], td[rowspan] img, img:not([src*="arrow"]):not([src*="pm.gif"])',
-        );
-        if (img && !thumbSrc) {
-          thumbSrc = img.getAttribute('src') || '';
-        }
-
-        // Check for post title <b>
-        var boldEl = currRow.querySelector('b');
-        if (boldEl && !title && boldEl.textContent.trim()) {
-          title = boldEl.textContent.trim();
-        }
-
-        // Check for story text paragraphs
-        var textCells = currRow.querySelectorAll('td.blk_comments');
-        textCells.forEach(function (cell) {
-          var clone = cell.cloneNode(true);
-          var boldInClone = clone.querySelector('b');
-          if (boldInClone) boldInClone.remove();
-          var imgInClone = clone.querySelector('img');
-          if (imgInClone) imgInClone.remove();
-
-          var cellText = clone.textContent.replace(/\s+/g, ' ').trim();
-          if (cellText && cellText !== '&nbsp;' && cellText !== '\u00a0') {
-            textParts.unshift(cellText);
-          }
-        });
-
-        currRow = currRow.previousElementSibling;
-      }
-
-      var postText = textParts.join(' ').trim();
-      if (!title) title = 'Personal Blog Entry';
-
-      blogEntries.push({
-        title: title,
-        topicUrl: topicUrl,
-        commentsCount: commentsCount,
-        date: dateText,
-        thumbSrc: thumbSrc,
-        text: postText,
-      });
-    });
-  }
-
-  // Construct Modern Multi-Column Grid Container
-  var container = document.createElement('div');
-  container.className = 'pf-blog-feed-container';
-  container.style.marginTop = '20px';
-
-  var contentWrap = document.createElement('div');
-  contentWrap.className = 'pf-blog-post-content-wrap';
-
-  if (blogEntries.length === 0) {
-    var emptyDiv = document.createElement('div');
-    emptyDiv.className = 'pf-blog-empty-state';
-    emptyDiv.innerHTML =
-      '<div style="text-align:center; padding: 40px 20px; color: var(--if-text-main);"><div style="font-size: 15px; font-weight: 600;">No blog entries published yet.</div></div>';
-    container.appendChild(emptyDiv);
-  } else {
-    blogEntries.forEach(function (entry, index) {
-      var card = document.createElement('div');
-      card.className = 'pf-blog-card-excerpt';
-
-      // 1. Top Attached Photo Frame (Float Left)
-      if (entry.thumbSrc) {
-        var thumbDiv = document.createElement('div');
-        thumbDiv.className = 'pf-blog-post-thumb';
-        thumbDiv.innerHTML = `<a href="${entry.topicUrl}"><img src="${entry.thumbSrc}" alt="Blog Image" data-pf-enhanced="1"></a>`;
-        card.appendChild(thumbDiv);
-      }
-
-      // 2. Header (Title Line with Numbering Badge & Date Badge)
-      var cHeader = document.createElement('div');
-      cHeader.className = 'pf-blog-card-header';
-
-      var titleLine = document.createElement('div');
-      titleLine.className = 'pf-blog-card-title-line';
-
-      var numBadge = document.createElement('span');
-      numBadge.className = 'pf-blog-index-badge';
-      numBadge.textContent = '#' + String(index + 1).padStart(2, '0');
-      titleLine.appendChild(numBadge);
-
-      var titleLink = document.createElement('a');
-      titleLink.href = entry.topicUrl;
-      titleLink.className = 'pf-blog-card-title';
-      titleLink.textContent = entry.title;
-      titleLine.appendChild(titleLink);
-
-      cHeader.appendChild(titleLine);
-
-      if (entry.date) {
-        var dateBadge = document.createElement('div');
-        dateBadge.className = 'pf-blog-date-badge';
-        dateBadge.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ${entry.date}`;
-        cHeader.appendChild(dateBadge);
-      }
-      card.appendChild(cHeader);
-
-      // 3. Middle Story Text
-      if (entry.text) {
-        var storyText = document.createElement('div');
-        storyText.className = 'bloggallerytext';
-        storyText.textContent = entry.text;
-        card.appendChild(storyText);
-      }
-
-      // 4. Bottom Action Button
-      var cFooter = document.createElement('div');
-      cFooter.className = 'pf-blog-card-footer';
-
-      var readBtn = document.createElement('a');
-      readBtn.href = entry.topicUrl;
-      readBtn.className = 'pf-blog-read-btn';
-      readBtn.innerHTML = `<span>Read Full Blog & Comments (${entry.commentsCount})</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>`;
-      cFooter.appendChild(readBtn);
-
-      card.appendChild(cFooter);
-      contentWrap.appendChild(card);
-    });
-
-    container.appendChild(contentWrap);
-  }
-
-  // Unified Profile Gallery Wrapper & Mount
-  var pWrap = createProfileGalleryWrapper('Blog', 'blog-gallery');
-  pWrap.wrapper.appendChild(container);
-  pWrap.mount(mainEl);
-}
 
 /* =========================================================
    #49 JS: cleanSinglePhotoPageDOM() — #8 R1-R4
@@ -20998,10 +18964,77 @@ function headerIconLink(icon, label, url, isNew) {
   var link = document.createElement('a');
   link.className = 'ife-icon-btn' + (isNew ? ' has-new' : '');
   link.href = url;
+  if (isCurrentPage(url)) link.setAttribute('aria-current', 'page');
   link.setAttribute('aria-label', isNew ? label + ', new' : label);
   link.dataset.ifeTip = label;
   link.innerHTML = ifeIcon(icon);
   return link;
+}
+
+// ImageFap's own menu names some of these pages differently, and Newsfeed needs the user's name.
+function readMenu(account) {
+  var site = 'https://www.imagefap.com';
+  var native = readHeaderLinks();
+  var find = function (label, url) { return native.find(function (link) { return link.label === label; })?.url || site + url; };
+  var browse = [
+    ['Home', site + '/'], ['Categories', find('Categories', '/categories.php')], ['Galleries', site + '/gallery.php'], ['Videos', find('Videos', '/browse-video.php')],
+    ['Random', find('Random', '/random.php')], ['Blogs', find('Blogs', '/latest.php')], ['Members', find('Members', '/profiles.php')], ['Clubs', find('Clubs', '/clubs.php')],
+    ['Forum', find('Forum', '/forum/')],
+  ];
+  if (!account) return [['Browse', browse], ['You', [['Log in', site + '/login.php']]]];
+  var own = readOwnLinks();
+  return [['Browse', browse], ['You', [
+    ['Profile', site + '/profile.php'], ['Newsfeed', own.newsfeed || site + '/profile.php'], ['Favorites', own.favorites || site + '/profile.php'],
+    ['Your galleries', site + '/organizer/'], ['Upload', find('Upload', '').includes('upload') ? find('Upload', '') : 'https://upload.imagefap.com'], ['Log out', account.logout],
+  ]]];
+}
+
+// The newsfeed and favorites addresses hold the user's name and number. They are on every page of the own profile, so they are read there once.
+function readOwnLinks() {
+  try {
+    return JSON.parse(GM_getValue('pfOwnLinks', '{}')) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveOwnLinks(root) {
+  var find = function (part) { return root.querySelector('td.blk_header a[href*="' + part + '"]')?.href || ''; };
+  var links = { newsfeed: find('newsfeed.php'), favorites: find('showfavorites.php') };
+  if (links.newsfeed) GM_setValue('pfOwnLinks', JSON.stringify(links));
+  return links;
+}
+
+function loadOwnLinks(account) {
+  if (!account) return GM_deleteValue('pfOwnLinks');
+  // This address without a name is always the own profile.
+  if (location.pathname === '/profile.php' && !location.search) return saveOwnLinks(document);
+  if (!readOwnLinks().newsfeed) {
+    fetchPage('/profile.php').then(saveOwnLinks).then(fillMenu).catch(function () { console.warn('[Imagefap Enhancer] Could not read the own profile'); });
+  }
+}
+
+function fillMenu() {
+  var menu = document.getElementById('ife-menu');
+  menu.replaceChildren(...readMenu(readHeaderAccount()).flatMap(function (group) {
+    var heading = document.createElement('h2');
+    heading.textContent = group[0];
+    return [heading].concat(group[1].map(function (item) {
+      var link = document.createElement('a');
+      link.href = item[1];
+      link.textContent = item[0];
+      if (isCurrentPage(item[1])) link.setAttribute('aria-current', 'page');
+      return link;
+    }));
+  }));
+  var favorites = readOwnLinks().favorites;
+  var heart = document.getElementById('ife-header-favorites');
+  if (heart && favorites) heart.href = favorites;
+}
+
+function setMenuOpen(open) {
+  document.getElementById('ife-menu').hidden = !open;
+  document.getElementById('ife-menu-button').setAttribute('aria-expanded', String(open));
 }
 
 function buildHeader() {
@@ -21009,24 +19042,12 @@ function buildHeader() {
   var header = document.createElement('header');
   header.id = 'ife-header';
   header.innerHTML = `
+    <button type="button" class="ife-icon-btn" id="ife-menu-button" aria-label="Menu" aria-expanded="false" aria-controls="ife-menu">${ifeIcon('menu')}</button>
     <a class="ife-logo" href="https://www.imagefap.com/">Image<b>Fap</b></a>
-    <nav aria-label="Main"></nav>
-    <form class="ife-search" role="search">
-      ${ifeIcon('search')}
-      <input type="search" name="search" placeholder="Search galleries" aria-label="Search galleries" autocomplete="off">
-    </form>
-    <div class="ife-header-tools">${ifeIconButton('ife-header-palette', 'command', 'Commands and settings')}</div>`;
-
-  var nav = header.querySelector('nav');
-  readHeaderLinks().forEach(function (item) {
-    var link = document.createElement('a');
-    link.href = item.url;
-    link.textContent = item.label;
-    if (isCurrentPage(item.url)) link.setAttribute('aria-current', 'page');
-    nav.appendChild(link);
-  });
-  var niches = readNiches();
-  if (niches.length) header.querySelector('nav').after(buildNicheMenu(niches));
+    <div class="ife-header-tools">
+      <button type="button" class="ife-keys" id="ife-header-palette" aria-label="Commands and settings">${ifeIcon('search', 15)}<kbd class="ife-kbd">Shift</kbd><kbd class="ife-kbd">Space</kbd></button>
+    </div>
+    <nav class="ife-menu" id="ife-menu" aria-label="Site" hidden></nav>`;
 
   var tools = header.querySelector('.ife-header-tools');
   var account = readHeaderAccount();
@@ -21034,56 +19055,44 @@ function buildHeader() {
     tools.append(
       headerIconLink('mail', 'Messages', account.messages, account.newMessages),
       headerIconLink('bell', 'Alerts', 'https://www.imagefap.com/myalerts.php', account.newAlerts),
+      headerIconLink('heart', 'Favorites', readOwnLinks().favorites || 'https://www.imagefap.com/profile.php'),
       headerIconLink('user', 'Profile', 'https://www.imagefap.com/profile.php'),
-      headerIconLink('logout', 'Log out', account.logout),
     );
+    tools.children[3].id = 'ife-header-favorites';
   } else {
     var login = document.createElement('a');
-    login.className = 'ife-btn';
+    login.className = 'ife-btn pill';
     login.href = 'https://www.imagefap.com/login.php';
     login.textContent = 'Log in';
     tools.append(login);
   }
-
-  var input = header.querySelector('input');
-  input.value = new URLSearchParams(location.search).get('search') || '';
-  header.querySelector('form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (input.value.trim()) searchImageFap(input.value.trim());
-  });
-  header.querySelector('#ife-header-palette').addEventListener('click', openPalette);
   document.body.prepend(header);
-}
-
-// <details> opens by click and by keyboard, also on touch screens.
-function buildNicheMenu(niches) {
-  var menu = document.createElement('details');
-  menu.className = 'ife-niche-menu';
-  menu.innerHTML = '<summary>Niches</summary><div class="ife-menu"></div>';
-  niches.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (niche) {
-    menu.lastElementChild.appendChild(createNicheChip(niche));
-  });
-  document.addEventListener('pointerdown', function (e) { if (!menu.contains(e.target)) menu.open = false; });
-  menu.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || !menu.open) return;
-    e.stopPropagation();
-    menu.open = false;
-    menu.firstElementChild.focus();
-  });
-  return menu;
-}
-
-function createNicheChip(niche) {
-  var chip = document.createElement('a');
-  chip.className = 'ife-chip';
-  chip.href = niche.href;
-  chip.textContent = niche.name;
-  if (niche.count > 0) {
-    var count = document.createElement('small');
-    count.textContent = formatCount(niche.count);
-    chip.appendChild(count);
+  loadOwnLinks(account);
+  fillMenu();
+  // Rewritten pages bring their own search bar.
+  if (!document.querySelector('.ife-page')) {
+    var search = createSearchBar(getGallerySearch());
+    search.classList.add('is-alone');
+    header.after(search);
   }
-  return chip;
+
+  header.querySelector('#ife-header-palette').addEventListener('click', openPalette);
+  header.querySelector('#ife-menu-button').addEventListener('click', function () {
+    setMenuOpen(document.getElementById('ife-menu').hidden);
+  });
+  document.addEventListener('pointerdown', function (event) {
+    if (!event.target.closest('#ife-menu, #ife-menu-button')) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !document.getElementById('ife-menu').hidden) {
+      setMenuOpen(false);
+      document.getElementById('ife-menu-button').focus();
+    }
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !isGridOpen && !isLightboxOpen && !event.target.closest('input, textarea, select, [contenteditable="true"]')) {
+      event.preventDefault();
+      document.querySelector('.ife-search input')?.focus();
+    }
+  });
 }
 function cleanSinglePhotoPageDOM() {
   if (document.querySelector('.pf-photo-master-wrapper')) return;
@@ -21622,8 +19631,8 @@ function toAbsoluteUrl(url) {
       window.location.search.includes('tagid=');
 
     if (isMainGalleryCatalogOrNiche) {
-      cleanNichePicturesDOM();
       cleanOurNichesDOM();
+      buildSearchPage();
       return;
     }
 
@@ -21863,13 +19872,12 @@ function toAbsoluteUrl(url) {
     // 14. Homepage & Root Fallbacks
     cleanOurNichesDOM();
     cleanFeaturedMembersDOM();
-    cleanMemberInterestsDOM();
     cleanVideoDOM();
     cleanNewsfeedDOM();
     cleanRandomImagesDOM();
     cleanHottestGalleriesDOM();
     cleanCategoriesDOM();
-    arrangeHome();
+    buildHomePage();
     rearrangeGalleryLayout();
   }
 
@@ -23764,7 +21772,7 @@ function setupGallerySelection(row, grid) {
   var getSelected = function () { return entries.filter(function (entry) { return entry.input.checked; }); };
   var review = document.createElement('button');
   review.type = 'button';
-  review.className = 'ife-btn';
+  review.className = 'ife-btn pill';
   review.hidden = true;
   function update() {
     var count = getSelected().length;

@@ -535,8 +535,8 @@ function toAbsoluteUrl(url) {
       window.location.search.includes('tagid=');
 
     if (isMainGalleryCatalogOrNiche) {
-      cleanNichePicturesDOM();
       cleanOurNichesDOM();
+      buildSearchPage();
       return;
     }
 
@@ -776,13 +776,12 @@ function toAbsoluteUrl(url) {
     // 14. Homepage & Root Fallbacks
     cleanOurNichesDOM();
     cleanFeaturedMembersDOM();
-    cleanMemberInterestsDOM();
     cleanVideoDOM();
     cleanNewsfeedDOM();
     cleanRandomImagesDOM();
     cleanHottestGalleriesDOM();
     cleanCategoriesDOM();
-    arrangeHome();
+    buildHomePage();
     rearrangeGalleryLayout();
   }
 

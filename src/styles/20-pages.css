@@ -276,13 +276,6 @@ body:has(.profilegallery) #main center > table:has(h1){
 
 /* Two-Column Responsive Layout */
 
-.pf-comments-list,
-.pf-comment-header,
-.pf-comment-body {
-    background: transparent !important;
-    background-color: transparent !important;
-}
-
 /* Generic Profile Card */
 
 /* Hero Profile Card */
@@ -344,71 +337,13 @@ pf-profile-card-action:hover {
 /* Relations List */
 
 /* Recent Comments List */
-.pf-comments-list {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-}
-.pf-comment-item {
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 12px !important;
-    box-sizing: border-box !important;
-}
-.pf-comment-header {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    margin-bottom: 8px !important;
-}
+
 .pf-comment-author-avatar {
     width: 36px !important;
     height: 36px !important;
     border-radius: var(--ife-r-sm) !important;
     object-fit: cover !important;
     flex-shrink: 0 !important;
-}
-.pf-comment-author-name {
-    font-size: var(--fs-base) !important;
-    font-weight: 700 !important;
-    color: var(--if-color-primary) !important;
-    text-decoration: none !important;
-}
-.pf-comment-date {
-    font-size: var(--fs-sm) !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    margin-left: auto !important;
-}
-.pf-comment-body {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 8px !important;
-}
-.pf-comment-photo-thumb {
-    width: auto !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: 250px !important;
-    object-fit: contain !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    flex-shrink: 0 !important;
-    margin: 0 auto !important;
-    display: block !important;
-    image-rendering: -webkit-optimize-contrast !important;
-    image-rendering: crisp-edges !important;
-    filter: contrast(106%) saturate(106%) brightness(102%) !important;
-    transform: translateZ(0) !important;
-    backface-visibility: hidden !important;
-}
-.pf-comment-text {
-    font-size: var(--fs-sm) !important;
-    line-height: 1.45 !important;
-    color: var(--if-text-main) !important;
-    font-style: italic;
-    font-family: var(--if-font-mono) !important;
-    word-break: break-word !important;
 }
 
 /* Galleries & Favorites Cards in Right Column */
@@ -532,28 +467,8 @@ body.pf-profile-wallpaper-masked {
    ========================================================= */
 
 /* Global suppression of white backgrounds & legacy table formatting on Newsfeed & Comments */
-body.pf-newsfeed-active #main,
-body.pf-comments-active #main,
-body.pf-newsfeed-active #main center,
-body.pf-comments-active #main center,
-body.pf-newsfeed-active #postswrapper,
-body.pf-comments-active .expp-container {
-    background: transparent !important;
-    background-color: transparent !important;
-    color: var(--if-color-primary) !important;
-}
-
-body.pf-newsfeed-active #postswrapper > table,
-body.pf-comments-active .expp-container > table {
-    background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
-}
 
 /* Hide raw legacy table elements once converted */
-body.pf-newsfeed-active .pf-legacy-feed-table {
-    display: none !important;
-}
 
 /* Unified Gallery Wrapper Container */
 div#gallery {
@@ -581,252 +496,21 @@ h2.pf-profile-uh {
 }
 
 /* Feed Wrapper & Stream */
-.pf-feed-stream-container {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 auto 40px auto !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-}
 
 /* Newsfeed Filter Toolbar */
-.pf-feed-filter-bar {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 16px !important;
-    margin: 0 auto 20px auto !important;
-    padding: 10px 18px !important;
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    width: fit-content !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-}
-.pf-feed-filter-pill {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    cursor: pointer !important;
-    font-size: var(--fs-base) !important;
-    font-weight: 600 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    user-select: none !important;
-    transition: color 0.15s var(--ife-ease) !important;
-}
-.pf-feed-filter-pill:hover {
-    color: var(--if-color-primary) !important;
-}
-.pf-feed-filter-pill input[type="checkbox"] {
-    accent-color: var(--if-color-primary) !important;
-    width: 16px !important;
-    height: 16px !important;
-    cursor: pointer !important;
-    margin: 0 !important;
-}
 
 /* Comments View Switcher Toolbar */
-.pf-comments-view-bar {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 12px !important;
-    margin: 0 auto 20px auto !important;
-    padding: 6px !important;
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    width: fit-content !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-}
-.pf-comments-view-btn {
-    display: inline-block !important;
-    padding: 8px 16px !important;
-    font-size: var(--fs-base) !important;
-    font-weight: 700 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    border-radius: var(--ife-r-sm) !important;
-    text-decoration: none !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-.pf-comments-view-btn:hover {
-    color: var(--if-color-primary) !important;
-    background: color-mix(in oklch, var(--if-bg-surface) 76%, var(--if-bg-base)) !important;
-}
-.pf-comments-view-btn.pf-view-active {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-}
 
 /* Comments Grid on comments.php (Side-by-Side Multi-Column Grid) */
-body.pf-comments-active .pf-comments-list {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
-    gap: 16px !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    margin-bottom: 24px !important;
-}
-
-body.pf-comments-active .pf-comment-item {
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 12px !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    transition: transform 0.25s var(--ife-ease), border-color 0.25s var(--ife-ease), box-shadow 0.25s var(--ife-ease) !important;
-    width: 100% !important;
-}
-
-body.pf-comments-active .pf-comment-item:hover {
-    border-color: var(--if-color-primary) !important;
-    background: var(--if-bg-base) !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--if-color-primary) 22%, transparent) !important;
-}
-
-body.pf-comments-active .pf-comment-photo-thumb {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 240px !important;
-    object-fit: cover !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid rgba(0, 0, 0, 0.4) !important;
-    display: block !important;
-    margin: 0 auto 6px auto !important;
-    transform: scale(1.001) translateZ(0) !important;
-    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s var(--ife-ease) !important;
-    backface-visibility: hidden !important;
-}
-
-body.pf-comments-active .pf-comment-item:hover .pf-comment-photo-thumb {
-    transform: scale(1.04) translateZ(0) !important;
-    filter: contrast(108%) saturate(110%) brightness(104%) !important;
-}
-
-body.pf-comments-active .pf-comment-text {
-    font-size: var(--fs-sm) !important;
-    line-height: 1.45 !important;
-    color: var(--if-text-main) !important;
-    font-style: italic !important;
-    font-family: var(--if-font-mono) !important;
-    word-break: break-word !important;
-    margin-top: auto !important;
-}
 
 /* Newsfeed Feed Card Component */
-.pf-feed-card {
-    display: flex !important;
-    gap: 16px !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 16px !important;
-    margin-bottom: 16px !important;
-    box-shadow: 0 6px 18px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-    transition: transform 0.2s var(--ife-ease), border-color 0.2s var(--ife-ease), box-shadow 0.2s var(--ife-ease) !important;
-    box-sizing: border-box !important;
-    text-align: left !important;
-}
-.pf-feed-card:hover {
-    border-color: color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
-}
 
 /* Feed Author Sidebar / Column */
-.pf-feed-author-col {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    width: 200px !important;
-    flex-shrink: 0 !important;
-    text-align: center !important;
-}
-.pf-feed-author-avatar-wrap {
-    position: relative !important;
-    width: 200px !important;
-    height: 300px !important;
-    margin-bottom: 8px !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-}
-.pf-feed-author-avatar {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    display: block !important;
-}
-.pf-feed-online-dot {
-    position: absolute !important;
-    bottom: 4px !important;
-    right: 4px !important;
-    width: 10px !important;
-    height: 10px !important;
-    background: #50fa7b !important;
-    border-radius: 50% !important;
-    border: 2px solid var(--if-bg-surface) !important;
-    box-shadow: 0 0 6px #50fa7b !important;
-}
-.pf-feed-author-name, .pf-feed-gallery-title {
-    font-size: var(--fs-sm) !important;
-    text-decoration: none !important;
-    transition: transform 0.15s var(--ife-ease) !important;
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-    font-weight: 700 !important;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-    padding: 5px 30px;
-    border-radius: var(--ife-r-sm);
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-}
-.pf-feed-author-name:hover, .pf-feed-gallery-title:hover {
-    transform: translateY(-1px) !important;
-}
 
 /* Feed Content Main Area */
-.pf-feed-content-col {
-    flex: 1 !important;
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 8px !important;
-}
-.pf-feed-content-header {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    border-bottom: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    padding-bottom: 8px !important;
-}
-.pf-feed-action-tag, .pf-feed-author-badge, .pf-feed-timestamp{
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    color: var(--if-color-primary) !important;
-    background: color-mix(in srgb, var(--if-color-primary) 12%, transparent) !important;
-    padding: 3px 8px !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
-}
 
 /* Gallery Upload Activity */
-.pf-feed-gallery-strip {
-    display: flex !important;
-    gap: 12px !important;
-    overflow-x: auto !important;
-    padding: 6px 2px !important;
-    scroll-snap-type: x mandatory !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: thin !important;
-    scrollbar-color: color-mix(in srgb, var(--if-color-primary) 40%, transparent) transparent !important;
-}
+
 .pf-feed-thumb-link {
     display: block !important;
     width: 300px !important;
@@ -856,15 +540,7 @@ body.pf-comments-active .pf-comment-text {
 }
 
 /* Comment Activity in Feed */
-.pf-feed-comment-row {
-    display: flex !important;
-    gap: 16px !important;
-    align-items: flex-start !important;
-    background: var(--if-bg-surface) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 14px !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-}
+
 .pf-feed-comment-photo {
     width: 300px !important;
     height: 250px !important;
@@ -878,73 +554,10 @@ body.pf-comments-active .pf-comment-text {
     transform: translateZ(0) !important;
     backface-visibility: hidden !important;
 }
-.pf-feed-comment-text {
-    font-size: var(--fs-base) !important;
-    line-height: 1.45 !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    font-style: italic !important;
-    word-break: break-word !important;
-}
 
 /* Status Update Activity in Feed */
-.pf-feed-status-text {
-    font-size: var(--fs-base) !important;
-    line-height: 1.5 !important;
-    color: var(--if-text-main) !important;
-    background: var(--if-bg-surface) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 12px 14px !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-}
 
 /* Modern Feed Dynamic Loader & End Badge */
-.pf-feed-loader {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 12px !important;
-    padding: 16px 20px !important;
-    margin: 16px auto 30px auto !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.3px !important;
-    background: transparent !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid transparent !important;
-    min-height: 48px !important;
-    box-sizing: border-box !important;
-    transition: all 0.2s var(--ife-ease) !important;
-}
-
-.pf-feed-loader.pf-feed-loading {
-    background: var(--if-bg-base) !important;
-    border-color: color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    max-width: 320px !important;
-}
-
-.pf-feed-spinner {
-    display: none;
-}
-
-.pf-feed-loader.pf-feed-loading .pf-feed-spinner {
-    display: block !important;
-}
-
-.pf-feed-loader-text {
-    display: none;
-}
-
-.pf-feed-loader.pf-feed-loading .pf-feed-loader-text {
-    display: inline !important;
-}
-
-.pf-feed-end-badge {
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    font-size: var(--fs-xs) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.6px !important;
-}
 
 /* Infinite Scroll / Loading State */
 div#loadmoreajaxloader {
@@ -1013,63 +626,8 @@ div#loadmoreajaxloader {
     border-radius: var(--ife-r-sm) !important;
     border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
 }
-.pf-blog-post-title {
-    font-size: 20px !important;
-    font-weight: 700 !important;
-    color: var(--if-color-primary) !important;
-    margin: 0 0 12px 0 !important;
-}
-.pf-blog-post-text {
-    white-space: normal !important;
-    color: var(--if-text-main) !important;
-    letter-spacing: 0.2px !important;
-    text-align: justify !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    margin-top: 12px !important;
-    font-size: 14px !important;
-    line-height: 1.75 !important;
-    word-wrap: break-word !important;
-    overflow-wrap: break-word !important;
-}
-.pf-blog-post-date {
-    font-size: 12px !important;
-    color: var(--if-text-main) !important;
-    margin-top: 16px !important;
-    padding-top: 12px !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-}
 
 /* Comment Form */
-.pf-comments-form {
-    margin-top: 20px !important;
-    padding: 20px !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-.pf-comments-form textarea:focus {
-    outline: none !important;
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
-}
-.pf-comments-form button[type="submit"],
-.pf-comments-form input[type="submit"] {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border: none !important;
-    padding: 8px 24px !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-weight: 600 !important;
-    font-size: 14px !important;
-    cursor: pointer !important;
-    transition: background 0.2s var(--ife-ease) !important;
-}
-.pf-comments-form button[type="submit"]:hover,
-.pf-comments-form input[type="submit"]:hover {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-}
 
 /* =========================================================
    #20 ✅ Distinct class names from #20 Clubs (.pf-catalog-member-*)
@@ -1077,149 +635,11 @@ div#loadmoreajaxloader {
    ========================================================= */
 
 /* Global suppression of white backgrounds & legacy table formatting on Clubs & Fanbase */
-body.pf-clubs-active,
-body.pf-fanbase-active,
-body.pf-clubs-active #main,
-body.pf-fanbase-active #main,
-body.pf-clubs-active #main center,
-body.pf-fanbase-active #main center,
-body.pf-clubs-active .expp-container,
-body.pf-fanbase-active .expp-container {
-    background: transparent !important;
-    background-color: transparent !important;
-    color: var(--if-color-primary) !important;
-}
 
 /* Clubs Catalog Grid (Compact 160px–180px Tiles) */
-.pf-clubs-catalog-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important;
-    gap: 14px !important;
-    margin: 0 auto 30px auto !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-}
-
-.pf-catalog-club-card {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 8px !important;
-    text-decoration: none !important;
-    transition: transform 0.25s var(--ife-ease), border-color 0.25s var(--ife-ease), box-shadow 0.25s var(--ife-ease), background 0.25s var(--ife-ease) !important;
-    text-align: center !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-    width: 100% !important;
-}
-
-.pf-catalog-club-card:hover {
-    border-color: var(--if-color-primary) !important;
-    background: var(--if-bg-base) !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--if-color-primary) 22%, transparent) !important;
-}
-
-.pf-catalog-club-avatar {
-    width: 100% !important;
-    max-width: 100% !important;
-    aspect-ratio: 1 / 1 !important;
-    height: auto !important;
-    border-radius: var(--ife-r-sm) !important;
-    object-fit: cover !important;
-    margin-bottom: 8px !important;
-    border: 1px solid rgba(0, 0, 0, 0.4) !important;
-    background: var(--if-bg-surface) !important;
-    display: block !important;
-    image-rendering: -webkit-optimize-contrast !important;
-    image-rendering: crisp-edges !important;
-    filter: contrast(106%) saturate(106%) brightness(102%) !important;
-    transform: scale(1.001) translateZ(0) !important;
-    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s var(--ife-ease) !important;
-    will-change: transform !important;
-    backface-visibility: hidden !important;
-    box-sizing: border-box !important;
-}
-
-.pf-catalog-club-card:hover .pf-catalog-club-avatar {
-    transform: scale(1.06) translateZ(0) !important;
-    filter: contrast(108%) saturate(110%) brightness(104%) !important;
-}
-
-.pf-catalog-club-name {
-    font-family: var(--ife-font) !important;
-    font-size: 13px !important;
-    font-weight: 300 !important;
-    color: var(--if-text-main) !important;
-    line-height: 1.35 !important;
-    word-break: break-word !important;
-    text-decoration: none !important;
-    transition: color 0.15s var(--ife-ease) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.4px !important;
-    width: 100% !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    display: block !important;
-}
-
-.pf-catalog-club-card:hover .pf-catalog-club-name {
-    color: var(--if-color-primary) !important;
-}
 
 /* Fanbase Catalog Grid (Option 1: Compact Floating-Badge Tiles) */
-.pf-fanbase-catalog-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important;
-    gap: 14px !important;
-    margin: 0 auto 30px auto !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-}
-.pf-fanbase-switcher {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-wrap: wrap !important;
-    gap: 6px !important;
-    margin: 0 0 14px !important;
-    padding: 15px 50px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    width: max-content;
-}
-.pf-fanbase-switcher-tab {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-height: 32px !important;
-    padding: 0 12px !important;
-    border: 1px solid transparent !important;
-    border-radius: var(--ife-r-sm) !important;
-    background: transparent !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    text-decoration: none !important;
-    transition: background .15s var(--ife-ease), border-color .15s var(--ife-ease), color .15s var(--ife-ease) !important;
-}
-.pf-fanbase-switcher-tab:hover {
-    border-color: color-mix(in srgb, var(--if-color-primary) 42%, transparent) !important;
-    background: color-mix(in srgb, var(--if-color-primary) 10%, transparent) !important;
-    color: var(--if-color-primary) !important;
-}
-.pf-fanbase-switcher-tab.is-active {
-    border-color: var(--if-color-primary) !important;
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    cursor: default !important;
-}
+
 .pf-organizer-header-actions {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -1288,154 +708,8 @@ body.pf-fanbase-active .expp-container {
     font: 700 var(--fs-sm) var(--if-font-main) !important;
     cursor: pointer !important;
 }
-.pf-catalog-member-card {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 8px !important;
-    text-decoration: none !important;
-    transition: transform 0.25s var(--ife-ease), border-color 0.25s var(--ife-ease), box-shadow 0.25s var(--ife-ease), background 0.25s var(--ife-ease) !important;
-    text-align: center !important;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-    box-sizing: border-box !important;
-    position: relative !important;
-}
-.pf-catalog-member-card:hover {
-    border-color: var(--if-color-primary) !important;
-    background: var(--if-bg-base) !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--if-color-primary) 22%, transparent) !important;
-}
-.pf-catalog-member-avatar-wrap {
-    position: relative !important;
-    width: 100% !important;
-    aspect-ratio: 1 / 1 !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-    border: 1px solid rgba(0, 0, 0, 0.4) !important;
-    background: var(--if-bg-surface) !important;
-    margin-bottom: 6px !important;
-}
-.pf-catalog-member-avatar-link {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    overflow: hidden !important;
-}
-.pf-catalog-member-avatar {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    display: block !important;
-    image-rendering: -webkit-optimize-contrast !important;
-    image-rendering: crisp-edges !important;
-    filter: contrast(106%) saturate(106%) brightness(102%) !important;
-    transform: scale(1.001) translateZ(0) !important;
-    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s var(--ife-ease) !important;
-    will-change: transform !important;
-    backface-visibility: hidden !important;
-}
-.pf-catalog-member-card:hover .pf-catalog-member-avatar {
-    transform: scale(1.08) translateZ(0) !important;
-    filter: contrast(108%) saturate(110%) brightness(104%) !important;
-}
-
-.pf-catalog-member-name {
-    font-family: var(--if-font-cutive) !important;
-    font-size: 15px !important;
-    font-weight: 300 !important;
-    color: var(--if-text-main) !important;
-    line-height: 1.3 !important;
-    text-decoration: none !important;
-    transition: color 0.15s var(--ife-ease) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.4px !important;
-    margin-bottom: 6px !important;
-    width: 100% !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    display: block !important;
-}
-.pf-catalog-member-card:hover .pf-catalog-member-name {
-    color: var(--if-color-primary) !important;
-}
 
 /* Fanbase member cards: native Flag, Message, and Sex actions in one fixed layout. */
-.pf-fanbase-catalog-grid {
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
-    gap: 18px !important;
-}
-.pf-catalog-member-card {
-    padding: 14px !important;
-    border-radius: var(--ife-r-md) !important;
-    background: var(--if-bg-base) !important;
-}
-.pf-catalog-member-avatar-wrap {
-    margin-bottom: 12px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-.pf-catalog-member-name {
-    margin-bottom: 12px !important;
-    font-family: var(--if-font-mono) !important;
-    font-size: var(--fs-lg) !important;
-    font-weight: 400 !important;
-    letter-spacing: 1.5px !important;
-}
-.pf-fanbase-actions {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    width: 100% !important;
-}
-.pf-fanbase-action {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-height: 36px !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    background: color-mix(in oklch, var(--if-bg-surface) 76%, var(--if-bg-base)) !important;
-    color: var(--if-text-main) !important;
-    text-decoration: none !important;
-    box-sizing: border-box !important;
-    transition: border-color 0.16s var(--ife-ease), background 0.16s var(--ife-ease), color 0.16s var(--ife-ease), transform 0.16s var(--ife-ease) !important;
-}
-a.pf-fanbase-action:hover {
-    border-color: var(--if-color-primary) !important;
-    background: var(--if-bg-base) !important;
-    color: var(--if-color-primary) !important;
-    transform: translateY(-1px) !important;
-}
-.pf-fanbase-action.is-static {
-    cursor: default !important;
-}
-.pf-fanbase-action.is-muted {
-    opacity: 0.45 !important;
-}
-.pf-fanbase-action img {
-    display: block !important;
-    width: 24px !important;
-    height: 16px !important;
-    object-fit: contain !important;
-}
-.pf-fanbase-action svg {
-    width: 18px !important;
-    height: 18px !important;
-    stroke: currentColor !important;
-}
-.pf-fanbase-action-sex {
-    font-size: 21px !important;
-    font-weight: 500 !important;
-    line-height: 1 !important;
-}
-.pf-fanbase-action-sex.is-M { color: #81a1c1 !important; }
-.pf-fanbase-action-sex.is-F { color: #b48ead !important; }
-.pf-fanbase-action-sex.is-C { color: #ebcb8b !important; }
-.pf-fanbase-action-sex.is-S { color: #88c0d0 !important; }
 
 /* =========================================================
    #22 ✅ RESOLVED: Compound selectors (.pf-fav.pf-favorites)
@@ -2921,18 +2195,6 @@ body.pf-density-cozy .pf-club-index-gallery-preview-link,
 /* 1. Dynamic Hero Banner */
 
 /* 2. Consolidated Control HUD — Command Deck (Linear/Raycast Style) */
-.pf-niche-hud {
-    background: var(--if-bg-base) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 7px 12px !important;
-    margin: 18px 0 24px 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-    box-sizing: border-box !important;
-    min-height: 48px !important;
-}
 
 /* Tactile Filter Chips */
 
@@ -3099,16 +2361,6 @@ Gallery discovery button prototype — adapted from the backup's two control fam
     transform: none !important;
 }
 */
-
-@media (max-width: 980px) {
-    .pf-niche-hud {
-        flex-wrap: wrap !important;
-        padding: 10px 12px !important;
-    }
-    
-    
-    
-}
 
 /* 3. Niche Gallery Cards Feed */
 
@@ -3523,13 +2775,6 @@ Gallery discovery button prototype — adapted from the backup's two control fam
     background: var(--if-color-primary) !important;
 }
 
-.pf-blog-post-content-wrap {
-    display: flex !important;
-    gap: 16px !important;
-    align-items: flex-start !important;
-    flex-wrap: wrap !important;
-}
-
 /* Latest Blog Directory — source-backed feed hierarchy. */
 body.pf-blog-directory-active .pf-blog-feed-container {
     width: min(100%, 1160px) !important;
@@ -3869,7 +3114,6 @@ body.pf-blog-directory-active .pf-blog-read-btn:focus-visible {
 }
 
 /* Profile Blog Multi-Column Grid & Card Styling */
-body.pf-profile-blog-active .pf-blog-feed-container,
 .blog-gallery .pf-blog-feed-container {
     width: 100% !important;
     max-width: 100% !important;
@@ -3878,18 +3122,6 @@ body.pf-profile-blog-active .pf-blog-feed-container,
     display: block !important;
 }
 
-body.pf-profile-blog-active .pf-blog-post-content-wrap,
-.blog-gallery .pf-blog-post-content-wrap {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 24px !important;
-    width: 100% !important;
-    max-width: 900px !important;
-    margin: 0 auto !important;
-    box-sizing: border-box !important;
-}
-
-body.pf-profile-blog-active .pf-blog-card-excerpt,
 .blog-gallery .pf-blog-card-excerpt {
     background: var(--if-bg-base) !important;
     border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
@@ -3905,14 +3137,12 @@ body.pf-profile-blog-active .pf-blog-card-excerpt,
     width: 100% !important;
 }
 
-body.pf-profile-blog-active .pf-blog-card-excerpt:hover,
 .blog-gallery .pf-blog-card-excerpt:hover {
     transform: translateY(-2px) !important;
     border-color: var(--if-color-primary) !important;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 12px rgba(254, 127, 190, 0.25) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-post-thumb,
 .blog-gallery .pf-blog-post-thumb {
     float: left !important;
     margin: 0 16px 10px 0 !important;
@@ -3926,13 +3156,11 @@ body.pf-profile-blog-active .pf-blog-post-thumb,
     transition: transform 0.2s var(--ife-ease), border-color 0.2s var(--ife-ease) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-post-thumb:hover,
 .blog-gallery .pf-blog-post-thumb:hover {
     transform: scale(1.03) !important;
     border-color: var(--if-color-primary) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-post-thumb img,
 .blog-gallery .pf-blog-post-thumb img {
     width: 100% !important;
     height: 100% !important;
@@ -3941,41 +3169,6 @@ body.pf-profile-blog-active .pf-blog-post-thumb img,
     border-radius: var(--ife-r-sm) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-card-header,
-.blog-gallery .pf-blog-card-header {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 8px !important;
-    margin-bottom: 8px !important;
-    border: none !important;
-    padding: 0 !important;
-}
-
-body.pf-profile-blog-active .pf-blog-card-title-line,
-.blog-gallery .pf-blog-card-title-line {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex-wrap: wrap !important;
-}
-
-body.pf-profile-blog-active .pf-blog-index-badge,
-.blog-gallery .pf-blog-index-badge {
-    font-family: var(--ife-font) !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-    color: var(--if-color-primary) !important;
-    background: rgba(254, 127, 190, 0.15) !important;
-    border: 1px solid rgba(254, 127, 190, 0.4) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 2px 7px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    letter-spacing: 0.5px !important;
-}
-
-body.pf-profile-blog-active .pf-blog-card-title,
 .blog-gallery .pf-blog-card-title {
     font-size: 16px !important;
     font-weight: 800 !important;
@@ -3986,27 +3179,11 @@ body.pf-profile-blog-active .pf-blog-card-title,
     word-break: break-word !important;
 }
 
-body.pf-profile-blog-active .pf-blog-card-title:hover,
 .blog-gallery .pf-blog-card-title:hover {
     color: var(--if-color-primary) !important;
     text-shadow: 0 0 10px rgba(254, 127, 190, 0.5) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-date-badge,
-.blog-gallery .pf-blog-date-badge {
-    font-size: 12px !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    background: var(--if-bg-surface) !important;
-    padding: 3px 8px !important;
-    border-radius: var(--ife-r-sm) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    white-space: nowrap !important;
-}
-
-body.pf-profile-blog-active .bloggallerytext,
 .blog-gallery .bloggallerytext {
     font-size: 13px !important;
     line-height: 1.55 !important;
@@ -4016,7 +3193,6 @@ body.pf-profile-blog-active .bloggallerytext,
     flex-grow: 1 !important;
 }
 
-body.pf-profile-blog-active .pf-blog-card-footer,
 .blog-gallery .pf-blog-card-footer {
     width: 100% !important;
     margin-top: auto !important;
@@ -4024,7 +3200,6 @@ body.pf-profile-blog-active .pf-blog-card-footer,
     border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-read-btn,
 .blog-gallery .pf-blog-read-btn {
     display: flex !important;
     align-items: center !important;
@@ -4045,21 +3220,10 @@ body.pf-profile-blog-active .pf-blog-read-btn,
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
 }
 
-body.pf-profile-blog-active .pf-blog-read-btn:hover,
 .blog-gallery .pf-blog-read-btn:hover {
     background: var(--if-color-secondary) !important;
     color: #ffffff !important;
     transform: translateY(-1px) !important;
     box-shadow: 0 4px 14px rgba(254, 127, 190, 0.5) !important;
-}
-
-.pf-blog-empty-state {
-    background: var(--if-bg-base) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 30px 20px !important;
-    text-align: center !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    font-size: var(--fs-md) !important;
 }
 

@@ -1552,50 +1552,12 @@ body.pf-density-compact .pf-fan-avatar,
     height: 188px !important;
     border-radius: var(--ife-r-sm) !important;
 }
-body.pf-density-compact .pf-comments-list,
-:root[data-density="compact"] .pf-comments-list {
-    gap: 10px !important;
-}
-body.pf-density-compact .pf-comment-item,
-:root[data-density="compact"] .pf-comment-item {
-    padding: 9px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-comment-header,
-:root[data-density="compact"] .pf-comment-header {
-    gap: 7px !important;
-    margin-bottom: 6px !important;
-}
+
 body.pf-density-compact .pf-comment-author-avatar,
 :root[data-density="compact"] .pf-comment-author-avatar {
     width: 27px !important;
     height: 27px !important;
     border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-comment-author-name,
-:root[data-density="compact"] .pf-comment-author-name {
-    font-size: 12px !important;
-}
-body.pf-density-compact .pf-comment-date,
-:root[data-density="compact"] .pf-comment-date {
-    font-size: 12px !important;
-}
-body.pf-density-compact .pf-comment-body,
-:root[data-density="compact"] .pf-comment-body {
-    gap: 6px !important;
-}
-body.pf-density-compact .pf-comment-photo-thumb,
-:root[data-density="compact"] .pf-comment-photo-thumb {
-    width: auto !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: 188px !important;
-    object-fit: contain !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-comment-text,
-:root[data-density="compact"] .pf-comment-text {
-    font-size: 12px !important;
 }
 
 /* Cozy (65%-70%) */
@@ -1697,50 +1659,12 @@ body.pf-density-cozy .pf-fan-avatar,
     height: 125px !important;
     border-radius: var(--ife-r-sm) !important;
 }
-body.pf-density-cozy .pf-comments-list,
-:root[data-density="cozy"] .pf-comments-list {
-    gap: 7px !important;
-}
-body.pf-density-cozy .pf-comment-item,
-:root[data-density="cozy"] .pf-comment-item {
-    padding: 6px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-comment-header,
-:root[data-density="cozy"] .pf-comment-header {
-    gap: 5px !important;
-    margin-bottom: 4px !important;
-}
+
 body.pf-density-cozy .pf-comment-author-avatar,
 :root[data-density="cozy"] .pf-comment-author-avatar {
     width: 18px !important;
     height: 18px !important;
     border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-comment-author-name,
-:root[data-density="cozy"] .pf-comment-author-name {
-    font-size: 12px !important;
-}
-body.pf-density-cozy .pf-comment-date,
-:root[data-density="cozy"] .pf-comment-date {
-    font-size: 12px !important;
-}
-body.pf-density-cozy .pf-comment-body,
-:root[data-density="cozy"] .pf-comment-body {
-    gap: 4px !important;
-}
-body.pf-density-cozy .pf-comment-photo-thumb,
-:root[data-density="cozy"] .pf-comment-photo-thumb {
-    width: auto !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: 125px !important;
-    object-fit: contain !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-comment-text,
-:root[data-density="cozy"] .pf-comment-text {
-    font-size: 12px !important;
 }
 
 /* Homepage Widgets Density Scaling */
@@ -1903,23 +1827,7 @@ body.pf-density-cozy .pf-fan-avatar,
 /* --- 4. NICHES & PREVIEW STRIPS --- */
 /* Compact */
 
-body.pf-density-compact .pf-niche-hud,
-:root[data-density="compact"] .pf-niche-hud {
-    padding: 5px 10px !important;
-    min-height: 40px !important;
-    gap: 8px !important;
-    margin: 12px 0 18px 0 !important;
-}
-
 /* Cozy */
-
-body.pf-density-cozy .pf-niche-hud,
-:root[data-density="cozy"] .pf-niche-hud {
-    padding: 4px 8px !important;
-    min-height: 36px !important;
-    gap: 6px !important;
-    margin: 8px 0 14px 0 !important;
-}
 
 /* --- 5. DIRECTORIES, CLUBS & CATEGORIES --- */
 /* Compact */
@@ -1932,11 +1840,7 @@ body.pf-density-compact .pf-directory-member-card,
 :root[data-density="compact"] .pf-directory-member-card {
     border-radius: var(--ife-r-sm) !important;
 }
-body.pf-density-compact .pf-clubs-catalog-grid,
-:root[data-density="compact"] .pf-clubs-catalog-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
-    gap: 10px !important;
-}
+
 body.pf-density-compact :is(.pf-categories-grid, .pf-category-grid),
 :root[data-density="compact"] :is(.pf-categories-grid, .pf-category-grid) {
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
@@ -1970,11 +1874,7 @@ body.pf-density-cozy .pf-directory-member-card,
 :root[data-density="cozy"] .pf-directory-member-card {
     border-radius: var(--ife-r-sm) !important;
 }
-body.pf-density-cozy .pf-clubs-catalog-grid,
-:root[data-density="cozy"] .pf-clubs-catalog-grid {
-    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)) !important;
-    gap: 7px !important;
-}
+
 body.pf-density-cozy :is(.pf-categories-grid, .pf-category-grid),
 :root[data-density="cozy"] :is(.pf-categories-grid, .pf-category-grid) {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
@@ -2000,28 +1900,7 @@ body.pf-density-cozy .pf-category-title,
 
 /* --- 6. NEWSFEEDS, BLOGS, COMMENTS & RELATIONS --- */
 /* Compact */
-body.pf-density-compact .pf-feed-card,
-:root[data-density="compact"] .pf-feed-card {
-    padding: 10px !important;
-    gap: 10px !important;
-    margin-bottom: 10px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-feed-author-col,
-:root[data-density="compact"] .pf-feed-author-col {
-    width: 150px !important;
-}
-body.pf-density-compact .pf-feed-author-avatar-wrap,
-:root[data-density="compact"] .pf-feed-author-avatar-wrap {
-    width: 150px !important;
-    height: 220px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-compact .pf-comment-item,
-:root[data-density="compact"] .pf-comment-item {
-    padding: 8px 10px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
+
 body.pf-density-compact .pf-comment-author-avatar,
 :root[data-density="compact"] .pf-comment-author-avatar {
     width: 28px !important;
@@ -2034,28 +1913,7 @@ body.pf-density-compact .pf-blog-avatar-link,
 }
 
 /* Cozy */
-body.pf-density-cozy .pf-feed-card,
-:root[data-density="cozy"] .pf-feed-card {
-    padding: 7px !important;
-    gap: 7px !important;
-    margin-bottom: 7px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-feed-author-col,
-:root[data-density="cozy"] .pf-feed-author-col {
-    width: 110px !important;
-}
-body.pf-density-cozy .pf-feed-author-avatar-wrap,
-:root[data-density="cozy"] .pf-feed-author-avatar-wrap {
-    width: 110px !important;
-    height: 160px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
-body.pf-density-cozy .pf-comment-item,
-:root[data-density="cozy"] .pf-comment-item {
-    padding: 6px 8px !important;
-    border-radius: var(--ife-r-sm) !important;
-}
+
 body.pf-density-cozy .pf-comment-author-avatar,
 :root[data-density="cozy"] .pf-comment-author-avatar {
     width: 22px !important;
@@ -2088,8 +1946,8 @@ body.pf-density-cozy :is(.pf-logo-image, .pf-logo-fap),
 
 /* --- 9. UNIVERSAL & SECTION H2 HEADINGS --- */
 /* Compact */
-body.pf-density-compact :is(h2, .browse_videos_text h1),
-:root[data-density="compact"] :is(h2, .browse_videos_text h1) {
+body.pf-density-compact :is(h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1),
+:root[data-density="compact"] :is(h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1) {
     padding: 20px 0px !important;
     margin: 0px 0px 1.15rem 0px !important;
     font-size: calc(var(--fs-2xl) * 0.9) !important;
@@ -2102,8 +1960,8 @@ body.pf-density-compact :is(.album-name-title h2, h2.pf-profile-uh, .pf-random-h
 }
 
 /* Cozy (80% text floor) */
-body.pf-density-cozy :is(h2, .browse_videos_text h1),
-:root[data-density="cozy"] :is(h2, .browse_videos_text h1) {
+body.pf-density-cozy :is(h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1),
+:root[data-density="cozy"] :is(h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1) {
     padding: 10px 0px !important;
     margin: 0px 0px 0.65rem 0px !important;
     font-size: calc(var(--fs-2xl) * 0.8) !important;

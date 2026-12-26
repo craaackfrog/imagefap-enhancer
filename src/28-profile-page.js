@@ -69,7 +69,8 @@ function readProfileGalleries(box) {
     return {
       title: link.textContent.trim(),
       url: link.href,
-      count: cells.find(function (text) { return /^\d+$/.test(text); }) || '',
+      // The first cell is the title, which can be a number too.
+      count: cells.slice(1).find(function (text) { return /^\d+$/.test(text); }) || '',
       date: date ? formatRelativeDate(date) : '',
       isHD: Boolean(row.querySelector('img[alt*="High" i]')),
       note: [
@@ -94,43 +95,11 @@ function readProfilePeople(root) {
   }).filter(Boolean);
 }
 
-function createProfileSection(title, box) {
-  var section = document.createElement('section');
-  section.className = 'ife-block';
-  var head = document.createElement('header');
-  var heading = document.createElement('h2');
-  heading.textContent = title;
-  head.appendChild(heading);
-  if (box?.count && box.count !== '0') {
-    var count = document.createElement('small');
-    count.textContent = Number(box.count.replace(/,/g, '')).toLocaleString('en');
-    heading.append(' ', count);
-  }
-  if (box?.note) {
-    var note = document.createElement('small');
-    note.textContent = box.note.charAt(0).toUpperCase() + box.note.slice(1).toLowerCase();
-    head.appendChild(note);
-  }
-  if (box?.url) {
-    var all = document.createElement('a');
-    all.href = box.url;
-    all.textContent = 'See all';
-    head.appendChild(all);
-  }
-  section.appendChild(head);
-  return section;
-}
-
-function createPeopleGrid(people) {
-  var grid = document.createElement('div');
-  grid.className = 'ife-grid ife-people';
-  people.slice(0, 18).forEach(function (person) {
-    var tile = createTile(person.url, upgradeThumbUrl(person.src), person.name);
-    var img = tile.querySelector('img');
-    img.addEventListener('error', function () { img.src = person.src; }, { once: true });
-    grid.appendChild(tile);
-  });
-  return grid;
+function createPersonTile(person) {
+  var tile = createTile(person.url, upgradeThumbUrl(person.src), person.name);
+  var img = tile.querySelector('img');
+  img.addEventListener('error', function () { img.src = person.src; }, { once: true });
+  return tile;
 }
 
 // Fans and followed people are not in the page: ImageFap loads them as a list of HTML pieces.
@@ -145,7 +114,7 @@ function loadProfilePeople(section, action, name) {
     parsed.head.appendChild(base);
     var people = readProfilePeople(parsed);
     if (!people.length) return;
-    section.appendChild(createPeopleGrid(people));
+    addShelf(section, people.map(createPersonTile));
     section.hidden = false;
   }).catch(function () {
     console.warn('[Imagefap Enhancer] Could not load ' + action);
@@ -193,13 +162,7 @@ function createProfileComment(row) {
 
   var item = document.createElement('article');
   item.className = 'ife-comment';
-  var avatar = document.createElement('a');
-  avatar.className = 'ife-avatar';
-  avatar.href = person.url;
-  var face = document.createElement('img');
-  face.src = person.src;
-  face.alt = '';
-  avatar.appendChild(face);
+  var avatar = createFace(person.src, person.url, person.name);
   var main = document.createElement('div');
   var meta = document.createElement('p');
   var name = document.createElement('a');
@@ -251,151 +214,203 @@ function createCollapsedText(text) {
   return box;
 }
 
-function buildProfileHead(root, name, facts) {
-  var head = document.createElement('header');
-  head.className = 'ife-page-head';
-  var avatarImage = root.querySelector('td.blk_profile img[width="130"], td.blk_profile img[src*="/images/"], td.blk_profile img[src*="unknown"]');
-  if (avatarImage) {
-    var full = root.querySelector('td.blk_profile a[href*="/images/full/"]');
-    var avatar = document.createElement(full ? 'a' : 'span');
-    avatar.className = 'ife-avatar lg';
-    if (full) {
-      avatar.href = full.href;
-      avatar.target = '_blank';
-      avatar.dataset.ifeTip = 'Open the full photo';
-      avatar.setAttribute('aria-label', 'Open the full photo');
+// What the sidebar shows about a person. `doc` is their profile page.
+function readProfileCard(doc) {
+  var root = doc.querySelector('table.expp-container:has(.blk_profile)');
+  if (!root) throw new Error('No profile');
+  var cell = Array.from(root.querySelectorAll('td.blk_profile')).find(function (node) { return node.querySelector(':scope > b, :scope > strong'); });
+  var facts = readProfileFacts(cell);
+  var number = function (value) { return /^\d+$/.test(value || '') ? Number(value).toLocaleString('en') : ''; };
+  var certified = root.querySelector('img[src*="real_tstv"], img[title*="certified" i]');
+  var about = facts['about me'] || '';
+  var counts = {};
+  [['Galleries', 'blk_galleries'], ['Favorites', 'blk_favorites'], ['Clubs', 'blk_clubs']].forEach(function (item) { counts[item[0]] = readProfileBox(root, item[1]).count; });
+  counts.Comments = readProfileBox(root, 'blk_comments', function (node) { return /^\s*comments/i.test(node.textContent); }).count;
+  counts.Following = readFollowingBox(root).count;
+  counts.Fanbase = readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.subscriber_extra_block'); }).count || facts.fanbase || '';
+  return {
+    src: root.querySelector('td.blk_profile img[width="130"], td.blk_profile img[src*="/images/"], td.blk_profile img[src*="unknown"]')?.src || '',
+    fullUrl: root.querySelector('td.blk_profile a[href*="/images/full/"]')?.href || '',
+    about: /write your ['"]?about me/i.test(about) ? '' : about,
+    facts: [
+      ['Online', facts['last online'] && facts['last online'].charAt(0).toUpperCase() + facts['last online'].slice(1).toLowerCase()],
+      ['Gender', facts.gender], ['Orientation', facts['sexual orientation']], ['Born', facts.birth],
+      ['From', facts.location?.replace(/\s+/g, ' ')], ['Joined', facts['signed up']],
+      ['Views', number(facts['profile views'])], ['Uploads', number(facts['images uploaded'])], ['Seen', number(facts['images viewed'])],
+      ['Status', certified && (certified.title || 'Certified')],
+    ],
+    counts: counts,
+    followingUrl: readFollowingBox(root).url,
+    galleries: readProfileGalleries(readProfileBox(root, 'blk_galleries')),
+  };
+}
+
+function readFollowingBox(root) {
+  return readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.fanbase_block_ext') || node.querySelector('a[href*="myfanlist.php"]'); });
+}
+
+// The other pages of a person do not have this data. It is read from their profile and kept until the tab closes.
+function fetchProfile(name) {
+  var key = 'ife-profile-' + name;
+  try {
+    var saved = JSON.parse(sessionStorage.getItem(key));
+    if (saved && Date.now() - saved.time < 3600000) return Promise.resolve(saved.card);
+  } catch (e) { /* Read it again. */ }
+  return fetchPage('/profile.php?user=' + encodeURIComponent(name)).then(readProfileCard).then(function (card) {
+    try { sessionStorage.setItem(key, JSON.stringify({ time: Date.now(), card: card })); } catch (e) { /* The storage is full. */ }
+    return card;
+  });
+}
+
+const PROFILE_ICONS = { Profile: 'user', Newsfeed: 'feed', Galleries: 'images', Videos: 'video', Favorites: 'heart', Fanbase: 'users', Following: 'users', Clubs: 'home', Comments: 'chat', Blog: 'pen' };
+
+// The same sidebar on every page of a person. `actions` are nodes for the card. The folder pages show only the menu.
+function addProfileSide(side, name, current, actions, isMenuOnly) {
+  var tabs = readProfileTabs(current);
+  var box = document.createElement('div');
+  box.className = 'ife-side-card';
+  box.hidden = Boolean(isMenuOnly);
+  side.appendChild(box);
+  var nav = null;
+
+  function render(profile) {
+    var face = createFace(profile?.src, profile?.fullUrl, 'Open the full photo');
+    face.classList.add('lg');
+    if (profile?.fullUrl) face.target = '_blank';
+    var title = document.createElement('h1');
+    title.textContent = name;
+    box.replaceChildren(face, title);
+    if (profile?.about) box.appendChild(createCollapsedText(profile.about));
+    if (profile) box.appendChild(createFactList(profile.facts));
+    if (actions?.length) {
+      var row = document.createElement('div');
+      row.className = 'ife-side-actions';
+      row.append(...actions);
+      box.appendChild(row);
     }
-    var image = document.createElement('img');
-    image.src = avatarImage.src;
-    image.alt = '';
-    avatar.appendChild(image);
-    head.appendChild(avatar);
+    var items = tabs.map(function (tab) {
+      var count = Number((profile?.counts[tab.text] || '').replace(/,/g, ''));
+      return { text: tab.text === 'Fanbase' ? 'Fans' : tab.text, icon: PROFILE_ICONS[tab.text], href: tab.href, note: count ? count.toLocaleString('en') : '', isCurrent: tab.isActive };
+    });
+    if (profile?.followingUrl) {
+      items.splice(items.findIndex(function (item) { return item.text === 'Fans'; }) + 1, 0, { text: 'Following', icon: 'users', href: profile.followingUrl, note: profile.counts.Following });
+    }
+    var old = nav;
+    nav = document.createElement('div');
+    nav.className = 'ife-side-rows';
+    if (isMenuOnly && name) {
+      var heading = document.createElement('h2');
+      heading.textContent = name;
+      nav.appendChild(heading);
+    }
+    nav.append(...items.map(createSideRow));
+    if (old) old.replaceWith(nav);
+    else if (items.length) box.after(nav);
+    addMoreRow(side);
   }
 
-  var count = function (value) { return /^\d+$/.test(value || '') ? Number(value).toLocaleString('en') : ''; };
-  var text = document.createElement('div');
-  var title = document.createElement('h1');
-  title.textContent = name;
-  text.appendChild(title);
-  var certified = root.querySelector('img[src*="real_tstv"], img[title*="certified" i]');
-  [
-    [facts['last online'] && (/ago/.test(facts['last online']) ? 'Online ' : '') + facts['last online'].toLowerCase(), facts.gender, facts['sexual orientation'], facts.birth && 'born ' + facts.birth, facts.location, certified && (certified.title || 'Certified')],
-    [count(facts.fanbase) && count(facts.fanbase) + ' fans', count(facts['images uploaded']) && count(facts['images uploaded']) + ' uploads', count(facts['profile views']) && count(facts['profile views']) + ' profile views', count(facts['images viewed']) && count(facts['images viewed']) + ' images viewed', facts['signed up'] && 'joined ' + facts['signed up']],
-  ].forEach(function (parts) {
-    var line = document.createElement('p');
-    line.textContent = parts.filter(Boolean).join(' · ').replace(/\s+/g, ' ');
-    if (line.textContent) text.appendChild(line);
-  });
+  if (current === 'Profile') {
+    render(readProfileCard(document));
+  } else {
+    render(null);
+    if (name) fetchProfile(name).then(render).catch(function () { console.warn('[Imagefap Enhancer] Could not read the profile'); });
+  }
+}
 
-  var actions = document.createElement('div');
-  actions.className = 'ife-page-actions';
+function readProfileActions(root) {
   var used = new Set();
-  Array.from(root.querySelectorAll('.blk_contact a[href]')).forEach(function (link) {
+  var actions = Array.from(root.querySelectorAll('.blk_contact a[href]')).map(function (link) {
     var label = link.textContent.replace(/\s+/g, ' ').trim();
-    if (!label || used.has(label)) return;
+    if (!label || used.has(label)) return null;
     used.add(label);
     var isMessage = /message/i.test(label);
     var action = createActionChip(isMessage ? 'Message' : label.charAt(0).toUpperCase() + label.slice(1).toLowerCase(), link.href);
-    if (isMessage) action.className = 'ife-btn';
-    actions.appendChild(action);
-  });
+    if (isMessage) action.className = 'ife-btn pill';
+    return action;
+  }).filter(Boolean);
   // The block link keeps ImageFap's own node, because its script handles the click.
   var block = root.querySelector('#userblockwidget');
-  if (block?.querySelector('a')) actions.appendChild(block);
-
-  head.append(text, actions);
-  return head;
+  if (block?.querySelector('a')) {
+    block.querySelector('a').className = 'ife-chip';
+    actions.push(block);
+  }
+  [
+    ['Verify your account', 'a[href*="verify_account.php"]'],
+    ['Edit profile', 'a[href*="myprofile.php?tab=account"]'],
+    ['Edit interests', 'a[href*="myprofile.php?tab=interests"]'],
+    ['Write a blog post', 'a[href*="blogedit.php"]'],
+  ].forEach(function (item) {
+    var link = root.querySelector(item[1]);
+    if (!link) return;
+    var action = createActionChip(item[0], link.href);
+    if (item[0] === 'Edit profile') action.className = 'ife-btn pill';
+    actions.push(action);
+  });
+  return actions;
 }
 
 function cleanUserProfileDOM() {
   var root = document.querySelector('table.expp-container:has(.blk_profile)');
   if (!root || document.querySelector('.ife-profile-page')) return;
   var name = readProfileName(root);
-  var cell = Array.from(root.querySelectorAll('td.blk_profile')).find(function (node) { return node.querySelector(':scope > b, :scope > strong'); });
-  var facts = readProfileFacts(cell);
+  var frame = createPage('profile');
+  addProfileSide(frame.side, name, 'Profile', readProfileActions(root));
 
-  var container = document.createElement('div');
-  container.className = 'ife-results ife-profile-page';
-  var verify = root.querySelector('a[href*="verify_account.php"]');
-  var tabs = readProfileTabs('Profile');
-  if (tabs.length) container.appendChild(createProfileTabs(tabs));
-  container.appendChild(buildProfileHead(root, name, facts));
-
-  var own = document.createElement('div');
-  own.className = 'ife-filters';
-  if (verify) own.appendChild(createActionChip('Verify your account', verify.href));
-  [
-    ['Edit profile', 'a[href*="myprofile.php?tab=account"]'],
-    ['Edit interests', 'a[href*="myprofile.php?tab=interests"]'],
-    ['Write a blog post', 'a[href*="blogedit.php"]'],
-    ['People you follow', 'a[href*="myfanlist.php"]'],
-  ].forEach(function (item) {
-    var link = root.querySelector(item[1]);
-    if (link) own.appendChild(createActionChip(item[0], link.href));
-  });
-  if (own.childElementCount) container.appendChild(own);
-
-  var about = facts['about me'] || '';
-  if (about && !/write your ['"]?about me/i.test(about)) container.appendChild(createCollapsedText(about));
-  var interests = document.createElement('div');
-  interests.className = 'ife-filters';
-  root.querySelectorAll('td.blk_profile a[href*="interest="], td.blk_profile a[href*="search.php?inter="]').forEach(function (link) {
-    interests.appendChild(createActionChip(link.textContent.trim(), link.href));
-  });
-  if (interests.childElementCount) container.appendChild(interests);
+  var addComments = function (title, pattern, field) {
+    var box = readProfileBox(root, 'blk_comments', function (node) { return pattern.test(node.textContent); });
+    var comments = Array.from(box.body?.querySelectorAll('tr') || [], createProfileComment).filter(Boolean);
+    var form = Array.from(root.querySelectorAll('form')).find(function (node) { return node.querySelector(field); });
+    if (!comments.length && !form) return;
+    var section = createSection(title, box);
+    if (form) {
+      form.classList.add('ife-editor');
+      section.appendChild(form);
+    }
+    var cards = document.createElement('div');
+    cards.className = 'ife-cards';
+    cards.append(...comments.slice(0, 12));
+    section.appendChild(cards);
+    frame.main.appendChild(section);
+  };
+  addComments('Status updates', /status update/i, 'textarea[name="shout"]');
 
   [['Galleries', 'blk_galleries'], ['Favorites', 'blk_favorites']].forEach(function (item) {
     var box = readProfileBox(root, item[1]);
     var galleries = readProfileGalleries(box);
     // A box can have a count but no rows. The link is still useful then.
     if (!galleries.length && (!box.url || !Number(box.count.replace(/,/g, '')))) return;
-    var section = createProfileSection(item[0], box);
-    var grid = document.createElement('div');
-    grid.className = 'ife-grid';
-    galleries.forEach(function (gallery) {
-      grid.appendChild(createGalleryTile(gallery));
-    });
-    if (galleries.length) section.appendChild(grid);
-    container.appendChild(section);
+    var section = createSection(item[0], box);
+    if (galleries.length) addShelf(section, galleries.map(createGalleryTile));
+    frame.main.appendChild(section);
   });
 
-  var fans = readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.subscriber_extra_block'); });
-  var fanSection = createProfileSection('Fans', fans);
-  container.appendChild(fanSection);
-  loadProfilePeople(fanSection, 'subscribers', name);
-  var following = readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.fanbase_block_ext') || node.querySelector('a[href*="myfanlist.php"]'); });
-  if (following.head) {
-    var followingSection = createProfileSection('Following', following);
-    container.appendChild(followingSection);
-    loadProfilePeople(followingSection, 'fanlist', name);
+  var fans = createSection('Fans', readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.subscriber_extra_block'); }));
+  frame.main.appendChild(fans);
+  loadProfilePeople(fans, 'subscribers', name);
+  var box = readFollowingBox(root);
+  if (box.head) {
+    var following = createSection('Following', box);
+    frame.main.appendChild(following);
+    loadProfilePeople(following, 'fanlist', name);
   }
   [['Clubs', 'blk_clubs'], ['Relations', 'blk_relations']].forEach(function (item) {
-    var box = readProfileBox(root, item[1]);
-    var people = readProfilePeople(box.body);
+    var group = readProfileBox(root, item[1]);
+    var people = readProfilePeople(group.body);
     if (!people.length) return;
-    var section = createProfileSection(item[0], box);
-    section.appendChild(createPeopleGrid(people));
-    container.appendChild(section);
+    var section = createSection(item[0], group);
+    addShelf(section, people.map(createPersonTile));
+    frame.main.appendChild(section);
   });
+  addComments('Comments', /^\s*comments/i, 'textarea[name="message"]');
 
-  [['Status updates', /status update/i, 'textarea[name="shout"]'], ['Comments', /^\s*comments/i, 'textarea[name="message"]']].forEach(function (item) {
-    var box = readProfileBox(root, 'blk_comments', function (node) { return item[1].test(node.textContent); });
-    var comments = Array.from(box.body?.querySelectorAll('tr') || [], createProfileComment).filter(Boolean);
-    var form = Array.from(root.querySelectorAll('form')).find(function (node) { return node.querySelector(item[2]); });
-    if (!comments.length && !form) return;
-    var section = createProfileSection(item[0], box);
-    if (form) {
-      form.classList.add('ife-editor');
-      section.appendChild(form);
-    }
-    comments.slice(0, 10).forEach(function (comment) { section.appendChild(comment); });
-    container.appendChild(section);
-  });
-
-  // The old page stays hidden, because ImageFap's scripts still use parts of it.
-  var host = document.getElementById('main') || root.parentElement;
-  var old = document.createElement('div');
-  old.hidden = true;
-  old.append(...host.childNodes);
-  host.append(container, old);
+  var interests = Array.from(root.querySelectorAll('td.blk_profile a[href*="interest="], td.blk_profile a[href*="search.php?inter="]'));
+  if (interests.length) {
+    var section = createSection('Interests');
+    var chips = document.createElement('div');
+    chips.className = 'ife-chips';
+    interests.forEach(function (link) { chips.appendChild(createActionChip(link.textContent.trim(), link.href)); });
+    section.appendChild(chips);
+    frame.main.appendChild(section);
+  }
+  mountPage(frame, root);
 }

@@ -1,3 +1,430 @@
+function buildProfileSubnav(activeTabOverride) {
+  var blkHeader = document.querySelector('div.blk_header');
+  var blkHeaderHdr = document.querySelector('div.blk_header_hdr');
+
+  // Guard against duplicate creation
+  var existingNav = document.querySelector('.ife-pages[data-pf-nav-built="true"]');
+  if (existingNav) return existingNav;
+
+  // 1. Extract subnavigation links from legacy tables
+  var subnavLinks = [];
+  var allSubnavAs = Array.from(
+    document.querySelectorAll('div.blk_header a, table.blk_header a, div.blk_profile_hdr a, table.blk_profile_hdr a'),
+  );
+
+  if (allSubnavAs.length === 0) {
+    allSubnavAs = Array.from(document.querySelectorAll('#menubar td.mnu0 a, #menubar a'));
+  }
+
+  if (allSubnavAs.length > 0) {
+    allSubnavAs.forEach(function (a) {
+      var txt = (a.textContent || '').replace(/[<>]/g, '').trim();
+      if (!txt || txt === '|') return;
+      var isCurrent =
+        (activeTabOverride && txt.toLowerCase() === activeTabOverride.toLowerCase()) ||
+        !a.hasAttribute('href') ||
+        a.getAttribute('href') === '#' ||
+        a.classList.contains('active') ||
+        a.querySelector('u') !== null;
+      if (
+        !subnavLinks.some(function (x) {
+          return x.text.toLowerCase() === txt.toLowerCase();
+        })
+      ) {
+        subnavLinks.push({
+          text: txt,
+          href: a.getAttribute('href') || '#',
+          isActive: isCurrent,
+        });
+      }
+    });
+  }
+
+  if (subnavLinks.length === 0) return null;
+
+  // 2. Build the tabs
+  var subnavRow = createPageLinks(subnavLinks.map(function (link) { return { text: link.text, href: link.href, isCurrent: link.isActive }; }));
+  subnavRow.setAttribute('data-pf-nav-built', 'true');
+
+  // 3. Place exactly where div.blk_header was located and hide old tables
+  if (blkHeader && blkHeader.parentNode) {
+    blkHeader.parentNode.insertBefore(subnavRow, blkHeader);
+    blkHeader.style.setProperty('display', 'none', 'important');
+    if (blkHeaderHdr) {
+      blkHeaderHdr.style.setProperty('display', 'none', 'important');
+    }
+  } else if (blkHeaderHdr && blkHeaderHdr.parentNode) {
+    blkHeaderHdr.parentNode.insertBefore(subnavRow, blkHeaderHdr);
+    blkHeaderHdr.style.setProperty('display', 'none', 'important');
+  }
+
+  return subnavRow;
+}
+
+function createProfileGalleryWrapper(activeTabName, extraClass) {
+  // Extract User Profile Title Header
+  var blkHeaderHdr = document.querySelector('div.blk_header_hdr, table.blk_header_hdr, div.blk_profile_hdr');
+  var headerTitle = '';
+  if (blkHeaderHdr) {
+    var bEl = blkHeaderHdr.querySelector('td b, b');
+    if (bEl) headerTitle = bEl.textContent.trim();
+  }
+  if (!headerTitle) {
+    var menubarTitle = document.querySelector('#menubar font, #menubar b');
+    if (menubarTitle) {
+      headerTitle = menubarTitle.textContent.trim();
+    }
+  }
+  if (!headerTitle) {
+    var userParam = new URLSearchParams(window.location.search).get('user') || '';
+    headerTitle = userParam ? userParam + "'s profile" : 'User Profile';
+  }
+
+  var userHead = document.createElement('div');
+  userHead.className = 'pf-profile-userhead';
+  var userH2 = document.createElement('h2');
+  userH2.className = 'pf-profile-uh';
+  userH2.textContent = headerTitle;
+  userHead.appendChild(userH2);
+
+  // Build Subnav Row with active tab
+  var subnavRow = buildProfileSubnav(activeTabName);
+
+  // Unified Gallery Container
+  var galleryWrapper = document.createElement('div');
+  galleryWrapper.id = 'gallery';
+  if (extraClass) galleryWrapper.className = extraClass;
+
+  galleryWrapper.appendChild(userHead);
+  if (subnavRow) galleryWrapper.appendChild(subnavRow);
+
+  return {
+    wrapper: galleryWrapper,
+    userHead: userHead,
+    subnavRow: subnavRow,
+    mount: function (mainEl) {
+      var targetMain = mainEl || document.getElementById('main') || document.body;
+      var centerEl = targetMain.querySelector('center');
+      if (centerEl && centerEl.parentNode === targetMain) {
+        targetMain.insertBefore(galleryWrapper, centerEl);
+        centerEl.style.setProperty('display', 'none', 'important');
+      } else {
+        targetMain.prepend(galleryWrapper);
+      }
+    },
+  };
+}
+
+function buildProfileFolderSidebar(overviewLink, foldersList, sectionTitle, showEmptyFolderListAction) {
+  var sidebar = document.createElement('div');
+  sidebar.className = 'pf-fav-sidebar';
+
+  var sTitle = document.createElement('div');
+  sTitle.className = 'pf-fav-sidebar-title';
+  sTitle.innerHTML =
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg><span>' +
+    (sectionTitle || 'Favorite') +
+    ' Folders</span>';
+  sidebar.appendChild(sTitle);
+
+  var folderList = document.createElement('div');
+  folderList.className = 'pf-fav-folder-list';
+
+  // Overview row
+  if (overviewLink) {
+    var ovBlock = document.createElement('div');
+    ovBlock.className = 'pf-fav-folder-block';
+    var ovRow = document.createElement('div');
+    ovRow.className = 'pf-fav-folder-row' + (overviewLink.isActive ? ' pf-folder-active' : '');
+    ovRow.innerHTML =
+      '<a class="pf-fav-folder-link" href="' +
+      overviewLink.href +
+      '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>' +
+      overviewLink.name +
+      '</span></a>' +
+      (foldersList && foldersList.length > 0 ?
+        '<span class="pf-fav-folder-count">' + foldersList.length + '</span>'
+      : '');
+    ovBlock.appendChild(ovRow);
+    folderList.appendChild(ovBlock);
+  }
+
+  // Folder accordion items
+  if (foldersList && foldersList.length > 0) {
+    foldersList.forEach(function (f) {
+      var fBlock = document.createElement('div');
+      fBlock.className = 'pf-fav-folder-block';
+
+      var fRow = document.createElement('div');
+      fRow.className = 'pf-fav-folder-row' + (f.isActive ? ' pf-folder-active' : '');
+
+      var isOpen = f.isActive; // Only auto-open if active on load
+
+      var toggleBtn = document.createElement('button');
+      toggleBtn.className = 'pf-fav-folder-toggle' + (isOpen ? ' is-open' : '');
+      toggleBtn.setAttribute('type', 'button');
+      toggleBtn.setAttribute('title', 'Toggle folder');
+      toggleBtn.innerHTML =
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>';
+
+      var fLinkEl = document.createElement('a');
+      fLinkEl.className = 'pf-fav-folder-link';
+      fLinkEl.href = f.href;
+      fLinkEl.innerHTML =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>' +
+        f.name +
+        '</span>';
+
+      var countBadge = document.createElement('span');
+      countBadge.className = 'pf-fav-folder-count';
+      countBadge.textContent = f.childGalleries && f.childGalleries.length > 0 ? f.childGalleries.length : '';
+
+      fRow.appendChild(toggleBtn);
+      fRow.appendChild(fLinkEl);
+      fRow.appendChild(countBadge);
+      fBlock.appendChild(fRow);
+
+      // Sublist of Child Galleries
+      var sublist = document.createElement('div');
+      sublist.className = 'pf-fav-sublist' + (isOpen ? ' is-open' : '');
+
+      function extractGalleries(containerEl) {
+        if (!containerEl) return [];
+        var gLinks = Array.from(
+          containerEl.querySelectorAll('a.blk_galleries, a[href*="gallery.php?gid="], a[href*="/gallery/"]'),
+        );
+        var items = [];
+        gLinks.forEach(function (gl) {
+          var gTitle = gl.textContent.trim();
+          var gHref = gl.getAttribute('href') || '#';
+          if (
+            gTitle &&
+            !gTitle.toLowerCase().includes('view list of pics') &&
+            !items.some(function (x) {
+              return x.href === gHref;
+            })
+          ) {
+            items.push({ title: gTitle, href: gHref });
+          }
+        });
+        return items;
+      }
+
+      function extractEmptyFolderListHref(containerEl) {
+        if (!containerEl) return '';
+        var listLink = Array.from(containerEl.querySelectorAll('a')).find(function (link) {
+          return /view\s+list\s+of\s+pics/i.test((link.textContent || '').replace(/\s+/g, ' ').trim());
+        });
+        return listLink ? (listLink.getAttribute('href') || '') : '';
+      }
+
+      function renderSublistItems(items, emptyFolderListHref) {
+        sublist.innerHTML = '';
+        if (items && items.length > 0) {
+          items.forEach(function (cg) {
+            var subItem = document.createElement('a');
+            subItem.className = 'pf-fav-subitem';
+            subItem.href = cg.href;
+            subItem.innerHTML =
+              '<span class="pf-fav-subitem-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span><span>' +
+              cg.title +
+              '</span>';
+            sublist.appendChild(subItem);
+          });
+          countBadge.textContent = items.length;
+        } else if (showEmptyFolderListAction && emptyFolderListHref) {
+          var emptyFolderAction = document.createElement('a');
+          emptyFolderAction.className = 'pf-fav-subitem pf-fav-empty-folder-action';
+          emptyFolderAction.href = emptyFolderListHref;
+          emptyFolderAction.innerHTML =
+            '<span class="pf-fav-subitem-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M8 12h8"/><path d="m13 8 4 4-4 4"/></svg></span><span>View list of pics</span>';
+          sublist.appendChild(emptyFolderAction);
+          countBadge.textContent = '';
+        } else {
+          var emptyNote = document.createElement('div');
+          emptyNote.className = 'pf-fav-subitem pf-fav-subitem-empty';
+          emptyNote.style.cssText =
+            'padding-left: 28px !important; font-style: italic; opacity: 0.65; color: var(--if-text-main); font-size: 12px; pointer-events: none;';
+          emptyNote.textContent = 'Empty';
+          sublist.appendChild(emptyNote);
+          countBadge.textContent = '';
+        }
+      }
+
+      function updateSublistUI() {
+        sublist.innerHTML = '';
+        if (!sublist.classList.contains('is-open')) return;
+
+        var subDiv =
+          document.getElementById('ug_' + f.folderId) || (f.rawTd ? f.rawTd.querySelector('#ug_' + f.folderId) : null);
+        var existingItems = extractGalleries(subDiv);
+        var emptyFolderListHref = f.emptyFolderListHref || extractEmptyFolderListHref(subDiv);
+        if (existingItems.length > 0) {
+          f.childGalleries = existingItems;
+          renderSublistItems(existingItems);
+          return;
+        }
+
+        if (f.childGalleries && f.childGalleries.length > 0) {
+          renderSublistItems(f.childGalleries);
+          return;
+        }
+
+        if (showEmptyFolderListAction && emptyFolderListHref) {
+          renderSublistItems([], emptyFolderListHref);
+          return;
+        }
+
+        // Show loading indicator
+        var loadingEl = document.createElement('div');
+        loadingEl.className = 'pf-fav-subitem';
+        loadingEl.style.cssText = 'padding-left: 28px !important; pointer-events: none; width: 70%;';
+        var favLoaderBar = document.createElement('div');
+        favLoaderBar.className = 'pf-loader-bar-inline';
+        loadingEl.appendChild(favLoaderBar);
+        sublist.appendChild(loadingEl);
+        var topBarFav = document.querySelector('.pf-loader-skeleton');
+        if (topBarFav) {
+          topBarFav.classList.add('active');
+          topBarFav.classList.add('visible');
+        }
+
+        // Trigger native toggle
+        var nativeToggleA =
+          (f.rawTd ? f.rawTd.querySelector('a[onclick*="toggle"]') : null) ||
+          document.querySelector('a[onclick*="' + f.folderId + '"]') ||
+          (document.getElementById('img_' + f.folderId) ?
+            document.getElementById('img_' + f.folderId).closest('a')
+          : null);
+
+        if (nativeToggleA) {
+          try {
+            nativeToggleA.click();
+          } catch (err) {}
+        } else {
+          var ugal = (typeof unsafeWindow !== 'undefined' && unsafeWindow.ugallery) || window.ugallery;
+          if (ugal && typeof ugal.toggle === 'function') {
+            try {
+              ugal.toggle(f.folderId);
+            } catch (err) {}
+          }
+        }
+
+        // Poll native div for arrival of child gallery links
+        var checkCount = 0;
+        var maxChecks = 40; // 4.0s
+        var pollTimer = setInterval(function () {
+          checkCount++;
+          var liveDiv =
+            document.getElementById('ug_' + f.folderId) ||
+            (f.rawTd ? f.rawTd.querySelector('#ug_' + f.folderId) : null);
+          var items = extractGalleries(liveDiv);
+
+          if (items.length > 0) {
+            clearInterval(pollTimer);
+            var tbFav = document.querySelector('.pf-loader-skeleton');
+            if (tbFav) {
+              tbFav.classList.remove('active');
+              tbFav.classList.remove('visible');
+            }
+            f.childGalleries = items;
+            renderSublistItems(items);
+            return;
+          }
+
+          var hasEmptyWord = liveDiv && liveDiv.textContent.toLowerCase().includes('empty');
+
+          if (hasEmptyWord || checkCount >= maxChecks) {
+            clearInterval(pollTimer);
+            var tbFav2 = document.querySelector('.pf-loader-skeleton');
+            if (tbFav2) {
+              tbFav2.classList.remove('active');
+              tbFav2.classList.remove('visible');
+            }
+            renderSublistItems([], f.emptyFolderListHref || extractEmptyFolderListHref(liveDiv));
+          }
+        }, 100);
+      }
+
+      if (isOpen) {
+        updateSublistUI();
+      }
+
+      fBlock.appendChild(sublist);
+
+      function handleToggle(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        var willOpen = !sublist.classList.contains('is-open');
+        sublist.classList.toggle('is-open', willOpen);
+        toggleBtn.classList.toggle('is-open', willOpen);
+
+        if (willOpen) {
+          updateSublistUI();
+        }
+      }
+
+      toggleBtn.addEventListener('click', handleToggle);
+
+      fRow.addEventListener('click', function (e) {
+        if (e.target === fLinkEl || fLinkEl.contains(e.target)) return;
+        handleToggle(e);
+      });
+
+      folderList.appendChild(fBlock);
+    });
+  }
+
+  sidebar.appendChild(folderList);
+  return sidebar;
+}
+
+function extractPaginationNav(container) {
+  if (!container) return null;
+
+  var pageLinks = Array.from(container.querySelectorAll('a[href*="page="]'));
+  if (pageLinks.length === 0) return null;
+
+  // Legacy Favorites pagination nests page links in a <font> inside the cell.
+  var parentSpan = pageLinks[0].closest('span, font') || pageLinks[0].closest('td');
+  if (!parentSpan) return null;
+
+  var pagNav = document.createElement('div');
+  pagNav.className = 'pf-comments-pagination';
+
+  Array.from(parentSpan.childNodes).forEach(function (node) {
+    var text = (node.textContent || '').trim().replace(/::/g, '').trim();
+    if (!text || text === '|' || text === '&nbsp;') return;
+
+    if (node.nodeType === 1 && node.tagName === 'A' && (node.getAttribute('href') || '').includes('page=')) {
+      var aBtn = document.createElement('a');
+      aBtn.className = 'pf-pagination-btn';
+      aBtn.href = node.getAttribute('href');
+      aBtn.textContent = text;
+      pagNav.appendChild(aBtn);
+    } else if (node.nodeType === 1 && (node.tagName === 'B' || node.tagName === 'FONT' || node.tagName === 'SPAN')) {
+      if (/^(\d+|prev|next)$/i.test(text)) {
+        var spanActive = document.createElement('span');
+        spanActive.className = 'pf-pagination-btn pf-page-active';
+        spanActive.textContent = text;
+        pagNav.appendChild(spanActive);
+      }
+    } else if (node.nodeType === 3) {
+      if (/^(prev|next)$/i.test(text)) {
+        var spanDisabled = document.createElement('span');
+        spanDisabled.className = 'pf-pagination-btn';
+        spanDisabled.style.opacity = '0.5';
+        spanDisabled.textContent = text;
+        pagNav.appendChild(spanDisabled);
+      }
+    }
+  });
+
+  return pagNav.children.length > 0 ? pagNav : null;
+}
+
 /* =========================================================
    #43 ✅ RESOLVED: Compound selectors (.pf-fav.pf-organizer)
    URL: https://www.imagefap.com/organizer/{galleryID}/{username}

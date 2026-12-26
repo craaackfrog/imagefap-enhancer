@@ -47,6 +47,7 @@
 }
 .ife-btn:hover { filter: brightness(1.1); }
 .ife-btn:active { transform: scale(.97); }
+.ife-btn.pill { height: 36px; padding: 0 18px; border-radius: var(--ife-r-pill); }  /* on pages; plain .ife-btn inside panels */
 .ife-btn.danger { background: var(--ife-error-bg) !important; border: 1px solid var(--ife-error-line); color: var(--ife-text-0) !important; }
 
 .ife-chip {

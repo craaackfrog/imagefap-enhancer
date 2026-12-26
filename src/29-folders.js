@@ -47,48 +47,40 @@ function cleanFoldersPageDOM(isFavorites) {
   var root = document.querySelector('center.expp-container, .expp-container');
   if (!root || document.querySelector('.ife-folders-page')) return;
   var name = readProfileName(root);
+  if (name === 'Profile') name = '';
   var section = isFavorites ? 'Favorites' : 'Galleries';
   var folderId = getFolderId(location.href);
   if (folderId === '0') folderId = '';
   var folders = readFolderLinks(root);
   var cards = readFolderCards(root);
-  var tabs = readProfileTabs(section);
-  var overview = tabs.find(function (tab) { return tab.isActive; })?.href || '';
-
-  var container = document.createElement('div');
-  container.className = 'ife-results ife-folders-page';
-  container.dataset.owner = name === 'Profile' ? '' : name;
-  if (isFavorites) container.dataset.favorites = '';
-  if (tabs.length) container.appendChild(createProfileTabs(tabs));
-
   var folder = folderId && (cards.find(function (card) { return card.id === folderId; }) || folders.find(function (item) { return item.id === folderId; }));
-  var head = document.createElement('header');
-  head.className = 'ife-page-head';
-  var text = document.createElement('div');
-  var title = document.createElement('h1');
-  title.textContent = folder ? folder.title || folder.text : container.dataset.owner ? container.dataset.owner + "'s " + section.toLowerCase() : section;
-  text.appendChild(title);
-  var about = document.createElement('p');
-  about.textContent = folderId ? folder?.about || '' : folders.length + (folders.length === 1 ? ' folder' : ' folders');
-  if (about.textContent && (folderId || folders.length)) text.appendChild(about);
-  head.appendChild(text);
-  container.appendChild(head);
-
-  if (folderId && folders.length > 1) {
-    container.appendChild(createFacetRow(folders.map(function (item) {
-      var isSelected = item.id === folderId;
-      return { text: item.text, href: item.href, isSelected: isSelected, removeHref: isSelected ? overview : '' };
-    })));
-  }
-
   var galleries = folderId || !cards.length ? readProfileGalleries({ body: root }) : [];
   var photos = readFolderPhotos(root);
   var tiles = galleries.length ? galleries.map(createGalleryTile)
     : photos.length ? photos.map(createPhotoTile)
     : folderId ? [] : cards.map(createFolderTile);
 
-  var filters = document.createElement('div');
-  filters.className = 'ife-filters';
+  var isOverview = !folderId && tiles.length === cards.length && cards.length > 0;
+  var frame = createPage('folders', {
+    placeholder: isOverview ? 'Find a folder' : 'Find in this folder',
+    onInput: function (text) {
+      frame.main.querySelectorAll('.ife-grid > .ife-tile').forEach(function (tile) { tile.hidden = !tile.textContent.toLowerCase().includes(text); });
+    },
+  });
+  frame.page.dataset.owner = name;
+  if (isFavorites) frame.page.dataset.favorites = '';
+  addFoldersHero(frame.page, name, section, folders.length);
+
+  var overview = readProfileTabs(section).find(function (tab) { return tab.isActive; })?.href || '';
+  if (folders.length) {
+    addSideRows(frame.side, 'Folders', [{ text: 'All folders', icon: 'folder', note: String(folders.length), href: overview, isCurrent: !folderId }].concat(folders.map(function (item) {
+      return { text: item.text, icon: 'folder', href: item.href, isCurrent: item.id === folderId };
+    })));
+  }
+
+  addProfileSide(frame.side, name, section, null, true);
+
+  var head = addPageHead(frame.main, folder ? folder.title || folder.text : folders.length ? 'All folders' : section, folder?.about || (!folderId && folders.length ? folders.length + (folders.length === 1 ? ' folder' : ' folders') : ''));
   var sorts = Array.from(root.querySelectorAll('td.blk_galleries_hdr a[href*="sort="]'), function (link) {
     var key = new URL(link.href).searchParams.get('sort');
     return {
@@ -97,29 +89,39 @@ function cleanFoldersPageDOM(isFavorites) {
       isActive: new URLSearchParams(location.search).get('sort') === key,
     };
   });
-  if (sorts.length > 1 && galleries.length > 1) filters.appendChild(createSortSegment(sorts));
+  var end = head.querySelector('.ife-head-end');
+  if (sorts.length > 1 && galleries.length > 1) end.appendChild(createSortSegment(sorts));
 
   if (tiles.length) {
-    var grid = document.createElement('div');
-    grid.className = 'ife-grid';
-    grid.append(...tiles);
-    if (galleries.length) setupGallerySelection(filters, grid);
-    if (filters.childElementCount) container.appendChild(filters);
-    container.appendChild(grid);
+    var grid = createGrid(tiles);
+    if (galleries.length) setupGallerySelection(end, grid);
+    frame.main.appendChild(grid);
   } else {
-    var empty = document.createElement('p');
-    empty.className = 'ife-empty';
-    empty.textContent = folderId ? 'This folder is empty.' : 'Nothing here yet.';
-    container.appendChild(empty);
+    frame.main.appendChild(createEmptyText(folderId ? 'This folder is empty.' : 'Nothing here yet.'));
   }
-
   var pages = readPageLinks(root.querySelector('a[href*="page="]')?.parentElement);
-  if (pages.length > 1) container.appendChild(createPageLinks(pages));
+  if (pages.length > 1) frame.main.appendChild(createPageLinks(pages));
+  mountPage(frame, root);
+}
 
-  // The old page stays hidden, because ImageFap's scripts still use parts of it.
-  var host = document.getElementById('main') || root.parentElement;
-  var old = document.createElement('div');
-  old.hidden = true;
-  old.append(...host.childNodes);
-  host.append(container, old);
+// The page itself has no total, so the number comes from the profile. Until then it counts the folders.
+function addFoldersHero(page, name, section, folderCount) {
+  var hero = document.createElement('div');
+  hero.className = 'ife-hero';
+  hero.innerHTML = '<strong></strong><h1><b></b><span></span></h1>';
+  hero.querySelector('span').textContent = section === 'Favorites' ? 'All filed. Allegedly.' : 'All hung. Mostly straight.';
+  var set = function (count, one, many) {
+    hero.hidden = !count;
+    hero.querySelector('strong').textContent = count.toLocaleString('en');
+    hero.querySelector('b').textContent = (count === 1 ? one : many) + '.';
+  };
+  set(folderCount, 'folder', 'folders');
+  page.prepend(hero);
+  if (!name) return;
+  fetchProfile(name).then(function (profile) {
+    var total = Number((profile.counts[section] || '').replace(/,/g, ''));
+    if (!total) return;
+    if (section === 'Favorites') set(total, 'favorite', 'favorites');
+    else set(total, 'gallery', 'galleries');
+  }).catch(function () { /* The sidebar reports it. */ });
 }

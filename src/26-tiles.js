@@ -131,44 +131,6 @@ function createSortSegment(links, label = 'Sort by') {
   return segment;
 }
 
-function createFilterSelect(label, param, options) {
-  var chip = document.createElement('label');
-  chip.className = 'ife-chip ife-select';
-  chip.textContent = label;
-  var select = document.createElement('select');
-  options.forEach(function (item) {
-    select.add(new Option(item.text, item.value, item.selected, item.selected));
-  });
-  select.addEventListener('change', function () {
-    var url = new URL(location.href);
-    url.searchParams.set(param, select.value);
-    url.searchParams.delete('page');
-    goTo(url.href);
-  });
-  chip.appendChild(select);
-  return chip;
-}
-
-function createFacetRow(facets) {
-  var row = document.createElement('div');
-  row.className = 'ife-chip-row';
-  facets.slice().sort(function (a, b) { return b.isSelected - a.isSelected; }).forEach(function (facet) {
-    var chip = document.createElement('a');
-    chip.className = 'ife-chip';
-    chip.textContent = facet.text;
-    chip.href = facet.isSelected && facet.removeHref ? facet.removeHref : facet.href;
-    if (facet.isSelected) {
-      chip.setAttribute('aria-current', 'true');
-      if (facet.removeHref) {
-        chip.insertAdjacentHTML('beforeend', ifeIcon('x', 12));
-        chip.dataset.ifeTip = 'Remove filter';
-      }
-    }
-    row.appendChild(chip);
-  });
-  return row;
-}
-
 function createPageLinks(items) {
   var pages = document.createElement('nav');
   pages.className = 'ife-pages';
@@ -176,7 +138,7 @@ function createPageLinks(items) {
   items.forEach(function (item) {
     var page = document.createElement(item.isCurrent ? 'span' : 'a');
     page.className = 'ife-chip';
-    page.textContent = item.text;
+    page.textContent = item.text.charAt(0).toUpperCase() + item.text.slice(1);
     if (item.isCurrent) page.setAttribute('aria-current', 'page');
     else page.href = item.href;
     pages.appendChild(page);

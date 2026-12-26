@@ -61,7 +61,11 @@ const FOLDER = (search) => {
   <center class="expp-container"><table width="100%"><tr><td class="blk_favorites"><table><tr><td class="blk_galleries"><a href="/showfavorites.php?userid=1">Overview</a></td></tr>${folders.map(([n, name]) => `<tr><td class="blk_favorites"><a class="blk_favorites" href="#" onclick="return false && ugallery.toggle(${n});"><img src="/img/arrow_left.gif"></a>&nbsp;<a class="blk_favorites" href="${url(n)}">${name}</a><div id="ug_${n}" style="display:none"></div></td></tr>`).join('')}</table></td>
   <td class="blk_favorites">${id ? card(folders.find((f) => f[0] === +id)) + { 11: galleries, 12: photos, 13: '<h2>This user has no favorites yet.</h2>' }[id] : folders.map(card).join('')}</td></tr></table></center></div>`;
 };
-const PAGE = (signedIn, pathname, search) => `<!doctype html><html><head><meta name="viewport" content="width=device-width"><script src="/enhancer.js"></script><title>ImageFap</title></head><body>${HEADER(signedIn)}${pathname === '/gallery.php' ? SEARCH : pathname.startsWith('/pictures/') ? GALLERY(signedIn) : pathname.startsWith('/profile/') ? PROFILE(signedIn) : pathname === '/showfavorites.php' ? FOLDER(search) : HOME}</body></html>`;
+const post = (n, body) => `<table><tr><td class="blk_comments"><div class="avatar"><a class="gal_title" href="/profile/user_${n}">user_${n}</a><br><a class="link3" href="/profile/user_${n}"><img src="/img/${n}/90/90.svg"></a></div></td><td class="blk_comments"><div><div class="blk_comments"><span class="blk_comments">${n} hours ago</span></div>${body}</div></td></tr></table><br>`;
+const albumPost = (n, id) => post(n, `<a class="blk_galleries" href="/gallery/${id}"><b>${TITLES[n]}</b></a><table class="blk_galleries"><tr>${[1, 2, 3, 4, 5].map((i) => `<td><a href="/photo/${id}${i}/"><img src="/img/${i}/160/240.svg"></a></td>`).join('')}</tr></table>`);
+const FEED = () => `<div id="main"><div class="blk_header_hdr"><b>user_1's profile</b></div><table><tr>${['Profile /profile.php?user=user_1', 'Newsfeed /newsfeed.php?user=user_1'].map((l) => `<td class="blk_header"><a href="${l.split(' ')[1]}">${l.split(' ')[0]}</a></td>`).join('')}</tr></table>
+  <script>var ts = 200; var next = "/ajax/newsdata.php?userid=1&ts=";</script><div id="postswrapper" class="expp-container">${albumPost(1, 6000)}${post(2, '<div>Back from the lab</div>')}${post(3, 'Commented on <a href="/photo/31/"><img src="/img/4/160/240.svg"></a><br><i>"Good light"</i>')}</div></div>`;
+const PAGE = (signedIn, pathname, search) => `<!doctype html><html><head><meta name="viewport" content="width=device-width"><script src="/enhancer.js"></script><title>ImageFap</title></head><body>${HEADER(signedIn)}${pathname === '/gallery.php' ? SEARCH : pathname.startsWith('/pictures/') ? GALLERY(signedIn) : pathname === '/newsfeed.php' ? FEED() : pathname.startsWith('/profile') && pathname !== '/profiles.php' ? PROFILE(signedIn) : pathname === '/showfavorites.php' ? FOLDER(search) : HOME}</body></html>`;
 const picture = (n, w, h) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="hsl(${n * 47} 45% 45%)"/><stop offset="1" stop-color="hsl(${n * 47 + 60} 45% 18%)"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`;
 
 async function open(browser, options) {
@@ -74,6 +78,8 @@ async function open(browser, options) {
     if (!u.hostname.endsWith('imagefap.com')) page.errors.push('request to ' + u.hostname);
     if (u.pathname === '/enhancer.js') return r.fulfill({ contentType: 'text/javascript; charset=utf-8', body: SRC });
     if (img) return r.fulfill({ contentType: 'image/svg+xml', body: picture(+img[1], img[2], img[3]) });
+    if (u.pathname === '/ajax/newsdata.php') return r.fulfill({ contentType: 'text/html', body: u.searchParams.get('ts') === '200' ? albumPost(4, 6100) + '<script>ts = 100;</script>' : '' });
+    if (u.pathname === '/gallery_add_favorites.php') return r.fulfill({ contentType: 'text/html', body: '' });
     if (u.pathname === '/ajax_profile.php') return r.fulfill({ contentType: 'application/json', body: JSON.stringify(FANS) });
     return r.request().resourceType() === 'document' ? r.fulfill({ contentType: 'text/html', body: PAGE(options.signedIn, u.pathname, u.search) }) : r.abort();
   });

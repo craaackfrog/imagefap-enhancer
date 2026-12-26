@@ -10,12 +10,15 @@ require('./mock').run(async (open, ok) => {
 
   const page = await open({ viewport: { width: 1400, height: 900 } });
   ok(await page.css('body', 'background-color') === 'rgb(15, 15, 15)', 'page background');
-  ok(await page.$$eval('#ife-header nav > a', (n) => n.map((a) => a.textContent).join()) === 'Home,Pictures,Videos,Members,Clubs,Blogs', 'the header has the menu without ads');
+  ok(await page.$eval('#ife-menu', (n) => n.hidden) && !(await page.textContent('#ife-menu')).includes('Hookups'), 'the menu starts closed and has no ads');
   ok(await page.css('table.no-popunder', 'display') === 'none', 'the old header is hidden');
-  ok(await page.$$eval('.ife-home-grid > .ife-tile', (n) => n.length) === 8, 'one tile per gallery');
+  ok(await page.$$eval('.ife-grid > .ife-tile', (n) => n.length) === 8, 'one tile per gallery');
   ok(await page.evaluate(() => [...document.querySelectorAll('#ife-header, .ife-tile')].every((n) => n.getBoundingClientRect().right <= innerWidth)), 'nothing sticks out on the right');
+  const edges = (sel) => page.$$eval(sel, (n) => [...new Set(n.filter((x) => x.offsetWidth).map((x) => Math.round(x.getBoundingClientRect().left)))].join());
+  ok(await edges('#ife-menu-button, .ife-side') === '20', 'the header and the sidebar share the left edge: ' + await edges('#ife-menu-button, .ife-side'));
+  ok(!(await edges('main h2, .ife-grid, .ife-shelf')).includes(','), 'titles and tiles share one left edge: ' + await edges('main h2, .ife-grid, .ife-shelf'));
   await page.shot('home');
-  await page.hover('.ife-tile >> nth=1', { position: { x: 120, y: 60 } });
+  await page.hover('.ife-tile >> nth=1', { position: { x: 110, y: 60 } });
   ok(await page.$eval('.ife-tile:nth-child(2) .ife-shot.on', (n) => n.getAttribute('aria-label').endsWith('photo 3')), 'moving across a tile shows its other photos');
   await page.shot('home-hover');
   await page.evaluate(() => window.scrollTo(0, 500));
@@ -23,10 +26,11 @@ require('./mock').run(async (open, ok) => {
   ok(await page.$eval('#ife-header', (n) => n.getBoundingClientRect().top) === 0, 'the header stays at the top');
   await page.shot('home-scrolled');
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.click('.ife-niche-menu > summary');
-  await page.shot('niches');
+  await page.click('#ife-menu-button');
+  ok(await page.isVisible('#ife-menu a:has-text("Members")'), 'the menu button opens the menu');
+  await page.shot('menu');
   await page.keyboard.press('Escape');
-  ok(!(await page.$eval('.ife-niche-menu', (n) => n.open)), 'Esc closes the niches menu');
+  ok(!(await page.isVisible('#ife-menu')), 'Esc closes the menu');
 
   await page.keyboard.press('Shift+Space');
   await page.waitForTimeout(450);
