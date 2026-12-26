@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.5.0
+// @version      0.5.1
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -15244,7 +15244,7 @@ function buildPalette() {
   root.innerHTML = `
     <div class="ife-pal" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="ife-pal-head">${ifeIcon('command', 18)}
-        <input type="text" id="ife-pal-input" placeholder="Search, or type &gt; for commands" aria-label="Search or run a command" aria-controls="ife-pal-list" autocomplete="off" spellcheck="false">
+        <input type="text" id="ife-pal-input" placeholder="Search, or type &gt; to pick a mode" aria-label="Search or run a command" aria-controls="ife-pal-list" autocomplete="off" spellcheck="false">
         <button type="button" class="ife-icon-btn ife-pal-close" aria-label="Close">${ifeIcon('x')}</button>
       </div>
       <div class="ife-pal-body">

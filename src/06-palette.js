@@ -129,7 +129,7 @@ function buildPalette() {
   root.innerHTML = `
     <div class="ife-pal" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="ife-pal-head">${ifeIcon('command', 18)}
-        <input type="text" id="ife-pal-input" placeholder="Search, or type &gt; for commands" aria-label="Search or run a command" aria-controls="ife-pal-list" autocomplete="off" spellcheck="false">
+        <input type="text" id="ife-pal-input" placeholder="Search, or type &gt; to pick a mode" aria-label="Search or run a command" aria-controls="ife-pal-list" autocomplete="off" spellcheck="false">
         <button type="button" class="ife-icon-btn ife-pal-close" aria-label="Close">${ifeIcon('x')}</button>
       </div>
       <div class="ife-pal-body">
