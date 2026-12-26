@@ -22,18 +22,27 @@ function readPhotoGallery() {
   };
 }
 
+// The average, such as "4.2". ImageFap keeps "sum|votes" in its slideshow and shows only whole stars.
+function readPhotoRating(index) {
+  var native = (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window)._gallery;
+  var votes = String(native?.data?.[index]?.votes || '').split('|').map(Number);
+  return votes[1] > 0 ? (votes[0] / votes[1]).toFixed(1) : '';
+}
+
 // What the slideshow shows now.
 function readCurrentPhoto() {
   var text = function (id) { return document.getElementById(id)?.textContent.trim() || ''; };
   var src = document.querySelector('#slideshow img[src*="/images/full/"], #slideshow .image-wrapper img')?.src || '';
   var thumb = document.querySelector('#_navi_cavi li.selected a[href^="#"]');
   var native = document.getElementById('_navi_cavi');
+  var index = Number((thumb?.getAttribute('href') || '#' + (native?.dataset.idx || 0)).slice(1));
   var added = text('img_added').match(/^\d{4}-\d\d-\d\d/)?.[0];
   return {
     id: src.match(/\/(\d+)\.\w+(?:\?|$)/)?.[1] || document.getElementById('imageid_input')?.value || '',
     src: src,
     thumb: thumb?.querySelector('img')?.src || '',
-    index: Number((thumb?.getAttribute('href') || '#' + (native?.dataset.idx || 0)).slice(1)),
+    index: index,
+    rating: readPhotoRating(index),
     total: Number(native?.dataset.total) || 0,
     size: text('img_dimension').replace(/^(\d+)\s*x\s*(\d+)$/, '$1 × $2'),
     views: Number(text('img_views')) || 0,
@@ -124,38 +133,75 @@ function createPhotoComment(table) {
   return card;
 }
 
+// Shown only when the photo has comments. "Hide" is remembered for every photo.
+// Returns { section, reset }. Call `reset` when the photo changes.
 function createPhotoComments() {
+  var source = document.getElementById('cntComments');
+  var form = document.getElementById('comments');
+  var isSignedOut = Boolean(form?.querySelector('#cf a[href*="login.php"]'));
+  var isShown = GM_getValue('pfPhotoComments', true) !== false;
+  var isWriting = false;
+
   var section = document.createElement('section');
   section.className = 'ife-photo-comments';
-  section.innerHTML = '<header><h2>Comments</h2><small></small></header><div></div>';
+  section.innerHTML = '<header><h2>Comments</h2><small></small></header><div id="ife-photo-comments"></div>';
+  var head = section.firstElementChild;
   var cards = section.lastElementChild;
-  var form = document.getElementById('comments');
-  if (form?.querySelector('#cf a[href*="login.php"]')) {
-    var note = document.createElement('p');
+  var toggle = createActionChip('', function () {
+    isShown = !isShown;
+    GM_setValue('pfPhotoComments', isShown);
+    update();
+  });
+  toggle.setAttribute('aria-controls', cards.id);
+  head.appendChild(toggle);
+  var first = document.createElement('button');
+  first.type = 'button';
+  first.className = 'ife-first-comment';
+  first.textContent = 'Write the first comment';
+  first.addEventListener('click', function () {
+    isWriting = true;
+    update();
+    form.querySelector('textarea')?.focus();
+  });
+  section.appendChild(first);
+
+  var writer = form;
+  if (isSignedOut) {
+    writer = document.createElement('p');
     var login = document.createElement('a');
     login.href = '/login.php';
     login.textContent = 'Log in';
-    note.append(login, ' to write a comment.');
-    section.appendChild(note);
+    writer.append(login, ' to write a comment.');
   } else if (form) {
     form.classList.add('ife-comment-form');
     form.querySelector('textarea')?.setAttribute('placeholder', 'Write a comment');
-    section.appendChild(form);
   }
+  if (writer) section.appendChild(writer);
 
-  var source = document.getElementById('cntComments');
+  function update() {
+    var count = cards.childElementCount;
+    head.hidden = !count;
+    head.querySelector('small').textContent = count;
+    cards.hidden = !count || !isShown;
+    toggle.textContent = isShown ? 'Hide' : 'Show';
+    toggle.setAttribute('aria-expanded', String(isShown));
+    first.hidden = Boolean(count) || isWriting;
+    if (writer) writer.hidden = count ? !isShown : !isWriting;
+    section.hidden = !count && (isSignedOut || !form);
+  }
   function refresh() {
-    var comments = Array.from(source.querySelectorAll('table')).filter(function (table) {
+    var comments = Array.from(source?.querySelectorAll('table') || []).filter(function (table) {
       return !table.parentElement.closest('#cntComments table');
     }).map(createPhotoComment).filter(Boolean);
     cards.replaceChildren(...comments);
-    section.querySelector('small').textContent = comments.length;
+    // Your own first comment shows, also when comments are hidden.
+    if (isWriting && comments.length) isShown = true;
+    if (comments.length) isWriting = false;
+    update();
   }
-  if (source) {
-    new MutationObserver(refresh).observe(source, { childList: true });
-    refresh();
-  }
-  return section;
+  if (source) new MutationObserver(refresh).observe(source, { childList: true });
+  refresh();
+  return { section: section, reset: function () { isWriting = false; update(); } };
 }
 
 // One card, as on a Realbooru post: the title stays, and the rest scrolls under it.
@@ -176,7 +222,8 @@ function addPhotoCard(side, info, rows) {
     meta.appendChild(author);
   }
   var added = document.createElement('span');
-  meta.appendChild(added);
+  var score = document.createElement('b');
+  meta.append(added, score);
   head.append(title, meta);
 
   var card = document.createElement('div');
@@ -215,7 +262,8 @@ function addPhotoCard(side, info, rows) {
     info.categories.forEach(function (item) { chips.appendChild(createActionChip(item.text, item.href)); });
     card.appendChild(chips);
   }
-  card.appendChild(createPhotoComments());
+  var comments = createPhotoComments();
+  card.appendChild(comments.section);
 
   var shownId = '';
   return function (photo) {
@@ -227,10 +275,12 @@ function addPhotoCard(side, info, rows) {
       ['Views', photo.views && photo.views.toLocaleString('en')],
     ]));
     added.textContent = photo.added ? ' · ' + photo.added : '';
+    score.textContent = photo.rating && ' · ★ ' + photo.rating;
     // A new photo gets a new heart, because the old one can be filled.
     if (photo.id === shownId) return;
     shownId = photo.id;
     heart.replaceChildren(createFavoriteButton('image', photo.id, 'photo'));
+    comments.reset();
   };
 }
 
@@ -277,7 +327,7 @@ function cleanPhotoPageDOM() {
 
   var refresh = function () { showPhoto(readCurrentPhoto()); };
   var observer = new MutationObserver(refresh);
-  [slideshow, strip, document.getElementById('img_dimension'), document.getElementById('img_views')].filter(Boolean).forEach(function (node) {
+  [slideshow, strip, document.getElementById('img_dimension'), document.getElementById('img_views'), document.getElementById('img_voted')].filter(Boolean).forEach(function (node) {
     observer.observe(node, { childList: true, subtree: true });
   });
   refresh();

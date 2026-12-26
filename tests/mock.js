@@ -72,13 +72,34 @@ const post = (n, body) => `<table><tr><td class="blk_comments"><div class="avata
 const albumPost = (n, id) => post(n, `<a class="blk_galleries" href="/gallery/${id}"><b>${TITLES[n]}</b></a><table class="blk_galleries"><tr>${[1, 2, 3, 4, 5].map((i) => `<td><a href="/photo/${id}${i}/"><img src="/img/${i}/160/240.svg"></a></td>`).join('')}</tr></table>`);
 const FEED = () => `<div id="main"><div class="blk_header_hdr"><b>user_1's profile</b></div><table><tr>${['Profile /profile.php?user=user_1', 'Newsfeed /newsfeed.php?user=user_1'].map((l) => `<td class="blk_header"><a href="${l.split(' ')[1]}">${l.split(' ')[0]}</a></td>`).join('')}</tr></table>
   <script>var ts = 200; var next = "/ajax/newsdata.php?userid=1&ts=";</script><div id="postswrapper" class="expp-container">${albumPost(1, 6000)}${post(2, '<div>Back from the lab</div>')}${post(3, 'Commented on <a href="/photo/31/"><img src="/img/4/160/240.svg"></a><br><i>"Good light"</i>')}</div></div>`;
+// A photo with ImageFap's slideshow: it follows the hash and loads the comments of each photo. Photo 1 has two comments, the others have none.
+const REMARK = (n, text) => `<table width="600"><tr><td><div class="avatar"><a class="gal_title" href="/profile/user_${n}">user_${n}</a><br><a href="/profile/user_${n}"><img src="/img/${n}/90/90.svg"></a></div></td><td><b>Commented on Dec ${20 + n}, 2026</b><br>${text}</td></tr><tr><td colspan="2"><a href="#" onclick="return false" class="answer_img_comment"><b>Answer this comment</b></a></td></tr></table>`;
+const PHOTO = (signedIn) => `<div id="main"><input type="hidden" id="galleryid_input" value="4000"><input type="hidden" id="imageid_input" value="8000">
+  <div id="_navi_cavi" data-total="12" data-idx="0"></div><div id="controls"></div><div id="slideshow"></div>
+  <form action="#" id="comments"><div id="comments_first">Be the first one</div><textarea id="comments_content"></textarea><div id="cf" class="cntCommentControls">${signedIn ? '<input type="button" value="Post">' : '<a href="/login.php">Login</a>'}</div></form>
+  <div class="image_info"><a href="/gallery.php?gid=4000">Film scans, volume 3</a> <a href="/profile.php?user=user_1">user_1</a><span id="img_dimension"></span><span id="img_views"></span><span id="img_added"></span><div id="img_votes"></div><div id="img_voted"></div><a href="/pics/30/portrait.php">Portrait</a></div>
+  <span id="cntComments"></span></div>
+  <script>
+    const get = (id) => document.getElementById(id);
+    var _gallery = { data: Array.from({ length: 12 }, (_, i) => ({ votes: i ? '|' : '21|5' })) };
+    function show() {
+      const at = Number(location.hash.slice(1)) || 0, first = at - at % 8;
+      get('_navi_cavi').innerHTML = '<ul class="thumbs">' + _gallery.data.slice(first, first + 8).map((_, i) => '<li' + (first + i === at ? ' class="selected"' : '') + '><a href="#' + (first + i) + '"><img src="/images/mini/' + (first + i) + '/80/120.svg"></a></li>').join('') + '</ul>';
+      get('controls').innerHTML = '<a class="prev" href="#' + (at + 11) % 12 + '"></a><a class="next" href="#' + (at + 1) % 12 + '"></a>';
+      get('slideshow').innerHTML = '<center><div class="image-wrapper" style="width:900px;height:1200px"><img src="/images/full/' + (8000 + at) + '.svg"></div></center>';
+      get('img_dimension').textContent = '800x1200'; get('img_views').textContent = 1000 + at; get('img_added').textContent = '2026-12-20 10:00:00';
+      get('img_voted').textContent = at ? 'no votes' : '5 votes';
+      fetch('/ajax_comments.php', { method: 'POST', body: 'id=' + (8000 + at) }).then((r) => r.text()).then((html) => { get('cntComments').innerHTML = html; });
+    }
+    addEventListener('hashchange', show); show();
+  </script>`;
 const pageLinks = '|<b>1</b>|<a href="?page=1">2</a>|<a href="?page=2">3</a>';
 const MEMBERS = (search) => `<table><tr><td><a href="https://www.imagefap.com/profiles.php?countryid=2&view=1">Norway (1200)</a></td></tr></table><form action="profiles.php"><select name="countryid"><option value="0">- none -</option><option value="1">Albania</option><option value="2">Norway</option></select>
   <select name=gender><option selected value=0>All</option><option value=1>Male</option></select><select name=orientation><option selected value=0>All</option><option value=1>Straight</option></select><select name=sort><option selected value=1>Sort by recently online</option><option value=2>Sort by biggest fanbase</option></select></form>
   <table class="expp-container"><tr>${[1, 2].map((i) => `<td><div class="avatar"><a href="/profile/user_${i}">user_${i}</a><br><a href="/profile/user_${i}"><img src="/img/${i}/90/90.svg">${i === 1 ? '<img class="uonline" src="/img/9/9/9.svg">' : ''}</a><div class="subscribers">&lt;${i},485 fans&gt;</div></div></td>`).join('')}</tr></table>${search.includes('page=') ? '' : '<link rel="next" href="/profiles.php?page=1">'}<span>${pageLinks}</span>`;
 const CLUBS = `<form><select name="filter_category"><option selected value="0">All Categories</option><option value="5">Film</option></select></form><div class="gallerylist"><table><thead><tr><td>Club Name</td></tr></thead><tbody class="expp-container"><tr><td><a href="/clubs/index.php?cid=1"><img src="/img/5/90/90.svg"></a></td><td><a href="/clubs/index.php?cid=1"><b>Grain</b></a></td><td>Real rolls only.<br><br>Categories: <b>Film</b></td><td>4294967295</td><td>32767</td><td>1</td><td>01/07/2007</td></tr></tbody></table></div><span>${pageLinks}</span>`;
 const CATEGORIES = `<center class="expp-container"><table><tr>${[['Studio', '1,200'], ['Beach', '900'], ['Latex', '3,100']].map(([n, c], i) => `<td id="cat"><b>${n}</b><br><a href="/pics/${i}/x.php"><img src="/img/${i}/100/100.svg"></a><br><i>${c} galleries</i></td>`).join('')}</tr></table></center>`;
-const PAGE = (signedIn, pathname, search) => `<!doctype html><html><head><meta name="viewport" content="width=device-width"><script src="/enhancer.js"></script><title>ImageFap</title><style>html, body { height: 100%; }</style></head><body>${HEADER(signedIn)}${pathname === '/gallery.php' ? SEARCH : pathname === '/profiles.php' ? MEMBERS(search) : pathname === '/clubs.php' ? CLUBS : pathname === '/categories.php' ? CATEGORIES : pathname.startsWith('/pictures/') ? GALLERY(signedIn) : pathname === '/newsfeed.php' ? FEED() : pathname.startsWith('/profile') && pathname !== '/profiles.php' ? PROFILE(signedIn, search.includes('own=1')) : pathname === '/fanbase.php' ? `<center class="expp-container">${[3, 4, 5, 6, 7].map(FAN).join('')}</center>` : pathname === '/showfavorites.php' ? FOLDER(search) : HOME}</body></html>`;
+const PAGE = (signedIn, pathname, search) => `<!doctype html><html><head><meta name="viewport" content="width=device-width"><script src="/enhancer.js"></script><title>ImageFap</title><style>html, body { height: 100%; }</style></head><body>${HEADER(signedIn)}${pathname === '/gallery.php' ? SEARCH : pathname === '/profiles.php' ? MEMBERS(search) : pathname === '/clubs.php' ? CLUBS : pathname === '/categories.php' ? CATEGORIES : pathname.startsWith('/pictures/') ? GALLERY(signedIn) : pathname.startsWith('/photo/') ? PHOTO(signedIn) : pathname === '/newsfeed.php' ? FEED() : pathname.startsWith('/profile') && pathname !== '/profiles.php' ? PROFILE(signedIn, search.includes('own=1')) : pathname === '/fanbase.php' ? `<center class="expp-container">${[3, 4, 5, 6, 7].map(FAN).join('')}</center>` : pathname === '/showfavorites.php' ? FOLDER(search) : HOME}</body></html>`;
 const picture = (n, w, h) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="hsl(${n * 47} 45% 45%)"/><stop offset="1" stop-color="hsl(${n * 47 + 60} 45% 18%)"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`;
 
 // With `late`, the script starts after the page has loaded, as it can on a page that comes from the cache.
@@ -92,8 +113,11 @@ async function open(browser, options) {
     const u = new URL(r.request().url()), img = u.pathname.match(/^\/(?:img|images\/\w+)\/(\d+)\/(\d+)\/(\d+)\.svg/);
     if (!u.hostname.endsWith('imagefap.com')) page.errors.push('request to ' + u.hostname);
     if (u.pathname === '/enhancer.js') return r.fulfill({ contentType: 'text/javascript; charset=utf-8', body: SRC });
+    const full = u.pathname.match(/^\/images\/full\/(\d+)\.svg/);
+    if (full) return r.fulfill({ contentType: 'image/svg+xml', body: picture(+full[1], 800, 1200) });
     if (img) return r.fulfill({ contentType: 'image/svg+xml', body: picture(+img[1], img[2], img[3]) });
     if (u.pathname === '/ajax/newsdata.php') return r.fulfill({ contentType: 'text/html', body: u.searchParams.get('ts') === '200' ? albumPost(4, 6100) + '<script>ts = 100;</script>' : '' });
+    if (u.pathname === '/ajax_comments.php') return r.fulfill({ contentType: 'text/html', body: r.request().postData() === 'id=8000' ? REMARK(3, 'Good light') + REMARK(2, 'Which film is this?') : '' });
     if (u.pathname === '/gallery_add_favorites.php') return r.fulfill({ contentType: 'text/html', body: '' });
     if (u.pathname === '/ajax_profile.php') return r.fulfill({ contentType: 'application/json', body: JSON.stringify(FANS) });
     return r.request().resourceType() === 'document' || ['/profiles.php', '/fanbase.php', '/showfavorites.php'].includes(u.pathname) ? r.fulfill({ contentType: 'text/html', body: options.late ? PAGE(options.signedIn, u.pathname, u.search).replace('<script src="/enhancer.js"></script>', LATE) : PAGE(options.signedIn, u.pathname, u.search) }) : r.abort();

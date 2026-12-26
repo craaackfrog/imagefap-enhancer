@@ -7961,10 +7961,9 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-tile:has(> .ife-pick:not([hidden])) > .ife-icon-btn { visibility: hidden; }
 
 /* =========================================================
-   PHONES
-   The sidebar turns into rows of chips. A person or gallery card keeps its place on top.
+   PHOTO PAGE
+   The slideshow, the thumbnails and the stars are ImageFap's own nodes.
    ========================================================= */
-/* The photo page. The slideshow, the thumbnails and the stars are ImageFap's own nodes. */
 .ife-stage { position: relative; height: calc(100vh - 270px); min-height: 378px; overflow: hidden; border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-box); background: var(--ife-veil-1); }
 .ife-stage :is(#slideshow, #slideshow > *, .image-wrapper, .advance-link) { display: flex !important; align-items: center; justify-content: center; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; opacity: 1 !important; }
 .ife-stage :is(br, .image-description) { display: none; }
@@ -7990,24 +7989,29 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-rating .star-rating a { display: block; width: 22px !important; height: 24px; margin: 0 !important; background: none !important; color: var(--ife-text-4) !important; font-size: 0; line-height: 24px; text-align: center; text-decoration: none; cursor: pointer; }
 .ife-rating .star-rating a::before { content: "★"; font-size: 18px; }
 .ife-rating :is(.star-rating-on, .star-rating-hover) a { color: var(--ife-accent) !important; }
-.ife-photo-page .ife-side { order: 1; display: flex; flex-direction: column; width: 380px; height: calc(100vh - 188px); min-height: 460px; max-height: none; padding: 0; overflow: hidden; }
+.ife-photo-page .ife-side { order: 1; display: flex; flex-direction: column; width: 380px; max-height: max(460px, calc(100vh - 188px)); padding: 0; overflow: hidden; }
 .ife-photo-page .ife-side > * { margin: 0; }
 .ife-photo-head { flex: none; padding: 18px 20px 14px; }
 .ife-photo-head p { margin-top: 6px; color: var(--ife-text-3); font-size: 13px; }
 .ife-photo-head a:hover { text-decoration: underline; }
 .ife-photo-head p a { color: var(--ife-text-0) !important; font-weight: 600; }
-.ife-photo-page .ife-side > .ife-photo-body { flex: 1; min-height: 0; padding: 18px 20px 20px; overflow-y: auto; scrollbar-width: thin; }
+.ife-photo-head b { color: var(--ife-accent); font-weight: 600; }
+.ife-photo-page .ife-side > .ife-photo-body { min-height: 0; padding: 18px 20px 20px; overflow-y: auto; scrollbar-width: thin; }
 .ife-photo-body > .ife-side-actions { flex-wrap: nowrap; margin: 0; }
 .ife-photo-body .ife-btn.quiet { flex: 1 1 auto; }
 .ife-photo-body .ife-btn { padding-inline: 14px; }
 .ife-photo-body > div > .ife-facts { margin-top: 18px; }
 .ife-photo-body > .ife-chips { margin-top: 14px; }
 .ife-photo-comments { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--ife-line-glass); }
-.ife-photo-comments > header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ife-photo-comments > header { display: flex; align-items: center; gap: 8px; }
+.ife-photo-comments > header > .ife-chip { margin-left: auto; }
 .ife-page .ife-photo-comments h2 { color: var(--ife-accent) !important; font: 700 12px/1.4 var(--ife-font); letter-spacing: .06em; text-transform: uppercase; }
 .ife-photo-comments small { min-width: 26px; padding: 2px 8px; box-sizing: border-box; border-radius: var(--ife-r-pill); background: var(--ife-veil-1); color: var(--ife-text-2) !important; font-size: 12px; font-weight: 600; text-align: center; }
-.ife-photo-comments > div { display: grid; gap: 10px; }
-.ife-photo-comments > div:not(:empty) + * { margin-top: 14px; }
+.ife-photo-comments > div { display: grid; gap: 10px; margin-top: 12px; }
+.ife-photo-comments > :is(form, p) { margin-top: 12px; }
+.ife-photo-comments > header[hidden] ~ form { margin-top: 0; }
+.ife-first-comment { padding: 0; border: 0; background: none; color: var(--ife-text-3); font: 600 13px var(--ife-font); cursor: pointer; }
+.ife-first-comment:hover { color: var(--ife-text-0); }
 .ife-photo-comments > p { color: var(--ife-text-3); }
 .ife-photo-comments > p a { color: var(--ife-text-0) !important; text-decoration: underline; }
 .ife-photo-comment { padding: 12px 14px; border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-md); background: var(--ife-veil-1); }
@@ -8017,7 +8021,7 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-photo-comment > p > span { flex: none; }
 .ife-photo-comment button { padding: 0; border: 0; background: none; color: var(--ife-text-1); font: 600 12px var(--ife-font); cursor: pointer; }
 .ife-photo-comment .ife-comment-text { margin-top: 6px; color: var(--ife-text-1); font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
-.ife-photo-comments > form.ife-comment-form { display: grid !important; gap: 10px; }
+.ife-photo-comments > form#comments:not([hidden]) { display: grid !important; gap: 10px; }
 .ife-comment-form :is(br, #comments_first, #comments_many) { display: none !important; }
 .ife-comment-form :is(textarea, input[type="text"]) { box-sizing: border-box; border: 1px solid var(--ife-line-3) !important; border-radius: var(--ife-r-md); background: var(--ife-bg-input) !important; color: var(--ife-text-0) !important; font: 400 14px/20px var(--ife-font); }
 .ife-comment-form textarea { width: 100%; min-height: 84px; padding: 11px 14px; resize: vertical; }
@@ -8027,6 +8031,10 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-comment-form #cf :is(ul, li) { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .ife-comment-form :is(input[type="button"], input[type="submit"]) { height: 36px; padding: 0 16px; border: 0; border-radius: var(--ife-r-pill); background: var(--ife-accent) !important; color: var(--ife-on-accent) !important; font: 600 13px var(--ife-font); cursor: pointer; }
 
+/* =========================================================
+   PHONES
+   The sidebar turns into rows of chips. A person or gallery card keeps its place on top.
+   ========================================================= */
 @media (max-width: 860px) {
   body:has(> #ife-header) { padding-top: 54px !important; }
   #ife-header { --edge: 12px; height: 54px; }
@@ -8076,7 +8084,7 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
   /* The photo comes first, then what the sidebar says about it. */
   .ife-photo-page > .ife-layout { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .ife-photo-page > .ife-layout > main { display: contents; }
-  .ife-photo-page .ife-side { display: block; width: auto; height: auto; min-height: 0; margin: 16px 0 0; }
+  .ife-photo-page .ife-side { display: block; width: auto; max-height: none; margin: 16px 0 0; }
   .ife-photo-head, .ife-photo-page .ife-side > .ife-photo-body { padding-inline: 0; }
   .ife-photo-page main > .ife-block { order: 2; }
   .ife-stage { height: 62vh; min-height: 0; margin-inline: -12px; border-width: 1px 0; border-radius: 0; }
@@ -11386,18 +11394,27 @@ function readPhotoGallery() {
   };
 }
 
+// The average, such as "4.2". ImageFap keeps "sum|votes" in its slideshow and shows only whole stars.
+function readPhotoRating(index) {
+  var native = (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window)._gallery;
+  var votes = String(native?.data?.[index]?.votes || '').split('|').map(Number);
+  return votes[1] > 0 ? (votes[0] / votes[1]).toFixed(1) : '';
+}
+
 // What the slideshow shows now.
 function readCurrentPhoto() {
   var text = function (id) { return document.getElementById(id)?.textContent.trim() || ''; };
   var src = document.querySelector('#slideshow img[src*="/images/full/"], #slideshow .image-wrapper img')?.src || '';
   var thumb = document.querySelector('#_navi_cavi li.selected a[href^="#"]');
   var native = document.getElementById('_navi_cavi');
+  var index = Number((thumb?.getAttribute('href') || '#' + (native?.dataset.idx || 0)).slice(1));
   var added = text('img_added').match(/^\d{4}-\d\d-\d\d/)?.[0];
   return {
     id: src.match(/\/(\d+)\.\w+(?:\?|$)/)?.[1] || document.getElementById('imageid_input')?.value || '',
     src: src,
     thumb: thumb?.querySelector('img')?.src || '',
-    index: Number((thumb?.getAttribute('href') || '#' + (native?.dataset.idx || 0)).slice(1)),
+    index: index,
+    rating: readPhotoRating(index),
     total: Number(native?.dataset.total) || 0,
     size: text('img_dimension').replace(/^(\d+)\s*x\s*(\d+)$/, '$1 × $2'),
     views: Number(text('img_views')) || 0,
@@ -11488,38 +11505,75 @@ function createPhotoComment(table) {
   return card;
 }
 
+// Shown only when the photo has comments. "Hide" is remembered for every photo.
+// Returns { section, reset }. Call `reset` when the photo changes.
 function createPhotoComments() {
+  var source = document.getElementById('cntComments');
+  var form = document.getElementById('comments');
+  var isSignedOut = Boolean(form?.querySelector('#cf a[href*="login.php"]'));
+  var isShown = GM_getValue('pfPhotoComments', true) !== false;
+  var isWriting = false;
+
   var section = document.createElement('section');
   section.className = 'ife-photo-comments';
-  section.innerHTML = '<header><h2>Comments</h2><small></small></header><div></div>';
+  section.innerHTML = '<header><h2>Comments</h2><small></small></header><div id="ife-photo-comments"></div>';
+  var head = section.firstElementChild;
   var cards = section.lastElementChild;
-  var form = document.getElementById('comments');
-  if (form?.querySelector('#cf a[href*="login.php"]')) {
-    var note = document.createElement('p');
+  var toggle = createActionChip('', function () {
+    isShown = !isShown;
+    GM_setValue('pfPhotoComments', isShown);
+    update();
+  });
+  toggle.setAttribute('aria-controls', cards.id);
+  head.appendChild(toggle);
+  var first = document.createElement('button');
+  first.type = 'button';
+  first.className = 'ife-first-comment';
+  first.textContent = 'Write the first comment';
+  first.addEventListener('click', function () {
+    isWriting = true;
+    update();
+    form.querySelector('textarea')?.focus();
+  });
+  section.appendChild(first);
+
+  var writer = form;
+  if (isSignedOut) {
+    writer = document.createElement('p');
     var login = document.createElement('a');
     login.href = '/login.php';
     login.textContent = 'Log in';
-    note.append(login, ' to write a comment.');
-    section.appendChild(note);
+    writer.append(login, ' to write a comment.');
   } else if (form) {
     form.classList.add('ife-comment-form');
     form.querySelector('textarea')?.setAttribute('placeholder', 'Write a comment');
-    section.appendChild(form);
   }
+  if (writer) section.appendChild(writer);
 
-  var source = document.getElementById('cntComments');
+  function update() {
+    var count = cards.childElementCount;
+    head.hidden = !count;
+    head.querySelector('small').textContent = count;
+    cards.hidden = !count || !isShown;
+    toggle.textContent = isShown ? 'Hide' : 'Show';
+    toggle.setAttribute('aria-expanded', String(isShown));
+    first.hidden = Boolean(count) || isWriting;
+    if (writer) writer.hidden = count ? !isShown : !isWriting;
+    section.hidden = !count && (isSignedOut || !form);
+  }
   function refresh() {
-    var comments = Array.from(source.querySelectorAll('table')).filter(function (table) {
+    var comments = Array.from(source?.querySelectorAll('table') || []).filter(function (table) {
       return !table.parentElement.closest('#cntComments table');
     }).map(createPhotoComment).filter(Boolean);
     cards.replaceChildren(...comments);
-    section.querySelector('small').textContent = comments.length;
+    // Your own first comment shows, also when comments are hidden.
+    if (isWriting && comments.length) isShown = true;
+    if (comments.length) isWriting = false;
+    update();
   }
-  if (source) {
-    new MutationObserver(refresh).observe(source, { childList: true });
-    refresh();
-  }
-  return section;
+  if (source) new MutationObserver(refresh).observe(source, { childList: true });
+  refresh();
+  return { section: section, reset: function () { isWriting = false; update(); } };
 }
 
 // One card, as on a Realbooru post: the title stays, and the rest scrolls under it.
@@ -11540,7 +11594,8 @@ function addPhotoCard(side, info, rows) {
     meta.appendChild(author);
   }
   var added = document.createElement('span');
-  meta.appendChild(added);
+  var score = document.createElement('b');
+  meta.append(added, score);
   head.append(title, meta);
 
   var card = document.createElement('div');
@@ -11579,7 +11634,8 @@ function addPhotoCard(side, info, rows) {
     info.categories.forEach(function (item) { chips.appendChild(createActionChip(item.text, item.href)); });
     card.appendChild(chips);
   }
-  card.appendChild(createPhotoComments());
+  var comments = createPhotoComments();
+  card.appendChild(comments.section);
 
   var shownId = '';
   return function (photo) {
@@ -11591,10 +11647,12 @@ function addPhotoCard(side, info, rows) {
       ['Views', photo.views && photo.views.toLocaleString('en')],
     ]));
     added.textContent = photo.added ? ' · ' + photo.added : '';
+    score.textContent = photo.rating && ' · ★ ' + photo.rating;
     // A new photo gets a new heart, because the old one can be filled.
     if (photo.id === shownId) return;
     shownId = photo.id;
     heart.replaceChildren(createFavoriteButton('image', photo.id, 'photo'));
+    comments.reset();
   };
 }
 
@@ -11641,7 +11699,7 @@ function cleanPhotoPageDOM() {
 
   var refresh = function () { showPhoto(readCurrentPhoto()); };
   var observer = new MutationObserver(refresh);
-  [slideshow, strip, document.getElementById('img_dimension'), document.getElementById('img_views')].filter(Boolean).forEach(function (node) {
+  [slideshow, strip, document.getElementById('img_dimension'), document.getElementById('img_views'), document.getElementById('img_voted')].filter(Boolean).forEach(function (node) {
     observer.observe(node, { childList: true, subtree: true });
   });
   refresh();
