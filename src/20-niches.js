@@ -9,286 +9,14 @@ function formatCount(num) {
   return num.toString();
 }
 
-function createNichePill(niche) {
-  var pill = document.createElement('a');
-  pill.className = 'pf-niche-pill';
-  pill.href = niche.href;
-
-  var nameSpan = document.createElement('span');
-  nameSpan.className = 'pf-niche-name';
-  nameSpan.textContent = niche.name;
-  pill.appendChild(nameSpan);
-
-  if (niche.count > 0) {
-    var countSpan = document.createElement('span');
-    countSpan.className = 'pf-niche-count';
-    countSpan.textContent = formatCount(niche.count);
-    pill.appendChild(countSpan);
-  }
-  return pill;
-}
-
-// Setup NICHES tab replacing Live Sex with frosted glass hover dropdown
-function setupNichesNavbarTab(nichesList) {
-  if (!nichesList || !nichesList.length) {
-    try {
-      var cached = JSON.parse(GM_getValue('pf_cached_niches', '[]'));
-      if (cached && cached.length) nichesList = cached;
-    } catch (e) {}
-  }
-  if (!nichesList || !nichesList.length) return;
-
-  var allNavLinks = document.querySelectorAll('table.no-popunder td.mnu0 a');
-  var targetTab = null;
-  allNavLinks.forEach(function (a) {
-    var txt = (a.textContent || '').toLowerCase();
-    var href = a.getAttribute('href') || '';
-    if (txt.includes('live sex') || href.includes('/goto/323') || txt.includes('niches')) {
-      targetTab = a;
-    }
+// One row of the largest niches. The rest are in the header menu.
+function buildNicheRow(niches) {
+  var row = document.createElement('div');
+  row.className = 'ife-chip-row';
+  niches.slice().sort(function (a, b) { return b.count - a.count; }).slice(0, 24).forEach(function (niche) {
+    row.appendChild(createNicheChip(niche));
   });
-
-  if (!targetTab) return;
-  var parentTd = targetTab.closest('td');
-  if (!parentTd) return;
-
-  targetTab.innerHTML = '<b>NICHES</b>';
-  targetTab.href = 'javascript:void(0);';
-  targetTab.removeAttribute('target');
-  targetTab.removeAttribute('rel');
-  targetTab.removeAttribute('style');
-  parentTd.classList.add('pf-niches-nav-item');
-
-  var existingPanel = parentTd.querySelector('.pf-niches-dropdown-panel');
-  if (existingPanel) existingPanel.remove();
-
-  var dropdownPanel = document.createElement('div');
-  dropdownPanel.className = 'pf-niches-dropdown-panel';
-
-  var catalogGrid = document.createElement('div');
-  catalogGrid.className = 'pf-niches-catalog-grid';
-
-  var sortedNiches = nichesList.slice().sort(function (a, b) {
-    return a.name.localeCompare(b.name);
-  });
-
-  sortedNiches.forEach(function (n) {
-    var p = createNichePill(n);
-    catalogGrid.appendChild(p);
-  });
-
-  dropdownPanel.appendChild(catalogGrid);
-  parentTd.appendChild(dropdownPanel);
-
-  var hideTimer = null;
-  parentTd.addEventListener('mouseenter', function () {
-    if (hideTimer) clearTimeout(hideTimer);
-    dropdownPanel.classList.add('open');
-  });
-  parentTd.addEventListener('mouseleave', function () {
-    hideTimer = setTimeout(function () {
-      dropdownPanel.classList.remove('open');
-    }, 180);
-  });
-}
-
-function buildNichesTicker(niches) {
-  if (!niches || niches.length === 0) return null;
-
-  var wrapper = document.createElement('div');
-  wrapper.className = 'pf-niches-wrapper';
-
-  // Kinetic Drag-to-Scrub Viewport with Autoplay
-  var kineticViewport = document.createElement('div');
-  kineticViewport.className = 'pf-kinetic-viewport';
-
-  var kineticTrack = document.createElement('div');
-  kineticTrack.className = 'pf-kinetic-track';
-
-  // Duplicate list for infinite seamless wrap
-  var duplicatedNiches = niches.concat(niches);
-  var pillElements = [];
-
-  duplicatedNiches.forEach(function (n) {
-    var pill = createNichePill(n);
-    kineticTrack.appendChild(pill);
-    pillElements.push(pill);
-  });
-
-  kineticViewport.appendChild(kineticTrack);
-  wrapper.appendChild(kineticViewport);
-
-  // Kinetic Drag Physics & Position State
-  var isDown = false;
-  var isDragging = false;
-  var startX = 0;
-  var startScrollLeft = 0;
-  var lastX = 0;
-  var lastTime = 0;
-  var velocity = 0;
-  var isInertia = false;
-  var isHovered = false;
-  var resumeTime = 0;
-  var inertiaRaf = null;
-  var currentScroll = 0;
-
-  // Pointer Events for Dragging
-  kineticViewport.addEventListener('pointerdown', function (e) {
-    isDown = true;
-    isDragging = false;
-    startX = e.pageX;
-    startScrollLeft = kineticViewport.scrollLeft;
-    currentScroll = kineticViewport.scrollLeft;
-    lastX = e.pageX;
-    lastTime = performance.now();
-    velocity = 0;
-    if (inertiaRaf) cancelAnimationFrame(inertiaRaf);
-    isInertia = false;
-  });
-
-  kineticViewport.addEventListener('pointermove', function (e) {
-    if (!isDown) return;
-    var now = performance.now();
-    var dx = e.pageX - startX;
-
-    if (!isDragging && Math.abs(dx) > 6) {
-      isDragging = true;
-      kineticViewport.classList.add('is-dragging');
-      try {
-        kineticViewport.setPointerCapture(e.pointerId);
-      } catch (err) {}
-    }
-
-    if (!isDragging) return;
-
-    var dt = now - lastTime;
-    if (dt > 0) {
-      velocity = (e.pageX - lastX) / dt;
-    }
-    lastX = e.pageX;
-    lastTime = now;
-
-    currentScroll = startScrollLeft - dx;
-    kineticViewport.scrollLeft = currentScroll;
-
-    // Wrap checks during drag
-    var half = kineticTrack.scrollWidth / 2;
-    if (half > 0) {
-      if (currentScroll >= half) {
-        currentScroll -= half;
-        startScrollLeft -= half;
-        kineticViewport.scrollLeft = currentScroll;
-      } else if (currentScroll < 0) {
-        currentScroll += half;
-        startScrollLeft += half;
-        kineticViewport.scrollLeft = currentScroll;
-      }
-    }
-  });
-
-  function endDrag(e) {
-    if (!isDown) return;
-    isDown = false;
-    if (isDragging) {
-      kineticViewport.classList.remove('is-dragging');
-      try {
-        kineticViewport.releasePointerCapture(e.pointerId);
-      } catch (err) {}
-      resumeTime = performance.now() + 1500;
-      currentScroll = kineticViewport.scrollLeft;
-      startInertia(velocity);
-      setTimeout(function () {
-        isDragging = false;
-      }, 60);
-    }
-  }
-
-  kineticViewport.addEventListener('pointerup', endDrag);
-  kineticViewport.addEventListener('pointercancel', endDrag);
-
-  // Suppress clicks ONLY during active drag release
-  pillElements.forEach(function (p) {
-    p.addEventListener('click', function (e) {
-      if (isDragging) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    });
-  });
-
-  // Hover detection
-  kineticViewport.addEventListener('pointerenter', function () {
-    isHovered = true;
-  });
-  kineticViewport.addEventListener('pointerleave', function () {
-    isHovered = false;
-    currentScroll = kineticViewport.scrollLeft;
-  });
-
-  // Horizontal wheel scrub
-  kineticViewport.addEventListener(
-    'wheel',
-    function (e) {
-      var delta = e.deltaX || e.deltaY;
-      if (delta) {
-        currentScroll = kineticViewport.scrollLeft + delta;
-        kineticViewport.scrollLeft = currentScroll;
-        resumeTime = performance.now() + 1500;
-        var half = kineticTrack.scrollWidth / 2;
-        if (half > 0) {
-          if (currentScroll >= half) currentScroll -= half;
-          else if (currentScroll < 0) currentScroll += half;
-          kineticViewport.scrollLeft = currentScroll;
-        }
-      }
-    },
-    { passive: true },
-  );
-
-  // Momentum Inertia Function
-  function startInertia(initialVelocity) {
-    var v = initialVelocity * 14;
-    if (Math.abs(v) < 0.5) return;
-    isInertia = true;
-    function stepInertia() {
-      currentScroll -= v;
-      var half = kineticTrack.scrollWidth / 2;
-      if (half > 0) {
-        if (currentScroll >= half) currentScroll -= half;
-        else if (currentScroll < 0) currentScroll += half;
-        kineticViewport.scrollLeft = currentScroll;
-      }
-      v *= 0.94;
-      if (Math.abs(v) > 0.3 && !isDown) {
-        inertiaRaf = requestAnimationFrame(stepInertia);
-      } else {
-        isInertia = false;
-        currentScroll = kineticViewport.scrollLeft;
-      }
-    }
-    inertiaRaf = requestAnimationFrame(stepInertia);
-  }
-
-  // 60FPS Ambient Autoplay Loop
-  function autoplayLoop() {
-    var now = performance.now();
-    if (!isDown && !isInertia && !isHovered && now > resumeTime) {
-      currentScroll += 0.65;
-      var half = kineticTrack.scrollWidth / 2;
-      if (half > 0) {
-        if (currentScroll >= half) {
-          currentScroll -= half;
-        }
-        kineticViewport.scrollLeft = currentScroll;
-      }
-    } else if (isDown || isInertia || isHovered) {
-      currentScroll = kineticViewport.scrollLeft;
-    }
-    requestAnimationFrame(autoplayLoop);
-  }
-  requestAnimationFrame(autoplayLoop);
-
-  return wrapper;
+  return row;
 }
 
 function cleanOurNichesDOM() {
@@ -352,17 +80,6 @@ function cleanOurNichesDOM() {
   }
 
   if (!outerNichesTable || outerNichesTable.getAttribute('data-pf-cleaned') === 'true') {
-    // If on a page without niches table, still initialize navbar dropdown from cache
-    var cachedNiches = [];
-    try {
-      var raw = GM_getValue('pf_cached_niches', '');
-      if (raw) cachedNiches = JSON.parse(raw);
-    } catch (e) {}
-    if (cachedNiches && cachedNiches.length > 0) {
-      setupNichesNavbarTab(cachedNiches);
-    } else {
-      setupNichesNavbarTab();
-    }
     return;
   }
   outerNichesTable.setAttribute('data-pf-cleaned', 'true');
@@ -396,10 +113,7 @@ function cleanOurNichesDOM() {
       GM_setValue('pf_cached_niches', JSON.stringify(niches));
     } catch (e) {}
 
-    // Setup the NICHES tab in the navbar with the frosted dropdown
-    setupNichesNavbarTab(niches);
-
-    var wrapper = buildNichesTicker(niches);
+    var wrapper = buildNicheRow(niches);
 
     // Clean up sidebar column and outer table completely
     if (!sidebarTd && outerNichesTable) {
@@ -498,39 +212,7 @@ function cleanFeaturedMembersDOM() {
         }
 
         if (imgSrc) {
-          var card = document.createElement('div');
-          card.className = 'pf-member-card';
-
-          var imgWrap = document.createElement('a');
-          imgWrap.className = 'pf-member-card-img-wrap';
-          imgWrap.href = profileUrl || '#';
-
-          var cardImg = document.createElement('img');
-          cardImg.src = imgSrc;
-          cardImg.alt = username || 'Member';
-          cardImg.loading = 'lazy';
-          imgWrap.appendChild(cardImg);
-          card.appendChild(imgWrap);
-
-          var overlay = document.createElement('div');
-          overlay.className = 'pf-member-overlay';
-
-          if (username) {
-            var nameLink = document.createElement('a');
-            nameLink.className = 'pf-member-name';
-            nameLink.href = profileUrl || '#';
-            nameLink.textContent = username;
-            overlay.appendChild(nameLink);
-          }
-
-          if (bioText) {
-            var bioDiv = document.createElement('div');
-            bioDiv.className = 'pf-member-bio';
-            bioDiv.textContent = bioText;
-            overlay.appendChild(bioDiv);
-          }
-
-          card.appendChild(overlay);
+          var card = createTile(profileUrl || '#', imgSrc, username || 'Member', bioText);
           cards.push(card);
         }
       }
@@ -539,7 +221,7 @@ function cleanFeaturedMembersDOM() {
     if (cards.length > 0) {
       table.setAttribute('data-pf-cleaned', 'true');
       var grid = document.createElement('div');
-      grid.className = 'pf-featured-members-grid';
+      grid.className = 'ife-grid';
       cards.forEach(function (c) {
         grid.appendChild(c);
       });
@@ -588,11 +270,11 @@ function cleanMemberInterestsDOM() {
 
   if (links.length > 0) {
     var grid = document.createElement('div');
-    grid.className = 'pf-member-interests-grid';
+    grid.className = 'ife-chip-wrap';
 
     links.forEach(function (item) {
       var btn = document.createElement('a');
-      btn.className = 'pf-interest-item';
+      btn.className = 'ife-chip';
       btn.href = item.href;
       btn.textContent = item.text;
       grid.appendChild(btn);

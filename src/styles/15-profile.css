@@ -1,6 +1,7 @@
 /* =========================================================
    5J. PROFILE HEADER & SUB-NAVIGATION (.blk_header)
    ========================================================= */
+
 table.blk_header.no-popunder,
 .blk_header table.no-popunder {
     position: static !important;
@@ -170,7 +171,6 @@ div.blk_header a.blk_header u {
    TABLE.MAINOUTER FULL-WIDTH & SECONDARY CELL COLLAPSE
    ========================================================= */
 body.pf-favorites-active table.mainouter,
-body.pf-usergallery-active table.mainouter,
 body.pf-newsfeed-active table.mainouter,
 body.pf-comments-active table.mainouter,
 body.pf-clubs-active table.mainouter,
@@ -184,7 +184,6 @@ table.mainouter {
 
 body.pf-favorites-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-favorites-active table.mainouter > tr > td:not(:first-child),
-body.pf-usergallery-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-newsfeed-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-comments-active table.mainouter > tbody > tr > td:not(:first-child),
 body.pf-clubs-active table.mainouter > tbody > tr > td:not(:first-child),
@@ -200,7 +199,6 @@ td.outer table.mainouter > tbody > tr > td:last-child:not(:first-child) {
 
 body.pf-favorites-active table.mainouter > tbody > tr > td:first-child,
 body.pf-favorites-active table.mainouter > tr > td:first-child,
-body.pf-usergallery-active table.mainouter > tbody > tr > td:first-child,
 body.pf-newsfeed-active table.mainouter > tbody > tr > td:first-child,
 body.pf-comments-active table.mainouter > tbody > tr > td:first-child,
 body.pf-clubs-active table.mainouter > tbody > tr > td:first-child,
@@ -341,7 +339,6 @@ td.outer table.mainouter > tbody > tr > td:first-child {
     gap: 8px !important;
     flex-shrink: 0 !important;
 }
-.pf-gallery-taxonomy,
 .pf-gallery-categories-row,
 .pf-gallery-tags-row {
     display: flex !important;
@@ -349,12 +346,7 @@ td.outer table.mainouter > tbody > tr > td:first-child {
     gap: 6px !important;
     text-align: left !important;
 }
-.pf-gallery-taxonomy {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 5px !important;
-    margin-top: 2px !important;
-}
+
 .pf-gallery-category-actions {
     display: flex !important;
     align-items: center !important;
@@ -460,15 +452,7 @@ td.outer table.mainouter > tbody > tr > td:first-child {
     color: var(--if-text-main) !important;
     box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 40%, transparent), 0 0 8px color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
 }
-.pf-gallery-uploader-label {
-    font-size: 12px !important;
-    text-transform: uppercase !important;
-    letter-spacing: 1.2px !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    font-weight: 700 !important;
-    margin-bottom: -6px !important;
-    opacity: 0.75 !important;
-}
+
 .pf-gallery-uploader-badge {
     display: inline-flex !important;
     align-items: center !important;
@@ -499,31 +483,7 @@ td.outer table.mainouter > tbody > tr > td:first-child {
     transform: translateY(-3px) !important;
     box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
 }
-.pf-gallery-rating-row {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex-wrap: wrap !important;
-    justify-content: flex-end !important;
-}
-.pf-gallery-photos-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    padding: 5px 10px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    box-shadow: 0 2px 4px color-mix(in srgb, var(--if-color-900) 20%, transparent) !important;
-}
-.pf-camera-svg {
-    display: block !important;
-    color: var(--if-color-primary) !important;
-    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--if-color-primary) 40%, transparent)) !important;
-}
+
 .pf-gallery-stars-wrap {
     display: inline-flex !important;
     align-items: center !important;
@@ -941,7 +901,6 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     position: relative !important;
 }
 .pf-toolbar-left-group,
-.pf-toolbar-center-group,
 .pf-toolbar-right-group {
     display: inline-flex !important;
     align-items: center !important;
@@ -951,17 +910,13 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     flex: 1 1 auto !important;
     min-width: 0 !important;
 }
-.pf-toolbar-center-group {
-    flex: 0 0 auto !important;
-}
+
 .pf-toolbar-right-group {
     flex: 0 0 auto !important;
     margin-left: auto !important;
 }
 .pf-gallery-toolbar a,
 .pf-gallery-toolbar .pf-gallery-back-btn,
-.pf-gallery-toolbar .pf-gallery-permalink,
-.pf-gallery-toolbar .pf-toolbar-action-btn,
 .pf-gallery-toolbar .pf-toolbar-grid-btn {
     display: inline-flex !important;
     align-items: center !important;
@@ -984,16 +939,9 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     box-sizing: border-box !important;
     cursor: pointer !important;
 }
-.pf-gallery-toolbar .pf-toolbar-action-btn {
-    background: var(--if-bg-surface) !important;
-    border-color: color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    color: var(--if-text-main) !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-}
+
 .pf-gallery-toolbar a:hover,
 .pf-gallery-toolbar .pf-gallery-back-btn:hover,
-.pf-gallery-toolbar .pf-gallery-permalink:hover,
-.pf-gallery-toolbar .pf-toolbar-action-btn:hover,
 .pf-gallery-toolbar .pf-toolbar-grid-btn:hover {
     background: var(--if-bg-base) !important;
     color: var(--if-text-main) !important;
@@ -1001,9 +949,7 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     transform: translateY(-1px) !important;
     box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
 }
-.pf-gallery-toolbar .pf-toolbar-action-btn:hover {
-    color: var(--if-color-primary) !important;
-}
+
 .pf-gallery-toolbar-name {
     color: var(--if-bg-base) !important;
     font-weight: 700 !important;
@@ -1012,24 +958,11 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
     display: inline-block !important;
     transition: color 0.15s var(--ife-ease) !important;
 }
-.pf-gallery-toolbar a:hover .pf-gallery-toolbar-name,
-.pf-gallery-toolbar .pf-gallery-permalink:hover .pf-gallery-toolbar-name {
+.pf-gallery-toolbar a:hover .pf-gallery-toolbar-name {
     color: var(--if-color-primary) !important;
     text-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
 }
-.pf-gallery-toolbar .pf-gallery-permalink {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    gap: 0 !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
-}
+
 .pf-gallery-toolbar .pf-view-toggle-wrap {
     display: inline-flex !important;
     align-items: center !important;
@@ -1042,55 +975,9 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
 }
 
 /* Segmented View Switcher in Toolbar */
-.pf-gallery-toolbar .pf-view-switcher {
-    display: inline-flex !important;
-    align-items: center !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 3px !important;
-    gap: 3px !important;
-    box-sizing: border-box !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-}
-.pf-gallery-toolbar .pf-view-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    height: 32px !important;
-    padding: 0 12px !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    color: var(--if-text-main) !important;
-    background: transparent !important;
-    border: 1px solid transparent !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    white-space: nowrap !important;
-    cursor: pointer !important;
-    box-shadow: none !important;
-    box-sizing: border-box !important;
-}
-.pf-gallery-toolbar .pf-view-btn:hover:not(.active) {
-    background: var(--if-bg-base) !important;
-    color: var(--if-color-primary) !important;
-}
-.pf-gallery-toolbar .pf-view-btn.active {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    font-weight: 700 !important;
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--if-color-primary) 30%, transparent) !important;
-    cursor: default !important;
-}
 
 /* Favorites Slot and Popover */
-#pf-favorites-slot {
-    display: inline-flex !important;
-    align-items: center !important;
-    position: relative !important;
-}
+
 .pf-gallery-toolbar #favorites_container {
     display: inline-flex !important;
     align-items: center !important;
@@ -1324,35 +1211,22 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
 #cnt_description td > font > span {
   display: none !important;
 }
-.pf-gallery-photo-count {
-    font-size: var(--fs-base) !important;
-    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
-    font-weight: 500 !important;
-}
+
 .pf-gallery-photos-grid {
     column-count: 4 !important;
     column-gap: var(--pf-gutter-gap, 16px) !important;
     display: block !important;
     width: 100% !important;
 }
-.pf-gallery-photos-grid.pf-grid-fluid {
-    column-count: 5 !important;
-    column-gap: 12px !important;
-}
-@media (max-width: 1440px) {
-    .pf-gallery-photos-grid.pf-grid-fluid { column-count: 4 !important; }
-}
+
 @media (max-width: 1200px) {
-    .pf-gallery-photos-grid,
-    .pf-gallery-photos-grid.pf-grid-fluid { column-count: 3 !important; }
+    .pf-gallery-photos-grid { column-count: 3 !important; }
 }
 @media (max-width: 768px) {
-    .pf-gallery-photos-grid,
-    .pf-gallery-photos-grid.pf-grid-fluid { column-count: 2 !important; }
+    .pf-gallery-photos-grid { column-count: 2 !important; }
 }
 @media (max-width: 480px) {
-    .pf-gallery-photos-grid,
-    .pf-gallery-photos-grid.pf-grid-fluid { column-count: 1 !important; }
+    .pf-gallery-photos-grid { column-count: 1 !important; }
 }
 .pf-gallery-photo-card {
     break-inside: avoid !important;
@@ -1452,41 +1326,7 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
 }
 
 /* Detailed View Card Metadata Specs */
-.pf-gallery-photo-details {
-    padding: 8px 10px !important;
-    background: var(--if-bg-base) !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 4px !important;
-    box-sizing: border-box !important;
-}
-.pf-photo-filename {
-    font-size: 11px !important;
-    font-family: monospace, monospace !important;
-    color: var(--if-text-main) !important;
-    font-weight: 600 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    opacity: 0.85 !important;
-}
-.pf-photo-specs-row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 6px !important;
-}
-.pf-photo-dim-pill,
-.pf-photo-views-pill {
-    font-size: 10px !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base)) !important;
-    font-weight: 500 !important;
-}
-.pf-photo-dim-pill {
-    color: var(--if-color-primary) !important;
-    font-weight: 600 !important;
-}
+
 .pf-gallery-pagination-row {
     display: flex !important;
     justify-content: center !important;
@@ -1526,7 +1366,6 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
 }
 
 /* Legacy Gallery Page Artifacts Cleanup */
-div#menubar,
 table#gal_desc,
 div#cnt_cats,
 div#cnt_tags,
@@ -3198,12 +3037,7 @@ td[valign="top"] table tbody tr td[align="center"]{
     letter-spacing: 0.2px !important;
     flex-shrink: 0 !important;
 }
-.pf-member-meta-sep {
-    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
-    font-size: 10px !important;
-    opacity: 0.6 !important;
-    flex-shrink: 0 !important;
-}
+
 .pf-member-fans-badge {
     font-size: 11px !important;
     font-weight: 700 !important;

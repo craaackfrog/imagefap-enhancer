@@ -2104,21 +2104,6 @@ function cleanNichePicturesDOM() {
   var container = document.createElement('div');
   container.className = 'pf-niche-pics-container';
 
-  // Prepend Kinetic Niches Marquee Ticker from Cache
-  var cachedNiches = [];
-  try {
-    var raw = GM_getValue('pf_cached_niches', '');
-    if (raw) cachedNiches = JSON.parse(raw);
-  } catch (e) {}
-
-  if (cachedNiches && cachedNiches.length > 0) {
-    setupNichesNavbarTab(cachedNiches);
-    var ticker = buildNichesTicker(cachedNiches);
-    if (ticker) {
-      container.appendChild(ticker);
-    }
-  }
-
   // Hero Banner
   var banner = document.createElement('div');
   banner.className = 'pf-niche-hero-banner';

@@ -1546,7 +1546,7 @@ var pfThumbEnhancer = (function () {
     '.pf-feed-thumb-img',
     '.pf-feed-comment-photo',
     '.pf-video-thumb',
-    '.pf-stream-img',
+    '.ife-tile img',
     '.pf-member-avatar-img',
     '.pf-club-avatar-img',
     '.pf-fan-avatar-img',
@@ -1554,7 +1554,6 @@ var pfThumbEnhancer = (function () {
     '.pf-profile-hero-cover',
     '#galleryUsersFavorites img',
     '.pf-category-img-wrap img',
-    '.pf-member-card-img-wrap img',
     '.pf-blog-post-thumb img',
     '.pf-glider-item img',
     '.msnrRandom img',
@@ -2614,31 +2613,6 @@ function cleanVideoBrowseDOM() {
     }
   }
 
-  var cachedNiches = niches;
-  if (!cachedNiches || cachedNiches.length === 0) {
-    try {
-      var raw = GM_getValue('pf_cached_niches', '');
-      if (raw) cachedNiches = JSON.parse(raw);
-    } catch (e) {}
-  }
-
-  if (cachedNiches && cachedNiches.length > 0) {
-    setupNichesNavbarTab(cachedNiches);
-    var existingTicker = document.querySelector('.pf-niches-wrapper');
-    if (!existingTicker) {
-      var ticker = buildNichesTicker(cachedNiches);
-      var rightSideTop = document.querySelector('.right_side_top');
-      if (rightSideTop && rightSideTop.parentElement) {
-        rightSideTop.parentElement.insertBefore(ticker, rightSideTop);
-      } else {
-        var mainEl = document.getElementById('main') || document.querySelector('body > center');
-        if (mainEl && mainEl.parentElement) {
-          mainEl.parentElement.insertBefore(ticker, mainEl);
-        }
-      }
-    }
-  }
-
   // 2. Hide left sidebar and expand right container to full width
   if (leftSide) {
     leftSide.innerHTML = '';
@@ -2960,30 +2934,6 @@ function cleanRandomImagesDOM() {
   }, 500);
 }
 
-var creatorColorMap = new Map();
-var creatorColorPalette = [
-  { name: 'Froly', bg: '#FD7C86', text: '#1e222a' },
-  { name: 'Eastern Blue', bg: '#17A6BA', text: '#ffffff' },
-  { name: 'Tulip Tree', bg: '#E2A63D', text: '#1e222a' },
-  { name: 'Fuchsia Blue', bg: '#803CEF', text: '#ffffff' },
-  { name: 'Algae Green', bg: '#8FE5C1', text: '#1e222a' },
-  { name: 'Picton Blue', bg: '#44AFE1', text: '#ffffff' },
-  { name: 'Mona Lisa', bg: '#FEA19A', text: '#1e222a' },
-  { name: 'Blumine', bg: '#0E5D7D', text: '#ffffff' },
-  { name: 'Caper', bg: '#D2EBAB', text: '#1e222a' },
-  { name: 'Apricot Peach', bg: '#FBCEB1', text: '#1e222a' },
-];
-
-function getCreatorColor(name) {
-  if (!name) return creatorColorPalette[0];
-  var normalized = name.trim().toLowerCase();
-  if (!creatorColorMap.has(normalized)) {
-    var nextIndex = creatorColorMap.size % creatorColorPalette.length;
-    creatorColorMap.set(normalized, creatorColorPalette[nextIndex]);
-  }
-  return creatorColorMap.get(normalized);
-}
-
 function cleanHottestGalleriesDOM() {
   var tables = document.querySelectorAll('table[width="750"]');
   tables.forEach(function (table) {
@@ -3054,97 +3004,15 @@ function cleanHottestGalleriesDOM() {
         }
 
         if (thumbRow) {
-          var photoLinks = thumbRow.querySelectorAll('a[href*="/photo/"]');
-          photoLinks.forEach(function (a, photoIndex) {
-            var img = a.querySelector('img');
-            if (img) {
-              var src = img.getAttribute('src') || '';
-              var alt = img.getAttribute('alt') || '';
-              if (src) {
-                var isGif = src.toLowerCase().includes('.gif') || alt.toLowerCase().includes('.gif');
-
-                var tile = document.createElement('div');
-                tile.className = 'pf-stream-tile';
-
-                // 1. Media Frame
-                var mediaFrame = document.createElement('a');
-                mediaFrame.className = 'pf-stream-media-frame';
-                mediaFrame.href = a.href;
-
-                var streamImg = document.createElement('img');
-                streamImg.className = 'pf-stream-img';
-                streamImg.src = src;
-                streamImg.alt = alt || titleText;
-                streamImg.loading = 'lazy';
-                mediaFrame.appendChild(streamImg);
-
-                tile.appendChild(mediaFrame);
-
-                // 2. Top Floating Scrim: Centered Gallery Title
-                var topScrim = document.createElement('div');
-                topScrim.className = 'pf-stream-top-scrim';
-
-                var titleAnchor = document.createElement('a');
-                titleAnchor.className = 'pf-stream-top-title';
-                titleAnchor.href = galleryUrl || '#';
-                titleAnchor.textContent = titleText;
-                titleAnchor.title = 'Open ' + titleText;
-                topScrim.appendChild(titleAnchor);
-
-                tile.appendChild(topScrim);
-
-                // 3. Bottom Floating Scrim: Centered Creator & Date
-                if (authorText || dateText) {
-                  var bottomScrim = document.createElement('div');
-                  bottomScrim.className = 'pf-stream-bottom-scrim';
-
-                  if (authorText) {
-                    var creatorBadge = document.createElement('div');
-                    creatorBadge.className = 'pf-stream-creator-badge';
-                    var badgeColor = getCreatorColor(authorText);
-                    creatorBadge.style.setProperty('background-color', badgeColor.bg, 'important');
-                    creatorBadge.style.setProperty('color', badgeColor.text, 'important');
-
-                    var seqIndex = photoIndex + 1;
-                    var altMatch = alt.match(/(\d+)\s+of\s+\d+/i);
-                    if (altMatch && altMatch[1]) {
-                      seqIndex = altMatch[1];
-                    }
-
-                    var numSpan = document.createElement('span');
-                    numSpan.className = 'pf-badge-num';
-                    numSpan.textContent = seqIndex;
-                    creatorBadge.appendChild(numSpan);
-
-                    var sepSpan = document.createElement('span');
-                    sepSpan.className = 'pf-badge-sep';
-                    creatorBadge.appendChild(sepSpan);
-
-                    var userLink = document.createElement('a');
-                    userLink.className = 'pf-badge-user';
-                    userLink.href = 'https://www.imagefap.com/profile.php?user=' + encodeURIComponent(authorText);
-                    userLink.title = 'View ' + authorText + "'s Profile";
-                    userLink.target = '_blank';
-                    userLink.textContent = authorText;
-                    creatorBadge.appendChild(userLink);
-
-                    bottomScrim.appendChild(creatorBadge);
-                  }
-
-                  if (dateText) {
-                    var dateSpan = document.createElement('span');
-                    dateSpan.className = 'pf-stream-date';
-                    dateSpan.textContent = dateText;
-                    bottomScrim.appendChild(dateSpan);
-                  }
-
-                  tile.appendChild(bottomScrim);
-                }
-
-                tiles.push(tile);
-              }
-            }
+          var tile = createGalleryTile({
+            title: titleText,
+            url: galleryUrl,
+            author: authorText,
+            date: dateText,
+            isHD: isHD,
+            photos: Array.from(thumbRow.querySelectorAll('a[href*="/photo/"]')).filter(function (a) { return a.querySelector('img[src]'); }),
           });
+          if (tile) tiles.push(tile);
         }
         continue;
       }
@@ -3191,7 +3059,7 @@ function cleanHottestGalleriesDOM() {
       // 1. Featured Masonry Stream
       if (tiles.length > 0) {
         var container = document.createElement('div');
-        container.className = 'pf-master-masonry-stream';
+        container.className = 'ife-grid ife-home-grid';
         tiles.forEach(function (t) {
           container.appendChild(t);
         });
@@ -3201,72 +3069,23 @@ function cleanHottestGalleriesDOM() {
       // 2. Recent Galleries Archive (3-Column Grid)
       if (dateGroups.length > 0) {
         var archiveContainer = document.createElement('div');
-        archiveContainer.className = 'pf-home-archive-container';
-
         dateGroups.forEach(function (group) {
-          if (!group.items.length) return;
-
-          var sectionWrap = document.createElement('div');
-          sectionWrap.className = 'pf-home-archive-section';
-
-          var header = document.createElement('div');
-          header.className = 'pf-home-archive-header';
-
-          var dateTitle = document.createElement('span');
-          dateTitle.className = 'pf-home-archive-date-title';
-          dateTitle.textContent = group.date;
-
-          var totalBadge = document.createElement('span');
-          totalBadge.className = 'pf-home-archive-total-count';
-          totalBadge.textContent = group.items.length + (group.items.length === 1 ? ' Gallery' : ' Galleries');
-
-          header.appendChild(dateTitle);
-          header.appendChild(totalBadge);
-          sectionWrap.appendChild(header);
-
-          var grid = document.createElement('div');
-          grid.className = 'pf-home-archive-grid';
-
+          var section = document.createElement('section');
+          section.className = 'ife-archive';
+          section.innerHTML = '<div class="ife-section"></div><div class="ife-archive-list"></div>';
+          section.firstElementChild.textContent = group.date;
           group.items.forEach(function (item) {
-            var card = document.createElement('a');
-            card.className = 'pf-home-archive-card';
-            card.href = item.url;
-            card.title = item.title;
-
-            var info = document.createElement('div');
-            info.className = 'pf-home-archive-info';
-
-            var titleEl = document.createElement('span');
-            titleEl.className = 'pf-home-archive-title';
-            titleEl.textContent = item.title;
-            info.appendChild(titleEl);
-
-            if (item.category) {
-              var sepEl = document.createElement('span');
-              sepEl.className = 'pf-home-archive-sep';
-              sepEl.textContent = '·';
-              info.appendChild(sepEl);
-
-              var catEl = document.createElement('span');
-              catEl.className = 'pf-home-archive-category';
-              catEl.textContent = item.category;
-              info.appendChild(catEl);
-            }
-
-            card.appendChild(info);
-
-            if (item.picsCount) {
-              var countEl = document.createElement('span');
-              countEl.className = 'pf-home-archive-count';
-              countEl.textContent = item.picsCount + ' pics';
-              card.appendChild(countEl);
-            }
-
-            grid.appendChild(card);
+            var row = document.createElement('a');
+            row.className = 'ife-archive-row';
+            row.href = item.url;
+            [item.title, item.category, item.picsCount].forEach(function (text) {
+              var cell = document.createElement('span');
+              cell.textContent = text || '';
+              row.appendChild(cell);
+            });
+            section.lastElementChild.appendChild(row);
           });
-
-          sectionWrap.appendChild(grid);
-          archiveContainer.appendChild(sectionWrap);
+          archiveContainer.appendChild(section);
         });
 
         fragment.appendChild(archiveContainer);

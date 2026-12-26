@@ -108,12 +108,6 @@
 .ife-pal-foot { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--ife-line-1); color: var(--ife-text-4); font-size: 12px; }
 .ife-pal-foot .ife-kbd:not(:first-child) { margin-left: 6px; }
 
-#ife-pal-launcher { display: none; }
-
-@media (hover: none) {
-  #ife-pal-launcher { position: fixed; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 400; display: inline-flex; width: 44px; height: 44px; color: var(--ife-accent) !important; }
-}
-
 @media (max-width: 760px) {
   #ife-palette { align-items: flex-end; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .ife-pal { width: 100%; height: min(88dvh, 820px); border-radius: var(--ife-r-sheet) var(--ife-r-sheet) 0 0; transform: translateY(40px); }

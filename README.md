@@ -6,7 +6,7 @@ It is a fork of [ImageFap GOD Mode](https://sleazyfork.org/en/scripts/593471-ima
 
 ImageFap is an adult site. This script is for adults only, and it is not affiliated with ImageFap.
 
-**Status:** early. The viewer and the settings are rewritten. The home, search and other pages still have the old layout with the new colors.
+**Status:** early. The header, home, viewer and settings are rewritten. Search and the other pages still have the old layout with the new colors.
 
 ## Install
 

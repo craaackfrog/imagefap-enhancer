@@ -17,7 +17,7 @@ function goTo(url) {
 }
 
 function searchImageFap(query) {
-  var input = document.querySelector('table.no-popunder form input[name="search"]');
+  var input = document.querySelector(HEADER_TABLE + ' form input[name="search"]');
   if (input) {
     input.value = query;
     input.form.submit();
@@ -47,7 +47,7 @@ function resetPreferences() {
 
 // Items: `options` makes a segment (Enter picks the next one), `on` makes a switch, `run` does something.
 function readPaletteGroups() {
-  var signedIn = Boolean(document.querySelector('table.no-popunder a[href*="logout.php"]'));
+  var signedIn = Boolean(document.querySelector(HEADER_TABLE + ' a[href*="logout.php"]'));
   var link = function (icon, title, path, words) {
     var url = path.startsWith('http') ? path : 'https://www.imagefap.com' + path;
     return { icon: icon, title: title, sub: url.replace('https://www.', ''), words: words, run: function () { goTo(url); } };
@@ -301,15 +301,6 @@ function closePalette() {
 
 function setupPalette() {
   setupIfeTips();
-  // Touch screens have no Shift+Space, so they get a button.
-  var launcher = document.createElement('button');
-  launcher.type = 'button';
-  launcher.id = 'ife-pal-launcher';
-  launcher.className = 'ife-icon-btn';
-  launcher.setAttribute('aria-label', 'Command palette');
-  launcher.innerHTML = ifeIcon('command', 18);
-  launcher.addEventListener('click', openPalette);
-  document.documentElement.appendChild(launcher);
 
   // On window, in the capture phase, so an open palette keeps every key from the page below it.
   window.addEventListener('keydown', function (e) {
