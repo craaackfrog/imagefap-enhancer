@@ -20,10 +20,10 @@ function updateSelectButtonsLabels() {
 
   if (selectAllBtn) {
     if (selectedGridIndices.size > 0) {
-      selectAllBtn.textContent = 'Deselect All';
+      selectAllBtn.textContent = 'Deselect all';
       selectAllBtn.classList.add('active');
     } else {
-      selectAllBtn.textContent = 'Select All';
+      selectAllBtn.textContent = 'Select all';
       selectAllBtn.classList.remove('active');
     }
   }
@@ -31,7 +31,7 @@ function updateSelectButtonsLabels() {
   if (select10Btn) {
     var isAllSelected = totalItems > 0 && selectedGridIndices.size >= totalItems;
     if (isAllSelected) {
-      select10Btn.textContent = 'All Selected ✓';
+      select10Btn.textContent = 'All selected';
       select10Btn.classList.add('all-selected');
     } else {
       select10Btn.classList.remove('all-selected');
@@ -44,9 +44,9 @@ function updateSelectButtonsLabels() {
         if (lastSelect10Index === 0 || remaining <= 0) {
           select10Btn.textContent = 'Select 10';
         } else if (remaining >= 10) {
-          select10Btn.textContent = 'Select Next 10';
+          select10Btn.textContent = 'Select next 10';
         } else {
-          select10Btn.textContent = 'Select Remaining ' + remaining;
+          select10Btn.textContent = 'Select remaining ' + remaining;
         }
       }
     }
@@ -1520,16 +1520,6 @@ async function downloadViaBlob(url, filename, signal, reportFailure, reportSubmi
   } finally {
     setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 1000);
   }
-}
-
-function downloadSingleFile(url, filename) {
-  return downloadSingleAttempt(url, filename).then(function (saved) {
-    if (saved) showToast('Download started: ' + filename);
-    else showToast(filename.includes('/') ? 'Could not save to the requested gallery folder.' : 'Could not save the file.', {
-      variant: 'download-warning',
-    });
-    return saved;
-  });
 }
 
 async function downloadSingleFileWithRetry(url, filename, maxRetries, fallbackThumbUrl, signal, reportRetry) {

@@ -321,10 +321,6 @@ table:has(div.pf-videos-grid) {
    URL: https://www.imagefap.com/
    ========================================================= */
 
-.pf-masonry-col {
-    display: contents !important;
-}
-
 .pf-stream-img {
     width: 100% !important;
     height: auto !important;

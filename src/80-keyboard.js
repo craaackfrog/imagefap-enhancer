@@ -23,89 +23,38 @@ function initGalleryListeners() {
       }
       if (!isLightboxOpen && !isGridOpen) return;
 
+      // The browser closes this menu on Esc.
+      if (activeEl?.closest('#ife-favorite-menu')) return;
+
       if (e.key === 'Escape') {
         e.preventDefault();
-        if (document.getElementById('pf-grid-info-modal')?.classList.contains('open')) {
-          toggleGridInfoModal();
-        } else if (document.getElementById('pf-info-modal')?.classList.contains('open')) {
-          toggleInfoModal();
-        } else if (isGridOpen) {
-          closeGridModal();
-        } else if (document.getElementById('pf-tb-filmstrip')?.getAttribute('aria-expanded') === 'true') {
-          setFilmstripMenuOpen(false, true);
-        } else {
-          closeNativeLightbox();
-        }
+        if (isGridOpen) closeGridModal();
+        else if (document.getElementById('pf-lightbox-modal').classList.contains('info')) toggleViewerInfo();
+        else closeNativeLightbox();
         return;
       }
 
-      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) return;
-      if (activeEl?.closest('#pf-filmstrip-menu') ||
-          ((activeEl?.matches('#pf-tb-filmstrip, #pf-tb-save-all, #pf-filmstrip-scrubber-expand, #pf-filmstrip-sheet-handle, .pf-glider-item') ||
-            activeEl?.closest('#pf-grid-download-bar')) &&
-            (e.key === ' ' || e.key === 'Enter'))) return;
+      // The slider and the thumbnails use the arrow keys themselves.
+      if (activeEl?.matches('input:not([type="checkbox"]), textarea, .pf-glider-item') && /^(Arrow|Home|End)/.test(e.key)) return;
+      if (activeEl?.matches('input:not([type="range"], [type="checkbox"]), textarea')) return;
+      if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey && e.key === ' ') return;
+      // A button reached with Tab keeps Space and Enter.
+      if (activeEl?.matches('button, a, input') && activeEl.closest('#pf-lightbox-modal, #pf-grid-modal, #pf-grid-download-bar') &&
+          (e.key === ' ' || e.key === 'Enter')) return;
 
-      if ((e.key === 'g' || e.key === 'G') && !e.ctrlKey && !e.altKey && !e.metaKey) {
-        e.preventDefault();
-        toggleGridModal();
-        return;
-      }
-      if (e.key === 'h' || e.key === 'H') {
-        e.preventDefault();
-        if (isGridOpen) toggleGridInfoModal();
-        else toggleInfoModal();
-        return;
-      }
-      if (!isLightboxOpen) return;
-
-      if (activeEl?.matches('.pf-glider-item') && (!isVerticalFilmstrip() || activeEl.closest('[data-filmstrip-sheet="true"]')) &&
-          (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
-
-      // Navigation: ArrowLeft / ArrowRight
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        lightboxNext();
-        return;
-      }
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        lightboxPrev();
-        return;
-      }
-
-      // Hotkey Space / P: Toggle Slideshow
-      if (e.key === ' ' || e.key === 'p' || e.key === 'P') {
-        e.preventDefault();
-        toggleSlideshow();
-        return;
-      }
-
-      // Hotkey + / -: Zoom
-      if (e.key === '+' || e.key === '=') {
-        e.preventDefault();
-        zoomIn();
-        return;
-      }
-      if (e.key === '-' || e.key === '_') {
-        e.preventDefault();
-        zoomOut();
-        return;
-      }
-
-      // Hotkey A: Original Size
-      if (e.key === 'a' || e.key === 'A') {
-        e.preventDefault();
-        toggleOriginalSize();
-        return;
-      }
-
-      // Hotkey / or \ or D or S: Download / Save Current Photo
-      if (e.key === '/' || e.key === '\\' || e.key === 'd' || e.key === 'D' || e.key === 's' || e.key === 'S') {
-        e.preventDefault();
-        downloadCurrentPhoto();
-        return;
-      }
-
+      var key = e.key.toLowerCase();
+      var action = key === 'g' ? toggleGridModal : isLightboxOpen && !isGridOpen && {
+        arrowleft: lightboxPrev, arrowright: lightboxNext,
+        ' ': toggleSlideshow, p: toggleSlideshow,
+        f: favoriteCurrentPhoto, o: toggleViewerInfo, h: toggleViewerInfo,
+        s: downloadCurrentPhoto, d: downloadCurrentPhoto, '/': downloadCurrentPhoto, '\\': downloadCurrentPhoto,
+        a: toggleOriginalSize, 0: function () { zoomViewer(1); },
+        '+': function () { zoomViewer(currentZoomLevel * 1.4); }, '=': function () { zoomViewer(currentZoomLevel * 1.4); },
+        '-': function () { zoomViewer(currentZoomLevel / 1.4); }, _: function () { zoomViewer(currentZoomLevel / 1.4); },
+      }[key];
+      if (!action) return;
+      e.preventDefault();
+      action();
     },
     true,
   );
@@ -116,7 +65,7 @@ function initGalleryListeners() {
       if (e.target && e.target.tagName && e.target.tagName.toLowerCase() === 'img') {
         // The viewer owns its full-image -> thumbnail fallback. Do not replace
         // its URL during capture, before its own error handler can run.
-        if (e.target.id === 'pf-lightbox-img' || e.target.closest('.pf-filmstrip-preview')) return;
+        if (e.target.id === 'pf-lightbox-img' || e.target.closest('#ife-view-peek')) return;
         if (e.target.closest && (e.target.closest('#pf-lightbox-modal') || e.target.closest('#pf-grid-modal'))) {
           var fallbackSrc = ifFallBackImage;
           if (e.target.src !== fallbackSrc) {

@@ -242,7 +242,7 @@
 /* Debug blur: every image and video, for screenshots that can be shared. */
 .ife-debug-blur :is(img, video, canvas, iframe, [style*="background-image"], [style*="url("]) { filter: blur(var(--ife-debug-blur)) !important; }
 /* Large media needs more blur to hide as much. */
-.ife-debug-blur :is(#pf-lightbox-img, .pf-filmstrip-preview img, video) { filter: blur(calc(var(--ife-debug-blur) * 3)) !important; }
+.ife-debug-blur :is(#pf-lightbox-img, #ife-view-peek img, video) { filter: blur(calc(var(--ife-debug-blur) * 3)) !important; }
 
 @media (prefers-reduced-motion: reduce) {
   [class^="ife-"], [class*=" ife-"], [class^="ife-"] *, #pf-toast { transition: none !important; animation: none !important; }

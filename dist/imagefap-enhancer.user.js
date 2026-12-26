@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.11.0
+// @version      0.12.0
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -895,10 +895,6 @@ table:has(div.pf-videos-grid) {
    #6 Homepage R6 — Hottest Galleries
    URL: https://www.imagefap.com/
    ========================================================= */
-
-.pf-masonry-col {
-    display: contents !important;
-}
 
 .pf-stream-img {
     width: 100% !important;
@@ -5886,333 +5882,37 @@ body.pf-blog-directory-active .pf-blog-read-btn:focus-visible {
 }
 
 /* =========================================================
-   7B. COMPONENT: INFORMATION / GUIDE MODAL (TRANSPARENT & BLURRY)
+   PHOTO GRID
    ========================================================= */
-#pf-info-modal,
-#pf-grid-info-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: color-mix(in srgb, var(--if-bg-base) 45%, transparent) !important;
-    backdrop-filter: blur(20px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-    z-index: 3000 !important;
-    align-items: center;
-    justify-content: center;
-    font-family: inherit;
-    color: var(--if-text-main);
-    font-weight: 300 !important;
+#pf-grid-modal { position: fixed; inset: 0; z-index: 2000; display: none; flex-direction: column; background: rgba(0, 0, 0, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ife-text-1); font-family: var(--ife-font); }
+#pf-grid-modal.open { display: flex; }
+#pf-grid-modal > header { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 1880px; margin: 0 auto; padding: 16px 20px; box-sizing: border-box; }
+#pf-grid-modal > header > div:first-child { flex: 1; min-width: 0; }
+#pf-grid-modal .ife-chip { height: 36px; padding: 0 16px; }
+#pf-grid-title { margin: 0; overflow: hidden; color: var(--ife-text-0); font-size: 20px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+#pf-grid-progress { margin: 2px 0 0; color: var(--ife-text-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+#pf-grid-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+#pf-grid-masonry { --ife-grid-tile: 190px; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--ife-grid-tile), 1fr)); gap: 6px; max-width: 1840px; margin: 0 auto; padding: 4px 20px 90px; }
+#pf-grid-modal[data-size="small"] #pf-grid-masonry { --ife-grid-tile: 130px; }
+#pf-grid-modal[data-size="large"] #pf-grid-masonry { --ife-grid-tile: 300px; }
+.pf-grid-card > button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: none !important; cursor: pointer; }
+.pf-grid-card > label { position: absolute; top: 0; right: 0; padding: 10px; cursor: pointer; opacity: 0; transition: opacity var(--ife-t-hover); }
+.pf-grid-card input { display: block; width: 20px; height: 20px; margin: 0; accent-color: var(--ife-accent); cursor: pointer; }
+.pf-grid-card:is(:hover, .selected, :focus-within) > label { opacity: 1; }
+.pf-grid-card.selected::after, .pf-grid-card.active::after { box-shadow: inset 0 0 0 2px var(--ife-accent); }
+.pf-grid-card > button:focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
+@media (hover: none) { .pf-grid-card > label { opacity: 1; } }
+@media (max-width: 860px) {
+  #pf-grid-modal { background: #000; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  #pf-grid-modal > header { flex-wrap: wrap; padding: 12px; }
+  #pf-grid-modal > header > div:first-child { flex-basis: calc(100% - 60px); }
+  #pf-grid-close { order: -1; }
+  #pf-grid-modal > header > div:first-child { order: -2; }
+  #pf-grid-modal .ife-seg { display: none; }
+  #pf-grid-modal .ife-chip, #pf-grid-close { height: 44px; }
+  #pf-grid-close { width: 44px; }
+  #pf-grid-masonry { grid-template-columns: 1fr 1fr; gap: 4px; padding: 0 4px 90px; }
 }
-#pf-info-modal.open,
-#pf-grid-info-modal.open {
-    display: flex !important;
-}
-.pf-info-card {
-    background: color-mix(in srgb, var(--if-bg-base) 96%, transparent) !important;
-    backdrop-filter: blur(28px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-    border-top: 1px solid color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    width: 60vw !important;
-    max-width: 900px !important;
-    min-width: 480px !important;
-    max-height: 88vh !important;
-    overflow-y: auto !important;
-    padding: 3rem 3rem 5rem 3rem !important;
-    box-shadow: 0 24px 48px color-mix(in srgb, var(--if-color-900) 60%, transparent), 0 0 24px color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
-    box-sizing: border-box !important;
-    font-weight: 300 !important;
-}
-.pf-info-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 4.5rem !important;
-    border: none !important;
-    padding-bottom: 0 !important;
-}
-.pf-info-header h2 {
-    margin: 0px !important;
-    display: inline-block;
-    width: 100%;
-    text-align: center;
-}
-.pf-info-grid {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 24px 48px !important;
-    margin-bottom: 0 !important;
-}
-.pf-info-col {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-}
-.pf-info-col-title {
-    font-family: var(--if-font-main) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    letter-spacing: 7px !important;
-    color: var(--if-color-primary) !important;
-    text-transform: uppercase !important;
-    text-align: center !important;
-    padding: 0 0 1.25rem 0 !important;
-    border: none !important;
-}
-.pf-shortcut-row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 16px !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 300 !important;
-    letter-spacing: 0.3px;
-    color: var(--if-text-main) !important;
-}
-.pf-shortcut-row kbd {
-    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    padding: 3px 8px !important;
-    font-size: var(--fs-sm) !important;
-    font-family: inherit !important;
-    color: var(--if-color-primary) !important;
-    font-weight: 500 !important;
-    min-width: 22px !important;
-    text-align: center !important;
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
-    flex-shrink: 0 !important;
-    text-transform: uppercase !important;
-}
-.pf-shortcut-row span {
-    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
-    font-weight: 300 !important;
-    margin-left: auto !important;
-    text-align: right !important;
-    text-transform: capitalize !important;
-}
-
-#pf-grid-modal, #pf-grid-modal *, #pf-grid-download-bar, #pf-grid-download-bar *, #pf-info-modal, #pf-info-modal *, #pf-grid-info-modal, #pf-grid-info-modal *, #overlay, #overlay * { font-family: var(--ife-font) !important; }
-:root { --pf-lightbox-toolbar-height: 60px; }
-
-/* =========================================================
-   8. COMPONENT: MASONRY GRID MODAL
-   ========================================================= */
-#pf-scroll-top {
-    position: fixed;
-    bottom: 24px;
-    left: 24px;
-    width: 44px;
-    height: 44px;
-    background: var(--if-color-primary);
-    color: var(--if-text-main);
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--if-color-900) 35%, transparent);
-    z-index: 2001 !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s var(--ife-ease), transform 0.2s var(--ife-ease);
-    transform: translateY(10px);
-}
-#pf-scroll-top.visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
-}
-#pf-scroll-top:hover {
-    background: var(--if-color-secondary);
-    transform: translateY(-2px);
-}
-
-#pf-grid-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: color-mix(in srgb, var(--if-bg-base) 45%, transparent) !important;
-    backdrop-filter: blur(28px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-    z-index: 2000 !important;
-    box-sizing: border-box;
-    flex-direction: column;
-    color: var(--if-text-main);
-    font-family: inherit;
-}
-#pf-grid-modal.open {
-    display: flex !important;
-}
-#pf-grid-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 24px;
-    background: color-mix(in srgb, var(--if-bg-base) 45%, transparent) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
-    border-bottom: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    flex-shrink: 0;
-}
-#pf-grid-title {
-    font-size: var(--fs-lg);
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    color: var(--if-color-primary) !important;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 40vw;
-    text-transform: uppercase;
-}
-#pf-grid-progress {
-    font-size: var(--fs-sm);
-    color: var(--if-text-main);
-    opacity: 0.8;
-    white-space: nowrap;
-}
-#pf-grid-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.pf-col-btn {
-    background: color-mix(in srgb, var(--if-bg-base) 45%, transparent);
-    border: 1px outset #39404e !important;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base));
-    padding: 6px 14px;
-    border-radius: var(--ife-r-sm);
-    font-size: var(--fs-base);
-    font-weight: 100;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.2s var(--ife-ease);
-}
-.pf-col-btn:hover {
-    background: var(--if-color-primary);
-    color: var(--if-text-main);
-}
-.pf-col-btn.active {
-    background: var(--if-color-primary) !important;
-    border-color: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    font-weight: 600 !important;
-}
-.pf-col-btn.all-selected {
-    background: color-mix(in srgb, var(--if-color-primary) 18%, transparent) !important;
-    border: 1px solid var(--if-color-primary) !important;
-    color: var(--if-color-primary) !important;
-    box-shadow: 0 0 12px color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-    cursor: default !important;
-}
-#pf-grid-close {
-    background: transparent;
-    border: none;
-    color: color-mix(in oklch, var(--if-text-main) 68%, var(--if-bg-base));
-    font-size: var(--fs-2xl);
-    cursor: pointer;
-    padding: 0 8px;
-    line-height: 1;
-    transition: color 0.2s var(--ife-ease);
-}
-#pf-grid-close:hover {
-    color: var(--if-text-main);
-}
-#pf-grid-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 24px;
-    box-sizing: border-box;
-}
-#pf-grid-masonry {
-    display: flex;
-    width: 100%;
-    gap: 16px;
-    align-items: flex-start;
-}
-.pf-masonry-column {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    min-width: 0;
-}
-.pf-grid-card {
-    background: color-mix(in srgb, var(--if-bg-base) 45%, transparent) !important;
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
-    border-radius: var(--ife-r-sm) !important;
-    overflow: hidden !important;
-    cursor: pointer !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    transition: transform 0.2s var(--ife-ease), border-color 0.2s var(--ife-ease), box-shadow 0.2s var(--ife-ease) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
-    position: relative !important;
-    height: auto !important;
-}
-.pf-grid-card:hover {
-    transform: scale(1.025);
-    border-color: var(--if-color-primary) !important;
-}
-.pf-grid-card.active {
-    border-color: var(--if-color-primary) !important;
-}
-.pf-grid-card img {
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: auto 4 / 3;
-    max-height: none !important;
-    min-height: 0 !important;
-    object-fit: contain !important;
-    background: transparent !important;
-    transition: opacity 0.3s var(--ife-ease) !important;
-}
-
-/* Grid Checkbox & Selection Styles */
-.pf-grid-checkbox {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 72px;
-    height: 72px;
-    cursor: pointer;
-    z-index: 20;
-    accent-color: var(--if-color-primary);
-    opacity: 0;
-    transition: opacity 0.2s var(--ife-ease), transform 0.2s var(--ife-ease);
-    transform: scale(0.95);
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--if-color-900) 60%, transparent);
-}
-.pf-grid-card:hover .pf-grid-checkbox,
-.pf-grid-card.selected .pf-grid-checkbox {
-    opacity: 1;
-    transform: scale(1);
-}
-.pf-grid-card.selected {
-    border-color: var(--if-color-primary) !important;
-}
-.pf-grid-card.selected::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: color-mix(in srgb, var(--if-color-primary) 18%, transparent);
-    pointer-events: none;
-    z-index: 5;
-}
-
 /* =========================================================
    9. COMPONENT: OVERLAYS, TOAST & DOWNLOAD BAR
    ========================================================= */
@@ -8680,7 +8380,7 @@ img.pf-gulaboo-fallback {
 /* Debug blur: every image and video, for screenshots that can be shared. */
 .ife-debug-blur :is(img, video, canvas, iframe, [style*="background-image"], [style*="url("]) { filter: blur(var(--ife-debug-blur)) !important; }
 /* Large media needs more blur to hide as much. */
-.ife-debug-blur :is(#pf-lightbox-img, .pf-filmstrip-preview img, video) { filter: blur(calc(var(--ife-debug-blur) * 3)) !important; }
+.ife-debug-blur :is(#pf-lightbox-img, #ife-view-peek img, video) { filter: blur(calc(var(--ife-debug-blur) * 3)) !important; }
 
 @media (prefers-reduced-motion: reduce) {
   [class^="ife-"], [class*=" ife-"], [class^="ife-"] *, #pf-toast { transition: none !important; animation: none !important; }
@@ -8812,25 +8512,14 @@ img.pf-gulaboo-fallback {
 }
 /* =========================================================
    VIEWER
-   The media fills the window. Controls float over it and leave after 2.6s without input.
+   The photo uses the whole window. Everything else floats over it and leaves after 2.6 s without the mouse.
    ========================================================= */
 #pf-lightbox-modal {
-  --pf-lightbox-toolbar-height: 60px;
-  --ife-view-gap: 16px;
-  --ife-view-bar: 36px;
-  --ife-film-size: min(92px, 14vh);
-  --ife-film-gap: 6px;
-  --ife-film-pad: 8px;
-  --ife-film-lane-h: min(var(--ife-film-size), calc(44vh / var(--pf-sheet-lanes, 1)));
-  --ife-film-lane-w: calc(var(--ife-film-lane-h) * .8);
-  --ife-film-extra: calc((var(--pf-sheet-lanes, 1) - 1) * var(--ife-film-gap) + 2 * var(--ife-film-pad) + 2px);
-  --ife-film-h: calc(var(--pf-sheet-lanes, 1) * var(--ife-film-lane-h) + var(--ife-film-extra));
-  --ife-film-w: calc(var(--pf-sheet-lanes, 1) * var(--ife-film-lane-w) + var(--ife-film-extra));
-  --ife-film-bottom: calc(var(--ife-view-gap) + var(--ife-view-bar) + 12px);
-  --ife-stage-top: var(--ife-view-gap);
-  --ife-stage-right: var(--ife-view-gap);
-  --ife-stage-bottom: var(--ife-film-bottom);
-  --ife-stage-left: var(--ife-view-gap);
+  --ife-thumb: 64px;
+  --ife-view-edge: 24px;
+  --ife-view-bar: 38px;
+  --ife-view-under: calc(var(--ife-view-edge) + var(--ife-view-bar) + 12px);
+  --ife-view-side: 0px;
   position: fixed;
   inset: 0;
   z-index: 500;
@@ -8839,352 +8528,132 @@ img.pf-gulaboo-fallback {
   background: rgba(0, 0, 0, .62);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  color: var(--ife-text-1);
+  font-family: var(--ife-font);
 }
-#pf-lightbox-modal, #pf-lightbox-modal * { font-family: var(--ife-font) !important; }
 #pf-lightbox-modal.open { display: block; animation: ife-view-in var(--ife-t-enter) var(--ife-ease) backwards; }
 @keyframes ife-view-in { from { opacity: 0; } }
+#pf-lightbox-modal [hidden] { display: none !important; }
+#pf-lightbox-modal[data-filmstrip-size="compact"] { --ife-thumb: 44px; }
+#pf-lightbox-modal[data-filmstrip-size="large"] { --ife-thumb: 104px; }
+#pf-lightbox-modal[data-filmstrip-view="scrubber"] { --ife-thumb: 28px; }
 
-#pf-lightbox-modal[data-filmstrip-size="compact"] { --ife-film-size: min(64px, 11vh); }
-#pf-lightbox-modal[data-filmstrip-size="large"] { --ife-film-size: min(132px, 20vh); }
-#pf-lightbox-modal[data-filmstrip-view="scrubber"] { --ife-film-h: 44px; --ife-film-w: 44px; }
-#pf-lightbox-modal:not([data-filmstrip-visibility="hide"])[data-filmstrip-position="bottom"] { --ife-stage-bottom: calc(var(--ife-film-bottom) + var(--ife-film-h) + var(--ife-view-gap)); }
-#pf-lightbox-modal:not([data-filmstrip-visibility="hide"])[data-filmstrip-position="top"] { --ife-stage-top: calc(var(--pf-lightbox-toolbar-height) + var(--ife-film-h) + var(--ife-view-gap)); }
-#pf-lightbox-modal:not([data-filmstrip-visibility="hide"])[data-filmstrip-position="left"] { --ife-stage-left: calc(var(--ife-film-w) + 2 * var(--ife-view-gap)); }
-#pf-lightbox-modal:not([data-filmstrip-visibility="hide"])[data-filmstrip-position="right"] { --ife-stage-right: calc(var(--ife-film-w) + 2 * var(--ife-view-gap)); }
-
-/* ---------- Media ---------- */
-#pf-lightbox-stage {
-  position: absolute;
-  inset: var(--ife-stage-top) var(--ife-stage-right) var(--ife-stage-bottom) var(--ife-stage-left);
-  z-index: 501;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  container-type: size;
-}
-#pf-lightbox-img {
-  flex: none;
-  width: min(100cqw, calc(100cqh * var(--ife-photo-ratio, 1)), var(--ife-photo-width, 100cqw));
-  height: auto;
-  aspect-ratio: var(--ife-photo-ratio, 1);
-  border-radius: var(--ife-r-box);
-  box-shadow: var(--ife-shadow-media);
-  cursor: pointer;
-  user-select: none;
-  touch-action: none;
-  transition: transform var(--ife-t-hover) var(--ife-ease), opacity var(--ife-t-hover);
-}
-#pf-lightbox-img.is-gesture-zooming { transition-property: opacity; }
-#pf-lightbox-img.pf-original-size { width: var(--ife-photo-width); }
-#pf-lightbox-img:focus { outline: none; }
-#pf-lightbox-img:is(.pf-slide-next-enter, .pf-slide-prev-enter, .pf-slide-fade-enter) { animation: ife-view-swap var(--ife-t-enter) var(--ife-ease) backwards; }
-#pf-lightbox-img.pf-slide-next-enter { --ife-from: 24px; }
-#pf-lightbox-img.pf-slide-prev-enter { --ife-from: -24px; }
+/* ---------- Photo ---------- */
+#pf-lightbox-stage { position: absolute; inset: 24px calc(24px + var(--ife-view-side)) 24px 24px; display: grid; place-items: center; container-type: size; transition: right var(--ife-t-move) var(--ife-ease); }
+#ife-view-photo { position: relative; width: min(100cqw, calc(100cqh * var(--ife-photo-ratio, 1)), var(--ife-photo-width, 100cqw)); aspect-ratio: var(--ife-photo-ratio, 1); }
+#ife-view-zoom { position: absolute; inset: 0; overflow: hidden; border-radius: var(--ife-r-box); box-shadow: var(--ife-shadow-media); cursor: zoom-in; touch-action: none; user-select: none; }
+#ife-view-zoom.is-zoomed { cursor: grab; }
+#ife-view-zoom.is-zoomed:active { cursor: grabbing; }
+.is-loading > #ife-view-zoom { opacity: 0; }
+#pf-lightbox-img { display: block; width: 100%; height: 100%; max-width: none; transition: transform var(--ife-t-hover) var(--ife-ease); }
+.is-moving > #pf-lightbox-img { transition: none; }
 #pf-lightbox-img.ife-sharpen { animation: ife-sharpen .35s var(--ife-ease) backwards; }
-@keyframes ife-view-swap { from { opacity: 0; transform: translateX(var(--ife-from, 0)); } }
 @keyframes ife-sharpen { from { filter: blur(10px); opacity: .55; } }
 
-#pf-lightbox-loader { position: absolute; top: 50%; left: 50%; z-index: 502; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; transition: opacity var(--ife-t-hover); }
+.ife-view-stack { position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; gap: 8px; transition: opacity var(--ife-t-enter); }
+.ife-view-stack .ife-icon-btn { box-shadow: 0 8px 24px rgba(0, 0, 0, .45); }
+#pf-lightbox-loader { position: absolute; top: 50%; left: calc((100% - var(--ife-view-side)) / 2); transform: translate(-50%, -50%); opacity: 0; pointer-events: none; transition: opacity var(--ife-t-hover); }
 #pf-lightbox-loader.active.visible { opacity: 1; }
 
-#pf-slideshow-progress { position: absolute; top: 0; left: 0; z-index: 509; width: 0; height: 3px; background: var(--ife-accent); opacity: 0; pointer-events: none; }
-#pf-slideshow-progress.active { opacity: 1; }
+/* ---------- Counter bar ---------- */
+#pf-lightbox-counter { position: absolute; bottom: var(--ife-view-edge); left: calc((100% - var(--ife-view-side)) / 2); z-index: 2; display: flex; align-items: center; gap: 10px; height: var(--ife-view-bar); padding: 0 16px 0 5px; box-sizing: border-box; transform: translateX(-50%); border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-pill); background: rgba(14, 14, 17, .72); box-shadow: var(--ife-shadow-tip); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); color: var(--ife-text-3); font-size: 12px; white-space: nowrap; transition: left var(--ife-t-move) var(--ife-ease), opacity var(--ife-t-enter), transform var(--ife-t-move) var(--ife-ease); }
+.ife-counter-pos { position: relative; overflow: hidden; padding: 5px 11px; border-radius: var(--ife-r-pill); background: var(--ife-accent) !important; color: var(--ife-on-accent) !important; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ife-counter-pos span { background: none !important; color: inherit !important; }
+.ife-counter-pos > i { position: absolute; inset: auto 0 0; height: 3px; transform: scaleX(0); transform-origin: left; background: rgba(0, 0, 0, .55); }
+.ife-counter-pos > i.run { animation: ife-view-wait var(--ife-wait) linear; }
+@keyframes ife-view-wait { to { transform: scaleX(1); } }
+.ife-view-step { display: grid; place-items: center; width: 28px; height: 28px; margin: 0 -4px; padding: 0; border: 0; border-radius: 50%; background: none !important; color: var(--ife-text-2) !important; cursor: pointer; }
+.ife-view-step:hover { background: var(--ife-veil-3) !important; color: var(--ife-text-0) !important; }
+.ife-view-step:disabled { opacity: .3; pointer-events: none; }
+.ife-view-step.touch { display: none; }
+.ife-view-hint { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 2px; border: 0; background: none !important; color: var(--ife-text-3) !important; font-size: 12px; cursor: pointer; }
+.ife-view-hint:hover { color: var(--ife-text-0) !important; }
+:is(.ife-view-step, .ife-view-hint, .pf-glider-item, #pf-filmstrip-scrubber-range):focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 2px; border-radius: var(--ife-r-sm); }
 
-/* ---------- Top: title left, round buttons right ---------- */
-#pf-lightbox-topbar {
-  position: absolute;
-  inset: 12px var(--ife-view-gap) auto;
-  z-index: 508;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  pointer-events: none;
-}
-#pf-lightbox-title {
-  min-width: 0;
-  max-width: min(420px, 34vw);
-  padding: 0 16px;
-  box-sizing: border-box;
-  border: 1px solid var(--ife-line-glass);
-  border-radius: var(--ife-r-pill);
-  background: rgba(14, 14, 17, .72);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  color: var(--ife-text-0);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  line-height: 34px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  pointer-events: auto;
-}
-#pf-lightbox-title a { color: inherit !important; text-decoration: none; }
-.ife-viewer-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; pointer-events: auto; }
-.ife-viewer-gap { width: 8px; }
-.pf-play-dropdown-container, .pf-filmstrip-control { position: relative; }
-
-.pf-play-dropdown {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  display: grid;
-  gap: 10px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-6px);
-  transition: opacity var(--ife-t-hover) var(--ife-ease), transform var(--ife-t-hover) var(--ife-ease), visibility 0s linear var(--ife-t-hover);
-}
-.pf-play-dropdown::before { content: ''; position: absolute; inset: -10px 0 100%; }
-.pf-play-dropdown-container:is(:hover, :focus-within) .pf-play-dropdown { opacity: 1; visibility: visible; transform: none; transition-delay: .2s, .2s, .2s; }
-
-#pf-filmstrip-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 1;
-  width: 316px;
-  max-height: calc(100vh - 80px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-#pf-filmstrip-menu:not([hidden]) { display: grid; gap: 8px; }
-#pf-filmstrip-menu .ife-seg { margin-bottom: 6px; }
-#pf-filmstrip-menu .ife-seg > button { padding: 0 4px; }
-.ife-menu-rows { margin: 0 -6px; }
-#pf-filmstrip-menu[hidden], #pf-filmstrip-menu [hidden] { display: none; }
-
-/* ---------- Bottom: position, arrows, keys ---------- */
-#pf-lightbox-counter, #pf-lightbox-counter-pill {
-  position: absolute;
-  bottom: var(--ife-view-gap);
-  left: 50%;
-  z-index: 507;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 12px;
-}
-#pf-lightbox-counter {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: var(--ife-view-bar);
-  padding: 0 16px 0 5px;
-  box-sizing: border-box;
-  border: 1px solid var(--ife-line-glass);
-  border-radius: var(--ife-r-pill);
-  background: rgba(14, 14, 17, .72);
-  box-shadow: var(--ife-shadow-tip);
-  color: var(--ife-text-3);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-}
-.ife-counter-pos, #pf-lightbox-counter-pill {
-  padding: 4px 11px;
-  border-radius: var(--ife-r-pill);
-  background: var(--ife-accent) !important;
-  color: var(--ife-on-accent) !important;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.ife-counter-pos span, #pf-lightbox-counter-pill span { color: inherit !important; background: none !important; }
-.ife-counter-hint { display: inline-flex; align-items: center; gap: 6px; }
-:is(#pf-lightbox-prev, #pf-lightbox-next) {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent !important;
-  color: var(--ife-text-2) !important;
-  cursor: pointer;
-  transition: background var(--ife-t-hover), color var(--ife-t-hover), transform var(--ife-t-tap) var(--ife-ease);
-}
-:is(#pf-lightbox-prev, #pf-lightbox-next):hover { background: var(--ife-veil-2) !important; color: var(--ife-text-0) !important; }
-:is(#pf-lightbox-prev, #pf-lightbox-next):active { transform: scale(.94); }
-:is(#pf-lightbox-prev, #pf-lightbox-next):disabled { opacity: .3; pointer-events: none; }
-#pf-lightbox-prev { margin-right: -8px; }
-#pf-lightbox-counter-pill { opacity: 0; pointer-events: none; transition: opacity var(--ife-t-enter) var(--ife-ease); }
-#pf-lightbox-counter-pill.show { opacity: 1; }
-
-/* ---------- Filmstrip: equal 4:5 tiles, 1 to 4 lanes ---------- */
-:is(#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber) {
-  position: absolute;
-  bottom: var(--ife-film-bottom);
-  left: 0;
-  right: 0;
-  z-index: 505;
-  margin-inline: auto;
-  box-sizing: border-box;
-  border: 1px solid var(--ife-line-glass);
-  background: rgba(14, 14, 17, .72);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: var(--ife-shadow-tip);
-}
-#pf-lightbox-glider {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(var(--pf-sheet-lanes, 1), var(--ife-film-lane-h));
-  grid-auto-columns: var(--ife-film-lane-w);
-  gap: var(--ife-film-gap);
-  width: max-content;
-  max-width: calc(100% - 2 * var(--ife-view-gap));
-  height: var(--ife-film-h);
-  padding: var(--ife-film-pad);
-  overflow: auto hidden;
-  border-radius: var(--ife-r-box);
-  scrollbar-width: none;
-}
+/* ---------- Filmstrip: bare thumbnails over the photo ---------- */
+#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber { position: absolute; right: calc(24px + var(--ife-view-side)); bottom: var(--ife-view-under); left: 24px; z-index: 1; transition: opacity var(--ife-t-enter), transform var(--ife-t-move) var(--ife-ease), right var(--ife-t-move) var(--ife-ease); }
+#pf-lightbox-glider { display: flex; gap: 6px; padding: 4px; overflow: auto; scrollbar-width: none; overscroll-behavior: contain; pointer-events: none; }
 #pf-lightbox-glider::-webkit-scrollbar { display: none; }
-.pf-glider-item {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--ife-r-sm);
-  background: var(--ife-bg-media) !important;
-  opacity: .6;
-  cursor: pointer;
-  transition: opacity var(--ife-t-hover);
-}
+#pf-lightbox-glider::before, #pf-lightbox-glider::after { content: ''; margin: auto; }
+.pf-glider-item { flex: none; width: calc(var(--ife-thumb) * .8); height: var(--ife-thumb); padding: 0; overflow: hidden; border: 0; border-radius: var(--ife-r-sm); background: var(--ife-bg-media) !important; filter: brightness(.55); box-shadow: 0 4px 14px rgba(0, 0, 0, .5); cursor: pointer; pointer-events: auto; transition: filter var(--ife-t-hover); }
 .pf-glider-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pf-glider-item:is(:hover, .active, :focus-visible) { opacity: 1; }
-.pf-glider-item:is(.active, :focus-visible) { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
+.pf-glider-item:is(:hover, .active, :focus-visible) { filter: none; }
+.pf-glider-item.active { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
+[data-filmstrip-position="top"] > #pf-lightbox-glider { top: 16px; bottom: auto; }
+:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) > #pf-lightbox-glider { top: 24px; flex-direction: column; width: calc(var(--ife-thumb) + 8px); }
+:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) > #pf-lightbox-glider > .pf-glider-item { width: var(--ife-thumb); height: calc(var(--ife-thumb) * 1.25); }
+[data-filmstrip-position="left"] > :is(#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber) { right: auto; left: 16px; }
+[data-filmstrip-position="right"] > :is(#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber) { right: calc(16px + var(--ife-view-side)); left: auto; }
+[data-filmstrip-position="top"]:not([data-filmstrip-visibility="hide"]) .ife-view-stack { top: calc(var(--ife-thumb) + 24px); }
+[data-filmstrip-position="right"]:not([data-filmstrip-visibility="hide"]) .ife-view-stack { right: calc(var(--ife-thumb) + 24px); }
 
-#pf-lightbox-modal[data-filmstrip-position="top"] :is(#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber) { top: var(--pf-lightbox-toolbar-height); bottom: auto; }
-#pf-lightbox-modal:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) #pf-lightbox-glider {
-  top: var(--pf-lightbox-toolbar-height);
-  bottom: var(--ife-film-bottom);
-  grid-auto-flow: row;
-  grid-template: none / repeat(var(--pf-sheet-lanes, 1), var(--ife-film-lane-w));
-  grid-auto-rows: var(--ife-film-lane-h);
-  align-content: start;
-  width: var(--ife-film-w);
-  height: fit-content;
-  max-height: calc(100% - var(--pf-lightbox-toolbar-height) - var(--ife-film-bottom));
-  margin: auto 0;
-  overflow: hidden auto;
-}
-#pf-lightbox-modal[data-filmstrip-position="left"] :is(#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber) { left: var(--ife-view-gap); right: auto; }
-#pf-lightbox-modal[data-filmstrip-position="right"] :is(#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber) { left: auto; right: var(--ife-view-gap); }
-
-/* Grip on the inner edge: click or drag for the contact sheet. */
-#pf-filmstrip-sheet-handle {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--ife-film-bottom) + var(--ife-film-h) - 8px);
-  z-index: 506;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 16px;
-  padding: 0;
-  transform: translateX(-50%);
-  border: 1px solid var(--ife-line-glass-strong);
-  border-radius: var(--ife-r-pill);
-  background: var(--ife-bg-3) !important;
-  cursor: grab;
-  touch-action: none;
-  transition: border-color var(--ife-t-hover);
-}
-#pf-filmstrip-sheet-handle::before { content: ''; width: 18px; height: 2px; border-radius: 2px; background: var(--ife-text-3); }
-#pf-filmstrip-sheet-handle:is(:hover, :focus-visible, .is-dragging) { border-color: var(--ife-accent); outline: none; }
-#pf-filmstrip-sheet-handle.is-dragging { cursor: grabbing; }
-#pf-lightbox-modal[data-filmstrip-position="top"] #pf-filmstrip-sheet-handle { top: calc(var(--pf-lightbox-toolbar-height) + var(--ife-film-h) - 8px); bottom: auto; }
-#pf-lightbox-modal:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) #pf-filmstrip-sheet-handle { top: calc((100% + var(--pf-lightbox-toolbar-height) - var(--ife-film-bottom)) / 2); bottom: auto; width: 16px; height: 44px; transform: translateY(-50%); }
-#pf-lightbox-modal:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) #pf-filmstrip-sheet-handle::before { width: 2px; height: 18px; }
-#pf-lightbox-modal[data-filmstrip-position="left"] #pf-filmstrip-sheet-handle { left: calc(var(--ife-view-gap) + var(--ife-film-w) - 8px); }
-#pf-lightbox-modal[data-filmstrip-position="right"] #pf-filmstrip-sheet-handle { left: auto; right: calc(var(--ife-view-gap) + var(--ife-film-w) - 8px); }
-
-.pf-filmstrip-preview {
-  --ife-preview-w: min(480px, calc(var(--pf-preview-available-width) - 12px), calc(min(560px, var(--pf-preview-available-height) - 36px) * var(--pf-preview-image-ratio, 1)));
-  position: absolute;
-  z-index: 510;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  padding: 6px;
-  box-sizing: border-box;
-  border: 1px solid var(--ife-line-glass);
-  border-radius: var(--ife-r-panel);
-  background: var(--ife-glass-tip);
-  box-shadow: var(--ife-shadow-card);
-  color: var(--ife-text-3);
-  font-size: 12px;
-  line-height: 18px;
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-}
-.pf-filmstrip-preview img { width: var(--ife-preview-w); height: calc(var(--ife-preview-w) / var(--pf-preview-image-ratio, 1)); border-radius: var(--ife-r-sm); object-fit: contain; }
-.pf-filmstrip-preview[data-awaiting-sharp-preview] { visibility: hidden; }
-
-/* ---------- Slider instead of thumbnails ---------- */
-#pf-lightbox-filmstrip-scrubber {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  width: min(460px, calc(100% - 32px));
-  height: var(--ife-film-h);
-  padding: 0 16px 0 7px;
-  border-radius: var(--ife-r-pill);
-  color: var(--ife-text-3);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.pf-filmstrip-scrubber-track { position: relative; height: 28px; }
-#pf-filmstrip-loaded-ranges { position: absolute; inset: 12px 0 auto; height: 4px; overflow: hidden; border-radius: 2px; background: var(--ife-veil-3); pointer-events: none; }
-#pf-filmstrip-loaded-ranges span { position: absolute; inset-block: 0; left: var(--pf-loaded-start); width: var(--pf-loaded-length); background: var(--ife-accent-line) !important; }
+/* ---------- Slider: the lit part of the track is already loaded ---------- */
+#pf-lightbox-filmstrip-scrubber { width: min(460px, calc(100% - 48px - var(--ife-view-side))); height: 28px; margin-inline: auto; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .7)); }
+[data-filmstrip-position="top"] > #pf-lightbox-filmstrip-scrubber { top: 16px; bottom: auto; }
+#pf-filmstrip-loaded-ranges { position: absolute; inset: 12px 0 auto; height: 4px; overflow: hidden; border-radius: 2px; background: rgba(255, 255, 255, .25); pointer-events: none; }
+#pf-filmstrip-loaded-ranges span { position: absolute; inset-block: 0; left: var(--pf-loaded-start); width: var(--pf-loaded-length); background: var(--ife-accent-line); }
 #pf-filmstrip-scrubber-range { appearance: none; position: relative; display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent !important; cursor: pointer; }
-#pf-filmstrip-scrubber-range::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ife-text-0); }
-#pf-filmstrip-scrubber-range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ife-text-0); }
-#pf-filmstrip-scrubber-range:focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 2px; border-radius: var(--ife-r-pill); }
-#pf-lightbox-modal:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) #pf-lightbox-filmstrip-scrubber {
-  top: var(--pf-lightbox-toolbar-height);
-  bottom: var(--ife-film-bottom);
-  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
-  justify-items: center;
-  width: var(--ife-film-w);
-  height: min(320px, calc(100% - var(--pf-lightbox-toolbar-height) - var(--ife-film-bottom)));
-  margin: auto 0;
-  padding: 7px 0 12px;
-  font-size: 11px;
-}
-#pf-lightbox-modal:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) .pf-filmstrip-scrubber-track { width: 28px; height: 100%; }
-#pf-lightbox-modal:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) #pf-filmstrip-scrubber-range { writing-mode: vertical-lr; direction: ltr; }
-#pf-lightbox-modal:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) #pf-filmstrip-loaded-ranges { inset: 0 auto 0 12px; width: 4px; height: auto; }
-#pf-lightbox-modal:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) #pf-filmstrip-loaded-ranges span { inset: var(--pf-loaded-start) 0 auto; width: 100%; height: var(--pf-loaded-length); }
+#pf-filmstrip-scrubber-range::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--ife-accent); }
+#pf-filmstrip-scrubber-range::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--ife-accent); }
+:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) > #pf-lightbox-filmstrip-scrubber { top: 24px; width: 28px; height: min(460px, calc(100% - 24px - var(--ife-view-under))); margin-block: auto; margin-inline: 0; }
+:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) #pf-filmstrip-scrubber-range { writing-mode: vertical-lr; direction: ltr; }
+:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) #pf-filmstrip-loaded-ranges { inset: 0 auto 0 12px; width: 4px; height: auto; }
+:is([data-filmstrip-position="left"], [data-filmstrip-position="right"]) #pf-filmstrip-loaded-ranges span { inset: var(--pf-loaded-start) 0 auto; width: 100%; height: var(--pf-loaded-length); }
 
-#pf-lightbox-modal :is(#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber, #pf-filmstrip-sheet-handle, .pf-filmstrip-preview, .pf-filmstrip-preview img)[hidden] { display: none; }
+#ife-view-peek { position: absolute; z-index: 3; width: 240px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--ife-r-lg); background: var(--ife-bg-media); box-shadow: var(--ife-shadow-card), 0 0 0 1px var(--ife-line-glass-strong); pointer-events: none; }
+#ife-view-peek img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* ---------- Idle ---------- */
-#pf-lightbox-modal :is(#pf-lightbox-topbar, #pf-lightbox-counter, #pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber, #pf-filmstrip-sheet-handle) { transition: opacity var(--ife-t-enter) var(--ife-ease), visibility 0s; }
+/* ---------- Info card: the photo moves aside for it ---------- */
+#ife-view-card { position: absolute; top: var(--ife-card-gap); right: var(--ife-card-gap); bottom: var(--ife-card-gap); z-index: 4; display: flex; flex-direction: column; width: var(--ife-card-w); box-sizing: border-box; border: 1px solid var(--ife-line-glass); border-radius: var(--ife-r-card); background: var(--ife-glass-card); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: var(--ife-shadow-card); font-size: 13px; transform: translateX(calc(100% + 24px)); visibility: hidden; transition: transform var(--ife-t-move) var(--ife-ease), visibility 0s linear var(--ife-t-move); }
+.info > #ife-view-card { transform: none; visibility: visible; transition-delay: 0s; }
+#ife-view-card > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 18px 14px; border-bottom: 1px solid var(--ife-line-glass); }
+#ife-view-card > header > div { min-width: 0; }
+#pf-lightbox-title { color: var(--ife-text-0) !important; font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; overflow-wrap: anywhere; text-decoration: none; }
+#pf-lightbox-title[href]:hover, #ife-view-by a:hover { text-decoration: underline; }
+#ife-view-by { margin-top: 4px; color: var(--ife-text-3); }
+#ife-view-by a { color: var(--ife-text-1) !important; font-weight: 600; text-decoration: none; }
+.ife-view-card-body { flex: 1; display: grid; align-content: start; gap: 16px; padding: 18px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ife-view-card-body .ife-facts { margin: 0; }
+.ife-view-card-body > .ife-chips:empty { display: none; }
+.ife-view-saves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ife-view-saves > #pf-tb-save-all { border: 1px solid var(--ife-line-3); background: transparent !important; color: var(--ife-text-1) !important; }
+.ife-view-card-body > section { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--ife-line-glass); }
+.ife-view-card-body h3 { margin: 0; color: var(--ife-text-0); font-size: 14px; font-weight: 600; }
+.ife-view-option { display: grid; gap: 8px; }
+.ife-view-option > span { color: var(--ife-text-3); font-size: 12px; }
+.ife-view-option .ife-seg { height: 36px; }
+.ife-view-option .ife-seg > button { min-width: 0; height: 100%; padding: 0 4px; }
+
+/* ---------- Controls leave. The photo does not move. ---------- */
 #pf-lightbox-modal.hide-hud { cursor: none; }
-#pf-lightbox-modal.hide-hud :is(#pf-lightbox-topbar, #pf-lightbox-counter),
-#pf-lightbox-modal.hide-hud[data-filmstrip-visibility="auto"] :is(#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber, #pf-filmstrip-sheet-handle, .pf-filmstrip-preview) {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--ife-t-enter) var(--ife-ease), visibility 0s linear var(--ife-t-enter);
-}
+.hide-hud :is(.ife-view-stack, #pf-lightbox-counter), .hide-hud:not([data-filmstrip-visibility="show"]) > :is(#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber) { opacity: 0; visibility: hidden; pointer-events: none; }
+.hide-hud > #pf-lightbox-counter { transform: translate(-50%, 14px); }
+.hide-hud:not([data-filmstrip-visibility="show"]) > :is(#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber) { transform: translateY(14px); }
+.hide-hud[data-filmstrip-position="top"]:not([data-filmstrip-visibility="show"]) > :is(#pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber) { transform: translateY(-14px); }
+.hide-hud :is(.ife-view-stack, #pf-lightbox-counter, #pf-lightbox-glider, #pf-lightbox-filmstrip-scrubber) { transition: opacity var(--ife-t-enter), transform var(--ife-t-move) var(--ife-ease), visibility 0s linear var(--ife-t-enter); }
 
-/* ---------- Phones: black, no blur, 44px targets ---------- */
-@media (max-width: 760px) {
-  #pf-lightbox-modal { --pf-lightbox-toolbar-height: 112px; --ife-view-bar: 44px; --ife-film-size: 64px; --ife-stage-left: 0px; --ife-stage-right: 0px; background: #000; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  #pf-lightbox-title, .ife-counter-hint, .ife-viewer-gap { display: none; }
-  #pf-lightbox-topbar { inset-inline: 8px; justify-content: flex-end; }
-  #pf-lightbox-modal .ife-icon-btn:not(.sm) { width: 44px; height: 44px; }
-  :is(#pf-lightbox-prev, #pf-lightbox-next) { width: 44px; height: 44px; }
-  #pf-lightbox-counter { padding-right: 4px; }
-  #pf-lightbox-img { border-radius: 0; box-shadow: none; }
-  #pf-filmstrip-menu { position: fixed; inset: auto 0 0; width: 100%; border-radius: var(--ife-r-sheet) var(--ife-r-sheet) 0 0; }
+@media (min-width: 861px) { #pf-lightbox-modal.info { --ife-view-side: calc(var(--ife-card-w) + var(--ife-card-gap)); } }
+@media (max-width: 1100px) { .info .ife-view-hint { display: none; } }
+
+/* ---------- Phones: black, no blur, 44px targets, the card is a bottom sheet ---------- */
+@media (max-width: 860px) {
+  #pf-lightbox-modal { --ife-thumb: 56px; --ife-view-edge: 18px; --ife-view-bar: 52px; background: #000; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  #pf-lightbox-modal[data-filmstrip-size="large"] { --ife-thumb: 72px; }
+  #pf-lightbox-stage { inset: 0; }
+  #ife-view-photo { position: static; }
+  #ife-view-zoom { position: relative; width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+  #pf-lightbox-modal .ife-view-stack { top: 10px; right: 10px; grid-auto-flow: column; }
+  .ife-view-stack .ife-icon-btn, #ife-card-close { width: 44px; height: 44px; }
+  .ife-view-hint, .ife-view-keys, .ife-view-option[data-key="pfLightboxFilmstripPosition"] { display: none !important; }
+  #pf-lightbox-counter { gap: 4px; padding: 4px; }
+  .ife-counter-pos { padding: 12px 16px; }
+  .ife-view-step, .ife-view-step.touch { display: grid; width: 44px; height: 44px; margin: 0; }
+  #pf-lightbox-glider { right: 0; left: 0; padding: 4px 12px; }
+  #ife-view-card { top: auto; right: 0; bottom: 0; left: 0; width: 100%; max-height: 78vh; border-radius: var(--ife-r-sheet) var(--ife-r-sheet) 0 0; background: var(--ife-glass-menu); transform: translateY(110%); }
+  .ife-view-option .ife-seg { height: 44px; }
+  .ife-view-saves .ife-btn { height: 44px; }
 }
+@media (prefers-reduced-motion: reduce) { #pf-lightbox-modal, #pf-lightbox-modal * { transition-duration: 0s !important; animation-duration: 0s !important; } }
 /* =========================================================
    PAGE HEADER
    ========================================================= */
@@ -9775,27 +9244,27 @@ function readPaletteGroups() {
       },
       {
         icon: 'play', title: 'Slideshow speed', sub: pfSlideshowSpeed + (pfSlideshowSpeed === 1 ? ' second' : ' seconds') + ' per photo', words: 'viewer autoplay interval', value: pfSlideshowSpeed,
-        options: [[1, '1'], [2, '2'], [3, '3'], [5, '5'], [8, '8'], [10, '10']],
+        options: VIEWER_OPTIONS.pfSlideshowSpeed,
         set: function (v) { setViewerSetting('pfSlideshowSpeed', v); },
       },
       {
         icon: 'filmstrip', title: 'Filmstrip', words: 'viewer thumbnails strip slider scrubber', value: pfLightboxFilmstripView,
-        options: [['expanded', 'Thumbnails'], ['scrubber', 'Slider']],
+        options: VIEWER_OPTIONS.pfLightboxFilmstripView,
         set: function (v) { setViewerSetting('pfLightboxFilmstripView', v); },
       },
       {
         icon: 'filmstrip', title: 'Filmstrip visibility', words: 'viewer thumbnails strip hide show', value: pfLightboxFilmstripVisibility,
-        options: [['auto', 'With controls'], ['show', 'Always'], ['hide', 'Never']],
+        options: VIEWER_OPTIONS.pfLightboxFilmstripVisibility,
         set: function (v) { setViewerSetting('pfLightboxFilmstripVisibility', v); },
       },
       {
         icon: 'filmstrip', title: 'Filmstrip position', words: 'viewer thumbnails strip side', value: pfLightboxFilmstripPosition,
-        options: [['bottom', 'Bottom'], ['top', 'Top'], ['left', 'Left'], ['right', 'Right']],
+        options: VIEWER_OPTIONS.pfLightboxFilmstripPosition,
         set: function (v) { setViewerSetting('pfLightboxFilmstripPosition', v); },
       },
       {
         icon: 'filmstrip', title: 'Filmstrip size', words: 'viewer thumbnails strip', value: pfLightboxFilmstripSize,
-        options: [['compact', 'Small'], ['regular', 'Medium'], ['large', 'Large']],
+        options: VIEWER_OPTIONS.pfLightboxFilmstripSize,
         set: function (v) { setViewerSetting('pfLightboxFilmstripSize', v); },
       },
       { icon: 'save', title: 'Download queue', sub: downloadStatusLabel || 'Queue and history', words: 'downloads history', run: openDownloadDialog },
@@ -10102,33 +9571,9 @@ const batchDownloadMarkup = `
 `;
 
 const body_inject = `
-<div id="fap-gal" style=""></div>
 <div class="pf-loader-skeleton"></div>
 <div id='overlay'>
   <div id="overlay-progress">Loading...</div>
-</div>
-<div id="pf-grid-modal">
-  <div id="pf-grid-header">
-    <div>
-      <div id="pf-grid-title">Gallery Grid</div>
-      <div id="pf-grid-progress" role="status"></div>
-    </div>
-    <div id="pf-grid-controls">
-      <button type="button" class="pf-col-btn" id="pf-btn-grid-info">ⓘ</button>
-      <button type="button" class="pf-col-btn" id="pf-btn-select-10">Select 10</button>
-      <button type="button" class="pf-col-btn" id="pf-btn-select-all">Select All</button>
-      <button type="button" class="pf-col-btn" data-cols="2">2 Cols</button>
-      <button type="button" class="pf-col-btn" data-cols="3">3 Cols</button>
-      <button type="button" class="pf-col-btn active" data-cols="4">4 Cols</button>
-      <button type="button" id="pf-grid-close" title="Close Grid (Esc)">&times;</button>
-    </div>
-  </div>
-  <div id="pf-grid-body">
-    <div id="pf-grid-masonry" class="cols-4"></div>
-  </div>
-  <button type="button" id="pf-scroll-top" title="Scroll to Top">
-    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-  </button>
 </div>
 ${batchDownloadMarkup}
 `;
@@ -10163,10 +9608,6 @@ var pfLightboxFilmstripSize = GM_getValue('pfLightboxFilmstripSize', 'regular');
 if (!/^(compact|regular|large)$/.test(pfLightboxFilmstripSize)) pfLightboxFilmstripSize = 'regular';
 var pfLightboxFilmstripVisibility = GM_getValue('pfLightboxFilmstripVisibility', 'auto');
 if (!/^(auto|show|hide)$/.test(pfLightboxFilmstripVisibility)) pfLightboxFilmstripVisibility = 'auto';
-var pfLightboxFilmstripSpotlight = GM_getValue('pfLightboxFilmstripSpotlight', true) !== false;
-var pfLightboxContactSheet = GM_getValue('pfLightboxContactSheet', false) === true;
-var pfLightboxContactSheetLanes = Number(GM_getValue('pfLightboxContactSheetLanes', 2));
-if (![2, 3, 4].includes(pfLightboxContactSheetLanes)) pfLightboxContactSheetLanes = 2;
 var pfLightboxFilmstripView = GM_getValue('pfLightboxFilmstripView',
   GM_getValue('pfLightboxFilmstripCollapsed', false) === true && GM_getValue('pfLightboxFilmstripStyle', '') === 'scrubber'
     ? 'scrubber' : 'expanded',
@@ -12403,16 +11844,16 @@ function createPageLinks(items) {
 // ===================== [GALLERY PAGE] =====================
 // /pictures/{id}/{title}, /gallery/{id} and /gallery.php?gid={id}
 
-function getPageGalleryId() {
-  return new URLSearchParams(location.search).get('gid') ||
-    location.pathname.match(/\/(?:gallery|pictures)\/(\d+)/)?.[1] ||
-    document.getElementById('galleryid_input')?.value || '';
+function getPageGalleryId(doc = document, url = location) {
+  return new URLSearchParams(url.search).get('gid') ||
+    url.pathname.match(/\/(?:gallery|pictures)\/(\d+)/)?.[1] ||
+    doc.getElementById('galleryid_input')?.value || '';
 }
 
-function readGalleryInfo() {
-  var menu = document.getElementById('menubar');
+function readGalleryInfo(doc = document, url = location) {
+  var menu = doc.getElementById('menubar');
   var clean = function (text) { return (text || '').replace(/\s+/g, ' ').trim(); };
-  var urlTitle = location.pathname.match(/^\/pictures\/\d+\/([^/]+)/)?.[1] || '';
+  var urlTitle = url.pathname.match(/^\/pictures\/\d+\/([^/]+)/)?.[1] || '';
   try { urlTitle = decodeURIComponent(urlTitle); } catch (e) { /* Keep the encoded title. */ }
 
   var profileUrl = menu?.querySelector('a[href*="profile.php?user="]')?.href || '';
@@ -12420,23 +11861,23 @@ function readGalleryInfo() {
     (profileUrl && new URL(profileUrl).searchParams.get('user')) || '';
 
   // "10,0 (1 votes)"
-  var rating = Array.from(document.querySelectorAll('font[color="#3366cc"]'), function (node) {
+  var rating = Array.from(doc.querySelectorAll('font[color="#3366cc"]'), function (node) {
     return node.textContent.match(/(\d+(?:[.,]\d+)?)\s*\((\d+)\s*votes?\)/i);
   }).find(Boolean);
 
   var readLinks = function (id) {
-    return Array.from(document.querySelectorAll('#' + id + ' a[href]'), function (link) {
+    return Array.from(doc.querySelectorAll('#' + id + ' a[href]'), function (link) {
       return { text: clean(link.textContent), href: link.href };
     }).filter(function (link) { return link.text; });
   };
 
   return {
-    id: getPageGalleryId(),
+    id: getPageGalleryId(doc, url),
     title: clean(menu?.querySelector('font[size="4"]')?.textContent) || clean(urlTitle.replace(/-/g, ' ')) ||
-      clean(document.title.replace(/\s*-\s*ImageFap.*$/i, '')) || 'Gallery',
+      clean(doc.title.replace(/\s*-\s*ImageFap.*$/i, '')) || 'Gallery',
     author: author,
     authorUrl: profileUrl || (author && 'https://www.imagefap.com/profile.php?user=' + encodeURIComponent(author)),
-    description: clean(document.getElementById('cnt_description')?.textContent),
+    description: clean(doc.getElementById('cnt_description')?.textContent),
     rating: rating && Number(rating[2]) ? { score: rating[1].replace(',', '.'), votes: Number(rating[2]) } : null,
     categories: readLinks('cnt_cats'),
     tags: readLinks('cnt_tags'),
@@ -12757,6 +12198,7 @@ function cleanGalleryPageDOM() {
   var photos = readGalleryPhotos(gallery);
   if (!photos.length) return;
   var info = readGalleryInfo();
+  galleryInfos[info.id] = info;
   var pages = readGalleryPages(gallery);
   var total = Math.max(photos.length, photos[0].total);
   var frame = createPage('gallery');
@@ -17265,7 +16707,7 @@ function toAbsoluteUrl(url) {
     document.body.dataset.pfGodModeInit = '1';
 
     try {
-      if (!document.getElementById('pf-grid-modal')) document.body.insertAdjacentHTML('beforeend', body_inject);
+      if (!document.getElementById('overlay')) document.body.insertAdjacentHTML('beforeend', body_inject);
 
       applySiteTheme();
       applyDensity();
@@ -17274,10 +16716,9 @@ function toAbsoluteUrl(url) {
       // Base64 fallbacks are local, so this never requests an external fallback asset.
       initPFGulabooImageFallbacks();
       dispatchPageCleaners();
-      setupDownloadInterceptor();
       initGalleryListeners();
       setupMenuCommands();
-      setupGridModalEvents();
+      buildGridModalDOM();
       setupDownloadDialog();
       setupPalette();
       setupGridDownloadEvents();
@@ -17669,7 +17110,7 @@ function toAbsoluteUrl(url) {
       }
 
       var downloadAlbum = galId && catalogCard ? readCatalogDownloadAlbum(catalogCard) : null;
-      var titleHint = downloadAlbum?.title || extractPageTitleForElement(galThumb || target);
+      var titleHint = downloadAlbum?.title || (albumCard && galleryInfos[galId]?.title) || extractPageTitleForElement(galThumb || target);
       preRun(photoId, galId, titleHint, expectedCount, {
         targetThumb: clickedThumb,
         targetHref: href,
@@ -17841,104 +17282,61 @@ function resumeDownloadQueue() {
   startNextDownloadBatch(true);
 }
 
-// ===================== [MASONRY GRID MODAL & QUICK JUMP] =====================
+// ===================== [PHOTO GRID] =====================
+// Every photo of a gallery on one screen: open one, or pick several to download.
 
-var currentGridCols = 4;
 var isGridOpen = false;
-var gridOriginalLoader = null;
+const GRID_SIZES = [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']];
 
 function buildGridModalDOM() {
-  if (!document.getElementById('pf-grid-download-bar')) {
-    document.body.insertAdjacentHTML('beforeend', batchDownloadMarkup);
-  }
-  if (document.getElementById('pf-grid-modal')) {
-    var controls = document.getElementById('pf-grid-controls');
-    if (controls && !document.getElementById('pf-btn-grid-info')) {
-      var infoBtn = document.createElement('button');
-      infoBtn.type = 'button';
-      infoBtn.className = 'pf-col-btn';
-      infoBtn.id = 'pf-btn-grid-info';
-      infoBtn.textContent = 'INFO';
-      controls.insertBefore(infoBtn, controls.firstChild);
-    }
-    setupGridModalEvents();
-    setupGridDownloadEvents();
-    return;
-  }
-
+  if (document.getElementById('pf-grid-modal')) return;
   var modal = document.createElement('div');
   modal.id = 'pf-grid-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-labelledby', 'pf-grid-title');
   modal.innerHTML = `
-    <div id="pf-grid-header">
-      <div>
-        <div id="pf-grid-title">Gallery Grid</div>
-        <div id="pf-grid-progress" role="status"></div>
-      </div>
-      <div id="pf-grid-controls">
-        <button type="button" class="pf-col-btn" id="pf-btn-grid-info">INFO</button>
-        <button type="button" class="pf-col-btn" id="pf-btn-select-10">Select 10</button>
-        <button type="button" class="pf-col-btn" id="pf-btn-select-all">Select All</button>
-        <button type="button" class="pf-col-btn" data-cols="2">2 Cols</button>
-        <button type="button" class="pf-col-btn" data-cols="3">3 Cols</button>
-        <button type="button" class="pf-col-btn active" data-cols="4">4 Cols</button>
-        <button type="button" id="pf-grid-close" title="Close Grid (Esc)">&times;</button>
-      </div>
-    </div>
-    <div id="pf-grid-body">
-      <div id="pf-grid-masonry" class="cols-4"></div>
-    </div>
-    <button type="button" id="pf-scroll-top" title="Scroll to Top">
-      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-    </button>
+    <header>
+      <div><h2 id="pf-grid-title">Gallery</h2><p id="pf-grid-progress" role="status"></p></div>
+      <div class="ife-seg" role="group" aria-label="Thumbnail size" style="--n:${GRID_SIZES.length}"><i></i>${GRID_SIZES.map(function (size) {
+        return `<button type="button" data-grid-size="${size[0]}">${size[1]}</button>`;
+      }).join('')}</div>
+      <button type="button" class="ife-chip" id="pf-btn-select-10">Select 10</button>
+      <button type="button" class="ife-chip" id="pf-btn-select-all">Select all</button>
+      ${ifeIconButton('pf-grid-close', 'x', 'Close grid')}
+    </header>
+    <div id="pf-grid-body"><div id="pf-grid-masonry"></div></div>
   `;
   document.body.appendChild(modal);
 
-  setupGridModalEvents();
-  setupGridDownloadEvents();
+  document.getElementById('pf-grid-close').addEventListener('click', closeGridModal);
+  modal.querySelector('.ife-seg').addEventListener('click', function (event) {
+    var button = event.target.closest('button');
+    if (button) setGridSize(button.dataset.gridSize);
+  });
+  var grid = document.getElementById('pf-grid-masonry');
+  grid.addEventListener('click', function (event) {
+    var card = event.target.closest('button')?.parentElement;
+    if (card) jumpToGridSlide(Number(card.dataset.index), card);
+  });
+  grid.addEventListener('change', function (event) {
+    var index = Number(event.target.closest('.pf-grid-card').dataset.index);
+    if (event.target.checked) selectedGridIndices.add(index);
+    else selectedGridIndices.delete(index);
+    updateGridCardSelectionUI();
+    updateGridDownloadBar();
+    updateSelectButtonsLabels();
+  });
+  setGridSize(GM_getValue('pfGridSize', 'medium'));
 }
 
-function setupGridModalEvents() {
+function setGridSize(size) {
+  if (!GRID_SIZES.some(function (option) { return option[0] === size; })) size = 'medium';
+  GM_setValue('pfGridSize', size);
   var modal = document.getElementById('pf-grid-modal');
-  if (!modal) return;
-
-  var gridInfoBtn = document.getElementById('pf-btn-grid-info');
-  if (gridInfoBtn && !gridInfoBtn.getAttribute('data-pf-bound')) {
-    gridInfoBtn.setAttribute('data-pf-bound', 'true');
-    gridInfoBtn.addEventListener('click', toggleGridInfoModal);
-  }
-
-  var closeBtn = document.getElementById('pf-grid-close');
-  if (closeBtn && !closeBtn.getAttribute('data-pf-bound')) {
-    closeBtn.setAttribute('data-pf-bound', 'true');
-    closeBtn.addEventListener('click', closeGridModal);
-  }
-
-  var colBtns = modal.querySelectorAll('.pf-col-btn');
-  colBtns.forEach(function (btn) {
-    if (!btn.getAttribute('data-pf-bound')) {
-      btn.setAttribute('data-pf-bound', 'true');
-      btn.addEventListener('click', function () {
-        var cols = parseInt(this.getAttribute('data-cols'), 10) || 4;
-        setGridColumns(cols);
-      });
-    }
+  modal.dataset.size = size;
+  modal.querySelectorAll('[data-grid-size]').forEach(function (button) {
+    button.setAttribute('aria-pressed', String(button.dataset.gridSize === size));
   });
-
-  var gridBody = document.getElementById('pf-grid-body');
-  var scrollTopBtn = document.getElementById('pf-scroll-top');
-  if (gridBody && scrollTopBtn && !scrollTopBtn.getAttribute('data-pf-bound')) {
-    scrollTopBtn.setAttribute('data-pf-bound', 'true');
-    gridBody.addEventListener('scroll', function () {
-      if (gridBody.scrollTop > 300) {
-        scrollTopBtn.classList.add('visible');
-      } else {
-        scrollTopBtn.classList.remove('visible');
-      }
-    });
-    scrollTopBtn.addEventListener('click', function () {
-      gridBody.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
 }
 
 function openGalleryGrid(galId, title, downloadAlbum) {
@@ -17957,7 +17355,6 @@ function openGalleryGrid(galId, title, downloadAlbum) {
 function updateGridProgress(message) {
   if (!isGridOpen) return;
   var progress = document.getElementById('pf-grid-progress');
-  if (!progress) return;
   var ctx = activeFetchContext;
   var count = currentLightboxItems.length.toLocaleString();
   var total = ctx?.totalVerified ? ctx.expectedCount.toLocaleString() : '';
@@ -17965,30 +17362,22 @@ function updateGridProgress(message) {
   if (message) progress.textContent = message;
   else if (ctx?.isComplete) progress.textContent = count + (count === '1' ? ' photo' : ' photos');
   else if (ctx?.stopped || ctx?.blocked) progress.textContent = loaded + ' · Loading paused';
-  else progress.textContent = currentLightboxItems.length ? loaded : 'Loading album…';
+  else progress.textContent = currentLightboxItems.length ? loaded : 'Loading…';
 }
 
 function openGridModal(allowEmpty) {
-  buildGridModalDOM();
   if (!allowEmpty && !currentLightboxItems.length) return;
-
-  var modal = document.getElementById('pf-grid-modal');
-  if (modal) {
-    modal.classList.add('open');
-    isGridOpen = true;
-  }
-
-  setGridColumns(4); // Default to 4 columns every time opened
-  renderGridMasonry(true);
-  var gridBody = document.getElementById('pf-grid-body');
-  if (gridBody) gridBody.scrollTop = 0;
+  if (isSlideshowPlaying) stopSlideshow();
+  buildGridModalDOM();
+  isGridOpen = true;
+  document.getElementById('pf-grid-modal').classList.add('open');
+  document.getElementById('pf-grid-title').textContent = currentGalleryTitle || 'Gallery';
+  document.getElementById('pf-grid-body').scrollTop = 0;
+  renderPhotoGrid(true);
+  document.querySelector('.pf-grid-card.active')?.scrollIntoView({ block: 'center' });
   updateSelectButtonsLabels();
   updateGridDownloadBar();
 
-  var titleEl = document.getElementById('pf-grid-title');
-  if (titleEl && currentGalleryTitle) {
-    titleEl.textContent = currentGalleryTitle;
-  }
   var ctx = activeFetchContext;
   if (isActiveGalleryFetchContext(ctx) && !ctx.blocked && !ctx.stopped) {
     ctx.loadAround = true;
@@ -18003,12 +17392,7 @@ function openGridModal(allowEmpty) {
 }
 
 function closeGridModal() {
-  gridOriginalLoader?.disconnect();
-  gridOriginalLoader = null;
-  var gridInfoModal = document.getElementById('pf-grid-info-modal');
-  if (gridInfoModal) gridInfoModal.classList.remove('open');
-  var modal = document.getElementById('pf-grid-modal');
-  if (modal) modal.classList.remove('open');
+  document.getElementById('pf-grid-modal')?.classList.remove('open');
   if (isGridOpen && !isLightboxOpen) {
     galleryLaunchId++;
     cancelGalleryFetchContext(activeFetchContext);
@@ -18016,238 +17400,50 @@ function closeGridModal() {
   }
   isGridOpen = false;
   updateGridDownloadBar();
-}
-
-function buildGridInfoModal() {
-  if (document.getElementById('pf-grid-info-modal')) return;
-
-  var modal = document.createElement('div');
-  modal.id = 'pf-grid-info-modal';
-  modal.innerHTML = `
-    <div class="pf-info-card">
-      <div class="pf-info-header">
-        <h2>MASONRY GRID CONTROLS</h2>
-      </div>
-      <div class="pf-info-body">
-        <div class="pf-info-grid">
-          <div class="pf-info-col">
-            <div class="pf-info-col-title">SELECTION & DOWNLOAD</div>
-            <div class="pf-shortcut-row"><kbd>Click Card</kbd><span>Select / Deselect Photo</span></div>
-            <div class="pf-shortcut-row"><kbd>Select 10</kbd><span>Batch 10 Photos at a time</span></div>
-            <div class="pf-shortcut-row"><kbd>Select All</kbd><span>Select / Deselect Entire Gallery</span></div>
-            <div class="pf-shortcut-row"><kbd>Download</kbd><span>Instant Multi-Worker ZIP</span></div>
-          </div>
-          <div class="pf-info-col">
-            <div class="pf-info-col-title">VIEW & NAVIGATION</div>
-            <div class="pf-shortcut-row"><kbd>2 / 3 / 4</kbd><span>Switch Column Density</span></div>
-            <div class="pf-shortcut-row"><kbd>Click Img</kbd><span>Open Lightbox on Photo</span></div>
-            <div class="pf-shortcut-row"><kbd>Esc</kbd><span>Close Grid / Back to Lightbox</span></div>
-            <div class="pf-shortcut-row"><kbd>Scroll</kbd><span>Bottom-Right Top Button</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(modal);
-
-  modal.addEventListener('click', function (e) {
-    if (e.target === modal) toggleGridInfoModal();
-  });
-}
-
-function toggleGridInfoModal() {
-  buildGridInfoModal();
-  var modal = document.getElementById('pf-grid-info-modal');
-  if (!modal) return;
-  modal.classList.toggle('open');
+  if (isLightboxOpen) resetHudAutohide();
 }
 
 function toggleGridModal() {
-  if (isGridOpen) {
-    closeGridModal();
-  } else {
-    openGridModal();
-  }
+  if (isGridOpen) closeGridModal();
+  else openGridModal();
 }
 
-function setGridColumns(cols) {
-  var container = document.getElementById('pf-grid-masonry');
-  var hasColumns = container && container.querySelectorAll('.pf-masonry-column').length === cols;
-  var colsChanged = currentGridCols !== cols || !hasColumns;
-  currentGridCols = cols;
+function jumpToGridSlide(index, card) {
+  if (!currentLightboxItems[index]) return;
+  var origin = card.getBoundingClientRect();
+  if (isLightboxOpen) renderLightboxSlide(index);
+  else openNativeLightbox(currentLightboxItems, index);
+  // The photo grows out of the grid tile.
+  viewerOrigin = origin;
+  closeGridModal();
+}
 
-  if (container && colsChanged) {
-    container.innerHTML = '';
-    for (var i = 0; i < cols; i++) {
-      var colDiv = document.createElement('div');
-      colDiv.className = 'pf-masonry-column';
-      container.appendChild(colDiv);
-    }
-    renderGridMasonry(true);
+function createPhotoCard(item, index) {
+  var card = document.createElement('div');
+  card.className = 'ife-tile pf-grid-card';
+  card.dataset.index = String(index);
+  var name = 'photo ' + ((activeFetchContext?.resultOffset || 0) + index + 1);
+  card.innerHTML = `<button type="button" aria-label="Open ${name}"><img loading="lazy" alt=""></button>
+    <label><input type="checkbox" class="pf-grid-checkbox" aria-label="Select ${name}"></label>`;
+  var img = card.querySelector('img');
+  var small = item.thumb || item.src;
+  img.addEventListener('error', function () { img.src = small; }, { once: true });
+  img.src = upgradeThumbUrl(small);
+  return card;
+}
+
+function renderPhotoGrid(forceRebuild) {
+  var grid = document.getElementById('pf-grid-masonry');
+  if (!grid) return;
+  if (forceRebuild || grid.children.length > currentLightboxItems.length) grid.replaceChildren();
+  for (var i = grid.children.length; i < currentLightboxItems.length; i++) {
+    grid.appendChild(createPhotoCard(currentLightboxItems[i], i));
   }
-
-  var colBtns = document.querySelectorAll('#pf-grid-modal .pf-col-btn');
-  colBtns.forEach(function (btn) {
-    var num = parseInt(btn.getAttribute('data-cols'), 10);
-    if (num === cols) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
+  Array.from(grid.children).forEach(function (card, index) {
+    card.classList.toggle('active', isLightboxOpen && index === currentLightboxIndex);
   });
+  updateGridCardSelectionUI();
 }
-
-function createGridOriginalLoader(root) {
-  if (!root || typeof IntersectionObserver !== 'function') return null;
-
-  var pending = new Set();
-  var inFlight = new Set();
-  var disconnected = false;
-  var observer = new IntersectionObserver(function (entries) {
-    if (disconnected) return;
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) pending.add(entry.target);
-      else pending.delete(entry.target);
-    });
-    loadNext();
-  }, { root: root });
-
-  function loadNext() {
-    while (pending.size && inFlight.size < 3) {
-      var preview = pending.values().next().value;
-      pending.delete(preview);
-      observer.unobserve(preview);
-      if (preview.isConnected) loadOriginal(preview);
-    }
-  }
-
-  function loadOriginal(preview) {
-    var source = preview.dataset.pfGridOriginal;
-    var original = new Image();
-    original.alt = preview.alt;
-    original.decoding = 'async';
-
-    function finish(loaded) {
-      if (!inFlight.delete(finish)) return;
-      clearTimeout(timeout);
-      original.onload = null;
-      original.onerror = null;
-      // Swap in the loaded image itself so the card keeps its preview during the request.
-      if (loaded && preview.isConnected && preview.dataset.pfGridOriginal === source) {
-        original.dataset.pfGridOriginal = source;
-        preview.replaceWith(original);
-      } else {
-        original.removeAttribute('src');
-      }
-      loadNext();
-    }
-
-    inFlight.add(finish);
-    var timeout = setTimeout(function () { finish(false); }, 12000);
-    original.onload = function () { finish(true); };
-    original.onerror = function () { finish(false); };
-    original.src = source;
-  }
-
-  return {
-    observe: function (preview) { observer.observe(preview); },
-    disconnect: function () {
-      disconnected = true;
-      observer.disconnect();
-      pending.clear();
-      inFlight.forEach(function (finish) { finish(false); });
-    },
-  };
-}
-
-function renderGridMasonry(forceRebuild) {
-  var container = document.getElementById('pf-grid-masonry');
-  if (!container) return;
-
-  var columns = container.querySelectorAll('.pf-masonry-column');
-  if (columns.length === 0) {
-    setGridColumns(currentGridCols);
-    return;
-  }
-
-  var items = currentLightboxItems || [];
-  var currentIndex = isLightboxOpen ? currentLightboxIndex : -1;
-
-  var existingCardCount = container.querySelectorAll('.pf-grid-card').length;
-
-  if (forceRebuild || existingCardCount > items.length) {
-    gridOriginalLoader?.disconnect();
-    gridOriginalLoader = null;
-    columns.forEach(function (col) {
-      col.innerHTML = '';
-    });
-    existingCardCount = 0;
-  }
-  if (isGridOpen && !gridOriginalLoader && items.length) {
-    gridOriginalLoader = createGridOriginalLoader(document.getElementById('pf-grid-body'));
-  }
-
-  for (var index = existingCardCount; index < items.length; index++) {
-    (function (i) {
-      var item = items[i];
-      var card = document.createElement('div');
-      card.className =
-        'pf-grid-card' + (i === currentIndex ? ' active' : '') + (selectedGridIndices.has(i) ? ' selected' : '');
-      card.setAttribute('data-index', i);
-
-      var chk = document.createElement('input');
-      chk.type = 'checkbox';
-      chk.className = 'pf-grid-checkbox';
-      chk.checked = selectedGridIndices.has(i);
-
-      chk.addEventListener('click', function (e) {
-        e.stopPropagation();
-      });
-
-      chk.addEventListener('change', function (e) {
-        e.stopPropagation();
-        if (this.checked) {
-          selectedGridIndices.add(i);
-          card.classList.add('selected');
-        } else {
-          selectedGridIndices.delete(i);
-          card.classList.remove('selected');
-        }
-        updateGridDownloadBar();
-        updateSelectButtonsLabels();
-      });
-
-      var img = document.createElement('img');
-      img.loading = 'lazy';
-      img.alt = '';
-      img.src = item.thumb || item.src;
-
-      card.appendChild(chk);
-      card.appendChild(img);
-
-      card.addEventListener('click', function () {
-        jumpToGridSlide(i);
-      });
-
-      // Round-robin distribution avoids race conditions with lazy loaded image heights and hidden modal states
-      var targetCol = columns[i % columns.length];
-      targetCol.appendChild(card);
-    })(index);
-  }
-
-  var cards = container.querySelectorAll('.pf-grid-card');
-  cards.forEach(function (card) {
-    var index = Number(card.getAttribute('data-index'));
-    card.classList.toggle('active', index === currentIndex);
-    var item = items[index];
-    var image = card.querySelector('img');
-    if (gridOriginalLoader && image && item.src && item.src !== item.thumb && image.dataset.pfGridOriginal !== item.src) {
-      image.dataset.pfGridOriginal = item.src;
-      gridOriginalLoader.observe(image);
-    }
-  });
-}
-
 // ===================== [GRID BATCH DOWNLOAD ENGINE] =====================
 
 function getGridTotalItems() {
@@ -18270,10 +17466,10 @@ function updateSelectButtonsLabels() {
 
   if (selectAllBtn) {
     if (selectedGridIndices.size > 0) {
-      selectAllBtn.textContent = 'Deselect All';
+      selectAllBtn.textContent = 'Deselect all';
       selectAllBtn.classList.add('active');
     } else {
-      selectAllBtn.textContent = 'Select All';
+      selectAllBtn.textContent = 'Select all';
       selectAllBtn.classList.remove('active');
     }
   }
@@ -18281,7 +17477,7 @@ function updateSelectButtonsLabels() {
   if (select10Btn) {
     var isAllSelected = totalItems > 0 && selectedGridIndices.size >= totalItems;
     if (isAllSelected) {
-      select10Btn.textContent = 'All Selected ✓';
+      select10Btn.textContent = 'All selected';
       select10Btn.classList.add('all-selected');
     } else {
       select10Btn.classList.remove('all-selected');
@@ -18294,9 +17490,9 @@ function updateSelectButtonsLabels() {
         if (lastSelect10Index === 0 || remaining <= 0) {
           select10Btn.textContent = 'Select 10';
         } else if (remaining >= 10) {
-          select10Btn.textContent = 'Select Next 10';
+          select10Btn.textContent = 'Select next 10';
         } else {
-          select10Btn.textContent = 'Select Remaining ' + remaining;
+          select10Btn.textContent = 'Select remaining ' + remaining;
         }
       }
     }
@@ -19772,16 +18968,6 @@ async function downloadViaBlob(url, filename, signal, reportFailure, reportSubmi
   }
 }
 
-function downloadSingleFile(url, filename) {
-  return downloadSingleAttempt(url, filename).then(function (saved) {
-    if (saved) showToast('Download started: ' + filename);
-    else showToast(filename.includes('/') ? 'Could not save to the requested gallery folder.' : 'Could not save the file.', {
-      variant: 'download-warning',
-    });
-    return saved;
-  });
-}
-
 async function downloadSingleFileWithRetry(url, filename, maxRetries, fallbackThumbUrl, signal, reportRetry) {
   var attempts = 0;
   var reason = '';
@@ -19816,301 +19002,8 @@ function fallbackAnchorDownload(url, filename) {
   document.body.removeChild(a);
 }
 
-function jumpToGridSlide(index) {
-  if (!currentLightboxItems[index]) return;
-  if (!isLightboxOpen) {
-    openNativeLightbox(currentLightboxItems, index);
-    closeGridModal();
-    return;
-  }
-  closeGridModal();
-  renderLightboxSlide(index);
-}
+// ===================== [GALLERY LOADING] =====================
 
-function injectGridButton() {
-  var toolbar = document.querySelector('.lg-toolbar');
-  if (!toolbar || document.getElementById('pf-grid-btn')) return;
-
-  var gridBtn = document.createElement('button');
-  gridBtn.type = 'button';
-  gridBtn.id = 'pf-grid-btn';
-  gridBtn.title = 'Masonry Grid View (G)';
-
-  gridBtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleGridModal();
-  });
-
-  toolbar.appendChild(gridBtn);
-}
-
-function injectDownloadAllButton() {
-  var lgToolbar = document.querySelector('.lg-toolbar');
-  if (!lgToolbar || document.getElementById('pf-lg-download-all')) return;
-
-  var dlAllBtn = document.createElement('button');
-  dlAllBtn.id = 'pf-lg-download-all';
-  dlAllBtn.className = 'lg-icon';
-  dlAllBtn.title = 'Download All Images in Gallery';
-  dlAllBtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    downloadAllImagesFromLightbox();
-  });
-  // Insert before the download icon if exists
-  var lgDownload = document.getElementById('lg-download');
-  if (lgDownload) {
-    lgToolbar.insertBefore(dlAllBtn, lgDownload);
-  } else {
-    lgToolbar.appendChild(dlAllBtn);
-  }
-}
-
-function injectAutoplayButton() {
-  var toolbar = document.querySelector('.lg-toolbar');
-  if (!toolbar || document.getElementById('pf-autoplay-btn')) return;
-
-  var playBtn = document.createElement('button');
-  playBtn.type = 'button';
-  playBtn.id = 'pf-autoplay-btn';
-  playBtn.className = 'lg-icon';
-  playBtn.title = 'Play / Pause Slideshow (Space / P)';
-  playBtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleCustomAutoplay();
-  });
-
-  var infoBtn = document.getElementById('pf-info-btn');
-  var gridBtn = document.getElementById('pf-grid-btn');
-  var anchor = infoBtn || gridBtn;
-  if (anchor) {
-    toolbar.insertBefore(playBtn, anchor);
-  } else {
-    toolbar.appendChild(playBtn);
-  }
-}
-
-function injectInfoButton() {
-  var toolbar = document.querySelector('.lg-toolbar');
-  if (toolbar && !document.getElementById('pf-info-btn')) {
-    var infoBtn = document.createElement('button');
-    infoBtn.type = 'button';
-    infoBtn.id = 'pf-info-btn';
-    infoBtn.className = 'lg-icon pf-toolbar-btn';
-    infoBtn.title = 'Keyboard Shortcuts & Guide (H)';
-    infoBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      toggleInfoModal();
-    });
-
-    var gridBtn = document.getElementById('pf-grid-btn');
-    if (gridBtn) {
-      toolbar.insertBefore(infoBtn, gridBtn);
-    } else {
-      toolbar.appendChild(infoBtn);
-    }
-  }
-
-  // Also inject info button into Masonry Grid Header
-  var gridControls = document.getElementById('pf-grid-controls');
-  if (gridControls && !document.getElementById('pf-btn-grid-info')) {
-    var gridInfoBtn = document.createElement('button');
-    gridInfoBtn.type = 'button';
-    gridInfoBtn.id = 'pf-btn-grid-info';
-    gridInfoBtn.className = 'pf-col-btn';
-    gridInfoBtn.textContent = 'INFO';
-    gridInfoBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      toggleGridInfoModal();
-    });
-    gridControls.insertBefore(gridInfoBtn, gridControls.firstChild);
-  }
-}
-
-function enhanceToolbarLabels() {
-  var toolbar = document.querySelector('.lg-toolbar');
-  if (!toolbar) return;
-
-  var items = [
-    { sel: '.lg-close', label: 'Close' },
-    { sel: '#lg-download', label: 'Save' },
-    { sel: '#pf-lg-download-all', label: 'All' },
-    { sel: '#lg-zoom-in', label: 'Zoom In' },
-    { sel: '#lg-zoom-out', label: 'Zoom Out' },
-    { sel: '#lg-actual-size', label: 'Original' },
-    { sel: '#pf-autoplay-btn', label: isCustomAutoplay ? 'Pause' : 'Play' },
-    { sel: '.lg-autoplay-button', label: isCustomAutoplay ? 'Pause' : 'Play' },
-    { sel: '#pf-info-btn', label: 'Info' },
-    { sel: '#pf-grid-btn', label: 'Grid' },
-  ];
-
-  items.forEach(function (item) {
-    var el = toolbar.querySelector(item.sel);
-    if (el) {
-      var existing = el.querySelector('.pf-btn-sublabel');
-      if (existing) {
-        existing.textContent = item.label;
-      } else {
-        var lbl = document.createElement('span');
-        lbl.className = 'pf-btn-sublabel';
-        lbl.textContent = item.label;
-        el.appendChild(lbl);
-      }
-    }
-  });
-
-  // Intercept Autoplay button click for custom engine
-  var playBtn = toolbar.querySelector('.lg-autoplay-button');
-  if (playBtn && !playBtn.getAttribute('data-pf-autoplay-bound')) {
-    playBtn.setAttribute('data-pf-autoplay-bound', 'true');
-    playBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      toggleCustomAutoplay();
-    });
-  }
-}
-
-function buildInfoModal() {
-  if (document.getElementById('pf-info-modal')) return;
-
-  var modal = document.createElement('div');
-  modal.id = 'pf-info-modal';
-  modal.innerHTML = `
-    <div class="pf-info-card">
-      <div class="pf-info-header">
-        <h2>LIGHTBOX CONTROLS</h2>
-      </div>
-      <div class="pf-info-body">
-        <div class="pf-info-grid">
-          <div class="pf-info-col">
-            <div class="pf-info-col-title">NAVIGATION</div>
-            <div class="pf-shortcut-row"><kbd>←</kbd> <kbd>→</kbd><span>Previous / Next Photo</span></div>
-            <div class="pf-shortcut-row"><kbd>Space</kbd> <kbd>P</kbd><span>Play / Pause Slideshow</span></div>
-            <div class="pf-shortcut-row"><kbd>G</kbd><span>Masonry Grid View</span></div>
-            <div class="pf-shortcut-row"><kbd>Esc</kbd><span>Close Lightbox / Modals</span></div>
-          </div>
-          <div class="pf-info-col">
-            <div class="pf-info-col-title">ACTIONS & VIEWING</div>
-            <div class="pf-shortcut-row"><kbd>+</kbd> <kbd>-</kbd><span>Zoom In / Out</span></div>
-            <div class="pf-shortcut-row"><kbd>A</kbd><span>Actual Size (1:1) / Fit</span></div>
-            <div class="pf-shortcut-row"><kbd>D</kbd> <kbd>S</kbd> <kbd>/</kbd><span>Download Photo</span></div>
-            <div class="pf-shortcut-row"><kbd>H</kbd><span>Toggle Controls / Help</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(modal);
-
-  modal.addEventListener('click', function (e) {
-    if (e.target === modal) toggleInfoModal();
-  });
-}
-
-function toggleInfoModal() {
-  buildInfoModal();
-  var modal = document.getElementById('pf-info-modal');
-  if (!modal) return;
-  modal.classList.toggle('open');
-}
-
-// Built-in Rock-Solid Slideshow Engine
-var isCustomAutoplay = false;
-var customAutoplayTimer = null;
-
-function toggleCustomAutoplay() {
-  var el = document.getElementById('fap-gal');
-  var lgUid = el ? el.getAttribute('lg-uid') : null;
-  if (!window.lgData || !window.lgData[lgUid]) return;
-
-  if (isCustomAutoplay) {
-    stopCustomAutoplay();
-    showToast('Slideshow: Paused');
-  } else {
-    startCustomAutoplay();
-    showToast('Slideshow: Playing (3s)');
-  }
-}
-
-function advanceSlideshow() {
-  var activeEl = document.getElementById('fap-gal');
-  var uid = activeEl ? activeEl.getAttribute('lg-uid') : null;
-  if (!window.lgData || !window.lgData[uid]) {
-    stopCustomAutoplay();
-    return;
-  }
-  var inst = window.lgData[uid];
-  var totalItems = (inst.s && inst.s.dynamicEl ? inst.s.dynamicEl.length : 0) || (inst.items ? inst.items.length : 0);
-  if (totalItems <= 1) return;
-
-  var nextIdx = inst.index + 1;
-  if (nextIdx >= totalItems) {
-    if (isCurrentGalleryFullyLoaded) {
-      nextIdx = 0;
-    } else {
-      return;
-    }
-  }
-
-  inst.lgBusy = false;
-  if (typeof inst.slide === 'function') {
-    inst.slide(nextIdx, false, false);
-  }
-}
-
-function startCustomAutoplay() {
-  var el = document.getElementById('fap-gal');
-  var lgUid = el ? el.getAttribute('lg-uid') : null;
-  if (!window.lgData || !window.lgData[lgUid]) return;
-
-  isCustomAutoplay = true;
-  updateAutoplayButtonUI(true);
-
-  if (customAutoplayTimer) {
-    clearInterval(customAutoplayTimer);
-    customAutoplayTimer = null;
-  }
-
-  customAutoplayTimer = setInterval(function () {
-    if (!isCustomAutoplay) {
-      clearInterval(customAutoplayTimer);
-      customAutoplayTimer = null;
-      return;
-    }
-    advanceSlideshow();
-  }, 3000);
-}
-
-function stopCustomAutoplay() {
-  if (customAutoplayTimer) {
-    clearInterval(customAutoplayTimer);
-    customAutoplayTimer = null;
-  }
-  isCustomAutoplay = false;
-  updateAutoplayButtonUI(false);
-}
-
-function updateAutoplayButtonUI(isPlaying) {
-  var playBtn = document.getElementById('pf-autoplay-btn') || document.querySelector('.lg-autoplay-button');
-  if (playBtn) {
-    if (isPlaying) {
-      playBtn.classList.add('active');
-    } else {
-      playBtn.classList.remove('active');
-    }
-    var sub = playBtn.querySelector('.pf-btn-sublabel');
-    if (sub) {
-      sub.textContent = isPlaying ? 'Pause' : 'Play';
-    }
-  }
-}
-
-// ===================== [CACHE / PAGINATION] =====================
 function getImgSrc(img) {
   if (!img) return '';
   var dataSrc =
@@ -20874,7 +19767,6 @@ function fetchNextBatch(ctx) {
         var extractedTitle = pageTitle.textContent.replace(/\s*-\s*ImageFap.*$/i, '').trim();
         if (extractedTitle && (!currentGalleryTitle || currentGalleryTitle.indexOf('Gallery ') === 0)) {
           currentGalleryTitle = extractedTitle;
-          updateInlineTitle();
         }
       }
 
@@ -21287,702 +20179,908 @@ function processPreloadQueue() {
   img.src = href;
 }
 
-// ===================== [NATIVE LIGHTBOX ENGINE] =====================
+// ===================== [VIEWER] =====================
+// The photo fills the window. Its buttons, the counter bar and the filmstrip float over it and leave when the mouse rests.
 var currentLightboxItems = [];
 var currentLightboxIndex = 0;
 var isLightboxOpen = false;
 var isSlideshowPlaying = false;
 var slideshowTimer = null;
 var hudAutohideTimer = null;
-var pillHideTimer = null;
-var currentZoomLevel = 1.0;
-var lightboxZoomX = 0;
-var lightboxZoomY = 0;
-var clearLightboxPhotoGesture = null;
-var isOriginalSize = false;
 var lightboxFullImageRequestId = 0;
 var lightboxFullImageTimeout = null;
 var lightboxFullImageLoading = false;
 var lightboxSlideRequestId = 0;
 var lightboxLoaderDebounceTimer = null;
-var isFilmstripScrubbing = false;
-var spotlightPreview = null;
-var scrubberPreview = null;
-var unavailableFilmstripGridPreviews = new Set();
+var viewerOrigin = null;
+var savedPhotoIds = new Set();
+// Facts about a gallery for the info card, by gallery id. The gallery page fills in its own.
+var galleryInfos = {};
+
+// The palette and the info card show the same options.
+const VIEWER_OPTIONS = {
+  pfSlideshowSpeed: [[1, '1'], [2, '2'], [3, '3'], [5, '5'], [8, '8'], [10, '10']],
+  pfLightboxFilmstripView: [['expanded', 'Thumbnails'], ['scrubber', 'Slider']],
+  pfLightboxFilmstripPosition: [['bottom', 'Bottom'], ['top', 'Top'], ['left', 'Left'], ['right', 'Right']],
+  pfLightboxFilmstripSize: [['compact', 'Small'], ['regular', 'Medium'], ['large', 'Large']],
+  pfLightboxFilmstripVisibility: [['auto', 'With controls'], ['show', 'Always'], ['hide', 'Never']],
+};
+
+function createViewerOption(key, label) {
+  var row = document.createElement('div');
+  row.className = 'ife-view-option';
+  row.dataset.key = key;
+  var name = document.createElement('span');
+  name.textContent = label;
+  var segment = document.createElement('div');
+  segment.className = 'ife-seg';
+  segment.setAttribute('role', 'group');
+  segment.setAttribute('aria-label', label);
+  segment.style.setProperty('--n', VIEWER_OPTIONS[key].length);
+  segment.innerHTML = '<i></i>';
+  VIEWER_OPTIONS[key].forEach(function (option) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.value = option[0];
+    button.textContent = option[1];
+    button.addEventListener('click', function () { setViewerSetting(key, option[0]); });
+    segment.appendChild(button);
+  });
+  row.append(name, segment);
+  return row;
+}
 
 function buildNativeLightboxDOM() {
   if (document.getElementById('pf-lightbox-modal')) return;
 
+  var hint = function (id, key, label) {
+    return `<button type="button" class="ife-view-hint" id="${id}"><kbd class="ife-kbd">${key}</kbd><span>${label}</span></button>`;
+  };
   var modal = document.createElement('div');
   modal.id = 'pf-lightbox-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-label', 'Photo');
   modal.innerHTML = `
-    <div id="pf-lightbox-topbar">
-      <span id="pf-lightbox-title"></span>
-      <div class="ife-viewer-tools">
-        ${ifeIconButton('pf-tb-zoom-out', 'zoomOut', 'Zoom out')}
-        ${ifeIconButton('pf-tb-zoom-in', 'zoomIn', 'Zoom in')}
-        ${ifeIconButton('pf-tb-original', 'original', 'Original size')}
-        <span class="ife-viewer-gap"></span>
-        <div class="pf-play-dropdown-container">
-          ${ifeIconButton('pf-tb-play', 'play', 'Play slideshow')}
-          <div class="pf-play-dropdown ife-menu">
-            <span class="ife-eyebrow">Seconds per image</span>
-            <div class="ife-seg" style="--n:6"><i></i>
-              <button type="button" class="pf-speed-btn" data-speed="1">1</button>
-              <button type="button" class="pf-speed-btn" data-speed="2">2</button>
-              <button type="button" class="pf-speed-btn" data-speed="3">3</button>
-              <button type="button" class="pf-speed-btn" data-speed="5">5</button>
-              <button type="button" class="pf-speed-btn" data-speed="8">8</button>
-              <button type="button" class="pf-speed-btn" data-speed="10">10</button>
-            </div>
-          </div>
-        </div>
-        ${ifeIconButton('pf-tb-grid', 'grid', 'Grid')}
-        <div class="pf-filmstrip-control">
-          ${ifeIconButton('pf-tb-filmstrip', 'filmstrip', 'Filmstrip')}
-          <div id="pf-filmstrip-menu" class="ife-menu" role="group" aria-label="Filmstrip options" hidden>
-            <span class="ife-eyebrow">Position</span>
-            <div class="ife-seg" style="--n:4"><i></i><button type="button" data-position="bottom" aria-pressed="false">Bottom</button><button type="button" data-position="top" aria-pressed="false">Top</button><button type="button" data-position="left" aria-pressed="false">Left</button><button type="button" data-position="right" aria-pressed="false">Right</button></div>
-            <span class="ife-eyebrow">Size</span>
-            <div class="ife-seg" style="--n:3"><i></i><button type="button" data-filmstrip-size="compact" aria-pressed="false">Small</button><button type="button" data-filmstrip-size="regular" aria-pressed="false">Medium</button><button type="button" data-filmstrip-size="large" aria-pressed="false">Large</button></div>
-            <span class="ife-eyebrow">Show</span>
-            <div class="ife-seg" style="--n:3"><i></i><button type="button" data-filmstrip-visibility="auto" aria-pressed="false">With controls</button><button type="button" data-filmstrip-visibility="show" aria-pressed="false">Always</button><button type="button" data-filmstrip-visibility="hide" aria-pressed="false">Never</button></div>
-            <div class="ife-menu-rows">
-              <button type="button" class="ife-menu-row" id="pf-filmstrip-spotlight-toggle" aria-pressed="false">Preview on hover<span class="ife-switch" aria-hidden="true"><i></i></span></button>
-              <button type="button" class="ife-menu-row" id="pf-filmstrip-sheet-toggle" aria-controls="pf-lightbox-glider" aria-pressed="false">Contact sheet<span class="ife-switch" aria-hidden="true"><i></i></span></button>
-              <button type="button" class="ife-menu-row" data-filmstrip-view="scrubber" aria-pressed="false">Slider only<span class="ife-switch" aria-hidden="true"><i></i></span></button>
-            </div>
-            <span class="ife-eyebrow" id="pf-filmstrip-sheet-count-label">Rows</span>
-            <div class="ife-seg" style="--n:3"><i></i><button type="button" data-sheet-lanes="2" aria-pressed="false">2</button><button type="button" data-sheet-lanes="3" aria-pressed="false">3</button><button type="button" data-sheet-lanes="4" aria-pressed="false">4</button></div>
-          </div>
-        </div>
-        ${ifeIconButton('pf-tb-info', 'info', 'Shortcuts')}
-        <span class="ife-viewer-gap"></span>
-        ${ifeIconButton('pf-tb-save', 'save', 'Save image')}
-        ${ifeIconButton('pf-tb-save-all', 'saveAll', 'Save all')}
-        <span class="ife-viewer-gap"></span>
-        ${ifeIconButton('pf-tb-close', 'x', 'Close')}
-      </div>
-    </div>
-    <div id="pf-slideshow-progress"></div>
     <div id="pf-lightbox-stage">
-      <div id="pf-lightbox-loader" role="status" aria-label="Loading"><div class="pf-loader-themed"></div></div>
-      <img id="pf-lightbox-img" src="" alt="Gallery image" tabindex="0" draggable="false" />
-    </div>
-    <div id="pf-lightbox-glider" role="group" aria-label="Filmstrip thumbnails"></div>
-    <button type="button" id="pf-filmstrip-sheet-handle" aria-label="Contact sheet" aria-controls="pf-lightbox-glider" aria-pressed="false" hidden></button>
-    <div id="pf-lightbox-filmstrip-preview" class="pf-filmstrip-preview" aria-hidden="true" hidden><img alt="" hidden><span></span></div>
-    <div id="pf-lightbox-filmstrip-scrubber" hidden>
-      <button type="button" class="ife-icon-btn sm" id="pf-filmstrip-scrubber-expand" aria-label="Back to thumbnails" data-ife-tip="Back to thumbnails" aria-controls="pf-lightbox-glider">${ifeIcon('filmstrip', 14)}</button>
-      <div class="pf-filmstrip-scrubber-track">
-        <div id="pf-filmstrip-loaded-ranges" aria-hidden="true"></div>
-        <input id="pf-filmstrip-scrubber-range" type="range" min="1" max="1" value="1" aria-label="Album photo">
+      <div id="ife-view-photo">
+        <div id="ife-view-zoom"><img id="pf-lightbox-img" alt="Gallery photo" draggable="false"></div>
+        <div class="ife-view-stack">
+          ${ifeIconButton('pf-tb-close', 'x', 'Close')}
+          ${ifeIconButton('pf-tb-heart', 'heart', 'Add photo to favorites')}
+          ${ifeIconButton('pf-tb-save', 'save', 'Save photo')}
+          ${ifeIconButton('pf-tb-info', 'info', 'Photo info')}
+        </div>
       </div>
-      <span id="pf-filmstrip-scrubber-count"></span>
     </div>
-    <div id="pf-filmstrip-scrubber-preview" class="pf-filmstrip-preview" aria-hidden="true" hidden><img alt="" hidden><span></span></div>
+    <div id="pf-lightbox-loader" role="status" aria-label="Loading"><div class="pf-loader-themed"></div></div>
+    <div id="pf-lightbox-glider" role="group" aria-label="Photos in this gallery"></div>
+    <div id="pf-lightbox-filmstrip-scrubber" hidden>
+      <div id="pf-filmstrip-loaded-ranges" aria-hidden="true"></div>
+      <input id="pf-filmstrip-scrubber-range" type="range" min="1" max="1" value="1" aria-label="Photo">
+    </div>
+    <div id="ife-view-peek" aria-hidden="true" hidden><img alt=""></div>
     <div id="pf-lightbox-counter">
-      <span class="ife-counter-pos"><span id="pf-lightbox-current">1</span> / <span id="pf-lightbox-total">1</span></span>
-      <button type="button" id="pf-lightbox-prev" aria-label="Previous">${ifeIcon('left')}</button>
-      <button type="button" id="pf-lightbox-next" aria-label="Next">${ifeIcon('right')}</button>
-      <span class="ife-counter-hint"><kbd class="ife-kbd">Space</kbd> Play</span>
-      <span class="ife-counter-hint"><kbd class="ife-kbd">G</kbd> Grid</span>
-      <span class="ife-counter-hint"><kbd class="ife-kbd">S</kbd> Save</span>
+      <span class="ife-counter-pos"><span id="pf-lightbox-current">1</span> / <span id="pf-lightbox-total">1</span><i></i></span>
+      <button type="button" class="ife-view-step" id="pf-lightbox-prev" aria-label="Previous">${ifeIcon('left')}</button>
+      <button type="button" class="ife-view-step" id="pf-lightbox-next" aria-label="Next">${ifeIcon('right')}</button>
+      <button type="button" class="ife-view-step touch" id="pf-tb-play-touch" aria-label="Play">${ifeIcon('play')}</button>
+      <button type="button" class="ife-view-step touch" id="pf-tb-grid-touch" aria-label="Grid">${ifeIcon('grid')}</button>
+      ${hint('pf-tb-play', 'Space', 'Play')}${hint('ife-hint-heart', 'F', 'Favorite')}${hint('ife-hint-info', 'O', 'Info')}
+      ${hint('pf-tb-grid', 'G', 'Grid')}${hint('ife-hint-save', 'S', 'Save')}${hint('ife-hint-close', 'Esc', 'Close')}
     </div>
-    <div id="pf-lightbox-counter-pill"><span id="pf-pill-current">1</span> / <span id="pf-pill-total">1</span></div>
+    <aside id="ife-view-card" aria-label="Photo info" inert>
+      <header>
+        <div><a id="pf-lightbox-title"></a><div id="ife-view-by"></div></div>
+        <button type="button" class="ife-icon-btn sm" id="ife-card-close" aria-label="Close info" data-ife-tip="Close info">${ifeIcon('x', 14)}</button>
+      </header>
+      <div class="ife-view-card-body">
+        <div id="ife-view-facts"></div>
+        <div class="ife-chips" id="ife-view-chips"></div>
+        <div class="ife-view-saves">
+          <button type="button" class="ife-btn pill" id="ife-card-save">Save photo</button>
+          <button type="button" class="ife-btn pill" id="pf-tb-save-all">Save all</button>
+        </div>
+        <section id="ife-view-slideshow"><h3>Slideshow</h3></section>
+        <section id="ife-view-strip"><h3>Filmstrip</h3></section>
+        <section class="ife-view-keys"><h3>More keys</h3><dl class="ife-facts">
+          <dt>Previous and next</dt><dd><kbd class="ife-kbd">←</kbd> <kbd class="ife-kbd">→</kbd></dd>
+          <dt>Zoom</dt><dd><kbd class="ife-kbd">+</kbd> <kbd class="ife-kbd">-</kbd> <kbd class="ife-kbd">0</kbd></dd>
+          <dt>Original size</dt><dd><kbd class="ife-kbd">A</kbd></dd>
+        </dl></section>
+      </div>
+    </aside>
   `;
   document.body.appendChild(modal);
-  applyLightboxFilmstripPosition(modal);
-  applyLightboxFilmstripSize(modal);
-  applyLightboxFilmstripSpotlight(modal);
-  applyLightboxFilmstripVisibility(modal);
-  applyLightboxFilmstripView(modal);
 
-  // Pre-initialize sub-modals so they are 100% available and event-bound
-  buildGridModalDOM();
-  buildInfoModal();
+  document.getElementById('ife-view-slideshow').append(createViewerOption('pfSlideshowSpeed', 'Seconds per photo'));
+  document.getElementById('ife-view-strip').append(
+    createViewerOption('pfLightboxFilmstripView', 'Style'),
+    createViewerOption('pfLightboxFilmstripPosition', 'Position'),
+    createViewerOption('pfLightboxFilmstripSize', 'Size'),
+    createViewerOption('pfLightboxFilmstripVisibility', 'Show'),
+  );
 
-  // Bind Buttons
-  document.getElementById('pf-tb-close').addEventListener('click', closeNativeLightbox);
-  document.getElementById('pf-tb-save-all').addEventListener('click', downloadAllImagesFromLightbox);
-  document.getElementById('pf-tb-save').addEventListener('click', downloadCurrentPhoto);
-  document.getElementById('pf-tb-zoom-in').addEventListener('click', zoomIn);
-  document.getElementById('pf-tb-zoom-out').addEventListener('click', zoomOut);
-  document.getElementById('pf-tb-original').addEventListener('click', toggleOriginalSize);
-  document.getElementById('pf-tb-play').addEventListener('click', toggleSlideshow);
-  document.getElementById('pf-tb-info').addEventListener('click', toggleInfoModal);
-  document.getElementById('pf-tb-grid').addEventListener('click', toggleGridModal);
-  bindSlideshowSpeedEvents();
-  var filmstripControl = modal.querySelector('.pf-filmstrip-control');
-  var filmstripMenu = document.getElementById('pf-filmstrip-menu');
-  document.getElementById('pf-tb-filmstrip').addEventListener('click', function () {
-    setFilmstripMenuOpen(filmstripMenu.hidden, true);
-  });
-  function expandFilmstrip() {
-    setLightboxFilmstripView(modal, 'expanded');
-    document.getElementById('pf-tb-filmstrip')?.focus();
-    resetHudAutohide();
-  }
-  document.getElementById('pf-filmstrip-scrubber-expand').addEventListener('click', expandFilmstrip);
-  setupLightboxFilmstripThumbnailSizing(modal.querySelector('#pf-lightbox-glider'));
-  setupLightboxFilmstripPreview(modal);
-  setupFilmstripScrubber(modal);
-  setupLightboxContactSheet(modal);
-  modal.querySelector('#pf-filmstrip-spotlight-toggle').addEventListener('click', function () {
-    pfLightboxFilmstripSpotlight = !pfLightboxFilmstripSpotlight;
-    GM_setValue('pfLightboxFilmstripSpotlight', pfLightboxFilmstripSpotlight);
-    applyLightboxFilmstripSpotlight(modal);
-    setFilmstripMenuOpen(false, true);
-  });
-  filmstripMenu.addEventListener('click', function (e) {
-    var visibility = e.target.closest('button[data-filmstrip-visibility]')?.dataset.filmstripVisibility;
-    if (visibility) {
-      if (visibility !== pfLightboxFilmstripVisibility) {
-        pfLightboxFilmstripVisibility = visibility;
-        GM_setValue('pfLightboxFilmstripVisibility', visibility);
-        applyLightboxFilmstripVisibility(modal);
-      }
-      setFilmstripMenuOpen(false, true);
-      return;
-    }
-    var view = e.target.closest('button[data-filmstrip-view]');
-    if (view) {
-      // The row is a switch: press it again to get the thumbnails back.
-      setLightboxFilmstripView(modal, pfLightboxFilmstripView === 'scrubber' ? 'expanded' : 'scrubber');
-      setFilmstripMenuOpen(false, true);
-      return;
-    }
-    var size = e.target.closest('button[data-filmstrip-size]')?.dataset.filmstripSize;
-    if (size) {
-      if (size !== pfLightboxFilmstripSize) {
-        pfLightboxFilmstripSize = size;
-        GM_setValue('pfLightboxFilmstripSize', size);
-        applyLightboxFilmstripSize(modal);
-      }
-      if (pfLightboxFilmstripView === 'scrubber') setLightboxFilmstripView(modal, 'expanded');
-      setFilmstripMenuOpen(false, true);
-      return;
-    }
-    var option = e.target.closest('button[data-position]');
-    if (!option) return;
-    var position = option.dataset.position;
-    if (position !== pfLightboxFilmstripPosition) {
-      pfLightboxFilmstripPosition = position;
-      GM_setValue('pfLightboxFilmstripPosition', position);
-      applyLightboxFilmstripPosition(modal);
-    }
-    setFilmstripMenuOpen(false, true);
-  });
-  filmstripControl.addEventListener('focusout', function (e) {
-    if (e.relatedTarget && !filmstripControl.contains(e.relatedTarget)) setFilmstripMenuOpen(false);
-  });
-
-  document.getElementById('pf-lightbox-prev').addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    lightboxPrev();
-  });
-  document.getElementById('pf-lightbox-next').addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    lightboxNext();
-  });
-
-  clearLightboxPhotoGesture = setupLightboxPhotoGestures(modal.querySelector('#pf-lightbox-img'));
-
-  // Backdrop click to dismiss the menu, pause, or close.
+  var actions = {
+    'pf-tb-close': closeNativeLightbox, 'ife-hint-close': closeNativeLightbox,
+    'pf-tb-heart': favoriteCurrentPhoto, 'ife-hint-heart': favoriteCurrentPhoto,
+    'pf-tb-save': downloadCurrentPhoto, 'ife-hint-save': downloadCurrentPhoto, 'ife-card-save': downloadCurrentPhoto,
+    'pf-tb-info': toggleViewerInfo, 'ife-hint-info': toggleViewerInfo, 'ife-card-close': toggleViewerInfo,
+    'pf-tb-play': toggleSlideshow, 'pf-tb-play-touch': toggleSlideshow,
+    'pf-tb-grid': toggleGridModal, 'pf-tb-grid-touch': toggleGridModal,
+    'pf-tb-save-all': downloadAllImagesFromLightbox,
+    'pf-lightbox-prev': lightboxPrev, 'pf-lightbox-next': lightboxNext,
+  };
   var stage = document.getElementById('pf-lightbox-stage');
-  modal.addEventListener('click', function (e) {
-    if (!filmstripMenu.hidden && !filmstripControl.contains(e.target)) {
-      setFilmstripMenuOpen(false);
-      resetHudAutohide();
-    } else if (e.target === modal || e.target === stage) {
-      if (isSlideshowPlaying) {
-        stopSlideshow();
-        showToast('Slideshow: Paused');
-      } else {
-        closeNativeLightbox();
-      }
-    }
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal || event.target === stage) return closeNativeLightbox();
+    var button = event.target.closest('button');
+    if (!button) return;
+    // After a click with the mouse, Space plays the slideshow and does not press the button again.
+    if (event.detail > 0) button.blur();
+    actions[button.id]?.();
   });
 
-  // Mouse activity timer for HUD autohide (5.0s) — Arrow keys keep HUD hidden, pill handled in renderLightboxSlide
-  modal.addEventListener('mousemove', function () {
-    if (Date.now() - lastHudToggleTime < 400) return; // avoid mouse click jitter unhiding
-    resetHudAutohide();
+  var pointer = null;
+  modal.addEventListener('pointermove', function (event) {
+    // A new photo under a resting mouse also sends this event, at the same place.
+    var place = event.clientX + ',' + event.clientY;
+    if (event.pointerType === 'mouse' && place !== pointer) resetHudAutohide();
+    pointer = place;
   });
-  window.addEventListener('keydown', function (e) {
-    if (document.querySelector('.pf-dl-review[open]')) return;
-    if (!isLightboxOpen) return;
-    var isArrowNav = e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown';
-    if (isArrowNav) {
-      // keep HUD hidden on arrow navigation; counter pill will flash from renderLightboxSlide
-      return;
-    }
-    resetHudAutohide();
+  document.addEventListener('keydown', function (event) {
+    if (isLightboxOpen && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) resetHudAutohide();
   });
+
+  setupViewerZoom(stage, document.getElementById('pf-lightbox-img'));
+  setupFilmstrip(modal);
+  applyViewerSettings();
 }
 
-function setFilmstripMenuOpen(open, restoreFocus) {
-  var trigger = document.getElementById('pf-tb-filmstrip');
-  var menu = document.getElementById('pf-filmstrip-menu');
-  if (!trigger || !menu || menu.hidden === !open) return;
-  menu.hidden = !open;
-  trigger.setAttribute('aria-expanded', String(open));
-  if (open) menu.querySelector('[aria-pressed="true"]')?.focus();
-  else if (restoreFocus) trigger.focus();
+// ===================== [CONTROLS] =====================
+
+function hideHud() {
+  var modal = document.getElementById('pf-lightbox-modal');
+  if (!modal || modal.classList.contains('info')) return;
+  hideFilmstripPeek();
+  modal.classList.add('hide-hud');
+}
+
+function resetHudAutohide() {
+  var modal = document.getElementById('pf-lightbox-modal');
+  if (!modal) return;
+  modal.classList.remove('hide-hud');
+  clearTimeout(hudAutohideTimer);
+  hudAutohideTimer = setTimeout(function () {
+    var isInUse = isFilmstripScrubbing || document.getElementById('ife-favorite-menu') ||
+      modal.querySelector('.ife-view-stack:hover, #pf-lightbox-counter:hover, .pf-glider-item:hover, #pf-lightbox-filmstrip-scrubber:hover, :focus-visible');
+    if (isLightboxOpen && !isInUse) hideHud();
+  }, 2600);
+}
+
+function toggleHudVisibility() {
+  if (document.getElementById('pf-lightbox-modal').classList.contains('hide-hud')) return resetHudAutohide();
+  clearTimeout(hudAutohideTimer);
+  hideHud();
+}
+
+function updateViewerPosition() {
+  var position = (activeFetchContext?.resultOffset || 0) + currentLightboxIndex + 1;
+  var current = document.getElementById('pf-lightbox-current');
+  if (current) current.textContent = position.toLocaleString('en');
+}
+
+function updateLightboxGalleryTotal() {
+  var ctx = isActiveGalleryFetchContext(activeFetchContext) ? activeFetchContext : null;
+  var total = Math.max(ctx?.expectedCount || 0, currentLightboxItems.length);
+  var counter = document.getElementById('pf-lightbox-total');
+  if (!counter) return;
+  counter.textContent = total.toLocaleString('en');
+  var isKnown = total > 0 && (!ctx || ctx.totalVerified || ctx.isComplete);
+  document.getElementById('pf-tb-save-all').textContent =
+    (activeBatchDownload || pendingDownloadBatches.length ? 'Add all to queue' : 'Save all') + (isKnown ? ' ' + total.toLocaleString('en') : '');
+}
+
+// The palette and the info card both save through here, so they show the same values.
+function setViewerSetting(key, value) {
+  if (key === 'pfSlideshowSpeed') pfSlideshowSpeed = value;
+  if (key === 'pfLightboxFilmstripView') pfLightboxFilmstripView = value;
+  if (key === 'pfLightboxFilmstripVisibility') pfLightboxFilmstripVisibility = value;
+  if (key === 'pfLightboxFilmstripPosition') pfLightboxFilmstripPosition = value;
+  if (key === 'pfLightboxFilmstripSize') pfLightboxFilmstripSize = value;
+  GM_setValue(key, value);
+  if (!document.getElementById('pf-lightbox-modal')) return;
+  applyViewerSettings();
+  if (key === 'pfSlideshowSpeed' && isSlideshowPlaying) startSlideshowWait();
+}
+
+function applyViewerSettings() {
+  var modal = document.getElementById('pf-lightbox-modal');
+  var values = {
+    pfSlideshowSpeed: pfSlideshowSpeed,
+    pfLightboxFilmstripView: pfLightboxFilmstripView,
+    pfLightboxFilmstripPosition: pfLightboxFilmstripPosition,
+    pfLightboxFilmstripSize: pfLightboxFilmstripSize,
+    pfLightboxFilmstripVisibility: pfLightboxFilmstripVisibility,
+  };
+  modal.dataset.filmstripView = pfLightboxFilmstripView;
+  modal.dataset.filmstripPosition = pfLightboxFilmstripPosition;
+  modal.dataset.filmstripSize = pfLightboxFilmstripSize;
+  modal.dataset.filmstripVisibility = pfLightboxFilmstripVisibility;
+  modal.querySelectorAll('.ife-view-option').forEach(function (row) {
+    row.querySelectorAll('button').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.value === String(values[row.dataset.key])));
+    });
+  });
+  showFilmstrip(modal);
+}
+
+// ===================== [INFO CARD] =====================
+
+function toggleViewerInfo() {
+  var modal = document.getElementById('pf-lightbox-modal');
+  var isOpen = modal.classList.toggle('info');
+  document.getElementById('ife-view-card').inert = !isOpen;
+  document.getElementById('pf-tb-info').classList.toggle('on', isOpen);
+  if (isOpen) {
+    renderViewerInfo();
+    loadViewerGallery();
+  }
   resetHudAutohide();
 }
+
+function renderViewerInfo() {
+  var modal = document.getElementById('pf-lightbox-modal');
+  if (!modal?.classList.contains('info')) return;
+  var item = currentLightboxItems[currentLightboxIndex];
+  var info = galleryInfos[activeFetchContext?.galId];
+  var img = document.getElementById('pf-lightbox-img');
+  var title = document.getElementById('pf-lightbox-title');
+  title.textContent = currentGalleryTitle || info?.title || 'Gallery';
+  if (currentGalleryPageUrl) title.href = new URL(currentGalleryPageUrl, 'https://www.imagefap.com').href;
+  else title.removeAttribute('href');
+
+  var by = document.getElementById('ife-view-by');
+  by.replaceChildren();
+  if (info?.author) {
+    var author = document.createElement('a');
+    author.href = info.authorUrl;
+    author.textContent = info.author;
+    by.append('by ', author);
+  }
+  var isOriginal = img.naturalWidth && img.getAttribute('src') === item.src && item.src !== item.thumb;
+  var photoId = readDownloadPhotoId(item);
+  var tile = photoId && document.querySelector('.ife-photo[data-photo-id="' + photoId + '"]');
+  document.getElementById('ife-view-facts').replaceChildren(createFactList([
+    ['Photo', tile?.getAttribute('aria-label') || photoId],
+    ['Size', isOriginal && img.naturalWidth + ' × ' + img.naturalHeight],
+    ['Gallery rating', info?.rating && info.rating.score + ' from ' + info.rating.votes.toLocaleString('en')],
+  ]));
+  document.getElementById('ife-view-chips').replaceChildren(...(info ? info.categories.concat(info.tags) : []).map(function (link) {
+    return createActionChip(link.text, link.href);
+  }));
+}
+
+// A gallery opened from another page: its author, rating and categories are only on its own page.
+function loadViewerGallery() {
+  var id = activeFetchContext?.galId;
+  if (!/^[1-9]\d*$/.test(id || '') || galleryInfos[id]) return;
+  var url = 'https://www.imagefap.com/gallery/' + id;
+  fetch(url).then(function (response) {
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.text();
+  }).then(function (html) {
+    galleryInfos[id] = readGalleryInfo(new DOMParser().parseFromString(html, 'text/html'), new URL(url));
+    renderViewerInfo();
+  }).catch(function (error) { console.warn('Could not read the gallery details:', error); });
+}
+
+function favoriteCurrentPhoto() {
+  var id = readDownloadPhotoId(currentLightboxItems[currentLightboxIndex]);
+  if (!id) return showToast('Could not identify this photo.');
+  openFavoriteMenu(document.getElementById('pf-tb-heart'), 'image', id, function () {
+    savedPhotoIds.add(id);
+    updateViewerHeart();
+  });
+}
+
+function updateViewerHeart() {
+  var isSaved = savedPhotoIds.has(readDownloadPhotoId(currentLightboxItems[currentLightboxIndex]));
+  document.getElementById('pf-tb-heart').setAttribute('aria-pressed', String(isSaved));
+}
+
+// ===================== [OPEN, SHOW, CLOSE] =====================
+
+// The tile that the photo grows out of, when it is on the screen.
+function findViewerOrigin(item) {
+  var id = readDownloadPhotoId(item);
+  var tile = id && document.querySelector('.ife-photo[data-photo-id="' + id + '"], main a[href*="/photo/' + id + '"]');
+  var box = tile?.getBoundingClientRect();
+  return box?.width && box.bottom > 0 && box.top < window.innerHeight ? box : null;
+}
+
+function openNativeLightbox(items, startIndex) {
+  hideOverlay();
+  if (!items || items.length === 0) return;
+  buildNativeLightboxDOM();
+  currentLightboxItems = items;
+  currentLightboxIndex = startIndex || 0;
+  isLightboxOpen = true;
+  viewerOrigin = isGridOpen ? null : findViewerOrigin(items[currentLightboxIndex]);
+  document.getElementById('pf-lightbox-modal').classList.add('open');
+  buildGliderThumbnails();
+  renderLightboxSlide(currentLightboxIndex);
+  if (pfLightboxFilmstripView === 'scrubber') activateLightboxFilmstripScrubber();
+  resetHudAutohide();
+}
+
+function showGallery(items, startIndex) {
+  openNativeLightbox(items, startIndex);
+}
+
+function animateViewerPhoto(direction) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var frame = document.getElementById('ife-view-photo');
+  var from = viewerOrigin;
+  viewerOrigin = null;
+  var easing = 'cubic-bezier(.16, 1, .3, 1)';
+  if (from) {
+    var to = frame.getBoundingClientRect();
+    var x = from.left + from.width / 2 - to.left - to.width / 2;
+    var y = from.top + from.height / 2 - to.top - to.height / 2;
+    frame.animate([
+      { transform: 'translate(' + x + 'px, ' + y + 'px) scale(' + from.width / to.width + ', ' + from.height / to.height + ')' },
+      { transform: 'none' },
+    ], { duration: 450, easing: easing });
+  } else {
+    frame.animate([{ opacity: 0, transform: 'translateX(' + direction * 24 + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: easing });
+  }
+}
+
+function renderLightboxSlide(index, transitionType) {
+  if (!currentLightboxItems.length) return;
+  hideFilmstripPeek();
+  if (isActiveGalleryFetchContext(activeFetchContext)) activeFetchContext.pendingFilmstripIndex = null;
+  clearLightboxFullImageUpgrade();
+  clearTimeout(lightboxLoaderDebounceTimer);
+  var requestId = ++lightboxSlideRequestId;
+  index = Math.max(0, Math.min(currentLightboxItems.length - 1, index));
+  currentLightboxIndex = index;
+
+  var item = currentLightboxItems[index];
+  var frame = document.getElementById('ife-view-photo');
+  var imgEl = document.getElementById('pf-lightbox-img');
+  var loaderEl = document.getElementById('pf-lightbox-loader');
+  var wasShown = false;
+  loaderEl.classList.remove('visible');
+  loaderEl.classList.add('active');
+  lightboxLoaderDebounceTimer = setTimeout(function () { loaderEl.classList.add('visible'); }, 300);
+  frame.classList.add('is-loading');
+  imgEl.classList.remove('ife-sharpen');
+
+  function finish() {
+    clearTimeout(lightboxLoaderDebounceTimer);
+    loaderEl.classList.remove('active', 'visible');
+    frame.classList.remove('is-loading');
+  }
+  imgEl.onload = function () {
+    if (requestId !== lightboxSlideRequestId || !isLightboxOpen) return;
+    finish();
+    sizeLightboxPhoto(frame, imgEl, item);
+    // Only the first image moves in, not the full-size one that replaces it.
+    if (!wasShown) animateViewerPhoto(transitionType === 'next' ? 1 : transitionType === 'prev' ? -1 : 0);
+    wasShown = true;
+    renderViewerInfo();
+  };
+  imgEl.onerror = function () {
+    if (requestId !== lightboxSlideRequestId || !isLightboxOpen) return;
+    // A failed preview must not cancel the original, which loads on its own.
+    if (lightboxFullImageLoading) return;
+    if (item.thumb && imgEl.getAttribute('src') !== item.thumb) imgEl.src = item.thumb;
+    else finish();
+  };
+
+  resetLightboxPhotoZoom(imgEl);
+  imgEl.src = preloadedImages[item.src] === true ? item.src : (item.thumb || item.src);
+  if (item.src && item.src !== item.thumb && item.src !== imgEl.getAttribute('src')) upgradeLightboxToFullImage(imgEl, item.src);
+
+  updateViewerPosition();
+  updateLightboxGalleryTotal();
+  updateViewerHeart();
+  renderViewerInfo();
+  markFilmstripPhoto(index);
+  updateLightboxFilmstripScrubber();
+  queuePreloadImages(currentLightboxItems, index + 1, 5);
+  // Ask for one more page of the gallery only near the loaded edge.
+  checkAndFetchAhead(index);
+  updateLightboxNavigationAvailability();
+  if (isSlideshowPlaying) startSlideshowWait();
+}
+
+// The thumbnail fills the same box as the full image, so nothing jumps when the full one arrives.
+function sizeLightboxPhoto(frame, imgEl, item) {
+  var isThumbnail = item.src !== item.thumb && imgEl.getAttribute('src') === item.thumb;
+  frame.style.setProperty('--ife-photo-ratio', String(imgEl.naturalWidth / imgEl.naturalHeight || 1));
+  frame.style.setProperty('--ife-photo-width', isThumbnail || !imgEl.naturalWidth ? '100cqw' : imgEl.naturalWidth + 'px');
+}
+
+function closeNativeLightbox() {
+  if (!isLightboxOpen) return;
+  isLightboxOpen = false;
+  hideFilmstripPeek();
+  isFilmstripScrubbing = false;
+  clearLightboxPhotoGesture();
+  stopSlideshow();
+  clearLightboxFullImageUpgrade();
+  lightboxSlideRequestId++;
+  clearTimeout(lightboxLoaderDebounceTimer);
+  clearTimeout(hudAutohideTimer);
+  cancelGalleryFetchContext(activeFetchContext);
+  closeGridModal();
+  document.getElementById('ife-favorite-menu')?.remove();
+
+  var imgEl = document.getElementById('pf-lightbox-img');
+  imgEl.onload = null;
+  imgEl.onerror = null;
+  imgEl.removeAttribute('src');
+  document.getElementById('ife-view-photo').classList.add('is-loading');
+  document.getElementById('ife-view-card').inert = true;
+  document.getElementById('pf-tb-info').classList.remove('on');
+  document.getElementById('pf-lightbox-modal').classList.remove('open', 'info', 'hide-hud');
+}
+
+function clearLightboxFullImageUpgrade() {
+  lightboxFullImageRequestId++;
+  lightboxFullImageLoading = false;
+  if (lightboxFullImageTimeout) {
+    clearTimeout(lightboxFullImageTimeout);
+    lightboxFullImageTimeout = null;
+  }
+}
+
+function upgradeLightboxToFullImage(imgEl, fullSrc) {
+  if (!imgEl || !fullSrc) return;
+
+  clearLightboxFullImageUpgrade();
+  var requestId = lightboxFullImageRequestId;
+  lightboxFullImageLoading = true;
+  var loaderEl = document.getElementById('pf-lightbox-loader');
+
+  function dismissLoader() {
+    if (requestId !== lightboxFullImageRequestId) return;
+    lightboxFullImageLoading = false;
+    if (lightboxFullImageTimeout) {
+      clearTimeout(lightboxFullImageTimeout);
+      lightboxFullImageTimeout = null;
+    }
+    if (loaderEl) loaderEl.classList.remove('active', 'visible');
+  }
+
+  var fullImage = new Image();
+  fullImage.fetchPriority = 'high';
+  fullImage.onload = function () {
+    if (requestId !== lightboxFullImageRequestId || !isLightboxOpen) return;
+    preloadedImages[fullSrc] = true;
+    imgEl.src = fullSrc;
+    imgEl.classList.add('ife-sharpen');
+    dismissLoader();
+  };
+  fullImage.onerror = dismissLoader;
+  fullImage.src = fullSrc;
+
+  // Keep the preview usable if a remote full image stalls indefinitely.
+  lightboxFullImageTimeout = setTimeout(dismissLoader, 12000);
+}
+
+function updateActiveGalleryItems(items, jumpIndex) {
+  var previousItems = currentLightboxItems;
+  var previousActiveItem = previousItems[currentLightboxIndex];
+  var isJump = Number.isInteger(jumpIndex) && jumpIndex >= 0;
+  var orderChanged = previousItems.length > items.length || previousItems.some(function (item, index) {
+    return getGalleryItemKey(item) !== getGalleryItemKey(items[index]);
+  });
+
+  currentLightboxItems = items;
+
+  // Keep existing selections attached to the same photos when earlier pages shift indexes.
+  if (orderChanged && selectedGridIndices.size > 0) {
+    var selectedKeys = new Set();
+    selectedGridIndices.forEach(function (index) {
+      if (previousItems[index]) selectedKeys.add(getGalleryItemKey(previousItems[index]));
+    });
+    selectedGridIndices.clear();
+    items.forEach(function (item, index) {
+      if (selectedKeys.has(getGalleryItemKey(item))) selectedGridIndices.add(index);
+    });
+    lastSelect10Index = 0;
+  }
+
+  // Keep the active photo selected even when an earlier batch shifts its index.
+  if (!isJump && previousActiveItem) {
+    var activeKey = getGalleryItemKey(previousActiveItem);
+    for (var k = 0; k < items.length; k++) {
+      if (getGalleryItemKey(items[k]) === activeKey) {
+        currentLightboxIndex = k;
+        updateViewerPosition();
+        break;
+      }
+    }
+  }
+
+  updateLightboxGalleryTotal();
+
+  // Upgrade active slide image if real high-res ?secure= URL arrived
+  var imgEl = document.getElementById('pf-lightbox-img');
+  if (!isJump && imgEl && isLightboxOpen && items[currentLightboxIndex]) {
+    var cur = items[currentLightboxIndex];
+    if (cur.src && cur.src !== previousActiveItem?.src && cur.src !== imgEl.src && cur.src !== cur.thumb) {
+      upgradeLightboxToFullImage(imgEl, cur.src);
+    }
+  }
+
+  // Initial seeds contain preview URLs. Refill the queue as soon as native
+  // originals arrive instead of waiting for the next navigation keypress.
+  if (isLightboxOpen) {
+    if (isJump) {
+      buildGliderThumbnails();
+      renderLightboxSlide(jumpIndex);
+    } else {
+      queuePreloadImages(items, currentLightboxIndex + 1, 5);
+      buildGliderThumbnails(orderChanged ? 0 : previousItems.length);
+      updateLightboxFilmstripScrubber();
+    }
+  }
+
+  if (isGridOpen) {
+    renderPhotoGrid(orderChanged);
+    updateGridDownloadBar();
+    updateSelectButtonsLabels();
+    updateGridProgress();
+  } else if (orderChanged) {
+    document.getElementById('pf-grid-masonry')?.replaceChildren();
+  }
+  var gridTitle = document.getElementById('pf-grid-title');
+  if (gridTitle && currentGalleryTitle) {
+    gridTitle.textContent = currentGalleryTitle;
+  }
+  updateLightboxNavigationAvailability();
+}
+
+// ===================== [NEXT AND PREVIOUS] =====================
+
+function lightboxNext() {
+  if (currentLightboxIndex < currentLightboxItems.length - 1) {
+    renderLightboxSlide(currentLightboxIndex + 1, 'next');
+  } else {
+    var ctx = activeFetchContext;
+    if (canFetchLaterLightboxBatch(ctx)) {
+      showToast('Loading more images...');
+      checkAndFetchAhead(currentLightboxIndex);
+    } else {
+      updateLightboxNavigationAvailability();
+      var message = 'End of this gallery.';
+      if (ctx && ctx.blocked) message = ctx.blockReason || 'ImageFap verification is required before more images can load.';
+      else if (ctx && (ctx.stopped || ctx.cancelled)) message = 'Image loading stopped. Reopen the gallery to try again.';
+      showToast(message);
+    }
+  }
+}
+
+function lightboxPrev() {
+  if (currentLightboxIndex > 0) {
+    renderLightboxSlide(currentLightboxIndex - 1, 'prev');
+  } else if (canFetchEarlierLightboxBatch(activeFetchContext)) {
+    showToast('Loading earlier photos…');
+  }
+}
+
+function canFetchEarlierLightboxBatch(ctx) {
+  return isActiveGalleryFetchContext(ctx) && ctx.loadAround && ctx.resultOffset > 0 &&
+    !ctx.isComplete && !ctx.blocked && !ctx.stopped;
+}
+
+function canFetchLaterLightboxBatch(ctx) {
+  if (!isActiveGalleryFetchContext(ctx) || ctx.isComplete || ctx.blocked || ctx.stopped) return false;
+  if (ctx.loadAround && ctx.expectedCount) return ctx.nextOffset < ctx.expectedCount;
+  return !ctx.reachedEnd;
+}
+
+function updateLightboxNavigationAvailability() {
+  var prevBtn = document.getElementById('pf-lightbox-prev');
+  var nextBtn = document.getElementById('pf-lightbox-next');
+  var ctx = activeFetchContext;
+  var hasPrevious = currentLightboxIndex > 0;
+  var hasLoadedNext = currentLightboxIndex < currentLightboxItems.length - 1;
+  var canLoadMore = canFetchLaterLightboxBatch(ctx);
+
+  if (prevBtn) prevBtn.disabled = !hasPrevious && !canFetchEarlierLightboxBatch(ctx);
+  if (nextBtn) nextBtn.disabled = !hasLoadedNext && !canLoadMore;
+}
+
+// ===================== [SLIDESHOW] =====================
+
+function advanceSlideshow() {
+  if (!isLightboxOpen || !currentLightboxItems || currentLightboxItems.length <= 1) return;
+  var nextIdx = currentLightboxIndex + 1;
+  if (nextIdx >= currentLightboxItems.length) {
+    if (isCurrentGalleryFullyLoaded) {
+      nextIdx = 0; // loop back to first image
+    } else {
+      return; // wait for background batches
+    }
+  }
+  renderLightboxSlide(nextIdx, 'slideshow');
+}
+
+// Every photo gets the full time, also one that was opened by hand.
+function startSlideshowWait() {
+  clearTimeout(slideshowTimer);
+  var bar = document.querySelector('.ife-counter-pos > i');
+  bar.style.setProperty('--ife-wait', pfSlideshowSpeed + 's');
+  bar.classList.remove('run');
+  void bar.offsetWidth;
+  bar.classList.add('run');
+  slideshowTimer = setTimeout(function () {
+    advanceSlideshow();
+    // Still on the same photo: the next page of the gallery has not arrived.
+    if (isSlideshowPlaying) startSlideshowWait();
+  }, pfSlideshowSpeed * 1000);
+}
+
+function showSlideshowState() {
+  document.querySelector('#pf-tb-play > span').textContent = isSlideshowPlaying ? 'Pause' : 'Play';
+  setIfeButton(document.getElementById('pf-tb-play-touch'), isSlideshowPlaying ? 'Pause' : 'Play', isSlideshowPlaying ? 'pause' : 'play');
+}
+
+function startSlideshow() {
+  isSlideshowPlaying = true;
+  showSlideshowState();
+  startSlideshowWait();
+}
+
+function stopSlideshow() {
+  isSlideshowPlaying = false;
+  clearTimeout(slideshowTimer);
+  document.querySelector('.ife-counter-pos > i').classList.remove('run');
+  showSlideshowState();
+}
+
+function toggleSlideshow() {
+  if (isSlideshowPlaying) stopSlideshow();
+  else startSlideshow();
+}
+
+// ===================== [SAVE] =====================
+
+async function downloadCurrentPhoto() {
+  var item = currentLightboxItems[currentLightboxIndex];
+  if (!item?.src) return;
+  var filename = buildPhotoDownloadPath(item, currentLightboxIndex);
+  var destination = filename.includes('/') ? filename.slice(0, filename.lastIndexOf('/')) : 'Browser Downloads';
+  var photoId = readDownloadPhotoId(item);
+
+  async function save(allowDuplicates) {
+    try {
+      return await downloadPhotoOnce(photoId, destination, allowDuplicates, null, async function () {
+        var submitted = false;
+        var saved = await downloadSingleAttempt(item.src, filename, null, null, function () { submitted = true; });
+        if (saved) showToast('Download started: ' + filename);
+        else showToast(filename.includes('/') ? 'Could not save to the requested gallery folder.' : 'Could not save the file.', {
+          variant: 'download-warning',
+        });
+        return { success: saved, submitted: submitted, original: isFullSizeDownload(item.src) };
+      });
+    } catch (error) {
+      console.warn('ImageFap could not save the photo:', error);
+      showToast('Could not save the file.', { variant: 'download-warning' });
+      return { success: false };
+    }
+  }
+
+  var result = await save(false);
+  if (!result.duplicate || !isLightboxOpen || currentLightboxItems[currentLightboxIndex] !== item ||
+      document.querySelector('.pf-dl-review[open]')) return;
+
+  var { dialog, actions } = makeDownloadReview('Photo already saved');
+  var detail = document.createElement('p');
+  detail.textContent = destination;
+  actions.before(detail);
+  var repeat = makeDownloadReviewButton('Download again', true);
+  repeat.addEventListener('click', function () {
+    dialog.close();
+    save(true);
+  });
+  actions.appendChild(repeat);
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
+
+function downloadAllImagesFromLightbox() {
+  if (!isLightboxOpen || !currentLightboxItems.length) return;
+  var batch = createDownloadBatch(true);
+  var ctx = batch.context;
+  if (!ctx || (ctx.isComplete && ctx.totalVerified)) {
+    var items = ctx ? ctx.result : currentLightboxItems;
+    batch.jobs = items.map(function (item, index) { return createPhotoDownloadJob(batch, item, index); });
+    batch.targets = batch.jobs.map(function (job) { return job.target; });
+    batch.context = null;
+  }
+  enqueueDownloadBatch(batch);
+}
+// ===================== [FILMSTRIP] =====================
+// Thumbnails or a slider over the photo. It comes and goes with the counter bar.
+var isFilmstripScrubbing = false;
 
 function isVerticalFilmstrip() {
   return pfLightboxFilmstripPosition === 'left' || pfLightboxFilmstripPosition === 'right';
 }
 
-function centerLightboxFilmstrip(glider, behavior, thumb) {
-  if (!glider || glider.hidden) return;
-  thumb = thumb || glider.querySelector('.pf-glider-item.active');
-  if (!thumb) return;
-  if (isVerticalFilmstrip()) {
-    glider.scrollTo({ top: Math.max(0, thumb.offsetTop + (thumb.offsetHeight - glider.clientHeight) / 2), behavior: behavior });
-  } else {
-    glider.scrollTo({ left: Math.max(0, thumb.offsetLeft + (thumb.offsetWidth - glider.clientWidth) / 2), behavior: behavior });
-  }
+function centerLightboxFilmstrip(strip, behavior, thumb) {
+  thumb = thumb || strip.querySelector('.pf-glider-item.active');
+  if (!thumb || strip.hidden) return;
+  if (isVerticalFilmstrip()) strip.scrollTo({ top: thumb.offsetTop + (thumb.offsetHeight - strip.clientHeight) / 2, behavior: behavior });
+  else strip.scrollTo({ left: thumb.offsetLeft + (thumb.offsetWidth - strip.clientWidth) / 2, behavior: behavior });
 }
 
-function applyLightboxFilmstripPosition(modal) {
-  clearLightboxFilmstripPreview();
-  modal.dataset.filmstripPosition = pfLightboxFilmstripPosition;
-  modal.querySelectorAll('#pf-filmstrip-menu [data-position]').forEach(function (option) {
-    option.setAttribute('aria-pressed', String(option.dataset.position === pfLightboxFilmstripPosition));
-  });
-  var glider = document.getElementById('pf-lightbox-glider');
-  if (glider) {
-    glider.scrollTo({ top: 0, left: 0 });
-    centerLightboxFilmstrip(glider, 'auto');
-  }
-  document.getElementById('pf-filmstrip-scrubber-range')?.setAttribute('aria-orientation', isVerticalFilmstrip() ? 'vertical' : 'horizontal');
-  applyLightboxContactSheet(modal);
-}
-
-function applyLightboxFilmstripSize(modal) {
-  clearLightboxFilmstripPreview();
-  modal.dataset.filmstripSize = pfLightboxFilmstripSize;
-  modal.querySelectorAll('#pf-filmstrip-menu button[data-filmstrip-size]').forEach(function (option) {
-    option.setAttribute('aria-pressed', String(option.dataset.filmstripSize === pfLightboxFilmstripSize));
-  });
-  centerLightboxFilmstrip(modal.querySelector('#pf-lightbox-glider'), 'auto');
-}
-
-function applyLightboxFilmstripVisibility(modal) {
-  var previous = modal.dataset.filmstripVisibility;
-  modal.dataset.filmstripVisibility = pfLightboxFilmstripVisibility;
-  modal.querySelectorAll('#pf-filmstrip-menu button[data-filmstrip-visibility]').forEach(function (option) {
-    option.setAttribute('aria-pressed', String(option.dataset.filmstripVisibility === pfLightboxFilmstripVisibility));
-  });
-  if (previous && (previous === 'hide' || pfLightboxFilmstripVisibility === 'hide')) applyLightboxFilmstripView(modal);
-}
-
-function applyLightboxFilmstripSpotlight(modal) {
-  clearLightboxFilmstripPreview();
-  modal.dataset.filmstripSpotlight = String(pfLightboxFilmstripSpotlight);
-  modal.querySelector('#pf-filmstrip-spotlight-toggle').setAttribute('aria-pressed', String(pfLightboxFilmstripSpotlight));
-  centerLightboxFilmstrip(modal.querySelector('#pf-lightbox-glider'), 'auto');
-}
-
-function applyLightboxContactSheet(modal) {
-  var expanded = modal.dataset.filmstripView === 'expanded' && pfLightboxFilmstripVisibility !== 'hide';
-  var sheet = String(expanded && pfLightboxContactSheet);
-  var lanes = String(sheet === 'true' ? pfLightboxContactSheetLanes : 1);
-  var changed = modal.style.getPropertyValue('--pf-sheet-lanes') !== lanes;
-  var laneLabel = isVerticalFilmstrip() ? 'columns' : 'rows';
-  var handle = modal.querySelector('#pf-filmstrip-sheet-handle');
-  modal.dataset.filmstripSheet = sheet;
-  modal.style.setProperty('--pf-sheet-lanes', lanes);
-  handle.hidden = !expanded;
-  handle.setAttribute('aria-pressed', sheet);
-  handle.dataset.ifeTip = sheet === 'true' ? 'Close contact sheet' : 'Contact sheet';
-  modal.querySelector('#pf-filmstrip-sheet-toggle').setAttribute('aria-pressed', sheet);
-  modal.querySelector('#pf-filmstrip-sheet-count-label').textContent = isVerticalFilmstrip() ? 'Columns' : 'Rows';
-  modal.querySelectorAll('button[data-sheet-lanes]').forEach(function (button) {
-    button.setAttribute('aria-label', button.dataset.sheetLanes + ' ' + laneLabel);
-    button.setAttribute('aria-pressed', String(Number(button.dataset.sheetLanes) === pfLightboxContactSheetLanes));
-  });
-  if (changed) {
-    clearLightboxFilmstripPreview();
-    centerLightboxFilmstrip(modal.querySelector('#pf-lightbox-glider'), 'auto');
-  }
-}
-
-function setupLightboxContactSheet(modal) {
-  var handle = modal.querySelector('#pf-filmstrip-sheet-handle');
-  var drag = null;
-  var ignoreDragClick = false;
-  var pullThreshold = 18;
-  var snapStep = 56;
-
-  function setSheet(lanes) {
-    if (lanes > 1) pfLightboxContactSheetLanes = lanes;
-    pfLightboxContactSheet = lanes > 1;
-    applyLightboxContactSheet(modal);
-  }
-
-  function saveSheet() {
-    GM_setValue('pfLightboxContactSheet', pfLightboxContactSheet);
-    GM_setValue('pfLightboxContactSheetLanes', pfLightboxContactSheetLanes);
-  }
-
-  function chooseSheetSize(lanes) {
-    setSheet(lanes);
-    if (pfLightboxFilmstripView === 'scrubber') {
-      setLightboxFilmstripView(modal, 'expanded');
-    }
-    saveSheet();
-    resetHudAutohide();
-  }
-
-  function toggleSheet() {
-    var open = pfLightboxFilmstripView === 'expanded' && pfLightboxContactSheet;
-    chooseSheetSize(open ? 1 : pfLightboxContactSheetLanes);
-  }
-
-  modal.querySelector('#pf-filmstrip-sheet-toggle').addEventListener('click', function () {
-    toggleSheet();
-    setFilmstripMenuOpen(false, true);
-  });
-  modal.querySelectorAll('button[data-sheet-lanes]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      chooseSheetSize(Number(button.dataset.sheetLanes));
-      setFilmstripMenuOpen(false, true);
-    });
-  });
-  handle.addEventListener('click', function (event) {
-    if (event.detail > 0 && ignoreDragClick) return;
-    toggleSheet();
-  });
-  handle.addEventListener('pointerdown', function (event) {
-    if (drag || !event.isPrimary || event.button !== 0) return;
-    event.preventDefault();
-    handle.focus({ preventScroll: true });
-    ignoreDragClick = false;
-    drag = {
-      id: event.pointerId,
-      open: pfLightboxContactSheet,
-      lanes: pfLightboxContactSheetLanes,
-      vertical: isVerticalFilmstrip(),
-      inwardSign: pfLightboxFilmstripPosition === 'left' || pfLightboxFilmstripPosition === 'top' ? 1 : -1,
-      x: event.clientX,
-      y: event.clientY,
-    };
-    handle.setPointerCapture(event.pointerId);
-    handle.classList.add('is-dragging');
-    clearLightboxFilmstripPreview();
-    resetHudAutohide();
-  });
-  handle.addEventListener('pointermove', function (event) {
-    if (!drag || event.pointerId !== drag.id) return;
-    var distance = (drag.vertical ? event.clientX - drag.x : event.clientY - drag.y) * drag.inwardSign;
-    var steps = Math.max(0, 1 + Math.floor((Math.abs(distance) - pullThreshold) / snapStep));
-    if (steps) ignoreDragClick = true;
-    var lanes = drag.open ? drag.lanes : 1;
-    if (steps && distance > 0) lanes = Math.min(4, drag.lanes + steps - (drag.open ? 0 : 1));
-    if (steps && distance < 0 && drag.open) lanes = Math.max(1, drag.lanes - steps);
-    if (lanes === 1) pfLightboxContactSheetLanes = drag.lanes;
-    if (lanes !== Number(modal.style.getPropertyValue('--pf-sheet-lanes'))) setSheet(lanes);
-  });
-
-  function finishDrag(event) {
-    if (!drag || event.pointerId !== drag.id) return;
-    if (event.type !== 'pointerup') {
-      pfLightboxContactSheetLanes = drag.lanes;
-      setSheet(drag.open ? drag.lanes : 1);
-    } else if (pfLightboxContactSheet !== drag.open || pfLightboxContactSheetLanes !== drag.lanes) {
-      saveSheet();
-    }
-    handle.classList.remove('is-dragging');
-    drag = null;
-    if (isLightboxOpen) resetHudAutohide();
-  }
-
-  handle.addEventListener('pointerup', finishDrag);
-  handle.addEventListener('pointercancel', finishDrag);
-  handle.addEventListener('lostpointercapture', finishDrag);
-}
-
-function clearLightboxFilmstripPreview() {
-  spotlightPreview?.hide();
-}
-
-function readFilmstripPreviewSources(item) {
-  var gallerySource = item?.src || '';
-  var source = item?.thumb || '';
-  if (/\/images\/full\//i.test(source)) source = '';
-  if (!source && /\/images\/(?:mini|thumb|grid)\//i.test(gallerySource)) source = gallerySource;
-  var medium = /\/images\/grid\//i.test(gallerySource) ? gallerySource : upgradeThumbUrl(source);
-  var thumbnail = /\/images\/grid\//i.test(source) ? '' : source;
-  return {
-    thumbnail: thumbnail,
-    medium: medium === thumbnail ? '' : medium,
-    original: /\/images\/full\//i.test(gallerySource) ? gallerySource : '',
-  };
-}
-
-function createFilmstripPreview(modal, dock, preview, upgradeDelay, waitForSharp = false) {
-  var image = preview.querySelector('img');
-  var caption = preview.querySelector('span');
-  var toolbar = modal.querySelector('#pf-lightbox-topbar');
-  var anchor = dock;
-  var selected = null;
-  var upgradeTimer = null;
-
-  function setImage(source) {
-    var changed = image.getAttribute('src') !== source;
-    if (waitForSharp && changed) preview.toggleAttribute('data-awaiting-sharp-preview', true);
-    image.hidden = !source;
-    if (!source) image.removeAttribute('src');
-    else if (changed) image.src = source;
-  }
-
-  function hide() {
-    clearTimeout(upgradeTimer);
-    upgradeTimer = null;
-    selected = null;
-    preview.hidden = true;
-    if (waitForSharp) setImage('');
-  }
-
-  function position() {
-    if (preview.hidden) return;
-    if (dock.hidden || !anchor.isConnected) {
-      hide();
-      return;
-    }
-    var viewport = modal.getBoundingClientRect();
-    var dockBox = dock.getBoundingClientRect();
-    var anchorBox = anchor.getBoundingClientRect();
-    var gap = 8;
-    var top = viewport.top + toolbar.offsetHeight + gap;
-    var bottom = viewport.bottom - gap;
-    var left = viewport.left + gap;
-    var right = viewport.right - gap;
-
-    if (anchorBox.right <= dockBox.left || anchorBox.left >= dockBox.right ||
-        anchorBox.bottom <= dockBox.top || anchorBox.top >= dockBox.bottom) {
-      hide();
-      return;
-    }
-    switch (pfLightboxFilmstripPosition) {
-      case 'top': top = dockBox.bottom + gap; break;
-      case 'bottom': bottom = dockBox.top - gap; break;
-      case 'left': left = dockBox.right + gap; break;
-      case 'right': right = dockBox.left - gap; break;
-    }
-    if (right - left < 68 || bottom - top < 58) {
-      hide();
-      return;
-    }
-
-    var thumbnail = anchor.querySelector('img');
-    var ratioSource = image.complete && image.naturalHeight ? image : thumbnail;
-    var ratio = ratioSource?.naturalHeight ? ratioSource.naturalWidth / ratioSource.naturalHeight : 1;
-    preview.style.setProperty('--pf-preview-image-ratio', String(ratio));
-    preview.style.setProperty('--pf-preview-available-width', (right - left) + 'px');
-    preview.style.setProperty('--pf-preview-available-height', (bottom - top) + 'px');
-    var distanceX = anchorBox.left + (anchorBox.width - preview.offsetWidth) / 2;
-    var distanceY = anchorBox.top + (anchorBox.height - preview.offsetHeight) / 2;
-    if (pfLightboxFilmstripPosition === 'left') distanceX = left;
-    if (pfLightboxFilmstripPosition === 'right') distanceX = right - preview.offsetWidth;
-    if (pfLightboxFilmstripPosition === 'top') distanceY = top;
-    if (pfLightboxFilmstripPosition === 'bottom') distanceY = bottom - preview.offsetHeight;
-    preview.style.left = (Math.max(left, Math.min(distanceX, right - preview.offsetWidth)) - viewport.left) + 'px';
-    preview.style.top = (Math.max(top, Math.min(distanceY, bottom - preview.offsetHeight)) - viewport.top) + 'px';
-  }
-
-  function upgradePreview() {
-    if (!selected?.ready || preview.hidden || dock.hidden || !isLightboxOpen) return;
-    var medium = unavailableFilmstripGridPreviews.has(selected.medium) ? '' : selected.medium;
-    var original = selected.original === selected.failedOriginal ? '' : selected.original;
-    // Use the gallery's original if the Grid rendition would have to be enlarged.
-    var useOriginal = original && (!medium || selected.undersizedMedium === medium);
-    var thumbnail = waitForSharp || selected.thumbnailFailed ? '' : selected.thumbnail;
-    setImage(useOriginal ? original : medium || thumbnail);
-  }
-
-  function show(item, label, reference) {
-    var sources = readFilmstripPreviewSources(item);
-    anchor = reference || dock;
-    var key = item ? getGalleryItemKey(item) : null;
-    if (!selected || selected.label !== label || selected.key !== key) {
-      clearTimeout(upgradeTimer);
-      selected = { ...sources, label: label, key: key, ready: false, thumbnailFailed: false };
-      setImage(waitForSharp ? '' : selected.thumbnail);
-      upgradeTimer = setTimeout(function () {
-        upgradeTimer = null;
-        selected.ready = true;
-        upgradePreview();
-      }, upgradeDelay);
-    } else {
-      if (selected.thumbnail !== sources.thumbnail) {
-        selected.thumbnailFailed = false;
-        if (!waitForSharp && !selected.ready) setImage(sources.thumbnail);
-      }
-      Object.assign(selected, sources);
-    }
-    caption.textContent = label;
-    preview.hidden = false;
-    position();
-    upgradePreview();
-  }
-
-  function checkImageQuality() {
-    position();
-    if (!selected?.ready || preview.hidden || !image.complete || !image.naturalWidth || image.currentSrc !== image.src) return;
-    var tooSmall = image.naturalWidth < image.clientWidth || image.naturalHeight < image.clientHeight;
-    if (waitForSharp) preview.toggleAttribute('data-awaiting-sharp-preview', tooSmall);
-    if (tooSmall && image.getAttribute('src') === selected.medium) {
-      selected.undersizedMedium = selected.medium;
-      upgradePreview();
-    }
-  }
-  image.addEventListener('load', checkImageQuality);
-  image.addEventListener('error', function () {
-    if (!selected || !image.complete || image.naturalWidth) return;
-    var source = image.getAttribute('src');
-    if (source === selected.medium) {
-      unavailableFilmstripGridPreviews.add(source);
-      upgradePreview();
-    } else if (source === selected.original) {
-      selected.failedOriginal = source;
-      upgradePreview();
-    } else if (source === selected.thumbnail) {
-      selected.thumbnailFailed = true;
-      setImage('');
-    }
-    position();
-  });
-  window.addEventListener('resize', waitForSharp ? checkImageQuality : position);
-  return {
-    show: show,
-    hide: hide,
-    position: position,
-    refreshAnchoredPhoto: function (items) {
-      if (!selected || !anchor.isConnected) return;
-      var item = items[Number(anchor.dataset.index)];
-      if (item && getGalleryItemKey(item) === selected.key) show(item, selected.label, anchor);
-    },
-  };
-}
-
-function setupLightboxFilmstripPreview(modal) {
-  var glider = modal.querySelector('#pf-lightbox-glider');
-  var preview = modal.querySelector('#pf-lightbox-filmstrip-preview');
-  var previewedThumb = null;
-  var previewFromPointer = false;
-  spotlightPreview = createFilmstripPreview(modal, glider, preview, 400, true);
-
-  function previewPhoto(thumb, fromPointer) {
-    if (!pfLightboxFilmstripSpotlight || !isLightboxOpen || glider.hidden || thumb.classList.contains('active')) {
-      clearLightboxFilmstripPreview();
-      return;
-    }
-    var item = currentLightboxItems[Number(thumb.dataset.index)];
-    if (!item) {
-      clearLightboxFilmstripPreview();
-      return;
-    }
-    previewedThumb = thumb;
-    previewFromPointer = fromPointer;
-    spotlightPreview.show(item, thumb.getAttribute('aria-label'), thumb);
-  }
-
-  function dismissPointerPreview() {
-    if (!previewFromPointer || preview.hidden) return;
-    clearLightboxFilmstripPreview();
-    resetHudAutohide();
-  }
-
-  glider.addEventListener('pointermove', function (event) {
-    if (event.pointerType === 'touch') return;
-    var thumb = event.target.closest('.pf-glider-item');
-    if (!thumb) dismissPointerPreview();
-    else if (thumb !== previewedThumb || preview.hidden || !previewFromPointer) previewPhoto(thumb, true);
-  });
-  glider.addEventListener('pointerleave', dismissPointerPreview);
-  glider.addEventListener('focusin', function (event) {
-    var thumb = event.target.closest('.pf-glider-item');
-    if (!thumb) return;
-    glider.querySelector('.pf-glider-item[tabindex="0"]')?.setAttribute('tabindex', '-1');
-    thumb.tabIndex = 0;
-    resetHudAutohide();
-    previewPhoto(thumb, false);
-  });
-  glider.addEventListener('focusout', function (event) {
-    if (glider.contains(event.relatedTarget)) return;
-    event.target.tabIndex = -1;
-    glider.querySelector('.pf-glider-item.active')?.setAttribute('tabindex', '0');
-    clearLightboxFilmstripPreview();
-    if (!glider.hidden && isLightboxOpen) resetHudAutohide();
-  });
-  glider.addEventListener('keydown', function (event) {
-    var thumb = event.target.closest('.pf-glider-item');
-    if (!thumb) return;
-    var vertical = isVerticalFilmstrip();
-    var index = Number(thumb.dataset.index);
-    var stride = modal.dataset.filmstripSheet === 'true' ? pfLightboxContactSheetLanes : 1;
-    var lane = index % stride;
-    var next;
-    if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) next = glider.children[index - stride];
-    else if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) next = glider.children[index + stride];
-    else if (stride > 1 && event.key === (vertical ? 'ArrowLeft' : 'ArrowUp')) next = lane > 0 ? glider.children[index - 1] : null;
-    else if (stride > 1 && event.key === (vertical ? 'ArrowRight' : 'ArrowDown')) next = lane < stride - 1 ? glider.children[index + 1] : null;
-    else if (event.key === 'Home') next = glider.firstElementChild;
-    else if (event.key === 'End') next = glider.lastElementChild;
-    else return;
-    event.preventDefault();
-    event.stopPropagation();
-    if (next) {
-      centerLightboxFilmstrip(glider, 'auto', next);
-      next.focus({ preventScroll: true });
-    }
-  });
-  glider.addEventListener('click', function (event) {
-    var thumb = event.target.closest('.pf-glider-item');
-    if (!thumb) return;
-    event.stopPropagation();
-    renderLightboxSlide(Number(thumb.dataset.index));
-    if (event.detail > 0) thumb.blur();
-  });
-  glider.addEventListener('scroll', spotlightPreview.position, { passive: true });
-}
-
-function applyLightboxFilmstripView(modal) {
-  var glider = modal.querySelector('#pf-lightbox-glider');
-  var scrubber = modal.querySelector('#pf-lightbox-filmstrip-scrubber');
-  var view = pfLightboxFilmstripView;
-  var hidden = pfLightboxFilmstripVisibility === 'hide';
-  clearLightboxFilmstripPreview();
-  modal.dataset.filmstripView = view;
-  glider.hidden = hidden || view !== 'expanded';
-  scrubber.hidden = hidden || view !== 'scrubber';
-  applyLightboxContactSheet(modal);
-  modal.querySelectorAll('#pf-filmstrip-menu [data-filmstrip-view]').forEach(function (button) {
-    button.setAttribute('aria-pressed', String(view === button.dataset.filmstripView));
-  });
-  clearFilmstripScrubberPreview();
-
-  if (!isLightboxOpen || hidden) return;
-  if (view === 'expanded') {
+// Shows the strip that the settings ask for.
+function showFilmstrip(modal) {
+  var strip = modal.querySelector('#pf-lightbox-glider');
+  var slider = modal.querySelector('#pf-lightbox-filmstrip-scrubber');
+  var isHidden = pfLightboxFilmstripVisibility === 'hide';
+  hideFilmstripPeek();
+  isFilmstripScrubbing = false;
+  strip.hidden = isHidden || pfLightboxFilmstripView !== 'expanded';
+  slider.hidden = isHidden || pfLightboxFilmstripView !== 'scrubber';
+  slider.querySelector('input').setAttribute('aria-orientation', isVerticalFilmstrip() ? 'vertical' : 'horizontal');
+  if (!isLightboxOpen) return;
+  if (!strip.hidden) {
     buildGliderThumbnails();
-    centerLightboxFilmstrip(glider, 'auto');
-  } else {
-    activateLightboxFilmstripScrubber();
+    centerLightboxFilmstrip(strip, 'auto');
   }
+  if (!slider.hidden) activateLightboxFilmstripScrubber();
 }
 
-function setLightboxFilmstripView(modal, view) {
-  pfLightboxFilmstripView = view;
-  GM_setValue('pfLightboxFilmstripView', view);
-  applyLightboxFilmstripView(modal);
+function markFilmstripPhoto(index) {
+  var strip = document.getElementById('pf-lightbox-glider');
+  if (strip.hidden) return;
+  var previous = strip.querySelector('.pf-glider-item.active');
+  var current = strip.querySelector('.pf-glider-item[data-index="' + index + '"]');
+  if (previous !== current) {
+    previous?.classList.remove('active');
+    previous?.removeAttribute('aria-current');
+    current?.classList.add('active');
+    current?.setAttribute('aria-current', 'true');
+  }
+  if (!strip.contains(document.activeElement)) {
+    strip.querySelector('.pf-glider-item[tabindex="0"]')?.setAttribute('tabindex', '-1');
+    current?.setAttribute('tabindex', '0');
+  }
+  centerLightboxFilmstrip(strip, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', current);
 }
+
+function buildGliderThumbnails(firstNewIndex) {
+  var strip = document.getElementById('pf-lightbox-glider');
+  if (!strip || strip.hidden) return;
+  var start = firstNewIndex || 0;
+  var focusedKey = strip.contains(document.activeElement) ? document.activeElement.dataset.photoKey : '';
+  if (!start) {
+    hideFilmstripPeek();
+    strip.replaceChildren();
+  }
+  var albumOffset = activeFetchContext?.resultOffset || 0;
+  var replacement;
+  for (var i = start; i < currentLightboxItems.length; i++) {
+    var item = currentLightboxItems[i];
+    var isActive = i === currentLightboxIndex;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pf-glider-item' + (isActive ? ' active' : '');
+    button.dataset.index = String(i);
+    button.dataset.photoKey = getGalleryItemKey(item);
+    button.setAttribute('aria-label', 'Photo ' + (albumOffset + i + 1));
+    if (isActive) button.setAttribute('aria-current', 'true');
+    button.tabIndex = isActive ? 0 : -1;
+    var thumb = document.createElement('img');
+    thumb.loading = 'lazy';
+    thumb.alt = '';
+    thumb.draggable = false;
+    thumb.src = item.thumb || item.src;
+    button.appendChild(thumb);
+    strip.appendChild(button);
+    if (!start && focusedKey && button.dataset.photoKey === focusedKey) replacement = button;
+  }
+  replacement?.focus({ preventScroll: true });
+  // Earlier photos can move the current one.
+  if (!start) centerLightboxFilmstrip(strip, 'auto');
+}
+
+function setupFilmstrip(modal) {
+  var strip = modal.querySelector('#pf-lightbox-glider');
+  strip.addEventListener('click', function (event) {
+    var thumb = event.target.closest('.pf-glider-item');
+    if (thumb) renderLightboxSlide(Number(thumb.dataset.index));
+  });
+  strip.addEventListener('pointerover', function (event) {
+    var thumb = event.target.closest('.pf-glider-item');
+    if (thumb && event.pointerType === 'mouse') showFilmstripPeek(currentLightboxItems[Number(thumb.dataset.index)], thumb.getBoundingClientRect());
+  });
+  strip.addEventListener('pointerout', hideFilmstripPeek);
+  strip.addEventListener('scroll', hideFilmstripPeek, { passive: true });
+  strip.addEventListener('wheel', function (event) {
+    if (isVerticalFilmstrip() || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    strip.scrollLeft += event.deltaY;
+  }, { passive: false });
+  strip.addEventListener('keydown', function (event) {
+    var thumb = event.target.closest('.pf-glider-item');
+    var next = {
+      [isVerticalFilmstrip() ? 'ArrowUp' : 'ArrowLeft']: thumb.previousElementSibling,
+      [isVerticalFilmstrip() ? 'ArrowDown' : 'ArrowRight']: thumb.nextElementSibling,
+      Home: strip.firstElementChild,
+      End: strip.lastElementChild,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    if (!next) return;
+    thumb.tabIndex = -1;
+    next.tabIndex = 0;
+    centerLightboxFilmstrip(strip, 'auto', next);
+    next.focus({ preventScroll: true });
+  });
+
+  var range = modal.querySelector('#pf-filmstrip-scrubber-range');
+  function preview() {
+    if (!isFilmstripScrubbing && isActiveGalleryFetchContext(activeFetchContext)) activeFetchContext.pendingFilmstripIndex = null;
+    isFilmstripScrubbing = true;
+    updateLightboxFilmstripScrubber();
+  }
+  function stop() {
+    if (!isFilmstripScrubbing) return;
+    isFilmstripScrubbing = false;
+    hideFilmstripPeek();
+    updateLightboxFilmstripScrubber();
+  }
+  range.addEventListener('input', preview);
+  range.addEventListener('change', function () {
+    var index = Number(range.value) - 1;
+    isFilmstripScrubbing = false;
+    hideFilmstripPeek();
+    jumpWithFilmstripScrubber(index);
+    resetHudAutohide();
+  });
+  // A press without a move sends no change event.
+  range.addEventListener('pointerup', function () { setTimeout(stop, 0); });
+  range.addEventListener('pointercancel', stop);
+  range.addEventListener('blur', stop);
+}
+
+// ===================== [LARGER PREVIEW] =====================
+
+function hideFilmstripPeek() {
+  var peek = document.getElementById('ife-view-peek');
+  if (peek) peek.hidden = true;
+}
+
+function showFilmstripPeek(item, box) {
+  var peek = document.getElementById('ife-view-peek');
+  if (!item) return hideFilmstripPeek();
+  var img = peek.querySelector('img');
+  var small = item.thumb || item.src;
+  var large = upgradeThumbUrl(small);
+  img.src = small;
+  if (large !== small) {
+    var loader = new Image();
+    loader.onload = function () { if (img.getAttribute('src') === small) img.src = large; };
+    loader.src = large;
+  }
+  peek.hidden = false;
+  var width = peek.offsetWidth, height = peek.offsetHeight, gap = 14, side = pfLightboxFilmstripPosition;
+  var left = side === 'left' ? box.right + gap : side === 'right' ? box.left - width - gap : box.left + (box.width - width) / 2;
+  var top = isVerticalFilmstrip() ? box.top + (box.height - height) / 2 : side === 'top' ? box.bottom + gap : box.top - height - gap;
+  peek.style.left = Math.max(16, Math.min(window.innerWidth - width - 16, left)) + 'px';
+  peek.style.top = Math.max(16, Math.min(window.innerHeight - height - 16, top)) + 'px';
+}
+
+// ===================== [SLIDER] =====================
 
 function readGalleryPhotoAtIndex(ctx, index) {
   var offset = Math.floor(index / 24) * 24;
@@ -21990,13 +21088,12 @@ function readGalleryPhotoAtIndex(ctx, index) {
 }
 
 function updateLightboxFilmstripScrubber() {
-  var scrubber = document.getElementById('pf-lightbox-filmstrip-scrubber');
-  if (!scrubber || scrubber.hidden) return;
-
-  var range = document.getElementById('pf-filmstrip-scrubber-range');
-  var count = document.getElementById('pf-filmstrip-scrubber-count');
-  var marks = document.getElementById('pf-filmstrip-loaded-ranges');
+  var slider = document.getElementById('pf-lightbox-filmstrip-scrubber');
+  if (!slider || slider.hidden) return;
+  var range = slider.querySelector('input');
   var ctx = isActiveGalleryFetchContext(activeFetchContext) ? activeFetchContext : null;
+
+  // The parts of the gallery that are loaded, as [start, end].
   var ranges = [];
   var pages = ctx ? ctx.pagesData : { 0: currentLightboxItems };
   Object.keys(pages).map(Number).sort(function (a, b) { return a - b; }).forEach(function (offset) {
@@ -22009,22 +21106,21 @@ function updateLightboxFilmstripScrubber() {
 
   var current = (ctx?.resultOffset || 0) + currentLightboxIndex + 1;
   var total = Math.max(1, current, ctx?.expectedCount || 0, ranges[ranges.length - 1]?.[1] || 0);
-  var pending = Number.isInteger(ctx?.pendingFilmstripIndex) ? ctx.pendingFilmstripIndex + 1 : 0;
   range.max = String(total);
-  if (!isFilmstripScrubbing) range.value = String(pending || current);
-  var shownTotal = ctx && !ctx.expectedCount ? '…' : total;
-  count.textContent = !isFilmstripScrubbing && pending ? 'Loading ' + pending + '…' : range.value + ' / ' + shownTotal;
-  range.setAttribute('aria-valuetext', 'Photo ' + range.value + (shownTotal === '…' ? '' : ' of ' + shownTotal));
+  if (!isFilmstripScrubbing) range.value = String(Number.isInteger(ctx?.pendingFilmstripIndex) ? ctx.pendingFilmstripIndex + 1 : current);
+  range.setAttribute('aria-valuetext', 'Photo ' + range.value + ' of ' + total);
+  document.getElementById('pf-lightbox-current').textContent = Number(range.value).toLocaleString('en');
   if (isFilmstripScrubbing) {
     var index = Number(range.value) - 1;
-    var item = ctx ? readGalleryPhotoAtIndex(ctx, index) : currentLightboxItems[index];
-    scrubberPreview?.show(item, 'Photo ' + range.value);
+    var box = range.getBoundingClientRect();
+    var part = total > 1 ? index / (total - 1) : 0;
+    var point = isVerticalFilmstrip()
+      ? new DOMRect(box.left, box.top + box.height * part, box.width, 0)
+      : new DOMRect(box.left + box.width * part, box.top, 0, box.height);
+    showFilmstripPeek(ctx ? readGalleryPhotoAtIndex(ctx, index) : currentLightboxItems[index], point);
   }
 
-  var signature = total + ':' + JSON.stringify(ranges);
-  if (marks.dataset.ranges === signature) return;
-  marks.dataset.ranges = signature;
-  marks.replaceChildren(...ranges.map(function (part) {
+  slider.querySelector('#pf-filmstrip-loaded-ranges').replaceChildren(...ranges.map(function (part) {
     var mark = document.createElement('span');
     mark.style.setProperty('--pf-loaded-start', (part[0] / total * 100) + '%');
     mark.style.setProperty('--pf-loaded-length', ((part[1] - part[0]) / total * 100) + '%');
@@ -22084,660 +21180,24 @@ function jumpWithFilmstripScrubber(index) {
   updateLightboxFilmstripScrubber();
   fetchNextBatch(ctx);
 }
+// ===================== [ZOOM] =====================
+// Wheel, pinch, double click and the + - 0 A keys zoom inside the photo's box. Drag moves the zoomed photo.
+var currentZoomLevel = 1;
+var lightboxZoomX = 0;
+var lightboxZoomY = 0;
+var clearLightboxPhotoGesture = function () {};
 
-function clearFilmstripScrubberPreview() {
-  isFilmstripScrubbing = false;
-  scrubberPreview?.hide();
-}
-
-function setupFilmstripScrubber(modal) {
-  var dock = modal.querySelector('#pf-lightbox-filmstrip-scrubber');
-  var range = dock.querySelector('#pf-filmstrip-scrubber-range');
-  var preview = modal.querySelector('#pf-filmstrip-scrubber-preview');
-  scrubberPreview = createFilmstripPreview(modal, dock, preview, 180);
-
-  function previewPhoto() {
-    var ctx = activeFetchContext;
-    if (!isFilmstripScrubbing && isActiveGalleryFetchContext(ctx)) ctx.pendingFilmstripIndex = null;
-    isFilmstripScrubbing = true;
-    updateLightboxFilmstripScrubber();
-  }
-
-  function stopPreview() {
-    clearFilmstripScrubberPreview();
-    updateLightboxFilmstripScrubber();
-  }
-
-  range.addEventListener('pointerdown', previewPhoto);
-  range.addEventListener('input', previewPhoto);
-  range.addEventListener('change', function () {
-    var index = Number(range.value) - 1;
-    clearFilmstripScrubberPreview();
-    jumpWithFilmstripScrubber(index);
-    resetHudAutohide();
-  });
-  range.addEventListener('pointerup', function () {
-    setTimeout(function () {
-      if (isFilmstripScrubbing) stopPreview();
-    }, 0);
-  });
-  range.addEventListener('pointercancel', stopPreview);
-  range.addEventListener('blur', stopPreview);
-}
-
-function clearLightboxFullImageUpgrade() {
-  lightboxFullImageRequestId++;
-  lightboxFullImageLoading = false;
-  if (lightboxFullImageTimeout) {
-    clearTimeout(lightboxFullImageTimeout);
-    lightboxFullImageTimeout = null;
-  }
-}
-
-function upgradeLightboxToFullImage(imgEl, fullSrc) {
-  if (!imgEl || !fullSrc) return;
-
-  clearLightboxFullImageUpgrade();
-  var requestId = lightboxFullImageRequestId;
-  lightboxFullImageLoading = true;
-  var loaderEl = document.getElementById('pf-lightbox-loader');
-
-  function dismissLoader() {
-    if (requestId !== lightboxFullImageRequestId) return;
-    lightboxFullImageLoading = false;
-    if (lightboxFullImageTimeout) {
-      clearTimeout(lightboxFullImageTimeout);
-      lightboxFullImageTimeout = null;
-    }
-    if (loaderEl) loaderEl.classList.remove('active', 'visible');
-  }
-
-  var fullImage = new Image();
-  fullImage.fetchPriority = 'high';
-  fullImage.onload = function () {
-    if (requestId !== lightboxFullImageRequestId || !isLightboxOpen) return;
-    preloadedImages[fullSrc] = true;
-    imgEl.src = fullSrc;
-    imgEl.classList.remove('pf-slide-next-enter', 'pf-slide-prev-enter', 'pf-slide-fade-enter');
-    imgEl.classList.add('ife-sharpen');
-    dismissLoader();
-  };
-  fullImage.onerror = dismissLoader;
-  fullImage.src = fullSrc;
-
-  // Keep the preview usable if a remote full image stalls indefinitely.
-  lightboxFullImageTimeout = setTimeout(dismissLoader, 12000);
-}
-
-var lastHudToggleTime = 0;
-
-function toggleHudVisibility() {
-  var modal = document.getElementById('pf-lightbox-modal');
-  if (!modal) return;
-  lastHudToggleTime = Date.now();
-  if (modal.classList.contains('hide-hud')) {
-    resetHudAutohide();
-  } else {
-    setFilmstripMenuOpen(false);
-    clearLightboxFilmstripPreview();
-    if (hudAutohideTimer) {
-      clearTimeout(hudAutohideTimer);
-      hudAutohideTimer = null;
-    }
-    modal.classList.add('hide-hud');
-  }
-}
-
-function resetHudAutohide() {
-  var modal = document.getElementById('pf-lightbox-modal');
-  if (!modal) return;
-  modal.classList.remove('hide-hud');
-  // hide pill when full HUD is visible
-  var pill = document.getElementById('pf-lightbox-counter-pill');
-  if (pill) pill.classList.remove('show');
-  if (pillHideTimer) {
-    clearTimeout(pillHideTimer);
-    pillHideTimer = null;
-  }
-
-  if (hudAutohideTimer) {
-    clearTimeout(hudAutohideTimer);
-  }
-  hudAutohideTimer = setTimeout(function () {
-    if (isLightboxOpen && !isFilmstripScrubbing && !modal.querySelector(
-      '.ife-viewer-tools:hover, #pf-lightbox-counter:hover, #pf-lightbox-glider:hover, #pf-tb-filmstrip[aria-expanded="true"], #pf-tb-filmstrip:focus-visible, #pf-lightbox-filmstrip-scrubber :focus-visible, #pf-filmstrip-sheet-handle:is(:focus-visible, .is-dragging), .pf-glider-item:focus-visible, #pf-lightbox-filmstrip-preview:not([hidden])',
-    )) {
-      modal.classList.add('hide-hud');
-    }
-  }, 2600);
-}
-
-function updateCounterPill() {
-  var pillCurr = document.getElementById('pf-pill-current');
-  var pillTotal = document.getElementById('pf-pill-total');
-  if (pillCurr) pillCurr.textContent = ((activeFetchContext && activeFetchContext.resultOffset) || 0) + currentLightboxIndex + 1;
-  var displayTotal = (activeFetchContext && activeFetchContext.expectedCount > (currentLightboxItems ? currentLightboxItems.length : 0))
-    ? activeFetchContext.expectedCount
-    : (currentLightboxItems ? currentLightboxItems.length : 1);
-  if (pillTotal) pillTotal.textContent = displayTotal;
-}
-
-function flashCounterPill() {
-  var modal = document.getElementById('pf-lightbox-modal');
-  if (!modal || !modal.classList.contains('hide-hud')) return;
-  updateCounterPill();
-  var pill = document.getElementById('pf-lightbox-counter-pill');
-  if (!pill) return;
-  pill.classList.add('show');
-  if (pillHideTimer) clearTimeout(pillHideTimer);
-  pillHideTimer = setTimeout(function () {
-    pill.classList.remove('show');
-  }, 1200);
-}
-
-function openNativeLightbox(items, startIndex) {
-  hideOverlay();
-  if (!items || items.length === 0) return;
-
-  buildNativeLightboxDOM();
-  currentLightboxItems = items;
-  currentLightboxIndex = startIndex || 0;
-  isLightboxOpen = true;
-  isOriginalSize = false;
-
-  // Sync global mock object so existing grid / batch download logic reads items seamlessly
-  var galEl = document.getElementById('fap-gal');
-  if (galEl) {
-    galEl.setAttribute('lg-uid', 'native');
-  }
-  window.lgData = window.lgData || {};
-  window.lgData['native'] = {
-    items: currentLightboxItems,
-    index: currentLightboxIndex,
-    slide: function (idx) {
-      renderLightboxSlide(idx);
-    },
-    destroy: function () {
-      closeNativeLightbox();
-    },
-  };
-
-  var modal = document.getElementById('pf-lightbox-modal');
-  if (modal) {
-    modal.classList.add('open');
-  }
-
-  buildGliderThumbnails();
-  renderLightboxSlide(currentLightboxIndex);
-  if (pfLightboxFilmstripView === 'scrubber') activateLightboxFilmstripScrubber();
-  resetHudAutohide();
-}
-
-function showGallery(items, startIndex) {
-  openNativeLightbox(items, startIndex);
-}
-
-function setupLightboxFilmstripThumbnailSizing(glider) {
-  var pendingRatios = new Map();
-  var frame = 0;
-
-  function applyRatios() {
-    frame = 0;
-    var focused = document.activeElement;
-    var anchor = glider.contains(focused) ? focused : glider.querySelector('.pf-glider-item.active');
-    var vertical = isVerticalFilmstrip();
-    var offset = vertical ? 'offsetTop' : 'offsetLeft';
-    var size = vertical ? 'offsetHeight' : 'offsetWidth';
-    var scroll = vertical ? 'scrollTop' : 'scrollLeft';
-    var extent = vertical ? glider.clientHeight : glider.clientWidth;
-    var previousScroll = glider[scroll];
-    var anchorVisible = anchor && extent > 0 && anchor[offset] < previousScroll + extent &&
-      anchor[offset] + anchor[size] > previousScroll;
-    var previousCenter = anchorVisible ? anchor[offset] + anchor[size] / 2 : 0;
-
-    pendingRatios.forEach(function (ratio, thumb) {
-      if (thumb.parentElement === glider) thumb.style.setProperty('--pf-glider-image-ratio', ratio);
-    });
-    pendingRatios.clear();
-    if (anchorVisible) glider[scroll] = previousScroll + anchor[offset] + anchor[size] / 2 - previousCenter;
-  }
-
-  glider.addEventListener('load', function (event) {
-    var image = event.target;
-    if (!image.matches('.pf-glider-item > img') || !image.naturalWidth || !image.naturalHeight) return;
-    var thumb = image.parentElement;
-    var ratio = String(image.naturalWidth / image.naturalHeight);
-    pendingRatios.set(thumb, ratio);
-    if (!frame) frame = requestAnimationFrame(applyRatios);
-  }, true);
-}
-
-function buildGliderThumbnails(firstNewIndex) {
-  var glider = document.getElementById('pf-lightbox-glider');
-  if (!glider || glider.hidden) return;
-  var start = firstNewIndex || 0;
-  var previousThumb = start ? null : glider.querySelector('.pf-glider-item.active');
-  var vertical = isVerticalFilmstrip();
-  var offsetProperty = vertical ? 'offsetTop' : 'offsetLeft';
-  var scrollProperty = vertical ? 'scrollTop' : 'scrollLeft';
-  var previousOffset = previousThumb ? previousThumb[offsetProperty] : 0;
-  var previousScroll = glider[scrollProperty];
-  var focusedKey;
-  var replacement;
-  if (!start) {
-    if (glider.contains(document.activeElement)) focusedKey = document.activeElement.dataset.photoKey;
-    clearLightboxFilmstripPreview();
-    glider.replaceChildren();
-  }
-  var albumOffset = activeFetchContext?.resultOffset || 0;
-  var fragment = document.createDocumentFragment();
-
-  for (var i = start; i < currentLightboxItems.length; i++) {
-    var item = currentLightboxItems[i];
-    var active = i === currentLightboxIndex;
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'pf-glider-item' + (active ? ' active' : '');
-    button.dataset.index = String(i);
-    button.dataset.photoKey = getGalleryItemKey(item);
-    button.setAttribute('aria-label', 'Photo ' + (albumOffset + i + 1));
-    if (active) button.setAttribute('aria-current', 'true');
-    button.tabIndex = active ? 0 : -1;
-    if (focusedKey && button.dataset.photoKey === focusedKey) replacement = button;
-
-    var thumbImg = document.createElement('img');
-    thumbImg.loading = 'lazy';
-    thumbImg.alt = '';
-    thumbImg.src = item.thumb || item.src;
-    button.appendChild(thumbImg);
-    fragment.appendChild(button);
-  }
-  glider.appendChild(fragment);
-  if (previousThumb) {
-    var currentThumb = glider.querySelector('.pf-glider-item.active');
-    if (currentThumb) glider[scrollProperty] = previousScroll + currentThumb[offsetProperty] - previousOffset;
-  }
-  if (replacement) replacement.focus({ preventScroll: true });
-}
-
-function renderLightboxSlide(index, transitionType) {
-  if (!currentLightboxItems || currentLightboxItems.length === 0) return;
-  clearLightboxFilmstripPreview();
-  if (isActiveGalleryFetchContext(activeFetchContext)) activeFetchContext.pendingFilmstripIndex = null;
-  clearLightboxFullImageUpgrade();
-  var slideRequestId = ++lightboxSlideRequestId;
-  if (lightboxLoaderDebounceTimer) {
-    clearTimeout(lightboxLoaderDebounceTimer);
-    lightboxLoaderDebounceTimer = null;
-  }
-  if (index < 0) index = 0;
-  if (index >= currentLightboxItems.length) index = currentLightboxItems.length - 1;
-
-  currentLightboxIndex = index;
-  if (window.lgData && window.lgData['native']) {
-    window.lgData['native'].index = index;
-    window.lgData['native'].items = currentLightboxItems;
-  }
-
-  var item = currentLightboxItems[index];
-  var imgEl = document.getElementById('pf-lightbox-img');
-  var loaderEl = document.getElementById('pf-lightbox-loader');
-
-  if (imgEl) {
-    var imageWasShown = false;
-    var transitionClass = 'pf-slide-fade-enter';
-    if (transitionType === 'next') transitionClass = 'pf-slide-next-enter';
-    else if (transitionType === 'prev') transitionClass = 'pf-slide-prev-enter';
-    else if (transitionType === 'slideshow') transitionClass = 'pf-slide-fade-enter';
-
-    if (loaderEl) {
-      loaderEl.classList.remove('visible');
-      loaderEl.classList.add('active');
-    }
-    imgEl.classList.remove('ife-sharpen');
-    imgEl.style.opacity = '0';
-
-    lightboxLoaderDebounceTimer = setTimeout(function () {
-      if (slideRequestId === lightboxSlideRequestId && loaderEl && loaderEl.classList.contains('active')) {
-        loaderEl.classList.add('visible');
-      }
-    }, 300);
-
-    imgEl.onload = function () {
-      if (slideRequestId !== lightboxSlideRequestId || !isLightboxOpen) return;
-      clearTimeout(lightboxLoaderDebounceTimer);
-      lightboxLoaderDebounceTimer = null;
-      loaderEl?.classList.remove('active', 'visible');
-      sizeLightboxPhoto(imgEl, item);
-      imgEl.style.opacity = '1';
-      if (!imageWasShown) {
-        imgEl.classList.remove('pf-slide-next-enter', 'pf-slide-prev-enter', 'pf-slide-fade-enter');
-        void imgEl.offsetWidth; // Animate the first visible image, not the full-size upgrade.
-        imgEl.classList.add(transitionClass);
-        imageWasShown = true;
-      }
-    };
-    imgEl.onerror = function () {
-      if (slideRequestId !== lightboxSlideRequestId || !isLightboxOpen) return;
-      // A failed preview must not cancel the independently loading original.
-      if (lightboxFullImageLoading) return;
-      clearTimeout(lightboxLoaderDebounceTimer);
-      lightboxLoaderDebounceTimer = null;
-      if (item && item.thumb && this.src !== item.thumb) {
-        this.src = item.thumb;
-        return;
-      }
-      if (loaderEl) {
-        loaderEl.classList.remove('active');
-        loaderEl.classList.remove('visible');
-      }
-      imgEl.style.opacity = '1';
-      imgEl.classList.remove('pf-slide-next-enter', 'pf-slide-prev-enter', 'pf-slide-fade-enter');
-      void imgEl.offsetWidth;
-      imgEl.classList.add(transitionClass);
-    };
-
-    var originalIsCached = preloadedImages[item.src] === true;
-    imgEl.src = originalIsCached ? item.src : (item.thumb || item.src);
-    if (item.src && item.src !== imgEl.src && item.src !== item.thumb) {
-      upgradeLightboxToFullImage(imgEl, item.src);
-    }
-    setLightboxOriginalSize(imgEl, false);
-    resetLightboxPhotoZoom(imgEl);
-  }
-
-  // Update Title & Counter
-  var titleEl = document.getElementById('pf-lightbox-title');
-  if (titleEl) {
-    var galleryUrl = '';
-    galleryUrl = currentGalleryPageUrl;
-    if (!galleryUrl) {
-      var pagePath = window.location.pathname;
-      if (pagePath.match(/\/gallery\/\d+/) || pagePath.match(/\/pictures\/\d+/)) {
-        galleryUrl = pagePath;
-      }
-    }
-    if (galleryUrl && !galleryUrl.startsWith('http')) {
-      galleryUrl = 'https://www.imagefap.com' + galleryUrl;
-    }
-    var title = currentGalleryTitle || 'Gallery';
-    if (galleryUrl) {
-      var titleLink = document.createElement('a');
-      titleLink.href = galleryUrl;
-      titleLink.target = '_blank';
-      titleLink.textContent = title;
-      titleLink.dataset.ifeTip = 'Open gallery page';
-      titleEl.replaceChildren(titleLink);
-    } else {
-      titleEl.textContent = title;
-    }
-  }
-  var currEl = document.getElementById('pf-lightbox-current');
-  if (currEl) currEl.textContent = ((activeFetchContext && activeFetchContext.resultOffset) || 0) + index + 1;
-  updateLightboxGalleryTotal();
-  updateCounterPill();
-  // Show counter pill on every slide when HUD+Glider are hidden (not just slideshow)
-  var _m = document.getElementById('pf-lightbox-modal');
-  if (_m && _m.classList.contains('hide-hud')) {
-    flashCounterPill();
-  }
-
-  // Keep the active thumbnail in view on the current scroll axis.
-  var glider = document.getElementById('pf-lightbox-glider');
-  if (glider && !glider.hidden) {
-    var previousThumb = glider.querySelector('.pf-glider-item.active');
-    var currentThumb = glider.querySelector('.pf-glider-item[data-index="' + index + '"]');
-    if (previousThumb !== currentThumb) {
-      previousThumb?.classList.remove('active');
-      previousThumb?.removeAttribute('aria-current');
-      currentThumb?.classList.add('active');
-      currentThumb?.setAttribute('aria-current', 'true');
-    }
-    if (!glider.contains(document.activeElement)) {
-      glider.querySelector('.pf-glider-item[tabindex="0"]')?.setAttribute('tabindex', '-1');
-      currentThumb?.setAttribute('tabindex', '0');
-    }
-    centerLightboxFilmstrip(glider, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', currentThumb);
-  }
-  updateLightboxFilmstripScrubber();
-
-  // Preload upcoming 5 images in background
-  queuePreloadImages(currentLightboxItems, index + 1, 5);
-
-  // Ask for one additional same-gallery page only near the loaded edge.
-  checkAndFetchAhead(index);
-  updateLightboxNavigationAvailability();
-}
-
-function lightboxNext() {
-  if (currentLightboxIndex < currentLightboxItems.length - 1) {
-    renderLightboxSlide(currentLightboxIndex + 1, 'next');
-  } else {
-    var ctx = activeFetchContext;
-    if (canFetchLaterLightboxBatch(ctx)) {
-      showToast('Loading more images...');
-      checkAndFetchAhead(currentLightboxIndex);
-    } else {
-      updateLightboxNavigationAvailability();
-      var message = 'End of this gallery.';
-      if (ctx && ctx.blocked) message = ctx.blockReason || 'ImageFap verification is required before more images can load.';
-      else if (ctx && (ctx.stopped || ctx.cancelled)) message = 'Image loading stopped. Reopen the gallery to try again.';
-      showToast(message);
-    }
-  }
-}
-
-function lightboxPrev() {
-  if (currentLightboxIndex > 0) {
-    renderLightboxSlide(currentLightboxIndex - 1, 'prev');
-  } else if (canFetchEarlierLightboxBatch(activeFetchContext)) {
-    showToast('Loading earlier photos…');
-  }
-}
-
-function canFetchEarlierLightboxBatch(ctx) {
-  return isActiveGalleryFetchContext(ctx) && ctx.loadAround && ctx.resultOffset > 0 &&
-    !ctx.isComplete && !ctx.blocked && !ctx.stopped;
-}
-
-function canFetchLaterLightboxBatch(ctx) {
-  if (!isActiveGalleryFetchContext(ctx) || ctx.isComplete || ctx.blocked || ctx.stopped) return false;
-  if (ctx.loadAround && ctx.expectedCount) return ctx.nextOffset < ctx.expectedCount;
-  return !ctx.reachedEnd;
-}
-
-function updateLightboxNavigationAvailability() {
-  var prevBtn = document.getElementById('pf-lightbox-prev');
-  var nextBtn = document.getElementById('pf-lightbox-next');
-  var ctx = activeFetchContext;
-  var hasPrevious = currentLightboxIndex > 0;
-  var hasLoadedNext = currentLightboxIndex < currentLightboxItems.length - 1;
-  var canLoadMore = canFetchLaterLightboxBatch(ctx);
-
-  if (prevBtn) prevBtn.disabled = !hasPrevious && !canFetchEarlierLightboxBatch(ctx);
-  if (nextBtn) nextBtn.disabled = !hasLoadedNext && !canLoadMore;
-}
-
-function advanceSlideshow() {
-  if (!isLightboxOpen || !currentLightboxItems || currentLightboxItems.length <= 1) return;
-  var nextIdx = currentLightboxIndex + 1;
-  if (nextIdx >= currentLightboxItems.length) {
-    if (isCurrentGalleryFullyLoaded) {
-      nextIdx = 0; // loop back to first image
-    } else {
-      return; // wait for background batches
-    }
-  }
-  renderLightboxSlide(nextIdx, 'slideshow');
-}
-
-function updateSpeedButtonStates() {
-  var buttons = document.querySelectorAll('.pf-speed-btn');
-  buttons.forEach(function (btn) {
-    var spd = parseInt(btn.getAttribute('data-speed'), 10);
-    btn.setAttribute('aria-pressed', String(spd === pfSlideshowSpeed));
-  });
-}
-
-// One setter for the palette and the viewer, so both show the same values.
-function setViewerSetting(key, value) {
-  if (key === 'pfSlideshowSpeed') pfSlideshowSpeed = value;
-  if (key === 'pfLightboxFilmstripView') pfLightboxFilmstripView = value;
-  if (key === 'pfLightboxFilmstripVisibility') pfLightboxFilmstripVisibility = value;
-  if (key === 'pfLightboxFilmstripPosition') pfLightboxFilmstripPosition = value;
-  if (key === 'pfLightboxFilmstripSize') pfLightboxFilmstripSize = value;
-  GM_setValue(key, value);
-  updateSpeedButtonStates();
-  if (key === 'pfSlideshowSpeed' && isSlideshowPlaying) startSlideshow();
-  var modal = document.getElementById('pf-lightbox-modal');
-  if (!modal) return;
-  applyLightboxFilmstripVisibility(modal);
-  applyLightboxFilmstripPosition(modal);
-  applyLightboxFilmstripSize(modal);
-  applyLightboxFilmstripView(modal);
-}
-
-function setSlideshowSpeed(seconds) {
-  pfSlideshowSpeed = seconds;
-  GM_setValue('pfSlideshowSpeed', seconds);
-  updateSpeedButtonStates();
-  showToast('Slideshow speed set to ' + seconds + 's');
-  if (isSlideshowPlaying) {
-    startSlideshow();
-  }
-}
-
-function bindSlideshowSpeedEvents() {
-  updateSpeedButtonStates();
-  var buttons = document.querySelectorAll('.pf-speed-btn');
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      var speed = parseInt(this.getAttribute('data-speed'), 10) || 3;
-      setSlideshowSpeed(speed);
-    });
-  });
-}
-
-function resetProgressBar() {
-  var bar = document.getElementById('pf-slideshow-progress');
-  if (!bar) return;
-  bar.style.transition = 'none';
-  bar.style.width = '0%';
-  bar.classList.remove('active');
-}
-
-function startProgressBar() {
-  var bar = document.getElementById('pf-slideshow-progress');
-  if (!bar) return;
-  bar.style.transition = 'none';
-  bar.style.width = '0%';
-  bar.classList.add('active');
-  void bar.offsetWidth;
-  bar.style.transition = 'width ' + pfSlideshowSpeed + 's linear';
-  bar.style.width = '100%';
-}
-
-function startSlideshow() {
-  isSlideshowPlaying = true;
-  var playBtn = document.getElementById('pf-tb-play');
-  if (playBtn) {
-    setIfeButton(playBtn, 'Pause slideshow', 'pause');
-    playBtn.classList.add('on');
-  }
-  if (slideshowTimer) clearInterval(slideshowTimer);
-  startProgressBar();
-  slideshowTimer = setInterval(function () {
-    advanceSlideshow();
-    startProgressBar();
-  }, pfSlideshowSpeed * 1000);
-}
-
-function stopSlideshow() {
-  isSlideshowPlaying = false;
-  var playBtn = document.getElementById('pf-tb-play');
-  if (playBtn) {
-    setIfeButton(playBtn, 'Play slideshow', 'play');
-    playBtn.classList.remove('on');
-  }
-  if (slideshowTimer) {
-    clearInterval(slideshowTimer);
-    slideshowTimer = null;
-  }
-  resetProgressBar();
-}
-
-function toggleSlideshow() {
-  if (isSlideshowPlaying) {
-    stopSlideshow();
-    showToast('Slideshow: Paused');
-  } else {
-    startSlideshow();
-    showToast('Slideshow: Playing (' + pfSlideshowSpeed + 's)');
-  }
-}
-
-function toggleCustomAutoplay() {
-  toggleSlideshow();
-}
-function stopCustomAutoplay() {
-  stopSlideshow();
-}
-
-function closeNativeLightbox() {
-  setFilmstripMenuOpen(false);
-  clearLightboxFilmstripPreview();
-  clearFilmstripScrubberPreview();
-  clearLightboxPhotoGesture?.();
-  stopSlideshow();
-  clearLightboxFullImageUpgrade();
-  lightboxSlideRequestId++;
-  if (lightboxLoaderDebounceTimer) {
-    clearTimeout(lightboxLoaderDebounceTimer);
-    lightboxLoaderDebounceTimer = null;
-  }
-  cancelGalleryFetchContext(activeFetchContext);
-  closeGridModal();
-  var infoModal = document.getElementById('pf-info-modal');
-  if (infoModal) infoModal.classList.remove('open');
-
-  var imgEl = document.getElementById('pf-lightbox-img');
-  if (imgEl) {
-    imgEl.onload = null;
-    imgEl.onerror = null;
-    imgEl.style.opacity = '0';
-    imgEl.src = '';
-  }
-
-  var modal = document.getElementById('pf-lightbox-modal');
-  if (modal) {
-    modal.classList.remove('open');
-    modal.classList.remove('hide-hud');
-  }
-  var pill = document.getElementById('pf-lightbox-counter-pill');
-  if (pill) pill.classList.remove('show');
-  if (pillHideTimer) {
-    clearTimeout(pillHideTimer);
-    pillHideTimer = null;
-  }
-  if (hudAutohideTimer) {
-    clearTimeout(hudAutohideTimer);
-    hudAutohideTimer = null;
-  }
-  isLightboxOpen = false;
-}
-
-function setupLightboxPhotoGestures(photo) {
-  var stage = photo.parentElement;
-  var touches = new Map();
-  var previousPinch = null;
+function setupViewerZoom(stage, photo) {
+  var box = photo.parentElement;
+  var pointers = new Map();
+  var previous = null;
+  var start = null;
   var webkitScale = null;
-  var skipTouchClick = false;
+  var hasMoved = false;
 
   function readPinch() {
-    if (touches.size !== 2) return null;
-    var [first, second] = touches.values();
+    if (pointers.size !== 2) return null;
+    var [first, second] = pointers.values();
     return {
       x: (first.x + second.x) / 2,
       y: (first.y + second.y) / 2,
@@ -22745,93 +21205,92 @@ function setupLightboxPhotoGestures(photo) {
     };
   }
 
-  photo.addEventListener('pointerdown', function (event) {
-    if (event.pointerType !== 'touch' || !isLightboxOpen || !photo.naturalWidth) return;
-    if (!touches.size) skipTouchClick = false;
-    touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    if (touches.size > 1) skipTouchClick = true;
-    previousPinch = readPinch();
-  });
-  photo.addEventListener('pointermove', function (event) {
-    if (!touches.has(event.pointerId)) return;
-    touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    var pinch = readPinch();
-    if (previousPinch?.distance && pinch?.distance) {
-      setLightboxPhotoZoom(photo, currentZoomLevel * pinch.distance / previousPinch.distance, pinch, previousPinch);
+  box.addEventListener('pointerdown', function (event) {
+    if (event.button !== 0 || !photo.naturalWidth) return;
+    if (!pointers.size) {
+      hasMoved = false;
+      start = { x: event.clientX, y: event.clientY };
+    } else {
+      hasMoved = true;
+      start = null;
     }
-    previousPinch = pinch;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    previous = readPinch();
+    box.setPointerCapture(event.pointerId);
   });
-  function finishTouch(event) {
-    if (touches.delete(event.pointerId)) previousPinch = readPinch();
+  box.addEventListener('pointermove', function (event) {
+    var last = pointers.get(event.pointerId);
+    if (!last) return;
+    var point = { x: event.clientX, y: event.clientY };
+    pointers.set(event.pointerId, point);
+    var pinch = readPinch();
+    if (previous?.distance && pinch?.distance) {
+      setLightboxPhotoZoom(photo, currentZoomLevel * pinch.distance / previous.distance, pinch, previous);
+    } else if (pointers.size === 1 && currentZoomLevel > 1) {
+      setLightboxPhotoZoom(photo, currentZoomLevel, point, last);
+    }
+    previous = pinch;
+    if (start && Math.hypot(point.x - start.x, point.y - start.y) > 6) hasMoved = true;
+  });
+  function finish(event) {
+    if (!pointers.delete(event.pointerId)) return;
+    previous = readPinch();
+    if (event.type !== 'pointerup' || !start || event.pointerType !== 'touch' || currentZoomLevel > 1) return;
+    var distance = event.clientX - start.x;
+    if (Math.abs(distance) < 48 || Math.abs(distance) < Math.abs(event.clientY - start.y)) return;
+    if (distance < 0) lightboxNext();
+    else lightboxPrev();
   }
-  photo.addEventListener('pointerup', finishTouch);
-  photo.addEventListener('pointercancel', finishTouch);
-  photo.addEventListener('lostpointercapture', finishTouch);
-
-  function isPhotoGestureTarget(event) {
-    // Keyboard focus can also route a pinch over the empty part of the stage.
-    return isLightboxOpen && photo.naturalWidth &&
-      (event.target === photo || (event.target === stage && document.activeElement === photo));
-  }
+  box.addEventListener('pointerup', finish);
+  box.addEventListener('pointercancel', finish);
+  // A tap shows and hides the controls. A mouse does that by moving.
+  box.addEventListener('click', function (event) {
+    if (event.pointerType === 'touch' && !hasMoved) toggleHudVisibility();
+  });
+  box.addEventListener('dblclick', function (event) {
+    setLightboxPhotoZoom(photo, currentZoomLevel > 1 ? 1 : 2.5, { x: event.clientX, y: event.clientY });
+    box.classList.remove('is-moving');
+  });
 
   stage.addEventListener('wheel', function (event) {
-    if (!event.deltaY || !event.cancelable || !isPhotoGestureTarget(event)) return;
-    var delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientHeight : 1);
-    if (event.ctrlKey) {
-      event.preventDefault();
-      if (webkitScale !== null || previousPinch) return;
-      setLightboxPhotoZoom(photo, currentZoomLevel * Math.exp(-delta / 100), { x: event.clientX, y: event.clientY });
-      return;
-    }
-
-    if (event.shiftKey || event.altKey || event.metaKey || currentZoomLevel <= 1 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    var panLimit = (photo.offsetHeight * currentZoomLevel - stage.clientHeight) / 2;
-    if (panLimit <= 0) return;
+    if (!event.cancelable) return;
     event.preventDefault();
-    lightboxZoomY = Math.max(-panLimit, Math.min(panLimit, lightboxZoomY - delta));
-    photo.classList.add('is-gesture-zooming');
-    applyLightboxPhotoTransform(photo);
+    if (!photo.naturalWidth || webkitScale !== null || pointers.size) return;
+    var delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientHeight : 1);
+    // A trackpad pinch arrives as Ctrl and wheel, in smaller steps.
+    var step = event.ctrlKey ? 100 : 500;
+    setLightboxPhotoZoom(photo, currentZoomLevel * Math.exp(-delta / step), { x: event.clientX, y: event.clientY });
   }, { passive: false });
 
-  // Safari trackpads can deliver GestureEvents instead of Ctrl+wheel.
+  // Safari trackpads can send these events instead.
   stage.addEventListener('gesturestart', function (event) {
-    if (!isPhotoGestureTarget(event)) return;
     event.preventDefault();
-    if (!touches.size) webkitScale = event.scale > 0 && Number.isFinite(event.scale) ? event.scale : 1;
+    if (!pointers.size) webkitScale = event.scale || 1;
   }, { passive: false });
   stage.addEventListener('gesturechange', function (event) {
-    if (webkitScale === null && !previousPinch) return;
     event.preventDefault();
-    if (webkitScale === null || event.scale <= 0 || !Number.isFinite(event.scale)) return;
-    var point = { x: event.clientX, y: event.clientY };
-    if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) {
-      var bounds = photo.getBoundingClientRect();
-      point = { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 };
-    }
-    setLightboxPhotoZoom(photo, currentZoomLevel * event.scale / webkitScale, point);
+    if (webkitScale === null || !(event.scale > 0)) return;
+    setLightboxPhotoZoom(photo, currentZoomLevel * event.scale / webkitScale, { x: event.clientX, y: event.clientY });
     webkitScale = event.scale;
   }, { passive: false });
   stage.addEventListener('gestureend', function () { webkitScale = null; });
 
-  photo.addEventListener('click', function (event) {
-    event.preventDefault();
-    event.stopPropagation();
-    if (skipTouchClick && (event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents)) return;
-    toggleHudVisibility();
-  });
-
-  return function () {
-    touches.clear();
-    previousPinch = null;
+  clearLightboxPhotoGesture = function () {
+    pointers.clear();
+    previous = null;
+    start = null;
     webkitScale = null;
-    skipTouchClick = false;
   };
 }
 
+// The zoom at which one pixel of the photo is one pixel of the page.
+function readOriginalZoom(photo) {
+  return photo.naturalWidth / photo.offsetWidth || 1;
+}
+
 function setLightboxPhotoZoom(photo, level, point, previousPoint) {
-  photo.classList.toggle('is-gesture-zooming', Boolean(point));
-  photo.classList.remove('pf-slide-next-enter', 'pf-slide-prev-enter', 'pf-slide-fade-enter');
-  var zoom = Math.min(3.5, Math.max(0.6, level));
+  photo.parentElement.classList.toggle('is-moving', Boolean(point));
+  var zoom = Math.min(Math.max(6, readOriginalZoom(photo)), Math.max(1, level));
   if (zoom <= 1) {
     lightboxZoomX = 0;
     lightboxZoomY = 0;
@@ -22854,205 +21313,22 @@ function setLightboxPhotoZoom(photo, level, point, previousPoint) {
 
 function applyLightboxPhotoTransform(photo) {
   photo.style.transform = 'translate(' + lightboxZoomX + 'px, ' + lightboxZoomY + 'px) scale(' + currentZoomLevel + ')';
+  photo.parentElement.classList.toggle('is-zoomed', currentZoomLevel > 1);
 }
 
 function resetLightboxPhotoZoom(photo) {
-  clearLightboxPhotoGesture?.();
-  currentZoomLevel = 1.0;
-  lightboxZoomX = 0;
-  lightboxZoomY = 0;
-  photo.classList.remove('is-gesture-zooming');
-  photo.style.transform = 'scale(1)';
+  clearLightboxPhotoGesture();
+  setLightboxPhotoZoom(photo, 1);
 }
 
-function changeLightboxPhotoZoom(step) {
-  var imgEl = document.getElementById('pf-lightbox-img');
-  if (!imgEl) return;
-  setLightboxPhotoZoom(imgEl, currentZoomLevel + step);
-  showToast('Zoom: ' + Math.round(currentZoomLevel * 100) + '%');
-}
-
-function zoomIn() {
-  changeLightboxPhotoZoom(0.3);
-}
-
-function zoomOut() {
-  changeLightboxPhotoZoom(-0.3);
+function zoomViewer(level) {
+  setLightboxPhotoZoom(document.getElementById('pf-lightbox-img'), level);
 }
 
 function toggleOriginalSize() {
-  var imgEl = document.getElementById('pf-lightbox-img');
-  if (!imgEl) return;
-  setLightboxOriginalSize(imgEl, !isOriginalSize);
-  resetLightboxPhotoZoom(imgEl);
+  var photo = document.getElementById('pf-lightbox-img');
+  zoomViewer(currentZoomLevel > 1 ? 1 : readOriginalZoom(photo));
 }
-
-function setLightboxOriginalSize(imgEl, on) {
-  isOriginalSize = on;
-  imgEl.classList.toggle('pf-original-size', on);
-  document.getElementById('pf-tb-original')?.classList.toggle('on', on);
-}
-
-// The thumbnail fills the same box as the full image, so nothing jumps when the full one arrives.
-function sizeLightboxPhoto(imgEl, item) {
-  var isThumbnail = item && item.src !== item.thumb && imgEl.getAttribute('src') === item.thumb;
-  imgEl.style.setProperty('--ife-photo-ratio', String(imgEl.naturalWidth / imgEl.naturalHeight || 1));
-  imgEl.style.setProperty('--ife-photo-width', isThumbnail ? '100cqw' : imgEl.naturalWidth + 'px');
-}
-
-async function downloadCurrentPhoto() {
-  var item = currentLightboxItems[currentLightboxIndex];
-  if (!item?.src) return;
-  var filename = buildPhotoDownloadPath(item, currentLightboxIndex);
-  var destination = filename.includes('/') ? filename.slice(0, filename.lastIndexOf('/')) : 'Browser Downloads';
-  var photoId = readDownloadPhotoId(item);
-
-  async function save(allowDuplicates) {
-    try {
-      return await downloadPhotoOnce(photoId, destination, allowDuplicates, null, async function () {
-        var submitted = false;
-        var saved = await downloadSingleAttempt(item.src, filename, null, null, function () { submitted = true; });
-        if (saved) showToast('Download started: ' + filename);
-        else showToast(filename.includes('/') ? 'Could not save to the requested gallery folder.' : 'Could not save the file.', {
-          variant: 'download-warning',
-        });
-        return { success: saved, submitted: submitted, original: isFullSizeDownload(item.src) };
-      });
-    } catch (error) {
-      console.warn('ImageFap could not save the photo:', error);
-      showToast('Could not save the file.', { variant: 'download-warning' });
-      return { success: false };
-    }
-  }
-
-  var result = await save(false);
-  if (!result.duplicate || !isLightboxOpen || currentLightboxItems[currentLightboxIndex] !== item ||
-      document.querySelector('.pf-dl-review[open]')) return;
-
-  var { dialog, actions } = makeDownloadReview('Photo already saved');
-  var detail = document.createElement('p');
-  detail.textContent = destination;
-  actions.before(detail);
-  var repeat = makeDownloadReviewButton('Download again', true);
-  repeat.addEventListener('click', function () {
-    dialog.close();
-    save(true);
-  });
-  actions.appendChild(repeat);
-  document.body.appendChild(dialog);
-  dialog.showModal();
-}
-
-function downloadAllImagesFromLightbox() {
-  if (!isLightboxOpen || !currentLightboxItems.length) return;
-  var batch = createDownloadBatch(true);
-  var ctx = batch.context;
-  if (!ctx || (ctx.isComplete && ctx.totalVerified)) {
-    var items = ctx ? ctx.result : currentLightboxItems;
-    batch.jobs = items.map(function (item, index) { return createPhotoDownloadJob(batch, item, index); });
-    batch.targets = batch.jobs.map(function (job) { return job.target; });
-    batch.context = null;
-  }
-  enqueueDownloadBatch(batch);
-}
-
-function updateLightboxGalleryTotal() {
-  var ctx = isActiveGalleryFetchContext(activeFetchContext) ? activeFetchContext : null;
-  var total = Math.max(ctx?.expectedCount || 0, currentLightboxItems?.length || 0);
-  var counter = document.getElementById('pf-lightbox-total');
-  var downloadButton = document.getElementById('pf-tb-save-all');
-  if (counter) counter.textContent = total;
-  if (downloadButton) {
-    var known = total > 0 && (!ctx || ctx.totalVerified || ctx.isComplete);
-    var action = activeBatchDownload || pendingDownloadBatches.length ? 'Add to queue: ' : 'Save ';
-    setIfeButton(downloadButton, action + 'all' + (known ? ' ' + total.toLocaleString() : ''));
-  }
-}
-
-function updateActiveGalleryItems(items, jumpIndex) {
-  var previousItems = currentLightboxItems;
-  var previousActiveItem = previousItems[currentLightboxIndex];
-  var isJump = Number.isInteger(jumpIndex) && jumpIndex >= 0;
-  var orderChanged = previousItems.length > items.length || previousItems.some(function (item, index) {
-    return getGalleryItemKey(item) !== getGalleryItemKey(items[index]);
-  });
-
-  currentLightboxItems = items;
-  if (window.lgData && window.lgData['native']) {
-    window.lgData['native'].items = items;
-  }
-
-  // Keep existing selections attached to the same photos when earlier pages shift indexes.
-  if (orderChanged && selectedGridIndices.size > 0) {
-    var selectedKeys = new Set();
-    selectedGridIndices.forEach(function (index) {
-      if (previousItems[index]) selectedKeys.add(getGalleryItemKey(previousItems[index]));
-    });
-    selectedGridIndices.clear();
-    items.forEach(function (item, index) {
-      if (selectedKeys.has(getGalleryItemKey(item))) selectedGridIndices.add(index);
-    });
-    lastSelect10Index = 0;
-  }
-
-  // Keep the active photo selected even when an earlier batch shifts its index.
-  if (!isJump && previousActiveItem) {
-    var activeKey = getGalleryItemKey(previousActiveItem);
-    for (var k = 0; k < items.length; k++) {
-      if (getGalleryItemKey(items[k]) === activeKey) {
-        currentLightboxIndex = k;
-        if (window.lgData && window.lgData['native']) {
-          window.lgData['native'].index = k;
-        }
-        var currEl = document.getElementById('pf-lightbox-current');
-        if (currEl) currEl.textContent = ((activeFetchContext && activeFetchContext.resultOffset) || 0) + k + 1;
-        updateCounterPill();
-        break;
-      }
-    }
-  }
-
-  updateLightboxGalleryTotal();
-
-  // Upgrade active slide image if real high-res ?secure= URL arrived
-  var imgEl = document.getElementById('pf-lightbox-img');
-  if (!isJump && imgEl && isLightboxOpen && items[currentLightboxIndex]) {
-    var cur = items[currentLightboxIndex];
-    if (cur.src && cur.src !== previousActiveItem?.src && cur.src !== imgEl.src && cur.src !== cur.thumb) {
-      upgradeLightboxToFullImage(imgEl, cur.src);
-    }
-  }
-
-  // Initial seeds contain preview URLs. Refill the queue as soon as native
-  // originals arrive instead of waiting for the next navigation keypress.
-  if (isLightboxOpen) {
-    if (isJump) {
-      buildGliderThumbnails();
-      renderLightboxSlide(jumpIndex);
-    } else {
-      queuePreloadImages(items, currentLightboxIndex + 1, 5);
-      buildGliderThumbnails(orderChanged ? 0 : previousItems.length);
-      spotlightPreview?.refreshAnchoredPhoto(items);
-      updateLightboxFilmstripScrubber();
-    }
-  }
-
-  if (isGridOpen) {
-    renderGridMasonry(orderChanged);
-    updateGridDownloadBar();
-    updateSelectButtonsLabels();
-    updateGridProgress();
-  } else if (orderChanged) {
-    var gridMasonry = document.getElementById('pf-grid-masonry');
-    if (gridMasonry) gridMasonry.querySelectorAll('.pf-grid-card').forEach(function (card) { card.remove(); });
-  }
-  var gridTitle = document.getElementById('pf-grid-title');
-  if (gridTitle && currentGalleryTitle) {
-    gridTitle.textContent = currentGalleryTitle;
-  }
-  updateLightboxNavigationAvailability();
-}
-
 function initGalleryListeners() {
   document.addEventListener(
     'keydown',
@@ -23078,89 +21354,38 @@ function initGalleryListeners() {
       }
       if (!isLightboxOpen && !isGridOpen) return;
 
+      // The browser closes this menu on Esc.
+      if (activeEl?.closest('#ife-favorite-menu')) return;
+
       if (e.key === 'Escape') {
         e.preventDefault();
-        if (document.getElementById('pf-grid-info-modal')?.classList.contains('open')) {
-          toggleGridInfoModal();
-        } else if (document.getElementById('pf-info-modal')?.classList.contains('open')) {
-          toggleInfoModal();
-        } else if (isGridOpen) {
-          closeGridModal();
-        } else if (document.getElementById('pf-tb-filmstrip')?.getAttribute('aria-expanded') === 'true') {
-          setFilmstripMenuOpen(false, true);
-        } else {
-          closeNativeLightbox();
-        }
+        if (isGridOpen) closeGridModal();
+        else if (document.getElementById('pf-lightbox-modal').classList.contains('info')) toggleViewerInfo();
+        else closeNativeLightbox();
         return;
       }
 
-      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) return;
-      if (activeEl?.closest('#pf-filmstrip-menu') ||
-          ((activeEl?.matches('#pf-tb-filmstrip, #pf-tb-save-all, #pf-filmstrip-scrubber-expand, #pf-filmstrip-sheet-handle, .pf-glider-item') ||
-            activeEl?.closest('#pf-grid-download-bar')) &&
-            (e.key === ' ' || e.key === 'Enter'))) return;
+      // The slider and the thumbnails use the arrow keys themselves.
+      if (activeEl?.matches('input:not([type="checkbox"]), textarea, .pf-glider-item') && /^(Arrow|Home|End)/.test(e.key)) return;
+      if (activeEl?.matches('input:not([type="range"], [type="checkbox"]), textarea')) return;
+      if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey && e.key === ' ') return;
+      // A button reached with Tab keeps Space and Enter.
+      if (activeEl?.matches('button, a, input') && activeEl.closest('#pf-lightbox-modal, #pf-grid-modal, #pf-grid-download-bar') &&
+          (e.key === ' ' || e.key === 'Enter')) return;
 
-      if ((e.key === 'g' || e.key === 'G') && !e.ctrlKey && !e.altKey && !e.metaKey) {
-        e.preventDefault();
-        toggleGridModal();
-        return;
-      }
-      if (e.key === 'h' || e.key === 'H') {
-        e.preventDefault();
-        if (isGridOpen) toggleGridInfoModal();
-        else toggleInfoModal();
-        return;
-      }
-      if (!isLightboxOpen) return;
-
-      if (activeEl?.matches('.pf-glider-item') && (!isVerticalFilmstrip() || activeEl.closest('[data-filmstrip-sheet="true"]')) &&
-          (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
-
-      // Navigation: ArrowLeft / ArrowRight
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        lightboxNext();
-        return;
-      }
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        lightboxPrev();
-        return;
-      }
-
-      // Hotkey Space / P: Toggle Slideshow
-      if (e.key === ' ' || e.key === 'p' || e.key === 'P') {
-        e.preventDefault();
-        toggleSlideshow();
-        return;
-      }
-
-      // Hotkey + / -: Zoom
-      if (e.key === '+' || e.key === '=') {
-        e.preventDefault();
-        zoomIn();
-        return;
-      }
-      if (e.key === '-' || e.key === '_') {
-        e.preventDefault();
-        zoomOut();
-        return;
-      }
-
-      // Hotkey A: Original Size
-      if (e.key === 'a' || e.key === 'A') {
-        e.preventDefault();
-        toggleOriginalSize();
-        return;
-      }
-
-      // Hotkey / or \ or D or S: Download / Save Current Photo
-      if (e.key === '/' || e.key === '\\' || e.key === 'd' || e.key === 'D' || e.key === 's' || e.key === 'S') {
-        e.preventDefault();
-        downloadCurrentPhoto();
-        return;
-      }
-
+      var key = e.key.toLowerCase();
+      var action = key === 'g' ? toggleGridModal : isLightboxOpen && !isGridOpen && {
+        arrowleft: lightboxPrev, arrowright: lightboxNext,
+        ' ': toggleSlideshow, p: toggleSlideshow,
+        f: favoriteCurrentPhoto, o: toggleViewerInfo, h: toggleViewerInfo,
+        s: downloadCurrentPhoto, d: downloadCurrentPhoto, '/': downloadCurrentPhoto, '\\': downloadCurrentPhoto,
+        a: toggleOriginalSize, 0: function () { zoomViewer(1); },
+        '+': function () { zoomViewer(currentZoomLevel * 1.4); }, '=': function () { zoomViewer(currentZoomLevel * 1.4); },
+        '-': function () { zoomViewer(currentZoomLevel / 1.4); }, _: function () { zoomViewer(currentZoomLevel / 1.4); },
+      }[key];
+      if (!action) return;
+      e.preventDefault();
+      action();
     },
     true,
   );
@@ -23171,7 +21396,7 @@ function initGalleryListeners() {
       if (e.target && e.target.tagName && e.target.tagName.toLowerCase() === 'img') {
         // The viewer owns its full-image -> thumbnail fallback. Do not replace
         // its URL during capture, before its own error handler can run.
-        if (e.target.id === 'pf-lightbox-img' || e.target.closest('.pf-filmstrip-preview')) return;
+        if (e.target.id === 'pf-lightbox-img' || e.target.closest('#ife-view-peek')) return;
         if (e.target.closest && (e.target.closest('#pf-lightbox-modal') || e.target.closest('#pf-grid-modal'))) {
           var fallbackSrc = ifFallBackImage;
           if (e.target.src !== fallbackSrc) {
@@ -23226,41 +21451,6 @@ function fetchFirstPhotoId(pageUrl, callback) {
 
 // ===================== [TOAST / TITLE BAR UI] =====================
 
-function updateInlineTitle() {
-  var titleText = currentGalleryTitle;
-  if (!titleText) {
-    titleText = extractPageTitleForElement(document.body);
-  }
-  if (!titleText) return;
-
-  var el = document.getElementById('fap-gal');
-  var lgUid = el ? el.getAttribute('lg-uid') : null;
-  var itemCount =
-    window.lgData && window.lgData[lgUid] && window.lgData[lgUid].items ? window.lgData[lgUid].items.length : 0;
-
-  if (itemCount > 0) {
-    titleText += ' (' + itemCount + ' images)';
-  }
-
-  var existing = document.getElementById('pf-inline-title');
-  if (existing) {
-    existing.textContent = titleText;
-    return;
-  }
-
-  var counter = document.getElementById('lg-counter') || document.querySelector('.lg-toolbar');
-  if (counter) {
-    var titleEl = document.createElement('span');
-    titleEl.id = 'pf-inline-title';
-    titleEl.textContent = titleText;
-    if (counter.id === 'lg-counter') {
-      counter.parentNode.insertBefore(titleEl, counter.nextSibling);
-    } else {
-      counter.appendChild(titleEl);
-    }
-  }
-}
-
 function showToast(message, { variant = '', duration = 3200 } = {}) {
   var toast = document.getElementById('pf-toast');
   if (!toast) {
@@ -23284,80 +21474,6 @@ function showToast(message, { variant = '', duration = 3200 } = {}) {
 }
 
 // ===================== [DOWNLOAD HANDLING] =====================
-
-function setupDownloadInterceptor() {
-  document.addEventListener(
-    'click',
-    function (e) {
-      var target = e.target.closest && e.target.closest('#lg-download');
-      if (!target) return;
-
-      e.preventDefault();
-      e.stopPropagation();
-      e.stopImmediatePropagation();
-
-      var url = target.getAttribute('href');
-      var activeItem = null;
-      var activeIndex = 0;
-
-      var el = document.getElementById('fap-gal');
-      var lgUid = el ? el.getAttribute('lg-uid') : null;
-      if (window.lgData && window.lgData[lgUid]) {
-        var instance = window.lgData[lgUid];
-        if (instance.items && typeof instance.index === 'number' && instance.items[instance.index]) {
-          activeItem = instance.items[instance.index];
-          activeIndex = instance.index;
-          if (!url || url === 'javascript:void(0)' || url === '#' || url.indexOf('/photo/') !== -1) {
-            url = activeItem.src;
-          }
-        }
-      }
-
-      if (!activeItem && typeof currentLightboxItems !== 'undefined' && currentLightboxItems[currentLightboxIndex]) {
-        activeItem = currentLightboxItems[currentLightboxIndex];
-        activeIndex = currentLightboxIndex;
-        if (!url || url === 'javascript:void(0)' || url === '#' || url.indexOf('/photo/') !== -1) {
-          url = activeItem.src;
-        }
-      }
-
-      if (!url || url === 'javascript:void(0)' || url === '#') {
-        console.warn('Powerfap: could not determine image URL for download');
-        return;
-      }
-
-      downloadImage(url, activeItem, activeIndex);
-    },
-    true,
-  );
-}
-
-function downloadImage(url, item, index) {
-  var filename = buildPhotoDownloadPath(item || { src: url }, index || 0);
-  downloadSingleFile(url, filename);
-}
-
-function downloadImageFallback(url, filename) {
-  GM_xmlhttpRequest({
-    method: 'GET',
-    url: url,
-    responseType: 'blob',
-    onload: function (response) {
-      var blobUrl = URL.createObjectURL(response.response);
-      var a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(blobUrl);
-    },
-    onerror: function (err) {
-      console.error('Powerfap: download fallback failed', err);
-      alert('Could not download image.');
-    },
-  });
-}
 
 // Replace broken images with userscript icon
 document.addEventListener(

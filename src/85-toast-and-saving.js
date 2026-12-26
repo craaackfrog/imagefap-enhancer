@@ -40,41 +40,6 @@ function fetchFirstPhotoId(pageUrl, callback) {
 
 // ===================== [TOAST / TITLE BAR UI] =====================
 
-function updateInlineTitle() {
-  var titleText = currentGalleryTitle;
-  if (!titleText) {
-    titleText = extractPageTitleForElement(document.body);
-  }
-  if (!titleText) return;
-
-  var el = document.getElementById('fap-gal');
-  var lgUid = el ? el.getAttribute('lg-uid') : null;
-  var itemCount =
-    window.lgData && window.lgData[lgUid] && window.lgData[lgUid].items ? window.lgData[lgUid].items.length : 0;
-
-  if (itemCount > 0) {
-    titleText += ' (' + itemCount + ' images)';
-  }
-
-  var existing = document.getElementById('pf-inline-title');
-  if (existing) {
-    existing.textContent = titleText;
-    return;
-  }
-
-  var counter = document.getElementById('lg-counter') || document.querySelector('.lg-toolbar');
-  if (counter) {
-    var titleEl = document.createElement('span');
-    titleEl.id = 'pf-inline-title';
-    titleEl.textContent = titleText;
-    if (counter.id === 'lg-counter') {
-      counter.parentNode.insertBefore(titleEl, counter.nextSibling);
-    } else {
-      counter.appendChild(titleEl);
-    }
-  }
-}
-
 function showToast(message, { variant = '', duration = 3200 } = {}) {
   var toast = document.getElementById('pf-toast');
   if (!toast) {
@@ -98,80 +63,6 @@ function showToast(message, { variant = '', duration = 3200 } = {}) {
 }
 
 // ===================== [DOWNLOAD HANDLING] =====================
-
-function setupDownloadInterceptor() {
-  document.addEventListener(
-    'click',
-    function (e) {
-      var target = e.target.closest && e.target.closest('#lg-download');
-      if (!target) return;
-
-      e.preventDefault();
-      e.stopPropagation();
-      e.stopImmediatePropagation();
-
-      var url = target.getAttribute('href');
-      var activeItem = null;
-      var activeIndex = 0;
-
-      var el = document.getElementById('fap-gal');
-      var lgUid = el ? el.getAttribute('lg-uid') : null;
-      if (window.lgData && window.lgData[lgUid]) {
-        var instance = window.lgData[lgUid];
-        if (instance.items && typeof instance.index === 'number' && instance.items[instance.index]) {
-          activeItem = instance.items[instance.index];
-          activeIndex = instance.index;
-          if (!url || url === 'javascript:void(0)' || url === '#' || url.indexOf('/photo/') !== -1) {
-            url = activeItem.src;
-          }
-        }
-      }
-
-      if (!activeItem && typeof currentLightboxItems !== 'undefined' && currentLightboxItems[currentLightboxIndex]) {
-        activeItem = currentLightboxItems[currentLightboxIndex];
-        activeIndex = currentLightboxIndex;
-        if (!url || url === 'javascript:void(0)' || url === '#' || url.indexOf('/photo/') !== -1) {
-          url = activeItem.src;
-        }
-      }
-
-      if (!url || url === 'javascript:void(0)' || url === '#') {
-        console.warn('Powerfap: could not determine image URL for download');
-        return;
-      }
-
-      downloadImage(url, activeItem, activeIndex);
-    },
-    true,
-  );
-}
-
-function downloadImage(url, item, index) {
-  var filename = buildPhotoDownloadPath(item || { src: url }, index || 0);
-  downloadSingleFile(url, filename);
-}
-
-function downloadImageFallback(url, filename) {
-  GM_xmlhttpRequest({
-    method: 'GET',
-    url: url,
-    responseType: 'blob',
-    onload: function (response) {
-      var blobUrl = URL.createObjectURL(response.response);
-      var a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(blobUrl);
-    },
-    onerror: function (err) {
-      console.error('Powerfap: download fallback failed', err);
-      alert('Could not download image.');
-    },
-  });
-}
 
 // Replace broken images with userscript icon
 document.addEventListener(

@@ -1,16 +1,16 @@
 // ===================== [GALLERY PAGE] =====================
 // /pictures/{id}/{title}, /gallery/{id} and /gallery.php?gid={id}
 
-function getPageGalleryId() {
-  return new URLSearchParams(location.search).get('gid') ||
-    location.pathname.match(/\/(?:gallery|pictures)\/(\d+)/)?.[1] ||
-    document.getElementById('galleryid_input')?.value || '';
+function getPageGalleryId(doc = document, url = location) {
+  return new URLSearchParams(url.search).get('gid') ||
+    url.pathname.match(/\/(?:gallery|pictures)\/(\d+)/)?.[1] ||
+    doc.getElementById('galleryid_input')?.value || '';
 }
 
-function readGalleryInfo() {
-  var menu = document.getElementById('menubar');
+function readGalleryInfo(doc = document, url = location) {
+  var menu = doc.getElementById('menubar');
   var clean = function (text) { return (text || '').replace(/\s+/g, ' ').trim(); };
-  var urlTitle = location.pathname.match(/^\/pictures\/\d+\/([^/]+)/)?.[1] || '';
+  var urlTitle = url.pathname.match(/^\/pictures\/\d+\/([^/]+)/)?.[1] || '';
   try { urlTitle = decodeURIComponent(urlTitle); } catch (e) { /* Keep the encoded title. */ }
 
   var profileUrl = menu?.querySelector('a[href*="profile.php?user="]')?.href || '';
@@ -18,23 +18,23 @@ function readGalleryInfo() {
     (profileUrl && new URL(profileUrl).searchParams.get('user')) || '';
 
   // "10,0 (1 votes)"
-  var rating = Array.from(document.querySelectorAll('font[color="#3366cc"]'), function (node) {
+  var rating = Array.from(doc.querySelectorAll('font[color="#3366cc"]'), function (node) {
     return node.textContent.match(/(\d+(?:[.,]\d+)?)\s*\((\d+)\s*votes?\)/i);
   }).find(Boolean);
 
   var readLinks = function (id) {
-    return Array.from(document.querySelectorAll('#' + id + ' a[href]'), function (link) {
+    return Array.from(doc.querySelectorAll('#' + id + ' a[href]'), function (link) {
       return { text: clean(link.textContent), href: link.href };
     }).filter(function (link) { return link.text; });
   };
 
   return {
-    id: getPageGalleryId(),
+    id: getPageGalleryId(doc, url),
     title: clean(menu?.querySelector('font[size="4"]')?.textContent) || clean(urlTitle.replace(/-/g, ' ')) ||
-      clean(document.title.replace(/\s*-\s*ImageFap.*$/i, '')) || 'Gallery',
+      clean(doc.title.replace(/\s*-\s*ImageFap.*$/i, '')) || 'Gallery',
     author: author,
     authorUrl: profileUrl || (author && 'https://www.imagefap.com/profile.php?user=' + encodeURIComponent(author)),
-    description: clean(document.getElementById('cnt_description')?.textContent),
+    description: clean(doc.getElementById('cnt_description')?.textContent),
     rating: rating && Number(rating[2]) ? { score: rating[1].replace(',', '.'), votes: Number(rating[2]) } : null,
     categories: readLinks('cnt_cats'),
     tags: readLinks('cnt_tags'),
@@ -355,6 +355,7 @@ function cleanGalleryPageDOM() {
   var photos = readGalleryPhotos(gallery);
   if (!photos.length) return;
   var info = readGalleryInfo();
+  galleryInfos[info.id] = info;
   var pages = readGalleryPages(gallery);
   var total = Math.max(photos.length, photos[0].total);
   var frame = createPage('gallery');

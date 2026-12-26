@@ -852,7 +852,7 @@ function toAbsoluteUrl(url) {
     document.body.dataset.pfGodModeInit = '1';
 
     try {
-      if (!document.getElementById('pf-grid-modal')) document.body.insertAdjacentHTML('beforeend', body_inject);
+      if (!document.getElementById('overlay')) document.body.insertAdjacentHTML('beforeend', body_inject);
 
       applySiteTheme();
       applyDensity();
@@ -861,10 +861,9 @@ function toAbsoluteUrl(url) {
       // Base64 fallbacks are local, so this never requests an external fallback asset.
       initPFGulabooImageFallbacks();
       dispatchPageCleaners();
-      setupDownloadInterceptor();
       initGalleryListeners();
       setupMenuCommands();
-      setupGridModalEvents();
+      buildGridModalDOM();
       setupDownloadDialog();
       setupPalette();
       setupGridDownloadEvents();
@@ -1256,7 +1255,7 @@ function toAbsoluteUrl(url) {
       }
 
       var downloadAlbum = galId && catalogCard ? readCatalogDownloadAlbum(catalogCard) : null;
-      var titleHint = downloadAlbum?.title || extractPageTitleForElement(galThumb || target);
+      var titleHint = downloadAlbum?.title || (albumCard && galleryInfos[galId]?.title) || extractPageTitleForElement(galThumb || target);
       preRun(photoId, galId, titleHint, expectedCount, {
         targetThumb: clickedThumb,
         targetHref: href,

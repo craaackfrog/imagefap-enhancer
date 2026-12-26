@@ -18,9 +18,9 @@ require('./mock').run(async (open, ok) => {
   ok(await page.isVisible('#galleryUsersFavorites .ife-chip:text-is("View more")') && await page.$$eval('.ife-block:has(#galleryUsersFavorites) .ife-tile', (n) => n.length) === 1, 'people who saved it');
   await page.shot('gallery');
   // The mock has no photo pages to load, so this stops where the viewer starts loading.
-  await page.evaluate(() => { window.preRun = (...args) => { window.opened = args.slice(0, 2).join(); }; });
+  await page.evaluate(() => { window.preRun = (...args) => { window.opened = args.slice(0, 3).join(); }; });
   await page.click('.ife-photo >> nth=2');
-  ok(await page.evaluate(() => window.opened) === '7002,4000', 'a photo opens the viewer at that photo');
+  ok(await page.evaluate(() => window.opened) === '7002,4000,' + await page.textContent('.ife-gallery-title'), 'a photo opens the viewer with the title of the gallery: ' + await page.evaluate(() => window.opened));
   ok(page.errors.length === 0, 'no errors ' + page.errors.join(' | '));
 
   const phone = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, url });

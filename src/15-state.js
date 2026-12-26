@@ -28,10 +28,6 @@ var pfLightboxFilmstripSize = GM_getValue('pfLightboxFilmstripSize', 'regular');
 if (!/^(compact|regular|large)$/.test(pfLightboxFilmstripSize)) pfLightboxFilmstripSize = 'regular';
 var pfLightboxFilmstripVisibility = GM_getValue('pfLightboxFilmstripVisibility', 'auto');
 if (!/^(auto|show|hide)$/.test(pfLightboxFilmstripVisibility)) pfLightboxFilmstripVisibility = 'auto';
-var pfLightboxFilmstripSpotlight = GM_getValue('pfLightboxFilmstripSpotlight', true) !== false;
-var pfLightboxContactSheet = GM_getValue('pfLightboxContactSheet', false) === true;
-var pfLightboxContactSheetLanes = Number(GM_getValue('pfLightboxContactSheetLanes', 2));
-if (![2, 3, 4].includes(pfLightboxContactSheetLanes)) pfLightboxContactSheetLanes = 2;
 var pfLightboxFilmstripView = GM_getValue('pfLightboxFilmstripView',
   GM_getValue('pfLightboxFilmstripCollapsed', false) === true && GM_getValue('pfLightboxFilmstripStyle', '') === 'scrubber'
     ? 'scrubber' : 'expanded',

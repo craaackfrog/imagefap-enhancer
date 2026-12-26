@@ -115,27 +115,27 @@ function readPaletteGroups() {
       },
       {
         icon: 'play', title: 'Slideshow speed', sub: pfSlideshowSpeed + (pfSlideshowSpeed === 1 ? ' second' : ' seconds') + ' per photo', words: 'viewer autoplay interval', value: pfSlideshowSpeed,
-        options: [[1, '1'], [2, '2'], [3, '3'], [5, '5'], [8, '8'], [10, '10']],
+        options: VIEWER_OPTIONS.pfSlideshowSpeed,
         set: function (v) { setViewerSetting('pfSlideshowSpeed', v); },
       },
       {
         icon: 'filmstrip', title: 'Filmstrip', words: 'viewer thumbnails strip slider scrubber', value: pfLightboxFilmstripView,
-        options: [['expanded', 'Thumbnails'], ['scrubber', 'Slider']],
+        options: VIEWER_OPTIONS.pfLightboxFilmstripView,
         set: function (v) { setViewerSetting('pfLightboxFilmstripView', v); },
       },
       {
         icon: 'filmstrip', title: 'Filmstrip visibility', words: 'viewer thumbnails strip hide show', value: pfLightboxFilmstripVisibility,
-        options: [['auto', 'With controls'], ['show', 'Always'], ['hide', 'Never']],
+        options: VIEWER_OPTIONS.pfLightboxFilmstripVisibility,
         set: function (v) { setViewerSetting('pfLightboxFilmstripVisibility', v); },
       },
       {
         icon: 'filmstrip', title: 'Filmstrip position', words: 'viewer thumbnails strip side', value: pfLightboxFilmstripPosition,
-        options: [['bottom', 'Bottom'], ['top', 'Top'], ['left', 'Left'], ['right', 'Right']],
+        options: VIEWER_OPTIONS.pfLightboxFilmstripPosition,
         set: function (v) { setViewerSetting('pfLightboxFilmstripPosition', v); },
       },
       {
         icon: 'filmstrip', title: 'Filmstrip size', words: 'viewer thumbnails strip', value: pfLightboxFilmstripSize,
-        options: [['compact', 'Small'], ['regular', 'Medium'], ['large', 'Large']],
+        options: VIEWER_OPTIONS.pfLightboxFilmstripSize,
         set: function (v) { setViewerSetting('pfLightboxFilmstripSize', v); },
       },
       { icon: 'save', title: 'Download queue', sub: downloadStatusLabel || 'Queue and history', words: 'downloads history', run: openDownloadDialog },

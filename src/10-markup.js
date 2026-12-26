@@ -48,33 +48,9 @@ const batchDownloadMarkup = `
 `;
 
 const body_inject = `
-<div id="fap-gal" style=""></div>
 <div class="pf-loader-skeleton"></div>
 <div id='overlay'>
   <div id="overlay-progress">Loading...</div>
-</div>
-<div id="pf-grid-modal">
-  <div id="pf-grid-header">
-    <div>
-      <div id="pf-grid-title">Gallery Grid</div>
-      <div id="pf-grid-progress" role="status"></div>
-    </div>
-    <div id="pf-grid-controls">
-      <button type="button" class="pf-col-btn" id="pf-btn-grid-info">ⓘ</button>
-      <button type="button" class="pf-col-btn" id="pf-btn-select-10">Select 10</button>
-      <button type="button" class="pf-col-btn" id="pf-btn-select-all">Select All</button>
-      <button type="button" class="pf-col-btn" data-cols="2">2 Cols</button>
-      <button type="button" class="pf-col-btn" data-cols="3">3 Cols</button>
-      <button type="button" class="pf-col-btn active" data-cols="4">4 Cols</button>
-      <button type="button" id="pf-grid-close" title="Close Grid (Esc)">&times;</button>
-    </div>
-  </div>
-  <div id="pf-grid-body">
-    <div id="pf-grid-masonry" class="cols-4"></div>
-  </div>
-  <button type="button" id="pf-scroll-top" title="Scroll to Top">
-    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-  </button>
 </div>
 ${batchDownloadMarkup}
 `;
