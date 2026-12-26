@@ -18,11 +18,10 @@ var galleryInfos = {};
 
 // The palette and the info card show the same options.
 const VIEWER_OPTIONS = {
-  pfSlideshowSpeed: [[1, '1'], [2, '2'], [3, '3'], [5, '5'], [8, '8'], [10, '10']],
   pfLightboxFilmstripView: [['expanded', 'Thumbnails'], ['scrubber', 'Slider']],
   pfLightboxFilmstripPosition: [['bottom', 'Bottom'], ['top', 'Top'], ['left', 'Left'], ['right', 'Right']],
   pfLightboxFilmstripSize: [['compact', 'Small'], ['regular', 'Medium'], ['large', 'Large']],
-  pfLightboxFilmstripVisibility: [['auto', 'With controls'], ['show', 'Always'], ['hide', 'Never']],
+  pfLightboxFilmstripVisibility: [['auto', 'Auto'], ['show', 'Always'], ['hide', 'Never']],
 };
 
 function createViewerOption(key, label) {
@@ -111,7 +110,12 @@ function buildNativeLightboxDOM() {
   `;
   document.body.appendChild(modal);
 
-  document.getElementById('ife-view-slideshow').append(createViewerOption('pfSlideshowSpeed', 'Seconds per photo'));
+  var speed = document.createElement('div');
+  speed.className = 'ife-view-range';
+  speed.innerHTML = renderIfeRange('Seconds per photo', { min: 1, max: 10, step: 1, unit: ' s' }, pfSlideshowSpeed);
+  speed.firstChild.removeAttribute('tabindex');
+  speed.addEventListener('input', function (e) { setViewerSetting('pfSlideshowSpeed', Number(e.target.value)); });
+  document.getElementById('ife-view-slideshow').append(speed);
   document.getElementById('ife-view-strip').append(
     createViewerOption('pfLightboxFilmstripView', 'Style'),
     createViewerOption('pfLightboxFilmstripPosition', 'Position'),
@@ -215,7 +219,6 @@ function setViewerSetting(key, value) {
 function applyViewerSettings() {
   var modal = document.getElementById('pf-lightbox-modal');
   var values = {
-    pfSlideshowSpeed: pfSlideshowSpeed,
     pfLightboxFilmstripView: pfLightboxFilmstripView,
     pfLightboxFilmstripPosition: pfLightboxFilmstripPosition,
     pfLightboxFilmstripSize: pfLightboxFilmstripSize,
@@ -230,6 +233,7 @@ function applyViewerSettings() {
       button.setAttribute('aria-pressed', String(button.dataset.value === String(values[row.dataset.key])));
     });
   });
+  updateIfeRange(modal.querySelector('.ife-view-range > input'), pfSlideshowSpeed);
   showFilmstrip(modal);
 }
 

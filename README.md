@@ -23,7 +23,7 @@ A gallery loads all of its photos by itself. Search, members, clubs and folders 
 
 ## Command palette
 
-Press **Shift+Space** on any page to go to a section, search or change a setting. On touch screens, use the round button in the corner. **Debug blur** in the palette blurs every image and video, so you can share a screenshot.
+Press **Shift+Space** on any page to go to a section, search or change a setting. Every setting is under **Settings**, and the search finds each one by name. On touch screens, use the round button in the corner. **Debug blur** in the palette blurs every image and video, so you can share a screenshot.
 
 ## Development
 

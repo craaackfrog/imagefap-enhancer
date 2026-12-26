@@ -158,6 +158,24 @@
 }
 .ife-seg > button:is(:hover, [aria-pressed="true"]) { color: var(--ife-text-0) !important; }
 
+/* Slider: the .ds-range recipe from enhancer-ui, with the part before the thumb filled. */
+.ife-range {
+  appearance: none;
+  width: 130px;
+  height: 4px !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  background: linear-gradient(90deg, var(--ife-accent) var(--fill), var(--ife-line-3) var(--fill)) !important;
+  cursor: pointer;
+}
+.ife-range::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ife-text-0); }
+.ife-range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ife-text-0); }
+.ife-range:focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 6px; }
+.ife-range-value { flex: none; width: 40px; color: var(--ife-text-0); font-size: 12px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
 .ife-eyebrow {
   font-size: 11px;
   font-weight: 600;

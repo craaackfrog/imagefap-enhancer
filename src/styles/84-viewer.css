@@ -109,6 +109,8 @@
 .ife-view-card-body h3 { margin: 0; color: var(--ife-text-0); font-size: 14px; font-weight: 600; }
 .ife-view-option { display: grid; gap: 8px; }
 .ife-view-option > span { color: var(--ife-text-3); font-size: 12px; }
+.ife-view-range { display: flex; align-items: center; gap: 12px; }
+.ife-view-range > .ife-range { flex: 1; }
 .ife-view-option .ife-seg { height: 36px; }
 .ife-view-option .ife-seg > button { min-width: 0; height: 100%; padding: 0 4px; }
 

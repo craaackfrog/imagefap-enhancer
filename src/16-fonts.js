@@ -74,14 +74,14 @@ function setLogoFont(value) {
 }
 
 // Returns what is wrong, or an empty string once the font is added and in use.
-function addCustomFont(name, url) {
+function addCustomFont(name, url, isLogo) {
   if (!FONT_NAME.test(name)) return 'Use 1 to 40 letters, digits, spaces, _ or -.';
   if (!FONT_URL.test(url)) return 'The address must start with https:// and contain no spaces.';
   if (customFonts.some(function (font) { return font.name === name; })) return 'A custom font has that name already.';
   if (customFonts.length >= 20) return 'The limit is 20 custom fonts. Remove one first.';
   customFonts.push({ name: name, url: url });
   GM_setValue('pfCustomFonts', JSON.stringify(customFonts));
-  setFont('custom:' + name);
+  (isLogo ? setLogoFont : setFont)('custom:' + name);
   return '';
 }
 

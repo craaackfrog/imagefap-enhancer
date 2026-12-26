@@ -29,6 +29,7 @@ const head_inject = `
 <style id="pf-godmode-styles">
 {styles}</style>
 `;
+const IFE_VERSION = '{version}';
 ''' + ''.join(scripts)
 
 out = root / 'dist' / f'imagefap-enhancer.{version}.user.js'

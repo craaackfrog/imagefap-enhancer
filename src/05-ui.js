@@ -44,11 +44,25 @@ const IFE_ICONS = {
   feed: '<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>',
   chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',
   pen: '<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  settings: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  back: '<path d="m12 19-7-7 7-7M19 12H5"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
   reset: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
 };
 
 function ifeIcon(name, size = 16) {
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IFE_ICONS[name]}</svg>`;
+}
+
+// A slider with its value beside it. `range` has min, max, step and unit.
+function renderIfeRange(label, range, value) {
+  return `<input type="range" class="ife-range" tabindex="-1" aria-label="${label}" min="${range.min}" max="${range.max}" step="${range.step}" value="${value}" data-unit="${range.unit}" style="--fill: ${(value - range.min) / (range.max - range.min) * 100}%"><span class="ife-range-value">${value}${range.unit}</span>`;
+}
+
+function updateIfeRange(input, value) {
+  input.value = value;
+  input.style.setProperty('--fill', (value - input.min) / (input.max - input.min) * 100 + '%');
+  input.nextElementSibling.textContent = value + input.dataset.unit;
 }
 
 function ifeIconButton(id, icon, label) {

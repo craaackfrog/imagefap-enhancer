@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.16.1
+// @version      0.17.0
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -7315,6 +7315,24 @@ img.pf-gulaboo-fallback {
 }
 .ife-seg > button:is(:hover, [aria-pressed="true"]) { color: var(--ife-text-0) !important; }
 
+/* Slider: the .ds-range recipe from enhancer-ui, with the part before the thumb filled. */
+.ife-range {
+  appearance: none;
+  width: 130px;
+  height: 4px !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  background: linear-gradient(90deg, var(--ife-accent) var(--fill), var(--ife-line-3) var(--fill)) !important;
+  cursor: pointer;
+}
+.ife-range::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ife-text-0); }
+.ife-range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ife-text-0); }
+.ife-range:focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 6px; }
+.ife-range-value { flex: none; width: 40px; color: var(--ife-text-0); font-size: 12px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
 .ife-eyebrow {
   font-size: 11px;
   font-weight: 600;
@@ -7508,7 +7526,7 @@ img.pf-gulaboo-fallback {
 
 .ife-pal-detail { min-width: 0; overflow-y: auto; padding: 20px 22px; }
 .ife-pal-title { margin: 0; color: var(--ife-text-0); font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
-.ife-pal-detail p { margin: 6px 0 0; color: var(--ife-text-3); font-size: 12px; line-height: 1.4; }
+.ife-pal-detail p { max-width: 560px; margin: 6px 0 0; color: var(--ife-text-3); font-size: 13px; line-height: 1.55; }
 .ife-pal-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
 .ife-font-form { display: grid; gap: 10px; width: 100%; }
@@ -7521,6 +7539,65 @@ img.pf-gulaboo-fallback {
 .ife-pal-foot { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--ife-line-1); color: var(--ife-text-4); font-size: 12px; }
 .ife-pal-foot .ife-kbd:not(:first-child) { margin-left: 6px; }
 
+/* ---------- Controls inside a row ---------- */
+.ife-row-end { flex: none; display: flex; align-items: center; gap: 10px; color: var(--ife-text-4); }
+.ife-row .ife-seg > button { min-width: 0; }
+.ife-swatch { width: 24px; height: 24px; padding: 0; box-sizing: border-box; border: 2px solid transparent; border-radius: 50%; background: var(--swatch) !important; cursor: pointer; }
+.ife-swatch[aria-pressed="true"] { border-color: var(--ife-text-0); box-shadow: 0 0 0 2px var(--swatch); }
+#ife-palette .own-font, #ife-palette .ife-pv-font * { font-family: var(--row-font) !important; }
+
+.ife-pal-chip { flex: none; padding: 6px 12px; border: 1px solid var(--ife-line-3); border-radius: var(--ife-r-pill); background: var(--ife-bg-3) !important; color: var(--ife-text-1); font-size: 12px; font-weight: 500; line-height: 14px; }
+.ife-pal-chip[hidden], .ife-pal-back { display: none; }
+
+/* ---------- Info ---------- */
+.ife-pal-info-icon { display: block; margin-bottom: 12px; color: var(--ife-text-0); }
+.ife-pal-detail .ife-pal-version { margin-bottom: 14px; color: var(--ife-text-2); font-size: 15px; font-weight: 500; }
+.ife-pal-detail .ife-eyebrow { margin: 22px 0 10px; }
+.ife-pal-keys { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; align-items: center; margin: 0; color: var(--ife-text-2); font-size: 12px; }
+.ife-pal-keys dt { display: flex; gap: 4px; }
+.ife-pal-keys dd { margin: 0; }
+
+/* ---------- Previews ---------- */
+.ife-pv { position: relative; margin-top: 20px; overflow: hidden; border: 1px solid var(--ife-line-1); border-radius: var(--ife-r-panel); background: var(--ife-bg-0); }
+.ife-pv-page { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--pv-tile), 1fr)); gap: var(--pf-gutter-gap); padding: 16px; }
+.ife-pv-tile { overflow: hidden; border-radius: var(--ife-r-lg); background: var(--ife-veil-1); }
+.ife-pv-tile.on { box-shadow: 0 0 0 2px var(--ife-accent); }
+.ife-pv-tile > i { display: block; aspect-ratio: 1; }
+.ife-pv-tile > span { display: block; padding: 8px 10px; overflow: hidden; color: var(--ife-text-1); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+
+.ife-pv-viewer { aspect-ratio: 16 / 9; background: var(--ife-bg-media); }
+.ife-pv-viewer > .photo { position: absolute; inset: 0 30%; }
+.ife-pv-viewer > .timer { position: absolute; inset: auto 0 0; height: 4px; background: var(--ife-accent); transform-origin: left; animation: ife-pv-timer var(--pv-wait) linear infinite; }
+@keyframes ife-pv-timer { from { transform: scaleX(0); } }
+.ife-pv-viewer > .strip { position: absolute; display: flex; gap: 5px; justify-content: center; }
+.ife-pv-viewer > .strip > i { flex: none; width: calc(var(--pv-thumb) * .8); height: var(--pv-thumb); border-radius: 5px; filter: brightness(.55); }
+.ife-pv-viewer > .strip > i.on { filter: none; outline: 2px solid var(--ife-accent); }
+.ife-pv-viewer > .strip[data-at="bottom"] { inset: auto 16px 16px; }
+.ife-pv-viewer > .strip[data-at="top"] { inset: 16px 16px auto; }
+.ife-pv-viewer > .strip:is([data-at="left"], [data-at="right"]) { flex-direction: column; align-items: center; inset-block: 16px; }
+.ife-pv-viewer > .strip[data-at="left"] { left: 16px; }
+.ife-pv-viewer > .strip[data-at="right"] { right: 16px; }
+.ife-pv-viewer > .strip.slider > i { width: 60%; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--ife-accent) 40%, var(--ife-line-3) 40%); filter: none; }
+.ife-pv-viewer > .strip.slider:is([data-at="left"], [data-at="right"]) > i { width: 4px; height: 60%; background: linear-gradient(var(--ife-accent) 40%, var(--ife-line-3) 40%); }
+.ife-pv-viewer > .strip.fades { animation: ife-pv-fade 4s var(--ife-ease) infinite; }
+@keyframes ife-pv-fade { 0%, 45% { opacity: 1; } 60%, 90% { opacity: 0; } 100% { opacity: 1; } }
+
+.ife-pv-profile { height: 220px; padding: 20px; box-sizing: border-box; }
+.ife-pv-profile > .wall { position: absolute; inset: 0; opacity: .5; }
+.ife-pv-profile > .avatar { position: relative; display: block; width: 72px; height: 72px; border-radius: 50%; }
+.ife-pv-profile > span { position: relative; display: block; margin-top: 12px; color: var(--ife-text-0); font-weight: 600; }
+
+/* Gradients have nothing to hide. Only the page preview shows the debug blur. */
+.ife-debug-blur :is(.ife-pv-viewer, .ife-pv-profile) [style*="background-image"] { filter: none !important; }
+.ife-debug-blur .ife-pv-viewer > .strip > i:not(.on) { filter: brightness(.55) !important; }
+
+.ife-pv-font { padding: 22px; color: var(--ife-text-0); }
+.ife-pv-font > .sample { font-size: 34px; font-weight: 700; line-height: 1.2; }
+.ife-pal-detail .ife-pv-font > p { color: var(--ife-text-2); font-size: 14px; }
+.ife-pv-font > .logo { font-size: 44px; line-height: 1.2; letter-spacing: -.04em; }
+.ife-pv-font > .logo > span { color: var(--ife-accent); }
+@media (prefers-reduced-motion: reduce) { .ife-pv-viewer > :is(.timer, .fades) { animation: none; } }
+
 @media (max-width: 760px) {
   #ife-palette { align-items: flex-end; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .ife-pal { width: 100%; height: min(88dvh, 820px); border-radius: var(--ife-r-sheet) var(--ife-r-sheet) 0 0; transform: translateY(40px); }
@@ -7528,6 +7605,11 @@ img.pf-gulaboo-fallback {
   .ife-pal-body { display: block; flex: 1; }
   .ife-pal-list { height: 100%; border-right: 0; }
   .ife-pal-detail, .ife-pal-foot { display: none; }
+  .ife-row { gap: 10px; }
+  .ife-row .ife-range { width: 96px; }
+  .drill :is(.ife-pal-list, .ife-pal-chip) { display: none; }
+  .drill .ife-pal-detail { display: block; height: 100%; box-sizing: border-box; }
+  .drill .ife-pal-back { display: inline-flex; width: 44px; height: 44px; }
 }
 /* =========================================================
    VIEWER
@@ -7640,6 +7722,8 @@ img.pf-gulaboo-fallback {
 .ife-view-card-body h3 { margin: 0; color: var(--ife-text-0); font-size: 14px; font-weight: 600; }
 .ife-view-option { display: grid; gap: 8px; }
 .ife-view-option > span { color: var(--ife-text-3); font-size: 12px; }
+.ife-view-range { display: flex; align-items: center; gap: 12px; }
+.ife-view-range > .ife-range { flex: 1; }
 .ife-view-option .ife-seg { height: 36px; }
 .ife-view-option .ife-seg > button { min-width: 0; height: 100%; padding: 0 4px; }
 
@@ -8130,6 +8214,7 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 }
 </style>
 `;
+const IFE_VERSION = '0.17.0';
 
 // ===================== [SHARED UI] =====================
 
@@ -8176,11 +8261,25 @@ const IFE_ICONS = {
   feed: '<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>',
   chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',
   pen: '<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  settings: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  back: '<path d="m12 19-7-7 7-7M19 12H5"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
   reset: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
 };
 
 function ifeIcon(name, size = 16) {
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IFE_ICONS[name]}</svg>`;
+}
+
+// A slider with its value beside it. `range` has min, max, step and unit.
+function renderIfeRange(label, range, value) {
+  return `<input type="range" class="ife-range" tabindex="-1" aria-label="${label}" min="${range.min}" max="${range.max}" step="${range.step}" value="${value}" data-unit="${range.unit}" style="--fill: ${(value - range.min) / (range.max - range.min) * 100}%"><span class="ife-range-value">${value}${range.unit}</span>`;
+}
+
+function updateIfeRange(input, value) {
+  input.value = value;
+  input.style.setProperty('--fill', (value - input.min) / (input.max - input.min) * 100 + '%');
+  input.nextElementSibling.textContent = value + input.dataset.unit;
 }
 
 function ifeIconButton(id, icon, label) {
@@ -8238,7 +8337,7 @@ function setupIfeTips() {
 // ===================== [COMMAND PALETTE] =====================
 // Shift+Space. The home of every setting and shortcut: changes apply and save at once.
 
-const PALETTE = { open: false, items: [], index: 0, armed: null, returnFocus: null };
+const PALETTE = { open: false, view: null, items: [], index: 0, armed: false, dragging: false, returnTo: {}, returnFocus: null };
 var pfDebugBlur = GM_getValue('pfDebugBlur', false) === true;
 var pfDebugBlurPx = Number(GM_getValue('pfDebugBlurPx', 16)) || 16;
 var downloadStatusLabel = '';
@@ -8280,14 +8379,24 @@ function resetPreferences() {
     .forEach(function (item) { setViewerSetting(item[0], item[1]); });
 }
 
-// Items: `options` makes a segment (Enter picks the next one), `on` makes a switch, `run` does something.
-function readPaletteGroups() {
+// ---------- Rows ----------
+// A row has one control: `on` (switch), `min` (slider), `options` (segment), `colors` (swatches) or `view` (opens a page).
+// Those with a value also have `set`. Any other row has `run`, and `leaves` closes the palette first.
+
+const PALETTE_VIEWS = { settings: { title: 'Settings' }, font: { title: 'Font', parent: 'settings' }, logo: { title: 'Logo font', parent: 'settings' } };
+
+function readRootGroups() {
   var signedIn = Boolean(document.querySelector(HEADER_TABLE + ' a[href*="logout.php"]'));
   var link = function (icon, title, path, words) {
-    var url = path.startsWith('http') ? path : 'https://www.imagefap.com' + path;
-    return { icon: icon, title: title, sub: url.replace('https://www.', ''), words: words, run: function () { goTo(url); } };
+    return { id: path, icon: icon, title: title, sub: 'imagefap.com' + path, words: words, leaves: true, action: 'Open', run: function () { goTo('https://www.imagefap.com' + path); } };
   };
   return [
+    ['Commands', [
+      { id: 'settings', icon: 'settings', title: 'Settings', sub: 'Appearance, viewer, downloads', detail: 'Every setting, by section. You can also type its name from here.', words: 'preferences options', view: 'settings' },
+      { id: 'queue', icon: 'save', title: 'Download queue', sub: downloadStatusLabel || 'Queue and history', words: 'downloads history', leaves: true, action: 'Open', run: openDownloadDialog },
+      getDebugBlurRow(),
+      Object.assign(getInfoRow(), { title: 'Info' }),
+    ]],
     ['Go to', [
       link('home', 'Home', '/'),
       link('images', 'Galleries', '/gallery.php', 'pictures browse'),
@@ -8304,90 +8413,213 @@ function readPaletteGroups() {
     ] : [
       link('login', 'Log in', '/login.php', 'sign in account'),
     ])],
+  ];
+}
+
+function getDebugBlurRow() {
+  return {
+    id: 'blur', icon: 'blur', title: 'Debug blur', sub: 'For screenshots', detail: 'Blurs every image and video, so a screenshot can be shared.',
+    words: 'screenshot censor hide privacy', preview: 'page', on: pfDebugBlur,
+    set: function (v) { pfDebugBlur = v; GM_setValue('pfDebugBlur', v); applyDebugBlur(); },
+  };
+}
+
+function getInfoRow() {
+  return { id: 'info', icon: 'info', title: 'Imagefap Enhancer', sub: 'Version ' + IFE_VERSION, words: 'info about version shortcuts keys help credits', isInfo: true };
+}
+
+function readSettingsGroups() {
+  var filmstrip = function (title, key, value, detail, words) {
+    return {
+      id: key, icon: 'filmstrip', title: title, detail: detail, words: 'viewer thumbnails strip scrubber ' + words, preview: 'filmstrip',
+      value: value, options: VIEWER_OPTIONS[key], set: function (v) { setViewerSetting(key, v); },
+    };
+  };
+  return [
     ['Appearance', [
       {
-        icon: 'palette', title: 'Accent color', words: 'theme colour', value: pfSiteTheme,
-        options: Object.keys(PF_THEMES).map(function (key) { return [key, PF_THEMES[key].name, PF_THEMES[key].color]; }),
+        id: 'accent', icon: 'palette', title: 'Accent color', detail: 'The one color for buttons, selection and links.', words: 'theme colour', preview: 'page',
+        value: pfSiteTheme, colors: Object.keys(PF_THEMES).map(function (key) { return [key, PF_THEMES[key].name, PF_THEMES[key].color]; }),
         set: function (v) { pfSiteTheme = v; GM_setValue('pfSiteTheme', v); applySiteTheme(); },
       },
       {
-        icon: 'rows', title: 'Density', words: 'compact spacing size', value: pfDensity,
-        options: [['comfortable', 'Normal'], ['compact', 'Compact'], ['cozy', 'Tiny']],
+        id: 'density', icon: 'rows', title: 'Density', detail: 'How large the page is. Tiny fits the most on a screen.', words: 'compact spacing size', preview: 'page',
+        value: pfDensity, options: [['comfortable', 'Normal'], ['compact', 'Compact'], ['cozy', 'Tiny']],
         set: function (v) { pfDensity = v; GM_setValue('pfDensity', v); applyDensity(); },
       },
       {
-        icon: 'gap', title: 'Grid gap', words: 'gutter spacing', value: pfGutterGap,
-        options: [[4, '4'], [8, '8'], [12, '12'], [16, '16'], [20, '20']],
+        id: 'gap', icon: 'gap', title: 'Grid gap', sub: 'Between thumbnails', detail: 'The space between thumbnails on every grid.', words: 'gutter spacing', preview: 'page',
+        value: pfGutterGap, min: 4, max: 24, step: 2, unit: ' px',
         set: function (v) { pfGutterGap = v; GM_setValue('pfGutterGap', v); applyGutterGap(); },
       },
       {
-        icon: 'wallpaper', title: 'Hide profile wallpapers', words: 'mask custom background', on: pfMaskProfileWallpaper,
+        id: 'wallpapers', icon: 'wallpaper', title: 'Hide profile wallpapers', sub: 'Plain background on profiles', detail: 'Members can set a picture behind their profile. This hides it.', words: 'mask custom background', preview: 'profile',
+        on: pfMaskProfileWallpaper,
         set: function (v) { pfMaskProfileWallpaper = v; GM_setValue('pfMaskProfileWallpaper', v); applyProfileWallpaperMaskPreference(); },
       },
     ]],
-    ['Typography', [
-      { icon: 'type', title: 'Font', words: 'typeface typography interface text', value: pfFont, options: getFontOptions(FONTS), set: setFont },
-      { icon: 'type', title: 'Logo font', words: 'typeface typography wordmark header', value: pfLogoFont, options: getFontOptions(LOGO_FONTS), set: setLogoFont },
-      { icon: 'plus', title: 'Add custom font', sub: 'Name and stylesheet address', words: 'typeface typography google fonts', isForm: true, run: focusFontForm },
-    ].concat(customFonts.map(function (font) {
-      return { icon: 'x', title: 'Remove ' + font.name, sub: 'Custom font', words: 'typeface typography delete', set: function () { removeCustomFont(font.name); }, action: 'Remove' };
-    }))],
-    ['Viewer and downloads', [
+    ['Fonts', [
+      { id: 'font', icon: 'type', title: 'Font', sub: getFont(FONTS, pfFont).name || pfFont, detail: 'The typeface of the whole site.', words: 'typeface typography interface text ' + getFontNames(FONTS), view: 'font', font: getFont(FONTS, pfFont) },
+      { id: 'logo', icon: 'type', title: 'Logo font', sub: getFont(LOGO_FONTS, pfLogoFont).name, detail: 'The typeface of the name in the header.', words: 'typeface typography wordmark header ' + getFontNames(LOGO_FONTS), view: 'logo', font: getFont(LOGO_FONTS, pfLogoFont) },
+    ]],
+    ['Viewer', [
       {
-        icon: 'pointer', title: 'Open the viewer from', words: 'click trigger thumbnail title lightbox', value: triggerMode,
-        options: [['thumb_only', 'Image'], ['thumb_title', 'Image and title']],
-        set: function (v) { triggerMode = v; GM_setValue('triggerMode', v); },
+        id: 'titles', icon: 'pointer', title: 'Open from titles too', sub: 'Not only from the image', detail: 'Clicking an image always opens the viewer. With this on, clicking its title does too.', words: 'click trigger thumbnail lightbox',
+        on: triggerMode === 'thumb_title',
+        set: function (v) { triggerMode = v ? 'thumb_title' : 'thumb_only'; GM_setValue('triggerMode', triggerMode); },
       },
       {
-        icon: 'folder', title: 'Save to', words: 'download location directory', value: pfDownloadSubfolder ? 'folder' : 'direct',
-        options: [['direct', 'Downloads'], ['folder', 'Gallery folder']],
-        set: function (v) { pfDownloadSubfolder = v === 'folder'; GM_setValue('pfDownloadSubfolder', pfDownloadSubfolder); },
-      },
-      {
-        icon: 'play', title: 'Slideshow speed', sub: pfSlideshowSpeed + (pfSlideshowSpeed === 1 ? ' second' : ' seconds') + ' per photo', words: 'viewer autoplay interval', value: pfSlideshowSpeed,
-        options: VIEWER_OPTIONS.pfSlideshowSpeed,
+        id: 'speed', icon: 'play', title: 'Slideshow speed', sub: 'Time per photo', detail: 'How long each photo stays on screen in a slideshow.', words: 'autoplay interval seconds', preview: 'slideshow',
+        value: pfSlideshowSpeed, min: 1, max: 10, step: 1, unit: ' s',
         set: function (v) { setViewerSetting('pfSlideshowSpeed', v); },
       },
+    ]],
+    ['Filmstrip', [
+      filmstrip('Style', 'pfLightboxFilmstripView', pfLightboxFilmstripView, 'Thumbnails of the gallery, or a slider for long ones.', ''),
+      filmstrip('Show', 'pfLightboxFilmstripVisibility', pfLightboxFilmstripVisibility, 'Auto fades in and out with the viewer controls.', 'visibility hide'),
+      filmstrip('Position', 'pfLightboxFilmstripPosition', pfLightboxFilmstripPosition, 'The edge of the screen that holds the filmstrip.', 'side'),
+      filmstrip('Size', 'pfLightboxFilmstripSize', pfLightboxFilmstripSize, 'How large its thumbnails are.', ''),
+    ]],
+    ['Downloads', [
       {
-        icon: 'filmstrip', title: 'Filmstrip', words: 'viewer thumbnails strip slider scrubber', value: pfLightboxFilmstripView,
-        options: VIEWER_OPTIONS.pfLightboxFilmstripView,
-        set: function (v) { setViewerSetting('pfLightboxFilmstripView', v); },
+        id: 'folder', icon: 'folder', title: 'Folder per gallery', sub: pfDownloadSubfolder ? 'Downloads / Gallery name' : 'Straight to Downloads', detail: 'Puts each gallery in a folder with its name. Off, every photo goes straight to Downloads.', words: 'save location directory',
+        on: Boolean(pfDownloadSubfolder),
+        set: function (v) { pfDownloadSubfolder = v; GM_setValue('pfDownloadSubfolder', v); },
       },
-      {
-        icon: 'filmstrip', title: 'Filmstrip visibility', words: 'viewer thumbnails strip hide show', value: pfLightboxFilmstripVisibility,
-        options: VIEWER_OPTIONS.pfLightboxFilmstripVisibility,
-        set: function (v) { setViewerSetting('pfLightboxFilmstripVisibility', v); },
-      },
-      {
-        icon: 'filmstrip', title: 'Filmstrip position', words: 'viewer thumbnails strip side', value: pfLightboxFilmstripPosition,
-        options: VIEWER_OPTIONS.pfLightboxFilmstripPosition,
-        set: function (v) { setViewerSetting('pfLightboxFilmstripPosition', v); },
-      },
-      {
-        icon: 'filmstrip', title: 'Filmstrip size', words: 'viewer thumbnails strip', value: pfLightboxFilmstripSize,
-        options: VIEWER_OPTIONS.pfLightboxFilmstripSize,
-        set: function (v) { setViewerSetting('pfLightboxFilmstripSize', v); },
-      },
-      { icon: 'save', title: 'Download queue', sub: downloadStatusLabel || 'Queue and history', words: 'downloads history', run: openDownloadDialog },
     ]],
     ['Developer', [
+      getDebugBlurRow(),
       {
-        icon: 'blur', title: 'Debug blur', sub: pfDebugBlur ? 'Images and videos are blurred' : 'For screenshots', words: 'screenshot censor hide privacy', on: pfDebugBlur,
-        set: function (v) { pfDebugBlur = v; GM_setValue('pfDebugBlur', v); applyDebugBlur(); },
-      },
-      {
-        icon: 'blur', title: 'Debug blur strength', words: 'screenshot px', value: pfDebugBlurPx,
-        options: [[4, '4'], [8, '8'], [16, '16'], [24, '24'], [40, '40']],
+        id: 'blurPx', icon: 'blur', title: 'Debug blur strength', sub: 'Used while blur is on', detail: 'How strong the blur is. Photos in the viewer get three times as much.', words: 'screenshot', preview: 'page',
+        value: pfDebugBlurPx, min: 2, max: 40, step: 2, unit: ' px',
         set: function (v) { pfDebugBlurPx = v; GM_setValue('pfDebugBlurPx', v); applyDebugBlur(); },
       },
       {
-        icon: 'reset', title: PALETTE.armed === 'reset' ? 'Reset all settings?' : 'Reset settings', sub: PALETTE.armed === 'reset' ? 'Press again to confirm' : 'Back to the defaults',
-        words: 'defaults', id: 'reset', danger: true,
-        set: resetPreferences,
+        id: 'reset', icon: 'reset', title: PALETTE.armed ? 'Reset all settings?' : 'Reset settings', sub: PALETTE.armed ? 'Press again to confirm' : 'Back to the defaults', detail: 'Puts every setting back to its default. Fonts you added stay.', words: 'defaults',
+        isDanger: true, action: PALETTE.armed ? 'Yes, reset' : 'Reset', run: confirmReset,
       },
     ]],
+    ['Info', [getInfoRow()]],
   ];
 }
+
+function getFontNames(list) {
+  return getFontOptions(list).map(function (option) { return option[1]; }).join(' ') + ' custom';
+}
+
+function readFontGroups(view) {
+  var isLogo = view === 'logo';
+  var used = isLogo ? pfLogoFont : pfFont;
+  return [
+    ['Fonts', getFontOptions(isLogo ? LOGO_FONTS : FONTS).map(function (option) {
+      return {
+        id: 'font-' + option[0], icon: option[0] === used ? 'check' : 'type', title: option[1], sub: option[0] === used ? 'In use' : option[3].sheet ? 'Custom' : '',
+        font: option[3], hasOwnFont: true, action: 'Select', run: function () { (isLogo ? setLogoFont : setFont)(option[0]); },
+      };
+    })],
+    ['Custom', [{ id: 'add', icon: 'plus', title: 'Add custom font', sub: 'Name and stylesheet address', isForm: true }].concat(customFonts.map(function (font) {
+      return { id: 'remove-' + font.name, icon: 'x', title: 'Remove ' + font.name, sub: 'Custom font', action: 'Remove', run: function () { removeCustomFont(font.name); } };
+    }))],
+  ];
+}
+
+function confirmReset() {
+  PALETTE.armed = !PALETTE.armed;
+  if (PALETTE.armed) return;
+  resetPreferences();
+  showToast('Settings are back to the defaults.');
+}
+
+function readPaletteGroups() {
+  var raw = document.getElementById('ife-pal-input').value;
+  var commandsOnly = raw.startsWith('>');
+  var query = raw.replace(/^>/, '').trim();
+  var words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length && !PALETTE.view) return commandsOnly ? readRootGroups().slice(0, 1) : readRootGroups();
+  if (!words.length) {
+    var parent = PALETTE_VIEWS[PALETTE_VIEWS[PALETTE.view].parent];
+    var back = { id: 'back', icon: 'back', title: 'Back', sub: parent ? parent.title : 'Commands', action: 'Back', run: leavePaletteView };
+    return [['', [back]]].concat(PALETTE.view === 'settings' ? readSettingsGroups() : readFontGroups(PALETTE.view));
+  }
+
+  // A search covers the settings from anywhere. A row that is also a command shows once.
+  var settings = readSettingsGroups();
+  var ids = settings.flatMap(function (group) { return group[1].map(function (item) { return item.id; }); });
+  var root = readRootGroups();
+  root[0][1] = root[0][1].filter(function (item) { return !ids.includes(item.id); });
+  var groups = settings.concat(root).map(function (group) {
+    return [group[0], group[1].filter(function (item) {
+      var names = (item.options || item.colors || []).map(function (option) { return option[1]; });
+      var text = [group[0], item.title, item.sub, item.words].concat(names).join(' ').toLowerCase();
+      return words.every(function (word) { return text.includes(word); });
+    })];
+  }).filter(function (group) { return group[1].length; });
+  if (!commandsOnly) {
+    groups.push(['Search', [{ id: 'search', icon: 'search', title: 'Search ImageFap for "' + query + '"', sub: 'Galleries', leaves: true, action: 'Search', run: function () { searchImageFap(query); } }]]);
+  }
+  return groups;
+}
+
+// ---------- Previews ----------
+// A small page or viewer that follows the selected setting. The pictures are gradients.
+
+function getPreviewPicture(i) {
+  return 'style="background-image: linear-gradient(' + (120 + i * 23) + 'deg, hsl(' + (i * 47 + 200) % 360 + ' 45% 42%), hsl(' + (i * 47 + 260) % 360 + ' 50% 18%))"';
+}
+
+const PALETTE_PREVIEWS = {
+  page: function () {
+    var width = { comfortable: 130, compact: 100, cozy: 76 }[pfDensity] || 130;
+    return '<div class="ife-pv ife-pv-page" style="--pv-tile: ' + width + 'px">' + Array.from({ length: 8 }, function (_, i) {
+      return '<div class="ife-pv-tile' + (i === 1 ? ' on' : '') + '"><i ' + getPreviewPicture(i) + '></i><span>Gallery ' + (i + 1) + '</span></div>';
+    }).join('') + '</div>';
+  },
+  profile: function () {
+    return '<div class="ife-pv ife-pv-profile">' + (pfMaskProfileWallpaper ? '' : '<i class="wall" ' + getPreviewPicture(3) + '></i>') + '<i class="avatar" ' + getPreviewPicture(6) + '></i><span>Member name</span></div>';
+  },
+  slideshow: function () {
+    return '<div class="ife-pv ife-pv-viewer"><i class="photo" ' + getPreviewPicture(4) + '></i><i class="timer" style="--pv-wait: ' + pfSlideshowSpeed + 's"></i></div>';
+  },
+  filmstrip: function () {
+    var isSlider = pfLightboxFilmstripView === 'scrubber';
+    var size = { compact: 34, regular: 44, large: 56 }[pfLightboxFilmstripSize];
+    var inside = isSlider ? '<i></i>' : [2, 3, 4, 5, 6].map(function (i) { return '<i' + (i === 4 ? ' class="on"' : '') + ' ' + getPreviewPicture(i) + '></i>'; }).join('');
+    var strip = '<div class="strip' + (isSlider ? ' slider' : '') + (pfLightboxFilmstripVisibility === 'auto' ? ' fades' : '') + '" data-at="' + pfLightboxFilmstripPosition + '" style="--pv-thumb: ' + size + 'px">' + inside + '</div>';
+    return '<div class="ife-pv ife-pv-viewer"><i class="photo" ' + getPreviewPicture(4) + '></i>' + (pfLightboxFilmstripVisibility === 'hide' ? '' : strip) + '</div>';
+  },
+};
+
+function renderFontPreview(font, isLogo) {
+  loadFont(font);
+  return '<div class="ife-pv ife-pv-font" style="--row-font: ' + escapeIfeHtml(font.stack) + '">' + (isLogo
+    ? '<div class="logo" style="font-weight: ' + font.weight + '">Image<span>Fap</span></div>'
+    : '<div class="sample">Galleries 0123</div><p>The quick brown fox jumps over the lazy dog.</p>') + '</div>';
+}
+
+const PALETTE_SHORTCUTS = [
+  [['Shift', 'Space'], 'Open or close the palette'], [['Left', 'Right'], 'Previous or next photo'], [['Space'], 'Start or pause the slideshow'],
+  [['F'], 'Favorite'], [['O'], 'Photo info'], [['G'], 'All photos'], [['S'], 'Download'], [['A'], 'Original size'],
+  [['+', '-', '0'], 'Zoom in, out, reset'], [['Esc'], 'Back or close'],
+];
+
+function renderPaletteInfo() {
+  return '<span class="ife-pal-info-icon">' + ifeIcon('info', 30) + '</span><div class="ife-pal-title">Imagefap Enhancer</div><p class="ife-pal-version">Version ' + IFE_VERSION + '</p>' +
+    '<p>An opinionated and, arguably, rather bloated userscript to enhance ImageFap\'s gooning experience.</p><p>Proudly vibecoded by crackfrog, Grok and Claude.</p>' +
+    '<p>Based on ImageFap GOD Mode 4.0.0 by Shawn Parker, MIT license.</p>' +
+    '<div class="ife-eyebrow">Shortcuts</div><dl class="ife-pal-keys">' + PALETTE_SHORTCUTS.map(function (shortcut) {
+      return '<dt>' + shortcut[0].map(renderIfeKey).join('') + '</dt><dd>' + shortcut[1] + '</dd>';
+    }).join('') + '</dl>';
+}
+
+function renderIfeKey(name) {
+  return '<kbd class="ife-kbd">' + name + '</kbd>';
+}
+
+function escapeIfeHtml(text) {
+  return String(text).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+}
+
+// ---------- Rendering ----------
 
 function buildPalette() {
   if (document.getElementById('ife-palette')) return;
@@ -8395,125 +8627,124 @@ function buildPalette() {
   root.id = 'ife-palette';
   root.innerHTML = `
     <div class="ife-pal" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="ife-pal-head">${ifeIcon('command', 18)}
+      <div class="ife-pal-head">
+        <button type="button" class="ife-icon-btn ife-pal-back" aria-label="Back">${ifeIcon('back')}</button>
+        ${ifeIcon('command', 18)}
         <input type="text" id="ife-pal-input" placeholder="Search, or type &gt; to pick a mode" aria-label="Search or run a command" aria-controls="ife-pal-list" autocomplete="off" spellcheck="false">
+        <span class="ife-pal-chip" hidden></span>
         <button type="button" class="ife-icon-btn ife-pal-close" aria-label="Close">${ifeIcon('x')}</button>
       </div>
       <div class="ife-pal-body">
-        <div class="ife-pal-list" id="ife-pal-list" role="listbox"></div>
+        <div class="ife-pal-list" id="ife-pal-list" role="listbox" aria-label="Results"></div>
         <div class="ife-pal-detail"></div>
       </div>
-      <div class="ife-pal-foot">
-        <span><kbd class="ife-kbd">&uarr;</kbd> <kbd class="ife-kbd">&darr;</kbd> Move <kbd class="ife-kbd">Enter</kbd> Open or change</span>
-        <span><kbd class="ife-kbd">Esc</kbd> Close</span>
-      </div>
+      <div class="ife-pal-foot"><span></span><span>${renderIfeKey('Esc')} <span class="ife-pal-esc"></span></span></div>
     </div>`;
   document.documentElement.appendChild(root);
+  var list = root.querySelector('.ife-pal-list');
+  var detail = root.querySelector('.ife-pal-detail');
 
   root.addEventListener('mousedown', function (e) { if (e.target === root) closePalette(); });
   root.querySelector('.ife-pal-close').addEventListener('click', closePalette);
+  root.querySelector('.ife-pal-back').addEventListener('click', stepOutOfPalette);
   root.querySelector('#ife-pal-input').addEventListener('input', function () {
     PALETTE.index = 0;
-    PALETTE.armed = null;
+    PALETTE.armed = false;
+    root.classList.remove('drill');
+    list.scrollTop = 0;
     renderPalette();
   });
-  root.addEventListener('click', function (e) {
-    var option = e.target.closest('[data-option]');
+
+  list.addEventListener('click', function (e) {
     var row = e.target.closest('.ife-row');
-    if (row) movePalette(Number(row.dataset.index));
+    if (!row) return;
+    if (Number(row.dataset.index) !== PALETTE.index) movePalette(Number(row.dataset.index), true);
     var item = PALETTE.items[PALETTE.index];
+    var option = e.target.closest('[data-option]');
     if (option) {
-      item.set(item.options[Number(option.dataset.option)][0]);
+      item.set((item.options || item.colors)[Number(option.dataset.option)][0]);
       renderPalette();
-    } else if (row || e.target.closest('[data-run]')) {
+    } else if (!isAdjustable(item)) {
       runPaletteItem(item);
     }
-    if (e.target.closest('.ife-font-form')) return;
-    if (PALETTE.open && !window.matchMedia('(hover: none)').matches) root.querySelector('#ife-pal-input').focus();
+    if (!item.isForm) focusPaletteInput();
   });
-  root.addEventListener('submit', function (e) {
+  detail.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-run]')) return;
+    runPaletteItem(PALETTE.items[PALETTE.index]);
+    focusPaletteInput();
+  });
+  detail.addEventListener('submit', function (e) {
     e.preventDefault();
-    var problem = addCustomFont(e.target.elements.name.value.trim(), e.target.elements.url.value.trim());
+    var problem = addCustomFont(e.target.elements.name.value.trim(), e.target.elements.url.value.trim(), PALETTE.view === 'logo');
     if (problem) {
       e.target.querySelector('[role="alert"]').textContent = problem;
       return;
     }
+    root.classList.remove('drill');
     renderPalette();
-    root.querySelector('#ife-pal-input').focus();
+    focusPaletteInput();
+  });
+
+  list.addEventListener('pointerdown', function (e) {
+    if (!e.target.matches('.ife-range')) return;
+    movePalette(Number(e.target.closest('.ife-row').dataset.index), true);
+    PALETTE.dragging = true;
+  });
+  ['pointerup', 'pointercancel'].forEach(function (type) {
+    window.addEventListener(type, function () { PALETTE.dragging = false; }, true);
+  });
+  list.addEventListener('input', function (e) {
+    var index = Number(e.target.closest('.ife-row').dataset.index);
+    if (index !== PALETTE.index) movePalette(index, true);
+    setPaletteRange(PALETTE.items[index], Number(e.target.value));
   });
   // The first pointermove after a render comes from the list moving under a still pointer.
-  root.querySelector('.ife-pal-list').addEventListener('pointermove', function (e) {
-    if (!e.movementX && !e.movementY) return;
+  list.addEventListener('pointermove', function (e) {
+    if (PALETTE.dragging || e.pointerType !== 'mouse' || !e.movementX && !e.movementY) return;
     var row = e.target.closest('.ife-row');
     if (row && Number(row.dataset.index) !== PALETTE.index) movePalette(Number(row.dataset.index), true);
   });
 }
 
-function runPaletteItem(item) {
-  if (!item) return;
-  if (item.danger && PALETTE.armed !== item.id) {
-    PALETTE.armed = item.id;
-    renderPalette();
-    return;
-  }
-  PALETTE.armed = null;
-  if (item.isForm) return item.run();
-  if (item.run) {
-    closePalette();
-    item.run();
-    return;
-  }
+function renderPaletteControl(item) {
+  if (item.on !== undefined) return '<span class="ife-switch" role="switch" aria-label="' + item.title + '" aria-checked="' + item.on + '"><i></i></span>';
+  if (item.min !== undefined) return renderIfeRange(item.title, item, item.value);
   if (item.options) {
-    var at = item.options.findIndex(function (option) { return option[0] === item.value; });
-    item.set(item.options[(at + 1) % item.options.length][0]);
-  } else {
-    item.set(!item.on);
-    if (item.danger) showToast('Settings are back to the defaults.');
+    return '<span class="ife-seg" role="group" aria-label="' + item.title + '" style="--n:' + item.options.length + '"><i></i>' + item.options.map(function (option, i) {
+      return '<button type="button" tabindex="-1" data-option="' + i + '" aria-pressed="' + (option[0] === item.value) + '">' + option[1] + '</button>';
+    }).join('') + '</span>';
   }
-  renderPalette();
-}
-
-function escapeIfeHtml(text) {
-  return String(text).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
-}
-
-function renderPaletteOptions(item) {
-  return '<span class="ife-seg" style="--n:' + item.options.length + '"><i></i>' + item.options.map(function (option, i) {
-    return '<button type="button" tabindex="-1" data-option="' + i + '" aria-pressed="' + (option[0] === item.value) + '">' + escapeIfeHtml(option[1]) + '</button>';
-  }).join('') + '</span>';
+  if (item.colors) {
+    return item.colors.map(function (color, i) {
+      return '<button type="button" class="ife-swatch" tabindex="-1" data-option="' + i + '" aria-pressed="' + (color[0] === item.value) + '" aria-label="' + color[1] + '" data-ife-tip="' + color[1] + '" style="--swatch: ' + color[2] + '"></button>';
+    }).join('');
+  }
+  return item.view || item.isInfo || item.isForm ? ifeIcon('right', 14) : '';
 }
 
 function renderPalette() {
   var root = document.getElementById('ife-palette');
   var list = root.querySelector('.ife-pal-list');
-  var raw = root.querySelector('#ife-pal-input').value;
-  var commandsOnly = raw.startsWith('>');
-  var query = raw.replace(/^>/, '').trim();
-  var words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  var groups = readPaletteGroups().map(function (group) {
-    return [group[0], group[1].filter(function (item) {
-      var text = (item.title + ' ' + (item.words || '') + ' ' + group[0]).toLowerCase();
-      return words.every(function (word) { return text.includes(word); });
-    })];
-  });
-  if (query && !commandsOnly) {
-    groups.push(['Search', [{ icon: 'search', title: 'Search ImageFap for "' + query + '"', sub: 'Galleries', run: function () { searchImageFap(query); } }]]);
-  }
-  groups = groups.filter(function (group) { return group[1].length; });
+  var chip = root.querySelector('.ife-pal-chip');
+  var isSearching = Boolean(root.querySelector('#ife-pal-input').value);
+  var groups = readPaletteGroups();
   PALETTE.items = groups.flatMap(function (group) { return group[1]; });
   PALETTE.index = Math.min(PALETTE.index, Math.max(0, PALETTE.items.length - 1));
+  chip.hidden = isSearching || !PALETTE.view;
+  chip.textContent = PALETTE.view ? PALETTE_VIEWS[PALETTE.view].title : '';
+  root.querySelector('.ife-pal-esc').textContent = isSearching ? 'Clear' : PALETTE.view ? 'Back' : 'Close';
 
   var i = 0;
   var scroll = list.scrollTop;
   list.innerHTML = '<div class="ife-pal-hl"></div>' + groups.map(function (group) {
-    return '<div class="ife-section">' + group[0] + '</div>' + group[1].map(function (item) {
-      var current = item.options?.find(function (option) { return option[0] === item.value; });
-      var sub = item.sub || (current ? current[1] : item.on === undefined ? '' : item.on ? 'On' : 'Off');
-      var end = item.on !== undefined ? '<span class="ife-switch" role="switch" aria-checked="' + item.on + '"><i></i></span>' : ifeIcon('right', 14);
-      return '<div class="ife-row' + (item.danger && PALETTE.armed === item.id ? ' armed' : '') + '" role="option" id="ife-row-' + i + '" data-index="' + (i++) + '">' +
+    return (group[0] ? '<div class="ife-section">' + group[0] + '</div>' : '') + group[1].map(function (item) {
+      if (item.hasOwnFont) loadFont(item.font);
+      var title = item.hasOwnFont ? ' own-font" style="--row-font: ' + escapeIfeHtml(item.font.stack) + '; font-weight: ' + (item.font.weight || 600) : '';
+      return '<div class="ife-row' + (item.isDanger && PALETTE.armed ? ' armed' : '') + '" role="option" id="ife-row-' + i + '" data-index="' + (i++) + '">' +
         '<span class="ife-row-ico">' + ifeIcon(item.icon) + '</span>' +
-        '<span class="ife-row-txt"><span class="ife-row-title">' + escapeIfeHtml(item.title) + '</span><span class="ife-row-sub">' + escapeIfeHtml(sub) + '</span></span>' +
-        end + '</div>';
+        '<span class="ife-row-txt"><span class="ife-row-title' + title + '">' + escapeIfeHtml(item.title) + '</span>' + (item.sub ? '<span class="ife-row-sub">' + escapeIfeHtml(item.sub) + '</span>' : '') + '</span>' +
+        '<span class="ife-row-end">' + renderPaletteControl(item) + '</span></div>';
     }).join('');
   }).join('') + (PALETTE.items.length ? '' : '<div class="ife-pal-empty">Nothing by that name.</div>');
   list.scrollTop = scroll;
@@ -8522,8 +8753,12 @@ function renderPalette() {
 
 function movePalette(index, keepScroll) {
   var root = document.getElementById('ife-palette');
-  var detail = root.querySelector('.ife-pal-detail');
   PALETTE.index = index;
+  if (PALETTE.armed && PALETTE.items[index]?.id !== 'reset') {
+    PALETTE.armed = false;
+    renderPalette();
+    return;
+  }
   root.querySelectorAll('.ife-row').forEach(function (row, i) {
     row.classList.toggle('sel', i === index);
     row.setAttribute('aria-selected', String(i === index));
@@ -8532,62 +8767,139 @@ function movePalette(index, keepScroll) {
   var highlight = root.querySelector('.ife-pal-hl');
   root.querySelector('#ife-pal-input').setAttribute('aria-activedescendant', selected?.id || '');
   highlight.hidden = !selected;
-  if (!selected) {
+  if (selected) highlight.style.transform = 'translateY(' + selected.offsetTop + 'px)';
+  if (selected && !keepScroll) selected.scrollIntoView({ block: 'nearest' });
+  renderPaletteDetail();
+}
+
+function renderPaletteDetail() {
+  var root = document.getElementById('ife-palette');
+  var detail = root.querySelector('.ife-pal-detail');
+  var item = PALETTE.items[PALETTE.index];
+  var keys = [];
+  if (item) {
+    var enter = item.on !== undefined ? 'Toggle' : item.options || item.colors ? 'Next' : item.view || item.isForm ? 'Open' : item.action;
+    keys.push(renderIfeKey('&uarr;') + ' ' + renderIfeKey('&darr;') + ' Move');
+    if (isAdjustable(item) && !root.querySelector('#ife-pal-input').value) keys.push(renderIfeKey('&larr;') + ' ' + renderIfeKey('&rarr;') + ' Change');
+    if (enter) keys.push(renderIfeKey('Enter') + ' ' + enter);
+  }
+  root.querySelector('.ife-pal-foot > span').innerHTML = keys.join(' ');
+
+  if (!item) {
     detail.innerHTML = '';
+  } else if (item.isInfo) {
+    detail.innerHTML = renderPaletteInfo();
+  } else if (item.isForm) {
+    detail.innerHTML = '<div class="ife-pal-title">Add custom font</div><p>The name must match the font family in the stylesheet.</p><div class="ife-pal-controls">' +
+      '<form class="ife-font-form"><label>Name<input name="name" type="text" maxlength="40" autocomplete="off" spellcheck="false"></label>' +
+      '<label>Stylesheet address<input name="url" type="url" placeholder="https://" autocomplete="off" spellcheck="false"></label>' +
+      '<p role="alert"></p><button type="submit" class="ife-btn">Add font</button></form></div>';
+  } else {
+    var text = item.detail || item.sub;
+    detail.innerHTML = '<div class="ife-pal-title">' + escapeIfeHtml(item.title) + '</div>' + (text ? '<p>' + escapeIfeHtml(text) + '</p>' : '') +
+      (item.font ? renderFontPreview(item.font, PALETTE.view === 'logo' || item.id === 'logo') : item.preview ? PALETTE_PREVIEWS[item.preview]() : '') +
+      (item.action ? '<div class="ife-pal-controls"><button type="button" class="ife-btn' + (item.isDanger && PALETTE.armed ? ' danger' : '') + '" tabindex="-1" data-run>' + item.action + '</button></div>' : '');
+  }
+}
+
+// ---------- Actions ----------
+
+function isAdjustable(item) {
+  return Boolean(item.min !== undefined || item.options || item.colors);
+}
+
+// Updates the row in place, so a drag is never interrupted.
+function setPaletteRange(item, value) {
+  item.value = Math.max(item.min, Math.min(item.max, value));
+  item.set(item.value);
+  updateIfeRange(document.querySelector('#ife-row-' + PALETTE.index + ' .ife-range'), item.value);
+  renderPaletteDetail();
+}
+
+function nudgePaletteItem(item, by, wraps) {
+  if (item.min !== undefined) return setPaletteRange(item, item.value + by * item.step);
+  var options = item.options || item.colors;
+  var at = options.findIndex(function (option) { return option[0] === item.value; }) + by;
+  at = wraps ? (at + options.length) % options.length : Math.max(0, Math.min(options.length - 1, at));
+  item.set(options[at][0]);
+  renderPalette();
+}
+
+function runPaletteItem(item) {
+  if (!item || item.min !== undefined) return;
+  if (item.view) return openPaletteView(item.view);
+  if (item.isInfo || item.isForm) {
+    // On a phone the detail pane takes the place of the list.
+    document.getElementById('ife-palette').classList.add('drill');
+    document.querySelector('#ife-palette .ife-font-form input')?.focus();
     return;
   }
-  highlight.style.transform = 'translateY(' + selected.offsetTop + 'px)';
-  if (!keepScroll) selected.scrollIntoView({ block: 'nearest' });
+  if (isAdjustable(item)) return nudgePaletteItem(item, 1, true);
+  if (item.leaves) closePalette();
+  if (item.on !== undefined) item.set(!item.on);
+  else item.run();
+  if (PALETTE.open) renderPalette();
+}
 
-  var item = PALETTE.items[index];
-  var body = '';
-  if (item.options?.[0][2]) {
-    body = item.options.map(function (option, i) {
-      return '<button type="button" class="ife-chip" tabindex="-1" data-option="' + i + '" aria-pressed="' + (option[0] === item.value) + '"><i style="background:' + option[2] + ' !important"></i>' + option[1] + '</button>';
-    }).join('');
-  } else if (item.options?.[0][3]) {
-    body = item.options.map(function (option, i) {
-      loadFont(option[3]);
-      return '<button type="button" class="ife-chip" tabindex="-1" data-option="' + i + '" aria-pressed="' + (option[0] === item.value) + '" style="font-family: ' + escapeIfeHtml(option[3].stack) + ' !important">' + escapeIfeHtml(option[1]) + '</button>';
-    }).join('');
-  } else if (item.options) {
-    body = renderPaletteOptions(item);
-  } else if (item.isForm) {
-    body = '<form class="ife-font-form"><label>Name<input name="name" type="text" maxlength="40" autocomplete="off" spellcheck="false"></label>' +
-      '<label>Stylesheet address<input name="url" type="url" placeholder="https://" autocomplete="off" spellcheck="false"></label>' +
-      '<p role="alert"></p><button type="submit" class="ife-btn">Add font</button></form>';
+function openPaletteView(view) {
+  PALETTE.returnTo[view] = PALETTE.items[PALETTE.index].id;
+  PALETTE.view = view;
+  PALETTE.index = 1;
+  document.getElementById('ife-pal-input').value = '';
+  document.querySelector('.ife-pal-list').scrollTop = 0;
+  renderPalette();
+}
+
+function leavePaletteView() {
+  var from = PALETTE.view;
+  PALETTE.view = PALETTE_VIEWS[from].parent || null;
+  renderPalette();
+  movePalette(Math.max(0, PALETTE.items.findIndex(function (item) { return item.id === PALETTE.returnTo[from]; })));
+}
+
+// One step out: the pane on a phone, the search, the view, then the palette.
+function stepOutOfPalette() {
+  var root = document.getElementById('ife-palette');
+  var input = root.querySelector('#ife-pal-input');
+  if (root.classList.contains('drill') && window.matchMedia('(max-width: 760px)').matches) {
+    root.classList.remove('drill');
+  } else if (input.value) {
+    input.value = '';
+    PALETTE.index = 0;
+    renderPalette();
+  } else if (PALETTE.view) {
+    leavePaletteView();
   } else {
-    var armed = item.danger && PALETTE.armed === item.id;
-    var label = item.on !== undefined ? (item.on ? 'Turn off' : 'Turn on') : item.danger ? (armed ? 'Yes, reset' : 'Reset') : item.action || (item.icon === 'search' ? 'Search' : 'Open');
-    body = '<button type="button" class="ife-btn' + (armed ? ' danger' : '') + '" tabindex="-1" data-run>' + label + '</button>';
+    closePalette();
   }
-  detail.innerHTML = '<div class="ife-pal-title">' + escapeIfeHtml(item.title) + '</div>' + (item.sub ? '<p>' + escapeIfeHtml(item.sub) + '</p>' : '') + '<div class="ife-pal-controls">' + body + '</div>';
 }
 
-function focusFontForm() {
-  document.querySelector('#ife-palette .ife-font-form input')?.focus();
+function focusPaletteInput() {
+  if (PALETTE.open && !window.matchMedia('(hover: none)').matches) document.getElementById('ife-pal-input').focus();
 }
 
+// Opens on the page and the row where it was closed.
 function openPalette() {
   if (PALETTE.open || document.querySelector('dialog[open]')) return;
   buildPalette();
-  var root = document.getElementById('ife-palette');
   PALETTE.open = true;
-  PALETTE.index = 0;
-  PALETTE.armed = null;
   PALETTE.returnFocus = document.activeElement;
-  root.querySelector('#ife-pal-input').value = '';
-  root.querySelector('.ife-pal-list').scrollTop = 0;
   renderPalette();
   document.documentElement.classList.add('ife-pal-open');
-  if (!window.matchMedia('(hover: none)').matches) root.querySelector('#ife-pal-input').focus();
+  focusPaletteInput();
 }
 
 function closePalette() {
   if (!PALETTE.open) return;
+  var root = document.getElementById('ife-palette');
+  var input = root.querySelector('#ife-pal-input');
   PALETTE.open = false;
+  PALETTE.armed = false;
+  if (input.value) PALETTE.index = 0;
+  input.value = '';
+  root.classList.remove('drill');
   document.documentElement.classList.remove('ife-pal-open');
-  document.getElementById('ife-pal-input').blur();
+  if (root.contains(document.activeElement)) document.activeElement.blur();
   if (PALETTE.returnFocus?.isConnected) PALETTE.returnFocus.focus({ preventScroll: true });
 }
 
@@ -8607,16 +8919,31 @@ function setupPalette() {
     }
     e.stopImmediatePropagation();
     var count = PALETTE.items.length;
-    if (e.target.closest?.('.ife-font-form') && e.key !== 'Escape') return;
-    if (toggle || e.key === 'Escape') {
+    var item = PALETTE.items[PALETTE.index];
+    var isTyping = Boolean(document.getElementById('ife-pal-input').value);
+    if (e.target.closest?.('.ife-font-form')) {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      document.getElementById('ife-palette').classList.remove('drill');
+      focusPaletteInput();
+    } else if (toggle) {
       e.preventDefault();
       closePalette();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      stepOutOfPalette();
     } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && count) {
       e.preventDefault();
       movePalette((PALETTE.index + (e.key === 'ArrowDown' ? 1 : -1) + count) % count);
+    } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !isTyping && item && isAdjustable(item)) {
+      e.preventDefault();
+      nudgePaletteItem(item, e.key === 'ArrowRight' ? 1 : -1);
+    } else if (e.key === 'Backspace' && !isTyping && PALETTE.view) {
+      e.preventDefault();
+      leavePaletteView();
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      if (!e.repeat) runPaletteItem(PALETTE.items[PALETTE.index]);
+      if (!e.repeat) runPaletteItem(item);
     } else if (e.key === 'Tab') {
       e.preventDefault();
     }
@@ -8803,14 +9130,14 @@ function setLogoFont(value) {
 }
 
 // Returns what is wrong, or an empty string once the font is added and in use.
-function addCustomFont(name, url) {
+function addCustomFont(name, url, isLogo) {
   if (!FONT_NAME.test(name)) return 'Use 1 to 40 letters, digits, spaces, _ or -.';
   if (!FONT_URL.test(url)) return 'The address must start with https:// and contain no spaces.';
   if (customFonts.some(function (font) { return font.name === name; })) return 'A custom font has that name already.';
   if (customFonts.length >= 20) return 'The limit is 20 custom fonts. Remove one first.';
   customFonts.push({ name: name, url: url });
   GM_setValue('pfCustomFonts', JSON.stringify(customFonts));
-  setFont('custom:' + name);
+  (isLogo ? setLogoFont : setFont)('custom:' + name);
   return '';
 }
 
@@ -19537,11 +19864,10 @@ var galleryInfos = {};
 
 // The palette and the info card show the same options.
 const VIEWER_OPTIONS = {
-  pfSlideshowSpeed: [[1, '1'], [2, '2'], [3, '3'], [5, '5'], [8, '8'], [10, '10']],
   pfLightboxFilmstripView: [['expanded', 'Thumbnails'], ['scrubber', 'Slider']],
   pfLightboxFilmstripPosition: [['bottom', 'Bottom'], ['top', 'Top'], ['left', 'Left'], ['right', 'Right']],
   pfLightboxFilmstripSize: [['compact', 'Small'], ['regular', 'Medium'], ['large', 'Large']],
-  pfLightboxFilmstripVisibility: [['auto', 'With controls'], ['show', 'Always'], ['hide', 'Never']],
+  pfLightboxFilmstripVisibility: [['auto', 'Auto'], ['show', 'Always'], ['hide', 'Never']],
 };
 
 function createViewerOption(key, label) {
@@ -19630,7 +19956,12 @@ function buildNativeLightboxDOM() {
   `;
   document.body.appendChild(modal);
 
-  document.getElementById('ife-view-slideshow').append(createViewerOption('pfSlideshowSpeed', 'Seconds per photo'));
+  var speed = document.createElement('div');
+  speed.className = 'ife-view-range';
+  speed.innerHTML = renderIfeRange('Seconds per photo', { min: 1, max: 10, step: 1, unit: ' s' }, pfSlideshowSpeed);
+  speed.firstChild.removeAttribute('tabindex');
+  speed.addEventListener('input', function (e) { setViewerSetting('pfSlideshowSpeed', Number(e.target.value)); });
+  document.getElementById('ife-view-slideshow').append(speed);
   document.getElementById('ife-view-strip').append(
     createViewerOption('pfLightboxFilmstripView', 'Style'),
     createViewerOption('pfLightboxFilmstripPosition', 'Position'),
@@ -19734,7 +20065,6 @@ function setViewerSetting(key, value) {
 function applyViewerSettings() {
   var modal = document.getElementById('pf-lightbox-modal');
   var values = {
-    pfSlideshowSpeed: pfSlideshowSpeed,
     pfLightboxFilmstripView: pfLightboxFilmstripView,
     pfLightboxFilmstripPosition: pfLightboxFilmstripPosition,
     pfLightboxFilmstripSize: pfLightboxFilmstripSize,
@@ -19749,6 +20079,7 @@ function applyViewerSettings() {
       button.setAttribute('aria-pressed', String(button.dataset.value === String(values[row.dataset.key])));
     });
   });
+  updateIfeRange(modal.querySelector('.ife-view-range > input'), pfSlideshowSpeed);
   showFilmstrip(modal);
 }
 
