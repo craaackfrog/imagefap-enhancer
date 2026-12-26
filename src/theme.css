@@ -1,0 +1,53 @@
+/* Maps the upstream variables and selectors to the design tokens. No raw colors, radii or easings here. */
+:root {
+  --if-font-main: var(--ife-font);
+  --if-font-mono: var(--ife-font);
+  --if-font-raleway: var(--ife-font);
+  --if-font-victor: var(--ife-font);
+  --if-font-synemono: var(--ife-font);
+  --if-font-athiti: var(--ife-font);
+  --if-font-cutive: var(--ife-font);
+  --if-font-bungee: var(--ife-font);
+  --if-font-bungee-hairline: var(--ife-font);
+  --if-font-bungee-shade: var(--ife-font);
+  --if-font-offside: var(--ife-font);
+  --if-font-sometype-mono: var(--ife-font);
+  --if-font-nova-mono: var(--ife-font);
+  --if-font-boldonse: var(--ife-font);
+  --if-font-poiret-one: var(--ife-font);
+
+  --if-button-radius: var(--ife-r-pill);
+  --if-button-hover-lift: 0px;
+  --if-button-transition: var(--ife-t-hover) var(--ife-ease);
+}
+
+/* Colors apply only while the Dark Glass theme is selected. */
+:is(html, body).pf-theme-glass, .pf-theme-glass #pf-push-sidebar {
+  --if-button-primary-text: var(--ife-on-accent);
+  --if-button-primary-active-bg: var(--ife-accent-sel);
+  --if-button-primary-active-text: var(--ife-text-0);
+  --if-button-primary-active-border: var(--ife-accent-line);
+  --if-button-secondary-bg: var(--ife-bg-2);
+  --if-button-secondary-text: var(--ife-text-1);
+  --if-button-secondary-border: var(--ife-line-3);
+  --if-button-secondary-active-text: var(--ife-text-0);
+  --if-button-secondary-active-border: var(--ife-accent);
+  --if-button-secondary-weight: var(--if-font-weight-medium);
+  --if-button-niche-label-bg: var(--ife-bg-3);
+  --if-button-niche-label-text: var(--ife-text-1);
+  --if-button-niche-count-bg: var(--ife-accent-sel);
+  --if-button-niche-count-text: var(--ife-text-0);
+  --if-button-niche-border: var(--ife-line-3);
+  --if-button-dropdown-bg: var(--ife-bg-2);
+  --if-button-dropdown-top-border: var(--ife-line-3);
+  --if-button-dropdown-active-top-border: var(--ife-accent);
+}
+
+.pf-swatch-glass { background: var(--ife-accent) !important; box-shadow: none !important; }
+
+body.pf-theme-glass .pf-loader-themed {
+  border: 3px solid var(--ife-veil-3);
+  border-top-color: var(--ife-accent);
+  border-radius: 50%;
+  animation: pf-loader-spin 1s linear infinite;
+}
