@@ -819,64 +819,51 @@ function makeDownloadReview(title) {
   return { dialog: dialog, actions: actions };
 }
 
-function setupCatalogDownloadSelection(container) {
-  var list = container.querySelector('.pf-fav-content > .pf-fav-galleries-list');
-  if (!list || container.closest('.pf-organizer') || list.dataset.downloadSelection) return;
-
-  var entries = Array.from(list.querySelectorAll(':scope > .pf-fav-gallery-card')).flatMap(function (card) {
-    var link = card.querySelector('.pf-fav-gallery-title[href]');
-    var header = card.querySelector('.pf-fav-gallery-header');
-    if (!link || !header || !/^https?:$/.test(link.protocol) || !/^(?:www\.)?imagefap\.com$/i.test(link.hostname)) return [];
-    var galId = link.pathname.match(/^\/(?:gallery|pictures)\/(\d+)(?:\/|$)/i)?.[1] ||
-      (/^\/gallery\.php$/i.test(link.pathname) ? new URLSearchParams(link.search).get('gid') : '');
-    var album = readCatalogDownloadAlbum(card);
-    if (!/^[1-9]\d*$/.test(galId) || !album.title) return [];
-    var control = document.createElement('label');
-    control.className = 'pf-dl-catalog-check';
-    control.hidden = true;
+// Lets the person pick several gallery tiles and send them to the download queue.
+function setupGallerySelection(row, grid) {
+  var entries = Array.from(grid.querySelectorAll(':scope > .ife-gallery')).flatMap(function (tile) {
+    var title = tile.querySelector('.ife-tile-title').textContent.trim();
+    if (!tile.dataset.galleryId || !title) return [];
+    var pick = document.createElement('label');
+    pick.className = 'ife-pick';
+    pick.hidden = true;
     var input = document.createElement('input');
     input.type = 'checkbox';
-    input.setAttribute('aria-label', 'Select ' + album.title);
-    control.append(input, ' Select');
-    header.prepend(control);
-    return [{ galId: galId, album: album, control: control, input: input }];
+    input.setAttribute('aria-label', 'Select ' + title);
+    pick.appendChild(input);
+    tile.appendChild(pick);
+    return [{ galId: tile.dataset.galleryId, tile: tile, pick: pick, input: input }];
   });
   if (!entries.length) return;
-  list.dataset.downloadSelection = 'ready';
 
-  var tools = document.createElement('div');
-  tools.className = 'pf-dl-catalog-tools';
-  var toggle = makeDownloadReviewButton('Queue galleries');
-  toggle.setAttribute('aria-pressed', 'false');
-  var count = document.createElement('span');
-  count.setAttribute('role', 'status');
-  count.hidden = true;
-  var review = makeDownloadReviewButton('Review selection', true);
+  var getSelected = function () { return entries.filter(function (entry) { return entry.input.checked; }); };
+  var review = document.createElement('button');
+  review.type = 'button';
+  review.className = 'ife-btn';
   review.hidden = true;
-  tools.append(toggle, count, review);
-  list.before(tools);
-
-  function updateSelection() {
-    var selected = entries.filter(function (entry) { return entry.input.checked; }).length;
-    count.textContent = selected.toLocaleString() + ' selected';
-    review.disabled = selected === 0;
+  function update() {
+    var count = getSelected().length;
+    review.textContent = count ? 'Download ' + count + (count === 1 ? ' gallery' : ' galleries') : 'Pick galleries to download';
+    review.disabled = !count;
   }
-
-  toggle.addEventListener('click', function () {
-    var selecting = toggle.getAttribute('aria-pressed') === 'false';
-    toggle.setAttribute('aria-pressed', String(selecting));
-    toggle.textContent = selecting ? 'Exit selection' : 'Queue galleries';
-    count.hidden = review.hidden = !selecting;
+  var toggle = createActionChip('Select', function () {
+    var isSelecting = toggle.getAttribute('aria-pressed') === 'false';
+    toggle.setAttribute('aria-pressed', String(isSelecting));
+    review.hidden = !isSelecting;
     entries.forEach(function (entry) {
-      entry.control.hidden = !selecting;
-      if (!selecting) entry.input.checked = false;
+      entry.pick.hidden = !isSelecting;
+      entry.input.checked = false;
     });
-    updateSelection();
+    update();
   });
-  list.addEventListener('change', updateSelection);
+  toggle.setAttribute('aria-pressed', 'false');
+  grid.addEventListener('change', update);
   review.addEventListener('click', function () {
-    reviewCatalogDownloads(entries.filter(function (entry) { return entry.input.checked; }), updateSelection);
+    reviewCatalogDownloads(getSelected().map(function (entry) {
+      return { galId: entry.galId, album: readCatalogDownloadAlbum(entry.tile), input: entry.input };
+    }), update);
   });
+  row.append(toggle, review);
 }
 
 async function reviewCatalogDownloads(entries, onQueued) {

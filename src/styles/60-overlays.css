@@ -219,33 +219,8 @@
     max-height: none;
     overflow: visible;
 }
-.pf-dl-catalog-tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
-    margin-bottom: 12px;
-    color: var(--if-text-main);
-}
-.pf-dl-catalog-tools > span { font-size: var(--fs-sm); }
-.pf-dl-catalog-check {
-    display: inline-flex;
-    flex-shrink: 0;
-    gap: 6px;
-    align-items: center;
-    padding: 5px 8px;
-    border: 1px solid var(--if-border-color, var(--if-color-400));
-    border-radius: var(--ife-r-sm);
-    color: var(--if-text-main);
-    font-size: var(--fs-sm);
-    cursor: pointer;
-}
-.pf-dl-catalog-check:has(input:checked) {
-    border-color: var(--if-color-primary);
-    background: color-mix(in srgb, var(--if-color-primary) 16%, transparent);
-}
-.pf-dl-catalog-check[hidden], .pf-dl-catalog-tools > [hidden] { display: none !important; }
-.pf-dl-catalog-check input, .pf-dl-review input { margin: 0; accent-color: var(--if-color-primary); }
+
+.pf-dl-review input { margin: 0; accent-color: var(--if-color-primary); }
 .pf-dl-review {
     box-sizing: border-box;
     width: min(600px, calc(100% - 28px));
@@ -281,7 +256,7 @@
 .pf-dl-review-list small { display: block; margin-top: 3px; font-size: var(--fs-sm); opacity: 0.85; }
 .pf-dl-review label { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); text-align: start; }
 .pf-dl-review footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.pf-dl-review button, .pf-dl-catalog-tools button {
+.pf-dl-review button {
     min-height: 34px;
     padding: 6px 12px;
     border: 1px solid var(--if-border-color, var(--if-color-400));
@@ -293,18 +268,18 @@
     cursor: pointer;
     transition: background-color 0.15s var(--ife-ease), border-color 0.15s var(--ife-ease);
 }
-.pf-dl-review button.pf-dl-review-primary, .pf-dl-catalog-tools button.pf-dl-review-primary {
+.pf-dl-review button.pf-dl-review-primary {
     border-color: var(--if-color-primary);
     background: color-mix(in srgb, var(--if-color-primary) 28%, var(--if-bg-surface, var(--if-color-800)));
 }
-.pf-dl-review button:hover:not(:disabled), .pf-dl-catalog-tools button:hover:not(:disabled) {
+.pf-dl-review button:hover:not(:disabled) {
     border-color: var(--if-color-primary);
     background: color-mix(in srgb, var(--if-color-primary) 38%, var(--if-bg-surface, var(--if-color-800)));
 }
-.pf-dl-review button:disabled, .pf-dl-catalog-tools button:disabled { opacity: 0.6; cursor: default; }
+.pf-dl-review button:disabled { opacity: 0.6; cursor: default; }
 @media (prefers-reduced-motion: reduce) {
     .pf-dl-review[open] { animation: none; }
-    .pf-dl-review button, .pf-dl-catalog-tools button { transition: none; }
+    .pf-dl-review button { transition: none; }
 }
 
 .pf-dl-queue-destination {
@@ -2228,8 +2203,7 @@ img.pf-gulaboo-fallback {
    ========================================================= */
 
 /* Secondary utilities: gallery ownership tools, organizer maintenance, and image commands. */
-.pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete),
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn {
+.pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete) {
     padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
     min-height: 0 !important;
     height: auto !important;
@@ -2241,8 +2215,7 @@ img.pf-gulaboo-fallback {
     box-shadow: none !important;
     transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
 }
-.pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete):is(:hover, :focus-visible),
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn:is(:hover, :focus-visible) {
+.pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete):is(:hover, :focus-visible) {
     background: var(--if-button-secondary-bg) !important;
     border-color: var(--if-button-secondary-active-border) !important;
     color: var(--if-button-secondary-active-text) !important;

@@ -102,6 +102,7 @@ body { margin: 0 !important; }
    ========================================================= */
 .ife-home-top { padding: 0 10px; }
 .ife-results { padding: 24px 10px; font-family: var(--ife-font); text-align: left; }
+.ife-results [hidden] { display: none !important; }
 .ife-results > h1 { margin: 0; color: var(--ife-text-0) !important; font: 700 20px/1.2 var(--ife-font); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .ife-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
 .ife-results > .ife-chip-row { padding: 12px 0 0; }
@@ -277,3 +278,17 @@ a.ife-avatar:focus-visible { outline: 2px solid var(--ife-accent); outline-offse
   .ife-profile-page .ife-page-actions { flex: 1 1 100%; justify-content: flex-start; }
   .ife-page-actions .ife-chip { height: 44px; }
 }
+
+/* =========================================================
+   GALLERY AND FAVORITES FOLDERS
+   ========================================================= */
+.ife-folders-page > .ife-page-head { margin-top: 24px; }
+.ife-folders-page > .ife-chip-row { margin-top: 12px; }
+.ife-folders-page .ife-btn:disabled { opacity: .5; cursor: default; }
+/* While you pick galleries, the whole tile is the checkbox. */
+.ife-pick { position: absolute; inset: 0; z-index: 2; display: block; border-radius: inherit; background: rgba(16, 16, 19, .35); cursor: pointer; }
+.ife-pick:hover { background: transparent; }
+.ife-pick input { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; margin: 0; accent-color: var(--ife-accent); }
+.ife-pick:has(:checked) { background: transparent; box-shadow: inset 0 0 0 2px var(--ife-accent); }
+.ife-pick:has(:focus-visible) { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
+.ife-tile:has(> .ife-pick:not([hidden])) > .ife-icon-btn { visibility: hidden; }

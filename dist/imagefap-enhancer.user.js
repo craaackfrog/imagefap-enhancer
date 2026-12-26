@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.7.0
+// @version      0.8.0
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -5686,24 +5686,6 @@ body.pf-favorites-active table.blk_galleries {
     gap: 16px !important;
 }
 
-.pf-fav.pf-fav-container.pf-gallery .pf-fav-toolbar,
-.pf-fav.pf-fav-container.pf-organizer .pf-fav-toolbar,
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
-  gap: 8px;
-  background: color-mix(in srgb, var(--if-bg-base) 65%, transparent);
-  border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent);
-  padding: 10px 16px;
-  border-radius: var(--ife-r-sm);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--if-color-900) 20%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
 .pf-fav.pf-fav-container.pf-gallery .pf-fav-sort-group,
 .pf-fav.pf-fav-container.pf-organizer .pf-fav-sort-group,
 .pf-fav.pf-fav-container.pf-favorites .pf-fav-sort-group {
@@ -6026,87 +6008,6 @@ body.pf-favorites-active table.blk_galleries {
    #48 Favorites Folder Image List — Title + Images + Pagination
    URL: https://www.imagefap.com/showfavorites.php?userid={id}&folderid={id}
    ========================================================= */
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-title {
-    color: var(--if-text-main) !important;
-    font-weight: 300 !important;
-    padding: 10px 0px !important;
-    border: none !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
-    gap: 10px !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-card {
-    display: block !important;
-    position: relative !important;
-    aspect-ratio: 4 / 5 !important;
-    overflow: hidden !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    background: var(--if-bg-surface) !important;
-    box-shadow: 0 3px 10px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-    transition: transform 0.18s var(--ife-ease), border-color 0.18s var(--ife-ease), box-shadow 0.18s var(--ife-ease) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-card:hover {
-    transform: translateY(-2px) !important;
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 7px 16px color-mix(in srgb, var(--if-color-900) 40%, transparent), 0 0 10px color-mix(in srgb, var(--if-color-primary) 20%, transparent) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-card img {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    transition: transform 0.2s var(--ife-ease) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-card:hover img {
-    transform: scale(1.04) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-thumb {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn {
-    position: absolute !important;
-    left: 50% !important;
-    bottom: 10px !important;
-    z-index: 2 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 5px 9px !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 22%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    background: color-mix(in srgb, var(--if-bg-base) 96%, transparent) !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-    text-decoration: none !important;
-    white-space: nowrap !important;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 50%, transparent) !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transform: translate(-50%, 6px) !important;
-    transition: opacity 0.15s var(--ife-ease), transform 0.15s var(--ife-ease), background 0.15s var(--ife-ease) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-card:hover .pf-fav-image-open-btn,
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn:focus-visible {
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    transform: translate(-50%, 0) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn:hover {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-}
-body.pf-density-compact .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-grid,
-:root[data-density="compact"] .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-grid { gap: 8px !important; }
-body.pf-density-cozy .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-grid,
-:root[data-density="cozy"] .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-grid { gap: 6px !important; }
 
 /* =========================================================
    #49 Organizer Folder List — Native Sort Table
@@ -8756,33 +8657,8 @@ body.pf-profile-blog-active .pf-blog-read-btn:hover,
     max-height: none;
     overflow: visible;
 }
-.pf-dl-catalog-tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
-    margin-bottom: 12px;
-    color: var(--if-text-main);
-}
-.pf-dl-catalog-tools > span { font-size: var(--fs-sm); }
-.pf-dl-catalog-check {
-    display: inline-flex;
-    flex-shrink: 0;
-    gap: 6px;
-    align-items: center;
-    padding: 5px 8px;
-    border: 1px solid var(--if-border-color, var(--if-color-400));
-    border-radius: var(--ife-r-sm);
-    color: var(--if-text-main);
-    font-size: var(--fs-sm);
-    cursor: pointer;
-}
-.pf-dl-catalog-check:has(input:checked) {
-    border-color: var(--if-color-primary);
-    background: color-mix(in srgb, var(--if-color-primary) 16%, transparent);
-}
-.pf-dl-catalog-check[hidden], .pf-dl-catalog-tools > [hidden] { display: none !important; }
-.pf-dl-catalog-check input, .pf-dl-review input { margin: 0; accent-color: var(--if-color-primary); }
+
+.pf-dl-review input { margin: 0; accent-color: var(--if-color-primary); }
 .pf-dl-review {
     box-sizing: border-box;
     width: min(600px, calc(100% - 28px));
@@ -8818,7 +8694,7 @@ body.pf-profile-blog-active .pf-blog-read-btn:hover,
 .pf-dl-review-list small { display: block; margin-top: 3px; font-size: var(--fs-sm); opacity: 0.85; }
 .pf-dl-review label { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); text-align: start; }
 .pf-dl-review footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.pf-dl-review button, .pf-dl-catalog-tools button {
+.pf-dl-review button {
     min-height: 34px;
     padding: 6px 12px;
     border: 1px solid var(--if-border-color, var(--if-color-400));
@@ -8830,18 +8706,18 @@ body.pf-profile-blog-active .pf-blog-read-btn:hover,
     cursor: pointer;
     transition: background-color 0.15s var(--ife-ease), border-color 0.15s var(--ife-ease);
 }
-.pf-dl-review button.pf-dl-review-primary, .pf-dl-catalog-tools button.pf-dl-review-primary {
+.pf-dl-review button.pf-dl-review-primary {
     border-color: var(--if-color-primary);
     background: color-mix(in srgb, var(--if-color-primary) 28%, var(--if-bg-surface, var(--if-color-800)));
 }
-.pf-dl-review button:hover:not(:disabled), .pf-dl-catalog-tools button:hover:not(:disabled) {
+.pf-dl-review button:hover:not(:disabled) {
     border-color: var(--if-color-primary);
     background: color-mix(in srgb, var(--if-color-primary) 38%, var(--if-bg-surface, var(--if-color-800)));
 }
-.pf-dl-review button:disabled, .pf-dl-catalog-tools button:disabled { opacity: 0.6; cursor: default; }
+.pf-dl-review button:disabled { opacity: 0.6; cursor: default; }
 @media (prefers-reduced-motion: reduce) {
     .pf-dl-review[open] { animation: none; }
-    .pf-dl-review button, .pf-dl-catalog-tools button { transition: none; }
+    .pf-dl-review button { transition: none; }
 }
 
 .pf-dl-queue-destination {
@@ -10765,8 +10641,7 @@ img.pf-gulaboo-fallback {
    ========================================================= */
 
 /* Secondary utilities: gallery ownership tools, organizer maintenance, and image commands. */
-.pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete),
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn {
+.pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete) {
     padding: var(--if-button-padding-y) var(--if-button-padding-x) !important;
     min-height: 0 !important;
     height: auto !important;
@@ -10778,8 +10653,7 @@ img.pf-gulaboo-fallback {
     box-shadow: none !important;
     transition: color var(--if-button-transition), border-color var(--if-button-transition), transform var(--if-button-transition) !important;
 }
-.pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete):is(:hover, :focus-visible),
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn:is(:hover, :focus-visible) {
+.pf-organizer-header-actions .pf-organizer-header-action:not(.is-delete):is(:hover, :focus-visible) {
     background: var(--if-button-secondary-bg) !important;
     border-color: var(--if-button-secondary-active-border) !important;
     color: var(--if-button-secondary-active-text) !important;
@@ -11853,6 +11727,7 @@ body { margin: 0 !important; }
    ========================================================= */
 .ife-home-top { padding: 0 10px; }
 .ife-results { padding: 24px 10px; font-family: var(--ife-font); text-align: left; }
+.ife-results [hidden] { display: none !important; }
 .ife-results > h1 { margin: 0; color: var(--ife-text-0) !important; font: 700 20px/1.2 var(--ife-font); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .ife-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
 .ife-results > .ife-chip-row { padding: 12px 0 0; }
@@ -12028,6 +11903,20 @@ a.ife-avatar:focus-visible { outline: 2px solid var(--ife-accent); outline-offse
   .ife-profile-page .ife-page-actions { flex: 1 1 100%; justify-content: flex-start; }
   .ife-page-actions .ife-chip { height: 44px; }
 }
+
+/* =========================================================
+   GALLERY AND FAVORITES FOLDERS
+   ========================================================= */
+.ife-folders-page > .ife-page-head { margin-top: 24px; }
+.ife-folders-page > .ife-chip-row { margin-top: 12px; }
+.ife-folders-page .ife-btn:disabled { opacity: .5; cursor: default; }
+/* While you pick galleries, the whole tile is the checkbox. */
+.ife-pick { position: absolute; inset: 0; z-index: 2; display: block; border-radius: inherit; background: rgba(16, 16, 19, .35); cursor: pointer; }
+.ife-pick:hover { background: transparent; }
+.ife-pick input { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; margin: 0; accent-color: var(--ife-accent); }
+.ife-pick:has(:checked) { background: transparent; box-shadow: inset 0 0 0 2px var(--ife-accent); }
+.ife-pick:has(:focus-visible) { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
+.ife-tile:has(> .ife-pick:not([hidden])) > .ife-icon-btn { visibility: hidden; }
 /* Maps the variables that upstream styles read to the design tokens. Pages not rewritten yet get their look from here. */
 :root {
   --if-bg-base: var(--ife-bg-0);
@@ -13327,7 +13216,6 @@ var pfThumbEnhancer = (function () {
     '.pf-fav-gallery-thumb-img',
     '.pf-fav-cover-img',
     '.pf-fav-hero-thumb',
-    '.pf-fav-thumb-img',
     '.pf-feed-thumb-img',
     '.pf-feed-comment-photo',
     '.pf-video-thumb',
@@ -14726,7 +14614,10 @@ function readGalleryPhotos(gallery) {
 }
 
 function readGalleryPages(gallery) {
-  var row = gallery.querySelector('font span:has(a[href*="page="])');
+  return readPageLinks(gallery.querySelector('font span:has(a[href*="page="])'));
+}
+
+function readPageLinks(row) {
   return Array.from(row?.childNodes || []).map(function (node) {
     var text = node.textContent.replace(/[|:\s]+/g, ' ').trim();
     if (!text) return null;
@@ -15096,6 +14987,13 @@ function readProfileFacts(cell) {
   return facts;
 }
 
+function readProfileTabs(current) {
+  return Array.from(document.querySelectorAll('td.blk_header a[href]'), function (link) {
+    var text = link.textContent.trim();
+    return { text: text, href: link.href, isActive: text === current };
+  });
+}
+
 function readProfileName(root) {
   var fromUrl = new URLSearchParams(location.search).get('user') || location.pathname.match(/^\/profile\/([^/]+)/)?.[1] || '';
   try { fromUrl = decodeURIComponent(fromUrl); } catch (e) { /* Keep the encoded name. */ }
@@ -15131,8 +15029,10 @@ function readProfileBox(root, type, isWanted) {
 function readProfileGalleries(box) {
   return Array.from(box.body?.querySelectorAll('tr') || []).map(function (row) {
     var link = row.querySelector(':scope > td > font a[href*="/gallery/"], :scope > td > font a[href*="gid="], :scope > td a[href*="/gallery/"]:has(> b)');
-    if (!link || row.querySelector('table')) return null;
+    // An open folder also lists its galleries in the tree on the left.
+    if (!link || row.querySelector('table') || link.closest('[id^="ug_"]')) return null;
     var cells = Array.from(row.children, function (cell) { return cell.textContent.trim(); });
+    var rating = Number(row.querySelector('img[src*="ratingstar"]')?.getAttribute('src').match(/ratingstar(\d+)/)?.[1] || 0);
     var date = cells.map(function (text) { return text.match(/\d{4}-\d{2}-\d{2}/)?.[0]; }).find(Boolean);
     return {
       title: link.textContent.trim(),
@@ -15140,6 +15040,10 @@ function readProfileGalleries(box) {
       count: cells.find(function (text) { return /^\d+$/.test(text); }) || '',
       date: date ? formatRelativeDate(date) : '',
       isHD: Boolean(row.querySelector('img[alt*="High" i]')),
+      note: [
+        cells.find(function (text) { return /^(small|medium|large|huge)$/i.test(text); }),
+        rating > 0 && 'rated ' + (rating / 10).toFixed(1),
+      ].filter(Boolean).join(', '),
       photos: Array.from(row.nextElementSibling?.querySelectorAll('a[href*="/photo/"]:has(img)') || [], function (photo) {
         return { url: photo.href, src: upgradeThumbUrl(photo.querySelector('img').getAttribute('src')) };
       }),
@@ -15381,9 +15285,7 @@ function cleanUserProfileDOM() {
   var container = document.createElement('div');
   container.className = 'ife-results ife-profile-page';
   var verify = root.querySelector('a[href*="verify_account.php"]');
-  var tabs = Array.from(document.querySelectorAll('td.blk_header a[href]'), function (link) {
-    return { text: link.textContent.trim(), href: link.href, isActive: Boolean(link.querySelector('u')) };
-  });
+  var tabs = readProfileTabs('Profile');
   if (tabs.length) container.appendChild(createProfileTabs(tabs));
   container.appendChild(buildProfileHead(root, name, facts));
 
@@ -15457,6 +15359,131 @@ function cleanUserProfileDOM() {
     comments.slice(0, 10).forEach(function (comment) { section.appendChild(comment); });
     container.appendChild(section);
   });
+
+  // The old page stays hidden, because ImageFap's scripts still use parts of it.
+  var host = document.getElementById('main') || root.parentElement;
+  var old = document.createElement('div');
+  old.hidden = true;
+  old.append(...host.childNodes);
+  host.append(container, old);
+}
+// ===================== [FOLDERS] =====================
+// A profile's galleries and favorites: the folder overview, one folder of galleries and one folder of photos.
+
+function getFolderId(url) {
+  return url.match(/[?&]folderid=(-?\d+)/i)?.[1] || url.match(/\/organizer\/(\d+)/i)?.[1] || '';
+}
+
+// The folder tree on the left of ImageFap's page. Folder 0 is its "Overview" link.
+function readFolderLinks(root) {
+  return Array.from(root.querySelectorAll('td > a[onclick*="ugallery.toggle"] ~ a[href]'), function (link) {
+    return { id: getFolderId(link.href), text: link.textContent.trim(), href: link.href };
+  }).filter(function (folder) { return folder.id && folder.id !== '0' && folder.text; });
+}
+
+// The 16px titles with a cover. The overview has one for each folder, and an open folder has only its own.
+function readFolderCards(root) {
+  return Array.from(root.querySelectorAll('a[href*="folderid="][style*="font-size: 16px"]')).map(function (link) {
+    var table = link.closest('table');
+    var src = table.querySelector('img')?.getAttribute('src') || '';
+    return {
+      id: getFolderId(link.href),
+      title: link.textContent.trim(),
+      url: link.href,
+      src: /\/images\//.test(src) ? src : '',
+      about: Array.from(table.rows).slice(1).map(function (row) { return row.textContent.trim(); }).join(' ').trim(),
+    };
+  }).filter(function (card) { return card.id !== '0' && card.title; });
+}
+
+function readFolderPhotos(root) {
+  return Array.from(root.querySelectorAll('td[id^="img-"] a[href*="/photo/"]:has(img)'), function (link) {
+    return { id: link.href.match(/\/photo\/(\d+)/)?.[1] || '', url: link.href, src: link.querySelector('img').getAttribute('src'), name: '' };
+  });
+}
+
+function createFolderTile(card) {
+  var tile = createTile(card.url, upgradeThumbUrl(card.src), card.title, card.about);
+  if (!card.src) {
+    tile.querySelector('img').remove();
+    tile.classList.add('ife-tile-empty');
+    tile.insertAdjacentHTML('afterbegin', ifeIcon('folder', 24));
+  }
+  return tile;
+}
+
+function cleanFoldersPageDOM(isFavorites) {
+  var root = document.querySelector('center.expp-container, .expp-container');
+  if (!root || document.querySelector('.ife-folders-page')) return;
+  var name = readProfileName(root);
+  var section = isFavorites ? 'Favorites' : 'Galleries';
+  var folderId = getFolderId(location.href);
+  if (folderId === '0') folderId = '';
+  var folders = readFolderLinks(root);
+  var cards = readFolderCards(root);
+  var tabs = readProfileTabs(section);
+  var overview = tabs.find(function (tab) { return tab.isActive; })?.href || '';
+
+  var container = document.createElement('div');
+  container.className = 'ife-results ife-folders-page';
+  container.dataset.owner = name === 'Profile' ? '' : name;
+  if (isFavorites) container.dataset.favorites = '';
+  if (tabs.length) container.appendChild(createProfileTabs(tabs));
+
+  var folder = folderId && (cards.find(function (card) { return card.id === folderId; }) || folders.find(function (item) { return item.id === folderId; }));
+  var head = document.createElement('header');
+  head.className = 'ife-page-head';
+  var text = document.createElement('div');
+  var title = document.createElement('h1');
+  title.textContent = folder ? folder.title || folder.text : container.dataset.owner ? container.dataset.owner + "'s " + section.toLowerCase() : section;
+  text.appendChild(title);
+  var about = document.createElement('p');
+  about.textContent = folderId ? folder?.about || '' : folders.length + (folders.length === 1 ? ' folder' : ' folders');
+  if (about.textContent && (folderId || folders.length)) text.appendChild(about);
+  head.appendChild(text);
+  container.appendChild(head);
+
+  if (folderId && folders.length > 1) {
+    container.appendChild(createFacetRow(folders.map(function (item) {
+      var isSelected = item.id === folderId;
+      return { text: item.text, href: item.href, isSelected: isSelected, removeHref: isSelected ? overview : '' };
+    })));
+  }
+
+  var galleries = folderId || !cards.length ? readProfileGalleries({ body: root }) : [];
+  var photos = readFolderPhotos(root);
+  var tiles = galleries.length ? galleries.map(createGalleryTile)
+    : photos.length ? photos.map(createPhotoTile)
+    : folderId ? [] : cards.map(createFolderTile);
+
+  var filters = document.createElement('div');
+  filters.className = 'ife-filters';
+  var sorts = Array.from(root.querySelectorAll('td.blk_galleries_hdr a[href*="sort="]'), function (link) {
+    var key = new URL(link.href).searchParams.get('sort');
+    return {
+      text: { name: 'Name', pics: 'Photos', quality: 'Size', date: 'Date', rating: 'Rating' }[key] || link.textContent.trim(),
+      href: link.href,
+      isActive: new URLSearchParams(location.search).get('sort') === key,
+    };
+  });
+  if (sorts.length > 1 && galleries.length > 1) filters.appendChild(createSortSegment(sorts));
+
+  if (tiles.length) {
+    var grid = document.createElement('div');
+    grid.className = 'ife-grid';
+    grid.append(...tiles);
+    if (galleries.length) setupGallerySelection(filters, grid);
+    if (filters.childElementCount) container.appendChild(filters);
+    container.appendChild(grid);
+  } else {
+    var empty = document.createElement('p');
+    empty.className = 'ife-empty';
+    empty.textContent = folderId ? 'This folder is empty.' : 'Nothing here yet.';
+    container.appendChild(empty);
+  }
+
+  var pages = readPageLinks(root.querySelector('a[href*="page="]')?.parentElement);
+  if (pages.length > 1) container.appendChild(createPageLinks(pages));
 
   // The old page stays hidden, because ImageFap's scripts still use parts of it.
   var host = document.getElementById('main') || root.parentElement;
@@ -17158,777 +17185,6 @@ function cleanProfileFanbaseDOM() {
    #42 ✅ RESOLVED: Compound selectors (.pf-fav.pf-favorites)
    URL: https://www.imagefap.com/profile/{username}/favorites
    ========================================================= */
-function cleanFavoritesPageDOM() {
-  var path = window.location.pathname.toLowerCase();
-
-  // Guard: Never execute on gallery photo view pages
-  if (
-    path.includes('/pictures/') ||
-    path.includes('/gallery/') ||
-    path.includes('grandchild.fav.html') ||
-    path.includes('picture.gallery.html') ||
-    (path.includes('gallery.php') && !path.includes('usergallery.php')) ||
-    (path.includes('gallery.html') && !path.includes('profile.gallery'))
-  ) {
-    return;
-  }
-
-  var isFav =
-    path.includes('showfavorites.php') ||
-    path.includes('fav.page.html') ||
-    path.includes('usergallery.php') ||
-    path.includes('profile.gallery.html') ||
-    path.includes('profile.gallery') ||
-    path.includes('profile.favorite') ||
-    path.includes('/organizer/') ||
-    path.startsWith('/organizer') ||
-    path.includes('organizer') ||
-    /\/profile\/[^\/]+\/galleries/i.test(path) ||
-    /\/profile\/[^\/]+\/favorites/i.test(path) ||
-    path.endsWith('/galleries') ||
-    path.endsWith('/favorites');
-  if (!isFav) return;
-
-  var isUserGallery =
-    path.includes('usergallery.php') ||
-    path.includes('profile.gallery.html') ||
-    path.includes('profile.gallery') ||
-    path.includes('/organizer/') ||
-    path.startsWith('/organizer') ||
-    path.includes('organizer') ||
-    /\/profile\/[^\/]+\/galleries/i.test(path) ||
-    path.endsWith('/galleries');
-  var sectionTitle = isUserGallery ? 'Galleries' : 'Favorites';
-  var mainEl = document.getElementById('main') || document.body;
-
-  var exppContainer = document.querySelector(
-    'center.expp-container, .expp-container, center:has(table.blk_galleries):not(:has(.blk_header_hdr)):not(:has(.blk_header)), center:has(table.blk_favorites):not(:has(.blk_header_hdr)):not(:has(.blk_header)), table.blk_galleries, table.blk_favorites',
-  );
-  if (!exppContainer) return;
-
-  var centerParent = exppContainer.closest(
-    'center:not(:has(.blk_header_hdr)):not(:has(.blk_header)):not(:has(div.blk_header))',
-  );
-  if (centerParent) exppContainer = centerParent;
-
-  if (exppContainer.getAttribute('data-pf-fav-cleaned') === 'true') return;
-  exppContainer.setAttribute('data-pf-fav-cleaned', 'true');
-  document.body.classList.add('pf-favorites-active');
-
-  // Collapse secondary empty <td> in parent table.mainouter
-  var parentTd = exppContainer.closest('td');
-  if (parentTd) {
-    parentTd.style.width = '100%';
-    var row = parentTd.closest('tr');
-    if (row) {
-      Array.from(row.children).forEach(function (td) {
-        if (td !== parentTd) {
-          td.style.display = 'none';
-          td.style.width = '0px';
-        }
-      });
-    }
-  }
-
-  var currentParams = new URLSearchParams(window.location.search);
-
-  // EXTRACT MISSING FEATURES (Search, Sort, Stats)
-  var rawSearchInput = document.querySelector('input[name="search"]');
-  var rawSearchForm = rawSearchInput ? rawSearchInput.closest('form') : null;
-  var rawSortLinks = Array.from(document.querySelectorAll('a[href*="sort="], a[href*="order="]'));
-  var sortLinksData = [];
-  rawSortLinks.forEach(function (sl) {
-    var txt = sl.textContent.trim();
-    if (
-      txt &&
-      !sortLinksData.some(function (s) {
-        return s.name === txt;
-      })
-    ) {
-      sortLinksData.push({
-        name: txt,
-        href: sl.getAttribute('href'),
-        isActive:
-          window.location.search.includes('sort=') &&
-          window.location.search.includes(sl.getAttribute('href').split('sort=')[1].split('&')[0]),
-      });
-    }
-  });
-
-  // Extract Profile Stats (if any)
-  var profileStatsHtml = '';
-  var statsTd = document.querySelector('td.blk_profile_hdr, div.blk_profile_hdr');
-  if (statsTd) {
-    var statsText = statsTd.textContent || '';
-    var viewsMatch = statsText.match(/(Total Profile Views:\s*\d+)/i);
-    var sinceMatch = statsText.match(/(Member since:\s*[^\n]+)/i);
-    if (viewsMatch) profileStatsHtml += '<span class="pf-fav-meta-badge badge-size">' + viewsMatch[1] + '</span>';
-    if (sinceMatch) profileStatsHtml += '<span class="pf-fav-meta-badge badge-date">' + sinceMatch[1] + '</span>';
-  }
-
-  var organizerMatch = path.match(/\/organizer\/(\d+)/i);
-  var currentFolderId = currentParams.get('folderid') || (organizerMatch ? organizerMatch[1] : null);
-  var isOverviewMode =
-    (!currentFolderId || currentFolderId === '0') && !path.includes('/organizer/') && !path.includes('organizer');
-
-  var userId =
-    currentParams.get('userid') ||
-    (document.getElementById('userid_input') ? document.getElementById('userid_input').value : '') ||
-    (document.querySelector('input[name="userid"]') ? document.querySelector('input[name="userid"]').value : '');
-  if (!userId) {
-    var anyUidLink = document.querySelector('a[href*="userid="]');
-    if (anyUidLink) {
-      var mUid = (anyUidLink.getAttribute('href') || '').match(/userid=(\d+)/i);
-      if (mUid) userId = mUid[1];
-    }
-  }
-
-  // 1. EXTRACT SIDEBAR ACCORDION TREE (GrandParent, Parent Folders & Child Galleries)
-  var overviewLink = {
-    name: 'Overview (All)',
-    href:
-      window.location.pathname +
-      (currentParams.get('user') ? '?user=' + currentParams.get('user')
-      : currentParams.get('userid') ? '?userid=' + currentParams.get('userid')
-      : ''),
-    isActive: isOverviewMode,
-  };
-
-  var foldersList = [];
-  var navTds = Array.from(
-    exppContainer.querySelectorAll(
-      'td.blk_favorites:has(> a[onclick*="ugallery.toggle"]), td.blk_galleries:has(> a[onclick*="ugallery.toggle"])',
-    ),
-  );
-
-  navTds.forEach(function (td) {
-    var fLink = td.querySelector('a[href*="folderid="], a[href*="/organizer/"]');
-    if (!fLink) return;
-
-    var fHref = fLink.getAttribute('href') || '#';
-    var fName = fLink.textContent.trim();
-    if (!fName || fName.length === 0 || /^\d+$/.test(fName)) return; // skip bare pagination digits
-
-    var folderIdMatch =
-      fHref.match(/folderid=(-?\d+)/i) ||
-      fHref.match(/\/organizer\/(\d+)/i) ||
-      (td.innerHTML || '').match(/toggle\((-?\d+)\)/i);
-    var folderId = folderIdMatch ? folderIdMatch[1] : '';
-
-    // Gallery Overview is the native folder-tree header, not a regular folder row.
-    if (isUserGallery && folderId === '0') return;
-
-    var isCurrent =
-      !isOverviewMode && currentFolderId ?
-        folderId === currentFolderId ||
-        fHref.includes('folderid=' + currentFolderId) ||
-        fHref.includes('/organizer/' + currentFolderId)
-      : false;
-
-    // Find child galleries for this folder (from inside div#ug_[id] or next siblings)
-    var childGalleries = [];
-    var subDiv = folderId ? td.querySelector('#ug_' + folderId) : td.querySelector('div[id^="ug_"]');
-    var emptyFolderListLink = subDiv ? Array.from(subDiv.querySelectorAll('a')).find(function (link) {
-      return /view\s+list\s+of\s+pics/i.test((link.textContent || '').replace(/\s+/g, ' ').trim());
-    }) : null;
-    if (subDiv) {
-      var gLinks = Array.from(
-        subDiv.querySelectorAll('a.blk_galleries, a[href*="gallery.php?gid="], a[href*="/gallery/"]'),
-      );
-      gLinks.forEach(function (gl) {
-        var gTitle = gl.textContent.trim();
-        var gHref = gl.getAttribute('href') || '#';
-        if (
-          gTitle &&
-          !gTitle.toLowerCase().includes('view list of pics') &&
-          !childGalleries.some(function (x) {
-            return x.href === gHref;
-          })
-        ) {
-          childGalleries.push({
-            title: gTitle,
-            href: gHref,
-          });
-        }
-      });
-    }
-
-    if (
-      !foldersList.some(function (x) {
-        return x.folderId === folderId && x.name === fName;
-      })
-    ) {
-      foldersList.push({
-        folderId: folderId,
-        name: fName,
-        href: fHref,
-        isActive: isCurrent,
-        childGalleries: childGalleries,
-        emptyFolderListHref: emptyFolderListLink ? (emptyFolderListLink.getAttribute('href') || '') : '',
-        rawTd: td,
-      });
-    }
-  });
-
-  // 2. EXTRACT RIGHT PANE DATA (Overview Folder Cards OR Folder Gallery Rows)
-  var overviewCards = [];
-  var albumTables = Array.from(
-    exppContainer.querySelectorAll(
-      'table.blk_favorites table, td.blk_favorites table[width="350"], table.blk_galleries table, td.blk_galleries table[width="350"], table[width="350"], td.blk_galleries:has(img):has(a), td.blk_favorites:has(img):has(a)',
-    ),
-  );
-  albumTables.forEach(function (tbl) {
-    if (
-      tbl.tagName.toLowerCase() === 'table' &&
-      (tbl.getAttribute('width') === '100%' || tbl.style.width === '100%' || tbl.querySelector('table'))
-    )
-      return;
-    if (tbl.tagName.toLowerCase() === 'td') {
-      var hasArrow = tbl.querySelector('img[src*="arrow"]');
-      var hasRealImg = tbl.querySelector(
-        'img[original], img._lazy, img[src*="thumb"], img[src*="mini"], img[src*="images"], img[data-src]',
-      );
-      if (hasArrow && !hasRealImg) return;
-    }
-    var titleLink = tbl.querySelector(
-      'a.blk_galleries[style*="font-size: 16px"], a.blk_galleries:not(:has(img)), a[href*="folderid="], a[href*="/organizer/"]',
-    );
-    var imgLink = tbl.querySelector('a.blk_galleries:has(img), a:has(img)');
-    var imgEl = tbl.querySelector(
-      'img[original], img._lazy, img[src*="thumb"], img[src*="mini"], img[src*="images"], img[data-src], img[data-original], img[data-echo]',
-    );
-
-    var title = titleLink ? titleLink.textContent.trim() : '';
-    var href =
-      titleLink ? titleLink.getAttribute('href')
-      : imgLink ? imgLink.getAttribute('href')
-      : '#';
-    // Keep the native Overview (folderid=0) out of Gallery right-side cards.
-    if (isUserGallery && /[?&]folderid=0(?:&|$)/i.test(href || '')) return;
-    var imgSrc = '';
-    if (imgEl) {
-      imgSrc =
-        imgEl.getAttribute('original') ||
-        imgEl.getAttribute('data-src') ||
-        imgEl.getAttribute('data-original') ||
-        imgEl.getAttribute('data-echo') ||
-        imgEl.getAttribute('src') ||
-        imgEl.src ||
-        '';
-      if (imgSrc && imgSrc.startsWith('/')) {
-        imgSrc = 'https://www.imagefap.com' + imgSrc;
-      }
-    }
-    if (!imgSrc || imgSrc.includes('z.gif') || imgSrc.includes('arrow') || imgSrc.includes('folder')) {
-      imgSrc = ifFallBackImage;
-    }
-
-    if (title && href) {
-      var existingCard = overviewCards.find(function (x) {
-        return x.href === href && x.title === title;
-      });
-
-      if (!existingCard) {
-        overviewCards.push({
-          title: title,
-          href: href,
-          imgSrc: imgSrc,
-        });
-      } else {
-        if (imgSrc && imgSrc !== ifFallBackImage && existingCard.imgSrc === ifFallBackImage) {
-          existingCard.imgSrc = imgSrc;
-        }
-      }
-    }
-  });
-
-  // Extract Gallery Rows across multiple table rows (Title Row + Thumbnail Row pairing)
-  var folderGalleries = [];
-  var allTrs = Array.from(
-    exppContainer.querySelectorAll(
-      'table.blk_favorites tr, td.blk_favorites table tr, table.blk_galleries tr, td.blk_galleries table tr, table tr',
-    ),
-  );
-
-  for (var i = 0; i < allTrs.length; i++) {
-    var tr = allTrs[i];
-    var gLink = tr.querySelector(
-      'a.blk_galleries[href*="gallery.php?gid="], a[href*="gallery.php?gid="], a[href*="/gallery/"]',
-    );
-    if (!gLink) continue;
-
-    var gTitle = gLink.textContent.trim();
-    var gHref = gLink.getAttribute('href') || '#';
-    if (!gTitle || gTitle.toLowerCase().includes('overview') || gTitle.toLowerCase().includes('view list of pics'))
-      continue;
-
-    // Metadata
-    var trText = tr.textContent || '';
-    var galleryRow = gLink.closest('tr');
-    var galleryTable = galleryRow.closest('table');
-    var headers = galleryTable?.querySelectorAll(':scope > :is(thead, tbody) > tr > :is(th, td.blk_galleries_hdr)');
-    var countHeader = Array.from(headers || []).find(function (cell) {
-      return /^images$/i.test(cell.textContent.trim()) || cell.querySelector('a[href*="sort=pics"]');
-    });
-    var countText = countHeader ? (galleryRow.cells[countHeader.cellIndex]?.textContent.trim() || '') : '';
-    var count = /^(?:\d+|\d{1,3}(?:[,\s]\d{3})+)$/.test(countText) ? countText : '';
-    var sizeMatch = trText.match(/\b(Small|Large|Medium)\b/i);
-    var size = sizeMatch ? sizeMatch[1] : '';
-    var dateMatch = trText.match(/\b(\d{1,2}:\d{2}(?::\d{2})?|\d{4}-\d{2}-\d{2})\b/);
-    var date = dateMatch ? dateMatch[1] : '';
-
-    // Extract Rating Star if present
-    var ratingImg = tr.querySelector('img[src*="ratingstar"]');
-    var ratingScore = '';
-    if (ratingImg) {
-      var rSrc = ratingImg.getAttribute('src') || '';
-      var rMatch = rSrc.match(/ratingstar(\d+)/i);
-      if (rMatch) {
-        var rVal = parseInt(rMatch[1], 10);
-        ratingScore = (rVal / 10).toFixed(1);
-      }
-    }
-
-    // Find thumbnails: check current row AND subsequent rows before next title
-    var thumbs = [];
-    var imgEls = Array.from(
-      tr.querySelectorAll(
-        'img[original], img._lazy, img[src*="thumb"], img[src*="mini"], img[src*="images/"], img[data-src], img[data-original], img[data-echo]',
-      ),
-    );
-
-    if (imgEls.length < 2 && i + 1 < allTrs.length) {
-      for (var j = i + 1; j < Math.min(i + 4, allTrs.length); j++) {
-        var nextTr = allTrs[j];
-        if (
-          nextTr.querySelector(
-            'a.blk_galleries[href*="gallery.php?gid="], a[href*="gallery.php?gid="], a[href*="/gallery/"]',
-          )
-        ) {
-          break;
-        }
-        var nextImgs = Array.from(
-          nextTr.querySelectorAll(
-            'img[original], img._lazy, img[src*="thumb"], img[src*="mini"], img[src*="images/"], img[data-src], img[data-original], img[data-echo]',
-          ),
-        );
-        if (nextImgs.length > 0) {
-          imgEls = imgEls.concat(nextImgs);
-          break;
-        }
-      }
-    }
-
-    imgEls.forEach(function (img) {
-      var s =
-        img.getAttribute('data-src') ||
-        img.getAttribute('data-original') ||
-        img.getAttribute('data-echo') ||
-        img.getAttribute('src') ||
-        img.src ||
-        '';
-      if (
-        s &&
-        !s.includes('icon_') &&
-        !s.includes('arrow_') &&
-        !s.includes('z.gif') &&
-        !s.includes('ratingstar') &&
-        !thumbs.includes(s)
-      ) {
-        if (s.startsWith('/')) s = 'https://www.imagefap.com' + s;
-        thumbs.push(s);
-      }
-    });
-
-    if (
-      !folderGalleries.some(function (x) {
-        return x.href === gHref && x.title === gTitle;
-      })
-    ) {
-      folderGalleries.push({
-        title: gTitle,
-        href: gHref,
-        thumbs: thumbs,
-        count: count,
-        size: size,
-        date: date,
-        rating: ratingScore,
-      });
-    }
-  }
-
-  // Active folder object if in folder mode
-  var activeFolder =
-    foldersList.find(function (f) {
-      return f.isActive;
-    }) || (foldersList.length > 0 && !isOverviewMode ? foldersList[0] : null);
-
-  // Fallback to childGalleries from sidebar tree if no table rows were detected
-  if (
-    !isOverviewMode &&
-    folderGalleries.length === 0 &&
-    activeFolder &&
-    activeFolder.childGalleries &&
-    activeFolder.childGalleries.length > 0
-  ) {
-    activeFolder.childGalleries.forEach(function (cg) {
-      folderGalleries.push({
-        title: cg.title,
-        href: cg.href,
-        thumbs: [],
-        count: '',
-        size: '',
-        date: '',
-        rating: '',
-      });
-    });
-  }
-
-  // Extract Top Folder Hero Cover Image & Description
-  var topFolderHero = null;
-  if (!isOverviewMode && activeFolder) {
-    var heroImgSrc = '';
-    var heroDesc = '';
-    var heroImgEl = exppContainer.querySelector(
-      'td.blk_favorites > table img[original], td.blk_favorites > table img._lazy, td.blk_favorites > table img[src*="thumb"], td.blk_favorites > table img[src*="images/"], td.blk_favorites > table img[data-src], td.blk_favorites > table img[data-original], td.blk_favorites > table img[data-echo], td.blk_galleries > table img[original], td.blk_galleries > table img._lazy, td.blk_galleries > table img[src*="thumb"], td.blk_galleries > table img[src*="images/"], td.blk_galleries > table img[data-src], td.blk_galleries > table img[data-original], td.blk_galleries > table img[data-echo], td.blk_galleries img[align="left"], td.blk_favorites img[align="left"]',
-    );
-    if (heroImgEl) {
-      heroImgSrc =
-        heroImgEl.getAttribute('data-src') ||
-        heroImgEl.getAttribute('data-original') ||
-        heroImgEl.getAttribute('data-echo') ||
-        heroImgEl.getAttribute('src') ||
-        heroImgEl.src ||
-        '';
-      if (heroImgSrc && heroImgSrc.startsWith('/')) {
-        heroImgSrc = 'https://www.imagefap.com' + heroImgSrc;
-      }
-      var descTd = heroImgEl.closest('tr') ? heroImgEl.closest('tr').querySelector('td[valign="top"]') : null;
-      if (descTd) heroDesc = descTd.textContent.trim();
-    }
-    if (!heroImgSrc && overviewCards.length > 0) {
-      var matchedCard = overviewCards.find(function (c) {
-        return (
-          (activeFolder.folderId &&
-            (c.href.includes('folderid=' + activeFolder.folderId) ||
-              c.href.includes('/organizer/' + activeFolder.folderId))) ||
-          (activeFolder.name && c.title.toLowerCase() === activeFolder.name.toLowerCase())
-        );
-      });
-      if (matchedCard) heroImgSrc = matchedCard.imgSrc;
-    }
-    if (heroImgSrc || heroDesc || activeFolder) {
-      topFolderHero = {
-        name: activeFolder.name || 'Folder',
-        imgSrc: heroImgSrc,
-        desc: heroDesc,
-        galleriesCount:
-          folderGalleries.length || (activeFolder.childGalleries ? activeFolder.childGalleries.length : 0),
-      };
-    }
-  }
-
-  // Favorites folder image-list mode: native page content is title, images, and pagination.
-  var favoriteFolderImages = [];
-  var favoriteFolderTitle = '';
-  if (!isUserGallery && currentFolderId) {
-    var titleAnchor = Array.from(exppContainer.querySelectorAll('table[width="350"] a[href*="folderid="]')).find(function (link) {
-      return (link.getAttribute('href') || '').includes('folderid=' + currentFolderId);
-    });
-    favoriteFolderTitle = titleAnchor ? (titleAnchor.textContent || '').trim() : (activeFolder ? activeFolder.name : 'Favorites');
-
-    Array.from(exppContainer.querySelectorAll('td[id^="img-"]')).forEach(function (cell) {
-      var photoLink = cell.querySelector('a[href*="/photo/"]');
-      var photoImg = photoLink ? photoLink.querySelector('img') : null;
-      if (!photoLink || !photoImg) return;
-      var photoHref = photoLink.getAttribute('href') || '';
-      var photoSrc =
-        photoImg.getAttribute('data-src') ||
-        photoImg.getAttribute('data-original') ||
-        photoImg.getAttribute('src') ||
-        photoImg.src ||
-        '';
-      if (!photoHref || !photoSrc || favoriteFolderImages.some(function (item) { return item.href === photoHref; })) return;
-      favoriteFolderImages.push({
-        href: photoHref,
-        src: photoSrc,
-        alt: photoImg.getAttribute('alt') || favoriteFolderTitle
-      });
-    });
-  }
-  var isFavoritesFolderImageList = !isUserGallery && favoriteFolderImages.length > 0;
-
-  // 3. BUILD MODERN 2-COLUMN FAVORITES/GALLERIES LAYOUT
-  var favContainer = document.createElement('div');
-  favContainer.className = 'pf-fav pf-fav-container ' + (isUserGallery ? 'pf-gallery' : 'pf-favorites');
-
-  // Shared Sidebar Builder
-  var sidebar = buildProfileFolderSidebar(overviewLink, foldersList, isUserGallery ? 'Gallery' : 'Favorite', !isUserGallery);
-  favContainer.appendChild(sidebar);
-
-  // Right Content Area
-  var contentArea = document.createElement('div');
-  contentArea.className = 'pf-fav-content';
-
-  // Extract User Name for Author Badge
-  var headerHdrEl = document.querySelector('div.blk_header_hdr b, td.blk_header_hdr b, div.blk_profile_hdr b');
-  var headerUserName = headerHdrEl ? headerHdrEl.textContent.replace(/'s profile/i, '').trim() : '';
-  if (!headerUserName && currentParams.get('user')) headerUserName = currentParams.get('user');
-
-  // Galleries retain native sort choices only; Favorites intentionally has no toolbar.
-  if (isUserGallery && sortLinksData.length > 0) {
-    var toolbar = document.createElement('div');
-    toolbar.className = 'pf-fav-toolbar';
-
-    var sortHtml = '';
-    if (sortLinksData.length > 0) {
-      sortHtml =
-        '<div class="pf-fav-sort-group">' +
-        sortLinksData
-          .map(function (s) {
-            return (
-              '<a href="' +
-              s.href +
-              '" class="pf-fav-sort-link ' +
-              (s.isActive ? 'active' : '') +
-              '">' +
-              s.name +
-              '</a>'
-            );
-          })
-          .join('') +
-        '</div>';
-    }
-
-    toolbar.innerHTML = sortHtml;
-    contentArea.appendChild(toolbar);
-  }
-
-  // Render View (Favorites folder image list, overview cards, or gallery preview cards)
-  if (isFavoritesFolderImageList) {
-    var imageListTitle = document.createElement('h2');
-    imageListTitle.className = 'pf-fav-image-list-title';
-    imageListTitle.textContent = favoriteFolderTitle || 'Favorites';
-    contentArea.appendChild(imageListTitle);
-
-    var imageListGrid = document.createElement('div');
-    imageListGrid.className = 'pf-fav-image-list-grid';
-    favoriteFolderImages.forEach(function (photo) {
-      var photoCard = document.createElement('div');
-      photoCard.className = 'pf-fav-image-list-card';
-      var photoThumbLink = document.createElement('a');
-      photoThumbLink.className = 'pf-fav-image-list-thumb';
-      photoThumbLink.href = photo.href;
-      var photoImage = document.createElement('img');
-      photoImage.src = upgradeThumbUrl(photo.src);
-      photoImage.setAttribute('data-orig-src', photo.src);
-      photoImage.alt = photo.alt;
-      photoImage.loading = 'lazy';
-      photoImage.onerror = function () {
-        if (this.getAttribute('data-orig-src') && this.src !== this.getAttribute('data-orig-src')) {
-          this.src = this.getAttribute('data-orig-src');
-        } else {
-          this.style.opacity = '0.4';
-        }
-      };
-      photoThumbLink.appendChild(photoImage);
-      photoCard.appendChild(photoThumbLink);
-
-      var openImageLink = document.createElement('a');
-      openImageLink.className = 'pf-fav-image-open-btn';
-      openImageLink.href = photo.href;
-      openImageLink.textContent = '[ Open image ]';
-      openImageLink.addEventListener('click', function (event) {
-        event.stopPropagation();
-      });
-      photoCard.appendChild(openImageLink);
-      imageListGrid.appendChild(photoCard);
-    });
-    contentArea.appendChild(imageListGrid);
-  } else if (isOverviewMode && overviewCards.length > 0) {
-    var grid = document.createElement('div');
-    grid.className = 'pf-fav-catalog-grid';
-
-    overviewCards.forEach(function (c) {
-      var card = document.createElement('a');
-      card.className = 'pf-fav-folder-card';
-      card.href = c.href;
-      var upCover = upgradeThumbUrl(c.imgSrc);
-      card.innerHTML =
-        '<div class="pf-fav-cover-wrap"><img class="pf-fav-cover-img" src="' +
-        upCover +
-        '" data-orig-src="' +
-        c.imgSrc +
-        '" alt="' +
-        c.title +
-        "\" loading=\"lazy\" onerror=\"this.onerror=null; if(this.getAttribute('data-orig-src') && this.getAttribute('data-orig-src') !== this.src){ this.src = this.getAttribute('data-orig-src'); }\"></div><div class=\"pf-fav-title\">" +
-        c.title +
-        '</div>';
-      grid.appendChild(card);
-    });
-
-    contentArea.appendChild(grid);
-  } else {
-    // Render Top Folder Hero Banner (#7) with Hybrid (1 + 2) Design
-    if (topFolderHero) {
-      var heroCard = document.createElement('div');
-      heroCard.className = 'pf-fav-folder-hero';
-      var upHero = upgradeThumbUrl(topFolderHero.imgSrc);
-      var thumbImgHtml =
-        topFolderHero.imgSrc ?
-          '<div class="pf-fav-hero-thumb-wrap"><img class="pf-fav-hero-thumb" src="' +
-          upHero +
-          '" data-orig-src="' +
-          topFolderHero.imgSrc +
-          '" alt="' +
-          topFolderHero.name +
-          "\" loading=\"lazy\" onerror=\"this.onerror=null; if(this.getAttribute('data-orig-src') && this.getAttribute('data-orig-src') !== this.src){ this.src = this.getAttribute('data-orig-src'); }\"></div>"
-        : '<div class="pf-fav-hero-thumb-wrap"><div class="pf-fav-hero-thumb pf-fav-hero-fallback"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></div></div>';
-
-      var authorBadgeHtml =
-        headerUserName ?
-          '<div class="pf-fav-hero-segmented-badge"><span class="pf-badge-cap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span><span class="pf-badge-body">' +
-          headerUserName +
-          '</span></div>'
-        : '';
-
-      heroCard.innerHTML =
-        thumbImgHtml +
-        '<div class="pf-fav-hero-info">' +
-        '<h2 class="pf-fav-hero-title">' +
-        topFolderHero.name +
-        '</h2>' +
-        (topFolderHero.desc ?
-          '<div class="pf-fav-hero-desc"><span class="pf-hero-desc-quote">“</span>' +
-          topFolderHero.desc +
-          '<span class="pf-hero-desc-quote">”</span></div>'
-        : '') +
-        (profileStatsHtml ?
-          '<div class="pf-fav-hero-badges-row" style="margin-top:0px; margin-bottom:12px;">' +
-          profileStatsHtml +
-          '</div>'
-        : '') +
-        '<div class="pf-fav-hero-badges-row">' +
-        '<div class="pf-fav-hero-segmented-badge"><span class="pf-badge-cap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span><span class="pf-badge-body">' +
-        sectionTitle +
-        ' Folder</span></div>' +
-        '<div class="pf-fav-hero-segmented-badge"><span class="pf-badge-cap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></span><span class="pf-badge-body">' +
-        topFolderHero.galleriesCount +
-        ' Galleries</span></div>' +
-        authorBadgeHtml +
-        '</div>' +
-        '</div>';
-      contentArea.appendChild(heroCard);
-    }
-
-    // Folder Mode: Render rich gallery cards with 300W x 250H thumbnail strips
-    var galleriesList = document.createElement('div');
-    galleriesList.className = 'pf-fav-galleries-list';
-
-    if (folderGalleries.length === 0 && overviewCards.length > 0) {
-      // Fallback to overview cards if available
-      var fallbackGrid = document.createElement('div');
-      fallbackGrid.className = 'pf-fav-catalog-grid';
-      overviewCards.forEach(function (c) {
-        var card = document.createElement('a');
-        card.className = 'pf-fav-folder-card';
-        card.href = c.href;
-        var upCover = upgradeThumbUrl(c.imgSrc);
-        card.innerHTML =
-          '<div class="pf-fav-cover-wrap"><img class="pf-fav-cover-img" src="' +
-          upCover +
-          '" data-orig-src="' +
-          c.imgSrc +
-          '" alt="' +
-          c.title +
-          "\" loading=\"lazy\" onerror=\"this.onerror=null; if(this.getAttribute('data-orig-src') && this.getAttribute('data-orig-src') !== this.src){ this.src = this.getAttribute('data-orig-src'); }\"></div><div class=\"pf-fav-title\">" +
-          c.title +
-          '</div>';
-        fallbackGrid.appendChild(card);
-      });
-      contentArea.appendChild(fallbackGrid);
-    } else if (folderGalleries.length === 0) {
-      var emptyState = document.createElement('div');
-      emptyState.className = 'pf-fav-empty-state';
-      emptyState.innerHTML =
-        '<div style="text-align:center; padding: 60px 20px; color: var(--if-text-main); opacity: 0.7;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom:12px; opacity:0.5;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg><div style="font-size: 16px; font-weight: 600;">This folder is empty</div><div style="font-size: 13px; opacity: 0.6; margin-top: 4px;">No galleries have been added to this folder yet.</div></div>';
-      contentArea.appendChild(emptyState);
-    } else {
-      folderGalleries.forEach(function (gal) {
-        var gCard = document.createElement('div');
-        gCard.className = 'pf-fav-gallery-card';
-
-        var headerHtml =
-          '<div class="pf-fav-gallery-header"><div class="pf-fav-gallery-title-wrap"><a href="' +
-          gal.href +
-          '" class="pf-fav-gallery-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg><span>' +
-          gal.title +
-          '</span></a><div class="pf-fav-gallery-meta">' +
-          (gal.count ?
-            '<span class="pf-fav-meta-badge badge-photos"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>' +
-            gal.count +
-            ' Photos</span>'
-          : '') +
-          (gal.size ? '<span class="pf-fav-meta-badge badge-size">' + gal.size + '</span>' : '') +
-          (gal.date ? '<span class="pf-fav-meta-badge badge-date">' + gal.date + '</span>' : '') +
-          (gal.rating && gal.rating !== '0' && gal.rating !== '0.0' && gal.rating !== '0.00' ?
-            '<span class="pf-fav-meta-badge badge-rating">★ ' + gal.rating + '</span>'
-          : '') +
-          '</div></div><a href="' +
-          gal.href +
-          '" class="pf-fav-open-btn"><span>View Gallery</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>';
-
-        var stripHtml = '';
-        if (gal.thumbs && gal.thumbs.length > 0) {
-          var thumbsHtml = gal.thumbs
-            .slice(0, 8)
-            .map(function (src) {
-              var upSrc = upgradeThumbUrl(src);
-              return (
-                '<a href="' +
-                gal.href +
-                '" class="pf-fav-gallery-thumb-link"><img class="pf-fav-gallery-thumb-img" src="' +
-                upSrc +
-                '" data-orig-src="' +
-                src +
-                "\" loading=\"lazy\" alt=\"\" onerror=\"this.onerror=null; if(this.getAttribute('data-orig-src') && this.getAttribute('data-orig-src') !== this.src){ this.src = this.getAttribute('data-orig-src'); }\"></a>"
-              );
-            })
-            .join('');
-          stripHtml = '<div class="pf-fav-gallery-strip">' + thumbsHtml + '</div>';
-        }
-
-        gCard.innerHTML = headerHtml + stripHtml;
-        galleriesList.appendChild(gCard);
-      });
-
-      contentArea.appendChild(galleriesList);
-    }
-  }
-
-  // Extract pagination if present
-  var pagNav = extractPaginationNav(exppContainer);
-  if (pagNav) contentArea.appendChild(pagNav);
-
-  favContainer.appendChild(contentArea);
-
-  // Preserve native elements in hidden container
-  var rawWrapper = document.createElement('div');
-  rawWrapper.id = 'pf-raw-galleries-hidden';
-  rawWrapper.style.display = 'none';
-
-  while (exppContainer.firstChild) {
-    rawWrapper.appendChild(exppContainer.firstChild);
-  }
-  exppContainer.appendChild(rawWrapper);
-
-  // Unified Profile Gallery Wrapper & Mount
-  var pWrap = createProfileGalleryWrapper(sectionTitle, isUserGallery ? 'ugallery' : 'favgallery');
-  pWrap.wrapper.appendChild(favContainer);
-  pWrap.mount(mainEl);
-  setupCatalogDownloadSelection(favContainer);
-}
-
 /* =========================================================
    #43 ✅ RESOLVED: Compound selectors (.pf-fav.pf-organizer)
    URL: https://www.imagefap.com/organizer/{galleryID}/{username}
@@ -22234,13 +21490,15 @@ function toAbsoluteUrl(url) {
 
     var isOrganizer = path.includes('/organizer/') || path.startsWith('/organizer') || path.includes('organizer');
 
-    if (isOrganizer) {
+    // Someone else's gallery folder also opens under /organizer/. Only the owner's page has edit tools.
+    var hasOrganizerTools = document.querySelector('.expp-container :is(a[href*="act="], form[action*="act="], [onclick*="act="])');
+    if (isOrganizer && (hasOrganizerTools || !document.querySelector('.expp-container a[onclick*="ugallery.toggle"]'))) {
       cleanOrganizerPageDOM();
       return;
     }
 
-    if (isFavorites || isUserGallery) {
-      cleanFavoritesPageDOM();
+    if (isOrganizer || isFavorites || isUserGallery) {
+      cleanFoldersPageDOM(isFavorites);
       return;
     }
 
@@ -22463,7 +21721,7 @@ function toAbsoluteUrl(url) {
     if (/(?:logo|icon|arrow|flag|smiley|button|badge|captcha|pixel|spacer|ajax-loader|online\.png|pm\.gif)/i.test(src)) return false;
     if (img.closest('#ife-palette, .pf-lightbox, .pf-native-ad, iframe')) return false;
 
-    if (img.matches('.pf-stream-img, .pf-hero-avatar-img, .pf-gallery-thumb-img, .pf-fav-gallery-thumb-img, .pf-fav-cover-img, .pf-fav-hero-thumb, .pf-fav-thumb-img, .pf-feed-thumb-img, .pf-feed-comment-photo, .pf-video-thumb, .pf-member-avatar-img, .pf-club-avatar-img, .pf-club-avatar, .pf-fan-avatar-img, .pf-fan-avatar, .pf-following-avatar, .pf-comment-author-avatar, .pf-profile-hero-avatar, .pf-profile-hero-cover, .pf-category-img-wrap img, .pf-member-card-img-wrap img, .pf-blog-post-thumb img, .pf-grid-card img, .pf-glider-item img, .msnrRandom img')) return true;
+    if (img.matches('.pf-stream-img, .pf-hero-avatar-img, .pf-gallery-thumb-img, .pf-fav-gallery-thumb-img, .pf-fav-cover-img, .pf-fav-hero-thumb, .pf-feed-thumb-img, .pf-feed-comment-photo, .pf-video-thumb, .pf-member-avatar-img, .pf-club-avatar-img, .pf-club-avatar, .pf-fan-avatar-img, .pf-fan-avatar, .pf-following-avatar, .pf-comment-author-avatar, .pf-profile-hero-avatar, .pf-profile-hero-cover, .pf-category-img-wrap img, .pf-member-card-img-wrap img, .pf-blog-post-thumb img, .pf-grid-card img, .pf-glider-item img, .msnrRandom img')) return true;
     if (img.closest('a[href*="/photo/"], a[href*="/gallery/"], a[href*="/pictures/"], .pf-fav-gallery-card, .pf-club-card, .pf-member-card, .pf-category-card')) return true;
 
     var declaredWidth = parseInt(img.getAttribute('width') || '0', 10);
@@ -22532,8 +21790,6 @@ function toAbsoluteUrl(url) {
         restorePersistentDownloadHistory();
         updateGridDownloadBar();
       });
-      document.querySelectorAll('.pf-fav-container.pf-gallery, .pf-fav-container.pf-favorites')
-        .forEach(setupCatalogDownloadSelection);
       initDOMDeduplicator();
       buildHeader();
       updateGalleryColspan();
@@ -22873,8 +22129,7 @@ function toAbsoluteUrl(url) {
       var albumCard = target.closest && target.closest('.ife-photo');
       var organizerRow = target.closest?.('.pf-organizer-gallery-preview-row')?.previousElementSibling ||
         target.closest?.('.pf-organizer-gallery-table tbody tr');
-      var favoriteGalleryLink = a?.matches('.pf-fav-container.pf-favorites .pf-fav-subitem') ? a : null;
-      var catalogCard = galleryCard || target.closest?.('.pf-fav-gallery-card') || organizerRow || favoriteGalleryLink;
+      var catalogCard = galleryCard || organizerRow;
       var photoId = extractPhotoId(href);
       var galId = extractGalId(galThumb || target, a, href);
       var organizerGallery = organizerRow?.querySelector('.pf-organizer-gallery-name');
@@ -22931,37 +22186,11 @@ function toAbsoluteUrl(url) {
 // ===================== [TITLE EXTRACTION HELPER] =====================
 
 function readCatalogDownloadAlbum(card) {
-  var title = card.matches('.pf-fav-subitem') ? card.textContent.trim()
-    : card.querySelector('.pf-fav-gallery-title, .ife-tile-title, .pf-organizer-gallery-name')?.textContent.trim() || '';
-  var favorites = card.closest('.pf-fav-container.pf-favorites');
-  if (favorites) {
-    return { title: title, owner: readFavoritesProfileName(favorites), fromFavorites: true };
-  }
-
-  var owner = card.querySelector('.ife-tile-author')?.textContent.trim() || '';
-  if (!owner && card.classList.contains('pf-fav-gallery-card')) {
-    var profile = window.location.pathname.match(/^\/profile\/([^/]+)\/galleries\/?$/i);
-    if (profile) {
-      try { owner = decodeURIComponent(profile[1]); } catch (error) { owner = profile[1]; }
-    }
-  }
-  return { title: title, owner: owner };
-}
-
-function readFavoritesProfileName(favorites) {
-  var profile = window.location.pathname.match(/^\/profile\/([^/]+)\/favorites\/?$/i);
-  if (profile) {
-    try { return decodeURIComponent(profile[1]); } catch (error) { return profile[1]; }
-  }
-
-  var wrapper = favorites.closest('#gallery');
-  var profileLink = wrapper?.querySelector(':scope > .ife-tabs a[href*="profile.php?user="]');
-  var owner = new URLSearchParams(profileLink?.search).get('user') ||
-    new URLSearchParams(window.location.search).get('user');
-  if (owner) return owner.trim();
-
-  var heading = wrapper?.querySelector(':scope > .pf-profile-userhead .pf-profile-uh')?.textContent.trim() || '';
-  return heading.match(/^(.+?)['’]s\s+profile$/i)?.[1] || '';
+  var title = card.querySelector('.ife-tile-title, .pf-organizer-gallery-name')?.textContent.trim() || '';
+  // Folder pages belong to one profile. Its favorites are saved under its name, whoever uploaded them.
+  var page = card.closest('.ife-folders-page');
+  if (page && 'favorites' in page.dataset) return { title: title, owner: page.dataset.owner, fromFavorites: true };
+  return { title: title, owner: card.querySelector('.ife-tile-author')?.textContent.trim() || page?.dataset.owner || '' };
 }
 
 function extractPageTitleForElement(el) {
@@ -24339,64 +23568,51 @@ function makeDownloadReview(title) {
   return { dialog: dialog, actions: actions };
 }
 
-function setupCatalogDownloadSelection(container) {
-  var list = container.querySelector('.pf-fav-content > .pf-fav-galleries-list');
-  if (!list || container.closest('.pf-organizer') || list.dataset.downloadSelection) return;
-
-  var entries = Array.from(list.querySelectorAll(':scope > .pf-fav-gallery-card')).flatMap(function (card) {
-    var link = card.querySelector('.pf-fav-gallery-title[href]');
-    var header = card.querySelector('.pf-fav-gallery-header');
-    if (!link || !header || !/^https?:$/.test(link.protocol) || !/^(?:www\.)?imagefap\.com$/i.test(link.hostname)) return [];
-    var galId = link.pathname.match(/^\/(?:gallery|pictures)\/(\d+)(?:\/|$)/i)?.[1] ||
-      (/^\/gallery\.php$/i.test(link.pathname) ? new URLSearchParams(link.search).get('gid') : '');
-    var album = readCatalogDownloadAlbum(card);
-    if (!/^[1-9]\d*$/.test(galId) || !album.title) return [];
-    var control = document.createElement('label');
-    control.className = 'pf-dl-catalog-check';
-    control.hidden = true;
+// Lets the person pick several gallery tiles and send them to the download queue.
+function setupGallerySelection(row, grid) {
+  var entries = Array.from(grid.querySelectorAll(':scope > .ife-gallery')).flatMap(function (tile) {
+    var title = tile.querySelector('.ife-tile-title').textContent.trim();
+    if (!tile.dataset.galleryId || !title) return [];
+    var pick = document.createElement('label');
+    pick.className = 'ife-pick';
+    pick.hidden = true;
     var input = document.createElement('input');
     input.type = 'checkbox';
-    input.setAttribute('aria-label', 'Select ' + album.title);
-    control.append(input, ' Select');
-    header.prepend(control);
-    return [{ galId: galId, album: album, control: control, input: input }];
+    input.setAttribute('aria-label', 'Select ' + title);
+    pick.appendChild(input);
+    tile.appendChild(pick);
+    return [{ galId: tile.dataset.galleryId, tile: tile, pick: pick, input: input }];
   });
   if (!entries.length) return;
-  list.dataset.downloadSelection = 'ready';
 
-  var tools = document.createElement('div');
-  tools.className = 'pf-dl-catalog-tools';
-  var toggle = makeDownloadReviewButton('Queue galleries');
-  toggle.setAttribute('aria-pressed', 'false');
-  var count = document.createElement('span');
-  count.setAttribute('role', 'status');
-  count.hidden = true;
-  var review = makeDownloadReviewButton('Review selection', true);
+  var getSelected = function () { return entries.filter(function (entry) { return entry.input.checked; }); };
+  var review = document.createElement('button');
+  review.type = 'button';
+  review.className = 'ife-btn';
   review.hidden = true;
-  tools.append(toggle, count, review);
-  list.before(tools);
-
-  function updateSelection() {
-    var selected = entries.filter(function (entry) { return entry.input.checked; }).length;
-    count.textContent = selected.toLocaleString() + ' selected';
-    review.disabled = selected === 0;
+  function update() {
+    var count = getSelected().length;
+    review.textContent = count ? 'Download ' + count + (count === 1 ? ' gallery' : ' galleries') : 'Pick galleries to download';
+    review.disabled = !count;
   }
-
-  toggle.addEventListener('click', function () {
-    var selecting = toggle.getAttribute('aria-pressed') === 'false';
-    toggle.setAttribute('aria-pressed', String(selecting));
-    toggle.textContent = selecting ? 'Exit selection' : 'Queue galleries';
-    count.hidden = review.hidden = !selecting;
+  var toggle = createActionChip('Select', function () {
+    var isSelecting = toggle.getAttribute('aria-pressed') === 'false';
+    toggle.setAttribute('aria-pressed', String(isSelecting));
+    review.hidden = !isSelecting;
     entries.forEach(function (entry) {
-      entry.control.hidden = !selecting;
-      if (!selecting) entry.input.checked = false;
+      entry.pick.hidden = !isSelecting;
+      entry.input.checked = false;
     });
-    updateSelection();
+    update();
   });
-  list.addEventListener('change', updateSelection);
+  toggle.setAttribute('aria-pressed', 'false');
+  grid.addEventListener('change', update);
   review.addEventListener('click', function () {
-    reviewCatalogDownloads(entries.filter(function (entry) { return entry.input.checked; }), updateSelection);
+    reviewCatalogDownloads(getSelected().map(function (entry) {
+      return { galId: entry.galId, album: readCatalogDownloadAlbum(entry.tile), input: entry.input };
+    }), update);
   });
+  row.append(toggle, review);
 }
 
 async function reviewCatalogDownloads(entries, onQueued) {

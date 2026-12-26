@@ -578,13 +578,15 @@ function toAbsoluteUrl(url) {
 
     var isOrganizer = path.includes('/organizer/') || path.startsWith('/organizer') || path.includes('organizer');
 
-    if (isOrganizer) {
+    // Someone else's gallery folder also opens under /organizer/. Only the owner's page has edit tools.
+    var hasOrganizerTools = document.querySelector('.expp-container :is(a[href*="act="], form[action*="act="], [onclick*="act="])');
+    if (isOrganizer && (hasOrganizerTools || !document.querySelector('.expp-container a[onclick*="ugallery.toggle"]'))) {
       cleanOrganizerPageDOM();
       return;
     }
 
-    if (isFavorites || isUserGallery) {
-      cleanFavoritesPageDOM();
+    if (isOrganizer || isFavorites || isUserGallery) {
+      cleanFoldersPageDOM(isFavorites);
       return;
     }
 
@@ -807,7 +809,7 @@ function toAbsoluteUrl(url) {
     if (/(?:logo|icon|arrow|flag|smiley|button|badge|captcha|pixel|spacer|ajax-loader|online\.png|pm\.gif)/i.test(src)) return false;
     if (img.closest('#ife-palette, .pf-lightbox, .pf-native-ad, iframe')) return false;
 
-    if (img.matches('.pf-stream-img, .pf-hero-avatar-img, .pf-gallery-thumb-img, .pf-fav-gallery-thumb-img, .pf-fav-cover-img, .pf-fav-hero-thumb, .pf-fav-thumb-img, .pf-feed-thumb-img, .pf-feed-comment-photo, .pf-video-thumb, .pf-member-avatar-img, .pf-club-avatar-img, .pf-club-avatar, .pf-fan-avatar-img, .pf-fan-avatar, .pf-following-avatar, .pf-comment-author-avatar, .pf-profile-hero-avatar, .pf-profile-hero-cover, .pf-category-img-wrap img, .pf-member-card-img-wrap img, .pf-blog-post-thumb img, .pf-grid-card img, .pf-glider-item img, .msnrRandom img')) return true;
+    if (img.matches('.pf-stream-img, .pf-hero-avatar-img, .pf-gallery-thumb-img, .pf-fav-gallery-thumb-img, .pf-fav-cover-img, .pf-fav-hero-thumb, .pf-feed-thumb-img, .pf-feed-comment-photo, .pf-video-thumb, .pf-member-avatar-img, .pf-club-avatar-img, .pf-club-avatar, .pf-fan-avatar-img, .pf-fan-avatar, .pf-following-avatar, .pf-comment-author-avatar, .pf-profile-hero-avatar, .pf-profile-hero-cover, .pf-category-img-wrap img, .pf-member-card-img-wrap img, .pf-blog-post-thumb img, .pf-grid-card img, .pf-glider-item img, .msnrRandom img')) return true;
     if (img.closest('a[href*="/photo/"], a[href*="/gallery/"], a[href*="/pictures/"], .pf-fav-gallery-card, .pf-club-card, .pf-member-card, .pf-category-card')) return true;
 
     var declaredWidth = parseInt(img.getAttribute('width') || '0', 10);
@@ -876,8 +878,6 @@ function toAbsoluteUrl(url) {
         restorePersistentDownloadHistory();
         updateGridDownloadBar();
       });
-      document.querySelectorAll('.pf-fav-container.pf-gallery, .pf-fav-container.pf-favorites')
-        .forEach(setupCatalogDownloadSelection);
       initDOMDeduplicator();
       buildHeader();
       updateGalleryColspan();
@@ -1217,8 +1217,7 @@ function toAbsoluteUrl(url) {
       var albumCard = target.closest && target.closest('.ife-photo');
       var organizerRow = target.closest?.('.pf-organizer-gallery-preview-row')?.previousElementSibling ||
         target.closest?.('.pf-organizer-gallery-table tbody tr');
-      var favoriteGalleryLink = a?.matches('.pf-fav-container.pf-favorites .pf-fav-subitem') ? a : null;
-      var catalogCard = galleryCard || target.closest?.('.pf-fav-gallery-card') || organizerRow || favoriteGalleryLink;
+      var catalogCard = galleryCard || organizerRow;
       var photoId = extractPhotoId(href);
       var galId = extractGalId(galThumb || target, a, href);
       var organizerGallery = organizerRow?.querySelector('.pf-organizer-gallery-name');
@@ -1275,37 +1274,11 @@ function toAbsoluteUrl(url) {
 // ===================== [TITLE EXTRACTION HELPER] =====================
 
 function readCatalogDownloadAlbum(card) {
-  var title = card.matches('.pf-fav-subitem') ? card.textContent.trim()
-    : card.querySelector('.pf-fav-gallery-title, .ife-tile-title, .pf-organizer-gallery-name')?.textContent.trim() || '';
-  var favorites = card.closest('.pf-fav-container.pf-favorites');
-  if (favorites) {
-    return { title: title, owner: readFavoritesProfileName(favorites), fromFavorites: true };
-  }
-
-  var owner = card.querySelector('.ife-tile-author')?.textContent.trim() || '';
-  if (!owner && card.classList.contains('pf-fav-gallery-card')) {
-    var profile = window.location.pathname.match(/^\/profile\/([^/]+)\/galleries\/?$/i);
-    if (profile) {
-      try { owner = decodeURIComponent(profile[1]); } catch (error) { owner = profile[1]; }
-    }
-  }
-  return { title: title, owner: owner };
-}
-
-function readFavoritesProfileName(favorites) {
-  var profile = window.location.pathname.match(/^\/profile\/([^/]+)\/favorites\/?$/i);
-  if (profile) {
-    try { return decodeURIComponent(profile[1]); } catch (error) { return profile[1]; }
-  }
-
-  var wrapper = favorites.closest('#gallery');
-  var profileLink = wrapper?.querySelector(':scope > .ife-tabs a[href*="profile.php?user="]');
-  var owner = new URLSearchParams(profileLink?.search).get('user') ||
-    new URLSearchParams(window.location.search).get('user');
-  if (owner) return owner.trim();
-
-  var heading = wrapper?.querySelector(':scope > .pf-profile-userhead .pf-profile-uh')?.textContent.trim() || '';
-  return heading.match(/^(.+?)['’]s\s+profile$/i)?.[1] || '';
+  var title = card.querySelector('.ife-tile-title, .pf-organizer-gallery-name')?.textContent.trim() || '';
+  // Folder pages belong to one profile. Its favorites are saved under its name, whoever uploaded them.
+  var page = card.closest('.ife-folders-page');
+  if (page && 'favorites' in page.dataset) return { title: title, owner: page.dataset.owner, fromFavorites: true };
+  return { title: title, owner: card.querySelector('.ife-tile-author')?.textContent.trim() || page?.dataset.owner || '' };
 }
 
 function extractPageTitleForElement(el) {

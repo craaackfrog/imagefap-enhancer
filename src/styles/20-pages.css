@@ -1674,24 +1674,6 @@ body.pf-favorites-active table.blk_galleries {
     gap: 16px !important;
 }
 
-.pf-fav.pf-fav-container.pf-gallery .pf-fav-toolbar,
-.pf-fav.pf-fav-container.pf-organizer .pf-fav-toolbar,
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
-  gap: 8px;
-  background: color-mix(in srgb, var(--if-bg-base) 65%, transparent);
-  border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent);
-  padding: 10px 16px;
-  border-radius: var(--ife-r-sm);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--if-color-900) 20%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
 .pf-fav.pf-fav-container.pf-gallery .pf-fav-sort-group,
 .pf-fav.pf-fav-container.pf-organizer .pf-fav-sort-group,
 .pf-fav.pf-fav-container.pf-favorites .pf-fav-sort-group {
@@ -2014,87 +1996,6 @@ body.pf-favorites-active table.blk_galleries {
    #48 Favorites Folder Image List — Title + Images + Pagination
    URL: https://www.imagefap.com/showfavorites.php?userid={id}&folderid={id}
    ========================================================= */
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-title {
-    color: var(--if-text-main) !important;
-    font-weight: 300 !important;
-    padding: 10px 0px !important;
-    border: none !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
-    gap: 10px !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-card {
-    display: block !important;
-    position: relative !important;
-    aspect-ratio: 4 / 5 !important;
-    overflow: hidden !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 8%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    background: var(--if-bg-surface) !important;
-    box-shadow: 0 3px 10px color-mix(in srgb, var(--if-color-900) 25%, transparent) !important;
-    transition: transform 0.18s var(--ife-ease), border-color 0.18s var(--ife-ease), box-shadow 0.18s var(--ife-ease) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-card:hover {
-    transform: translateY(-2px) !important;
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 7px 16px color-mix(in srgb, var(--if-color-900) 40%, transparent), 0 0 10px color-mix(in srgb, var(--if-color-primary) 20%, transparent) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-card img {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    transition: transform 0.2s var(--ife-ease) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-card:hover img {
-    transform: scale(1.04) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-thumb {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn {
-    position: absolute !important;
-    left: 50% !important;
-    bottom: 10px !important;
-    z-index: 2 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 5px 9px !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 22%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    background: color-mix(in srgb, var(--if-bg-base) 96%, transparent) !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-    text-decoration: none !important;
-    white-space: nowrap !important;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 50%, transparent) !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transform: translate(-50%, 6px) !important;
-    transition: opacity 0.15s var(--ife-ease), transform 0.15s var(--ife-ease), background 0.15s var(--ife-ease) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-card:hover .pf-fav-image-open-btn,
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn:focus-visible {
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    transform: translate(-50%, 0) !important;
-}
-.pf-fav.pf-fav-container.pf-favorites .pf-fav-image-open-btn:hover {
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border-color: var(--if-color-primary) !important;
-}
-body.pf-density-compact .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-grid,
-:root[data-density="compact"] .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-grid { gap: 8px !important; }
-body.pf-density-cozy .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-grid,
-:root[data-density="cozy"] .pf-fav.pf-fav-container.pf-favorites .pf-fav-image-list-grid { gap: 6px !important; }
 
 /* =========================================================
    #49 Organizer Folder List — Native Sort Table

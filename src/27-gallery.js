@@ -69,7 +69,10 @@ function readGalleryPhotos(gallery) {
 }
 
 function readGalleryPages(gallery) {
-  var row = gallery.querySelector('font span:has(a[href*="page="])');
+  return readPageLinks(gallery.querySelector('font span:has(a[href*="page="])'));
+}
+
+function readPageLinks(row) {
   return Array.from(row?.childNodes || []).map(function (node) {
     var text = node.textContent.replace(/[|:\s]+/g, ' ').trim();
     if (!text) return null;

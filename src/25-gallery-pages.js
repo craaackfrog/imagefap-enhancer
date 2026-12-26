@@ -391,7 +391,6 @@ var pfThumbEnhancer = (function () {
     '.pf-fav-gallery-thumb-img',
     '.pf-fav-cover-img',
     '.pf-fav-hero-thumb',
-    '.pf-fav-thumb-img',
     '.pf-feed-thumb-img',
     '.pf-feed-comment-photo',
     '.pf-video-thumb',

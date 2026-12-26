@@ -19,6 +19,13 @@ function readProfileFacts(cell) {
   return facts;
 }
 
+function readProfileTabs(current) {
+  return Array.from(document.querySelectorAll('td.blk_header a[href]'), function (link) {
+    var text = link.textContent.trim();
+    return { text: text, href: link.href, isActive: text === current };
+  });
+}
+
 function readProfileName(root) {
   var fromUrl = new URLSearchParams(location.search).get('user') || location.pathname.match(/^\/profile\/([^/]+)/)?.[1] || '';
   try { fromUrl = decodeURIComponent(fromUrl); } catch (e) { /* Keep the encoded name. */ }
@@ -54,8 +61,10 @@ function readProfileBox(root, type, isWanted) {
 function readProfileGalleries(box) {
   return Array.from(box.body?.querySelectorAll('tr') || []).map(function (row) {
     var link = row.querySelector(':scope > td > font a[href*="/gallery/"], :scope > td > font a[href*="gid="], :scope > td a[href*="/gallery/"]:has(> b)');
-    if (!link || row.querySelector('table')) return null;
+    // An open folder also lists its galleries in the tree on the left.
+    if (!link || row.querySelector('table') || link.closest('[id^="ug_"]')) return null;
     var cells = Array.from(row.children, function (cell) { return cell.textContent.trim(); });
+    var rating = Number(row.querySelector('img[src*="ratingstar"]')?.getAttribute('src').match(/ratingstar(\d+)/)?.[1] || 0);
     var date = cells.map(function (text) { return text.match(/\d{4}-\d{2}-\d{2}/)?.[0]; }).find(Boolean);
     return {
       title: link.textContent.trim(),
@@ -63,6 +72,10 @@ function readProfileGalleries(box) {
       count: cells.find(function (text) { return /^\d+$/.test(text); }) || '',
       date: date ? formatRelativeDate(date) : '',
       isHD: Boolean(row.querySelector('img[alt*="High" i]')),
+      note: [
+        cells.find(function (text) { return /^(small|medium|large|huge)$/i.test(text); }),
+        rating > 0 && 'rated ' + (rating / 10).toFixed(1),
+      ].filter(Boolean).join(', '),
       photos: Array.from(row.nextElementSibling?.querySelectorAll('a[href*="/photo/"]:has(img)') || [], function (photo) {
         return { url: photo.href, src: upgradeThumbUrl(photo.querySelector('img').getAttribute('src')) };
       }),
@@ -304,9 +317,7 @@ function cleanUserProfileDOM() {
   var container = document.createElement('div');
   container.className = 'ife-results ife-profile-page';
   var verify = root.querySelector('a[href*="verify_account.php"]');
-  var tabs = Array.from(document.querySelectorAll('td.blk_header a[href]'), function (link) {
-    return { text: link.textContent.trim(), href: link.href, isActive: Boolean(link.querySelector('u')) };
-  });
+  var tabs = readProfileTabs('Profile');
   if (tabs.length) container.appendChild(createProfileTabs(tabs));
   container.appendChild(buildProfileHead(root, name, facts));
 
