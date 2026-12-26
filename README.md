@@ -2,11 +2,11 @@
 
 A userscript that restyles ImageFap with a dark glass theme and one accent color.
 
-It is a fork of [ImageFap GOD Mode](https://sleazyfork.org/en/scripts/593471-imagefap-god-mode-complete-website-revamp) by Shawn Parker, who wrote the features: the viewer, the gallery layouts and the downloader. This version changes only how it looks. Shawn's own themes are still in Preferences.
+It is a fork of [ImageFap GOD Mode](https://sleazyfork.org/en/scripts/593471-imagefap-god-mode-complete-website-revamp) by Shawn Parker, who wrote the features: the viewer, the gallery layouts and the downloader. This version starts from 4.0.0, rewrites the interface and does not follow later releases of the original. Shawn's themes are replaced by one theme with four accent colors.
 
 ImageFap is an adult site. This script is for adults only, and it is not affiliated with ImageFap.
 
-**Status:** early. The colors, font, corners and buttons follow the new design. Individual pages have not been adjusted yet.
+**Status:** early. The viewer and the settings are rewritten. The home, search and other pages still have the old layout with the new colors.
 
 ## Install
 
@@ -17,25 +17,27 @@ ImageFap is an adult site. This script is for adults only, and it is not affilia
 
 Tampermonkey checks the same address for updates.
 
+## Command palette
+
+Press **Shift+Space** on any page to go to a section, search or change a setting. On touch screens, use the round button in the corner. **Debug blur** in the palette blurs every image and video, so you can share a screenshot.
+
 ## Development
 
 | Path | What it is |
 |---|---|
-| `upstream/` | The original script, unchanged. |
-| `src/` | The header, the design tokens and the theme. |
-| `build.py` | Joins them and applies the visual patches. |
+| `src/` | The script in parts, joined in name order. |
+| `src/styles/` | The styles. Tokens are in `00-tokens.css`. |
+| `build.py` | Joins the parts into one script. |
 | `dist/` | The built script. Do not edit it by hand. |
-| `tests/` | Build and theme tests. |
+| `tests/` | Build and page tests. |
 | `docs/design-system/` | The design system the theme follows. |
 
 You need Python 3 and Node.js. Set up the tests once with `npm install` and `npx playwright install chromium`.
 
-1. Edit `src/` or `build.py`.
-2. Bump `@version` in `src/header.js`.
+1. Edit `src/`.
+2. Bump `@version` in `src/00-header.js`.
 3. Run `npm test`. It builds the script and then tests it.
 4. Commit `src/` and `dist/` together.
-
-To take a new upstream version, replace `upstream/god-mode.user.js` and run `npm test`. The build stops if a patch no longer fits.
 
 ## License
 

@@ -1,12 +1,13 @@
 # Imagefap Enhancer
 
-A fork of ImageFap GOD Mode by Shawn Parker (MIT). It differs from upstream only in how it looks.
+A hard fork of ImageFap GOD Mode 4.0.0 by Shawn Parker (MIT). Later upstream versions are not merged. The features stay; the interface is being rewritten to the design system.
 
-- `upstream/god-mode.user.js` is the original script, byte for byte. Never edit it. To take a new upstream version, replace the file and run `npm test`; the build stops and names the text if a patch no longer fits.
-- Edit `src/` and the patches in `build.py`, never `dist/`.
-- Every delivered build bumps `@version` in `src/header.js` (strict SemVer): minor only for new features; patch for fixes, removals and tweaks.
-- Run `npm test` before pushing. Commit `src/`, `upstream/` and `dist/` together.
+- Edit `src/`, never `dist/`. `build.py` joins `src/styles/*.css` and `src/*.js` in name order into one script with one scope. Anything used at startup must sort before `50-startup.js`.
+- Styles go into a template string: no backticks and no `${` in CSS.
+- Every delivered build bumps `@version` in `src/00-header.js` (strict SemVer): minor only for new features; patch for fixes, removals and tweaks.
+- Run `npm test` before pushing. Commit `src/` and `dist/` together.
 - Design: read `docs/design-system/Design-System.md` first. The realbooru-enhancer code is the source of truth. If the design system files and that code disagree, ask which one wins.
-- All tokens live in `src/tokens.css`. `src/theme.css` maps upstream selectors to the `--ife-*` variables and avoids raw values.
-- Keep the upstream license notice in `LICENSE` and in the built script.
+- All tokens live in `src/styles/00-tokens.css`. Shared components are in `80-components.css`; reuse them before writing new ones. `90-theme.css` maps the old `--if-*` variables to the tokens for pages not rewritten yet.
+- Rewriting an area means deleting its old styles, not overriding them.
+- Keep the original license notice in `LICENSE` and in the built script.
 - Code, comments, commits and files are in English, without emojis.

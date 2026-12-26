@@ -1,0 +1,111 @@
+/* =========================================================
+   7B. COMPONENT: INFORMATION / GUIDE MODAL (TRANSPARENT & BLURRY)
+   ========================================================= */
+#pf-info-modal,
+#pf-grid-info-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: color-mix(in srgb, var(--if-bg-base) 45%, transparent) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    z-index: 3000 !important;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    color: var(--if-text-main);
+    font-weight: 300 !important;
+}
+#pf-info-modal.open,
+#pf-grid-info-modal.open {
+    display: flex !important;
+}
+.pf-info-card {
+    background: color-mix(in srgb, var(--if-bg-base) 96%, transparent) !important;
+    backdrop-filter: blur(28px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+    border: 1px solid color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
+    border-top: 1px solid color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
+    border-radius: var(--ife-r-sm) !important;
+    width: 60vw !important;
+    max-width: 900px !important;
+    min-width: 480px !important;
+    max-height: 88vh !important;
+    overflow-y: auto !important;
+    padding: 3rem 3rem 5rem 3rem !important;
+    box-shadow: 0 24px 48px color-mix(in srgb, var(--if-color-900) 60%, transparent), 0 0 24px color-mix(in srgb, var(--if-color-primary) 15%, transparent) !important;
+    box-sizing: border-box !important;
+    font-weight: 300 !important;
+}
+.pf-info-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4.5rem !important;
+    border: none !important;
+    padding-bottom: 0 !important;
+}
+.pf-info-header h2 {
+    margin: 0px !important;
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+}
+.pf-info-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 24px 48px !important;
+    margin-bottom: 0 !important;
+}
+.pf-info-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+}
+.pf-info-col-title {
+    font-family: var(--if-font-main) !important;
+    font-size: var(--fs-sm) !important;
+    font-weight: 700 !important;
+    letter-spacing: 7px !important;
+    color: var(--if-color-primary) !important;
+    text-transform: uppercase !important;
+    text-align: center !important;
+    padding: 0 0 1.25rem 0 !important;
+    border: none !important;
+}
+.pf-shortcut-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    font-size: var(--fs-sm) !important;
+    font-weight: 300 !important;
+    letter-spacing: 0.3px;
+    color: var(--if-text-main) !important;
+}
+.pf-shortcut-row kbd {
+    background: color-mix(in srgb, var(--if-bg-base) 65%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
+    border-radius: var(--ife-r-sm) !important;
+    padding: 3px 8px !important;
+    font-size: var(--fs-sm) !important;
+    font-family: inherit !important;
+    color: var(--if-color-primary) !important;
+    font-weight: 500 !important;
+    min-width: 22px !important;
+    text-align: center !important;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
+    flex-shrink: 0 !important;
+    text-transform: uppercase !important;
+}
+.pf-shortcut-row span {
+    color: color-mix(in oklch, var(--if-text-main) 48%, var(--if-bg-base)) !important;
+    font-weight: 300 !important;
+    margin-left: auto !important;
+    text-align: right !important;
+    text-transform: capitalize !important;
+}
+

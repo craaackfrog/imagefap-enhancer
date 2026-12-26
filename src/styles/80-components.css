@@ -1,0 +1,248 @@
+/* =========================================================
+   DESIGN SYSTEM COMPONENTS
+   Ported from docs/design-system/ds-tokens.css. !important only where upstream resets every button and input.
+   ========================================================= */
+.ife-icon-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  padding: 0 !important;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid var(--ife-line-glass-strong);
+  border-radius: 50%;
+  background: var(--ife-glass-btn) !important;
+  color: var(--ife-text-2) !important;
+  backdrop-filter: blur(var(--ife-blur));
+  -webkit-backdrop-filter: blur(var(--ife-blur));
+  cursor: pointer;
+  transition: color var(--ife-t-hover), border-color var(--ife-t-hover), background var(--ife-t-hover), transform var(--ife-t-tap) var(--ife-ease);
+}
+.ife-icon-btn.sm { width: 28px; height: 28px; }
+.ife-icon-btn:hover { color: var(--ife-text-0) !important; border-color: var(--ife-accent); }
+.ife-icon-btn:active { transform: scale(.94); }
+.ife-icon-btn:is(.on, [aria-expanded="true"]) {
+  color: var(--ife-text-0) !important;
+  border-color: var(--ife-accent-line);
+  background: linear-gradient(var(--ife-accent-sel), var(--ife-accent-sel)), var(--ife-glass-btn) !important;
+}
+
+.ife-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--ife-btn-h);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--ife-r-sm);
+  background: var(--ife-accent) !important;
+  color: var(--ife-on-accent) !important;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter var(--ife-t-hover), transform var(--ife-t-tap) var(--ife-ease);
+}
+.ife-btn:hover { filter: brightness(1.1); }
+.ife-btn:active { transform: scale(.97); }
+.ife-btn.danger { background: var(--ife-error-bg) !important; border: 1px solid var(--ife-error-line); color: var(--ife-text-0) !important; }
+
+.ife-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--ife-line-3);
+  border-radius: var(--ife-r-pill);
+  background: var(--ife-bg-3) !important;
+  color: var(--ife-text-1) !important;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--ife-t-hover), color var(--ife-t-hover), background var(--ife-t-hover);
+}
+.ife-chip:hover { border-color: var(--ife-accent); color: var(--ife-text-0) !important; }
+.ife-chip[aria-pressed="true"] { color: var(--ife-text-0) !important; border-color: var(--ife-accent-line); background: var(--ife-accent-sel) !important; }
+.ife-chip > i { width: 10px; height: 10px; border-radius: 50%; }
+
+.ife-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border: 1px solid var(--ife-line-2);
+  border-bottom-width: 2px;
+  border-radius: var(--ife-r-key);
+  background: var(--ife-bg-3);
+  color: var(--ife-text-1);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ife-switch {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  box-sizing: border-box;
+  border: 1px solid var(--ife-line-3);
+  border-radius: var(--ife-r-pill);
+  background: var(--ife-bg-2);
+  transition: background var(--ife-t-hover), border-color var(--ife-t-hover);
+}
+.ife-switch > i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--ife-r-pill);
+  background: var(--ife-text-4);
+  transition: transform var(--ife-t-hover) var(--ife-ease), background var(--ife-t-hover);
+}
+:is(.ife-switch[aria-checked="true"], [aria-pressed="true"] > .ife-switch) { border-color: var(--ife-accent-line); background: var(--ife-accent-sel); }
+:is(.ife-switch[aria-checked="true"], [aria-pressed="true"] > .ife-switch) > i { transform: translateX(20px); background: var(--ife-accent); }
+
+/* Segment: --n options. The highlight follows the pressed button. */
+.ife-seg {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  box-sizing: border-box;
+  padding: 2px;
+  border: 1px solid var(--ife-line-3);
+  border-radius: var(--ife-r-pill);
+  background: var(--ife-bg-2);
+}
+.ife-seg > i {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc((100% - 4px) / var(--n));
+  box-sizing: border-box;
+  border: 1px solid var(--ife-accent-line);
+  border-radius: var(--ife-r-pill);
+  background: var(--ife-accent-sel);
+  pointer-events: none;
+  transition: transform var(--ife-t-enter) var(--ife-ease);
+}
+.ife-seg:not(:has(> [aria-pressed="true"])) > i { visibility: hidden; }
+.ife-seg:has(> :nth-child(3)[aria-pressed="true"]) > i { transform: translateX(100%); }
+.ife-seg:has(> :nth-child(4)[aria-pressed="true"]) > i { transform: translateX(200%); }
+.ife-seg:has(> :nth-child(5)[aria-pressed="true"]) > i { transform: translateX(300%); }
+.ife-seg:has(> :nth-child(6)[aria-pressed="true"]) > i { transform: translateX(400%); }
+.ife-seg:has(> :nth-child(7)[aria-pressed="true"]) > i { transform: translateX(500%); }
+.ife-seg > button {
+  position: relative;
+  min-width: 38px;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--ife-r-pill);
+  background: transparent !important;
+  color: var(--ife-text-4) !important;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--ife-t-hover);
+}
+.ife-seg > button:is(:hover, [aria-pressed="true"]) { color: var(--ife-text-0) !important; }
+
+.ife-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  color: var(--ife-text-3);
+}
+
+.ife-menu {
+  padding: 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--ife-line-glass);
+  border-radius: var(--ife-r-box);
+  background: var(--ife-glass-menu);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, .65);
+}
+.ife-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--ife-r-md);
+  background: transparent !important;
+  color: var(--ife-text-1) !important;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--ife-t-hover);
+}
+.ife-menu-row:hover { background: var(--ife-veil-2) !important; }
+
+.ife-tip {
+  position: fixed;
+  z-index: var(--ife-z-top);
+  max-width: 240px;
+  padding: 7px 11px;
+  border: 1px solid var(--ife-line-glass);
+  border-radius: var(--ife-r-md);
+  background: var(--ife-glass-tip);
+  box-shadow: var(--ife-shadow-tip);
+  color: var(--ife-text-0);
+  font: 500 12.5px/1.35 var(--ife-font);
+  pointer-events: none;
+}
+
+:is(.ife-icon-btn, .ife-btn, .ife-chip, .ife-seg > button, .ife-menu-row):focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
+
+/* Toast: one at a time, bottom right. */
+#pf-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(360px, calc(100vw - 48px));
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1px solid var(--ife-line-glass);
+  border-radius: var(--ife-r-lg);
+  background: rgba(15, 15, 15, .8);
+  box-shadow: var(--ife-shadow-tip);
+  color: var(--ife-text-1);
+  backdrop-filter: blur(var(--ife-blur));
+  -webkit-backdrop-filter: blur(var(--ife-blur));
+  font: 500 13px/1.35 var(--ife-font);
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity .35s var(--ife-ease), transform .35s var(--ife-ease);
+}
+#pf-toast.show { opacity: 1; transform: none; }
+#pf-toast[data-variant="download-warning"] { background: var(--ife-error-bg); border-color: var(--ife-error-line); color: var(--ife-text-0); }
+
+/* Debug blur: every image and video, for screenshots that can be shared. */
+.ife-debug-blur :is(img, video, canvas, iframe, [style*="background-image"], [style*="url("]) { filter: blur(var(--ife-debug-blur)) !important; }
+/* Large media needs more blur to hide as much. */
+.ife-debug-blur :is(#pf-lightbox-img, .pf-filmstrip-preview img, video) { filter: blur(calc(var(--ife-debug-blur) * 3)) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="ife-"], [class*=" ife-"], [class^="ife-"] *, #pf-toast { transition: none !important; animation: none !important; }
+}

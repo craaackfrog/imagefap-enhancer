@@ -1,0 +1,917 @@
+
+/* =========================================================
+   0. FONTS & TYPOGRAPHY (GOOGLE FONTS)
+   - Core Families Loaded via Google Fonts:
+     • Athiti (200-700)
+     • Boldonse (400)
+     • Bungee, Bungee Hairline, Bungee Shade (400)
+     • Cutive Mono (400)
+     • Inter (100-700)
+     • JetBrains Mono (100-800, normal & italic)
+     • Montserrat (100-900)
+     • Nova Mono, Offside, Poiret One (400)
+     • Raleway (100-900, normal & italic)
+     • Sometype Mono (400-700)
+     • Syne Mono (400)
+     • Victor Mono (100-700, normal & italic)
+   ========================================================= */
+
+/* =========================================================
+   1. IMAGEFAP DESIGN TOKENS
+
+   Token contract:
+   • Every theme overrides only the seven core --if-* palette values below.
+   • Background treatments derive from --if-bg-base and --if-bg-surface.
+   • Structural borders derive from --if-text-main; active borders use the
+     primary or secondary accent locally.
+   • Shadows derive from --if-color-900; accent glows derive from primary.
+   • Scrim and fade gradients derive from --if-bg-base.
+   • Permanent typography uses --if-font-*; TEST entries are temporary and
+     can be removed after font evaluation. Font tokens are not theme-specific.
+   ========================================================= */
+:root {
+  /* ImageFap design primitives */
+
+  /* Typography & font families */
+  --if-font-main: "Montserrat", "Inter", "Segoe UI", sans-serif; /* Default UI sans */
+  --if-font-mono: "JetBrains Mono", "JetBrains Mono", "Fira Code", monospace, sans-serif; /* Primary monospace */
+  --if-font-raleway: "Raleway", "Montserrat", "Inter", "Segoe UI", sans-serif; /* Display sans */
+  --if-font-victor: "Victor Mono", "Fira Code", monospace, sans-serif; /* Alternate monospace */
+  --if-font-synemono: "Syne Mono", "Fira Code", monospace, sans-serif; /* Decorative monospace */
+  --if-font-athiti: "Athiti", "JetBrains Mono", monospace, sans-serif; /* Alternate display face */
+  --if-font-cutive: "Cutive", "JetBrains Mono", monospace, sans-serif; /* Typewriter monospace */
+  --if-font-weight-bold: 700; /* Bold */
+  --if-font-weight-medium: 500; /* Regular / Medium */
+  --if-font-weight-light: 300; /* Light */
+  --if-font-weight-thin: 100; /* Thin */
+
+  /* Temporary Google Font candidates — remove after testing */
+  --if-font-bungee: "Bungee", "Montserrat", "Inter", sans-serif; /* TEST: block display */
+  --if-font-bungee-hairline: "Bungee Hairline", "Montserrat", "Inter", sans-serif; /* TEST: thin display */
+  --if-font-bungee-shade: "Bungee Shade", "Montserrat", "Inter", sans-serif; /* TEST: shaded display */
+  --if-font-offside: "Offside", "Montserrat", "Inter", sans-serif; /* TEST: geometric display */
+  --if-font-sometype-mono: "Sometype Mono", "JetBrains Mono", "Fira Code", monospace, sans-serif; /* TEST: modern monospace */
+  --if-font-nova-mono: "Nova Mono", "JetBrains Mono", "Fira Code", monospace, sans-serif; /* TEST: rounded monospace */
+  --if-font-boldonse: "Boldonse", "Montserrat", "Inter", sans-serif; /* TEST: heavy display */
+  --if-font-poiret-one: "Poiret One", "Montserrat", "Inter", sans-serif; /* TEST: light display */
+
+  /* Reusable, theme-adaptive overlays */
+  --if-gradient-scrim: linear-gradient(180deg, color-mix(in srgb, var(--if-bg-base) 8%, transparent) 0%, color-mix(in srgb, var(--if-bg-base) 42%, transparent) 15%, color-mix(in srgb, var(--if-bg-base) 65%, transparent) 100%); /* Image readability overlay */
+  --if-gradient-fade: linear-gradient(180deg, color-mix(in srgb, var(--if-bg-base) 0%, transparent) 0%, color-mix(in srgb, var(--if-bg-base) 95%, transparent) 100%); /* Image-to-surface transition */
+
+  /* ImageFap primitive palette — staged migration source of truth */
+  --if-bg-base: #2E3440; /* Primary page background */
+  --if-bg-surface: #252b37; /* Raised component background */
+  --if-text-main: #F4F4EB; /* Primary readable text */
+  --if-color-primary: #FE7FBE; /* Main accent and primary action */
+  --if-color-secondary: #ff63b0; /* Secondary accent and status */
+  --if-color-900: #111111; /* Universal shadow source */
+  --if-color-100: #ffffff; /* Universal light endpoint */
+
+  /* Button-system tokens — semantic aliases derived from the core palette.
+     Definitions only: selector adoption is intentionally staged for round two. */
+  --if-button-radius: 6px; /* Shared sharp control corner */
+  --if-button-hover-lift: -1px; /* Shared hover and selected vertical lift */
+  --if-button-transition: 0.16s var(--ife-ease); /* Shared state-change timing */
+  --if-button-padding-y: 8px; /* Comfortable vertical padding */
+  --if-button-padding-x: 24px; /* Comfortable horizontal padding */
+
+  --if-button-primary-bg: var(--if-color-primary); /* Resting primary fill */
+  --if-button-primary-text: var(--if-bg-base); /* Text over primary fill */
+  --if-button-primary-border: var(--if-color-primary); /* Resting primary outline */
+  --if-button-primary-active-bg: var(--if-bg-base); /* Inverted primary surface */
+  --if-button-primary-active-text: var(--if-color-primary); /* Inverted primary text */
+  --if-button-primary-active-border: var(--if-color-primary); /* Inverted primary outline */
+  --if-button-primary-offset: var(--if-button-primary-text); /* Resting offset follows resting text */
+  --if-button-primary-active-offset: var(--if-button-primary-active-text); /* Engaged offset follows engaged text */
+
+  --if-button-secondary-bg: var(--if-bg-base); /* Constant secondary surface */
+  --if-button-secondary-text: var(--if-text-main); /* Quiet secondary label */
+  --if-button-secondary-border: color-mix(in srgb, var(--if-color-primary) 20%, transparent); /* Resting secondary outline */
+  --if-button-secondary-active-text: var(--if-color-primary); /* Engaged secondary label */
+  --if-button-secondary-active-border: var(--if-color-primary); /* Engaged secondary outline */
+  --if-button-secondary-weight: var(--if-font-weight-light); /* Resting secondary label weight */
+
+  --if-button-niche-label-bg: var(--if-bg-base); /* Niche label segment surface */
+  --if-button-niche-label-text: var(--if-text-main); /* Niche label segment text */
+  --if-button-niche-count-bg: var(--if-color-primary); /* Niche metric segment surface */
+  --if-button-niche-count-text: var(--if-bg-base); /* Niche metric segment text */
+  --if-button-niche-border: color-mix(in srgb, var(--if-text-main) 16%, transparent); /* Niche split-control outline */
+
+  --if-button-dropdown-bg: color-mix(in srgb, var(--if-color-900) 9%, transparent); /* Quiet filter surface */
+  --if-button-dropdown-top-border: color-mix(in srgb, var(--if-color-primary) 50%, transparent); /* Resting filter top-edge */
+  --if-button-dropdown-active-top-border: var(--if-color-primary); /* Engaged filter top-edge */
+  /* --- Universal Font-Size Tokens (7-tier + 2 hero clamp) --- */
+  --fs-2xs: 12px; /* deprecated: folded into --fs-sm */
+  --fs-xs: 12px; /* deprecated: folded into --fs-sm */
+  --fs-sm: 12px; /* maps 12px + folded 12.5px */
+  --fs-base: 13px; /* maps 13px + folded 13.5px */
+  --fs-md: 14px;
+  --fs-lg: 16px; /* maps 15px, 16px */
+  --fs-xl: 20px; /* maps 18px, 19px, 20px, 20.5px, 22px */
+  --fs-2xl: 26px; /* maps 25px, 26px, 40px */
+  --fs-hero-fap: clamp(28px, 3.5vw, 55px);
+  --fs-hero-pro: clamp(15px, 1.8vw, 28px);
+
+  /* Density Scaling (applied via JS based on user setting) */
+  --density-scale: 1;           /* 1 = comfortable, 0.75 = compact, 0.5 = cozy */
+  --density-space: 1;           /* spacing/padding multiplier */
+  --density-radius: 1;          /* border-radius multiplier */
+  --density-avatar: 1;          /* avatar/image size multiplier */
+  --density-font: 1;            /* font-size multiplier */
+  --pf-gutter-gap: 8px;         /* decoupled grid gutter spacing */
+  --if-image-404: '';
+}
+
+/* =========================================================
+   2. CORE RESETS & GLOBAL STYLES
+   ========================================================= */
+
+/* Global Form Controls & DataTable Overrides */
+input, #gal_tags td, #gal_tags textarea, #dataTable_wrapper li a, #dataTable_wrapper select {
+  background: var(--if-bg-base) !important;
+}
+table.dataTable thead tr th {
+  color: var(--if-color-primary) !important;
+}
+table.dataTable tbody tr td a {
+  color: pink !important;
+}
+table.dataTable tbody tr td {
+  color: #AFECE6 !important;
+}
+.text-center {
+  color: pink !important;
+  border-color: pink !important;
+}
+td.outer[style*="padding-top: 20px"][style*="padding-bottom: 20px"]{
+  padding: 0 !important;
+}
+#main-page-container .btn > span {
+  background: none !important;
+  color: var(--if-color-900) !important;
+}
+#main-page-container .btn-success.fileinput-button {
+  background: var(--if-button-primary-bg) !important;
+}
+#upload .upload-container{
+background: var(--if-bg-base) !important;
+}
+.navbar.navbar-expand-lg.navbar-light.bg-light {
+  background: var(--if-bg-base) !important;
+}
+
+
+
+/* Control Panel Minimal */
+body:has(div#controlpanel), table:has(div#controlpanel), tbody:has(div#controlpanel), td:has(div#controlpanel), tr:has(div#controlpanel), div#controlpanel th, div#controlpanel section, div#controlpanel center, div#controlpanel input, div#controlpanel select, div#controlpanel textarea, div#controlpanel a, div#controlpanel font, div#controlpanel b, div#controlpanel button, div#controlpanel p,
+#controlpanel, #controlpanel th, #controlpanel td, #controlpanel table, #controlpanel tr, #controldpanel tbody {
+  font-family: var(--if-font-main) !important;
+  font-size: 14px !important;
+  letter-spacing: 0.7;
+}
+#controlpanel, #controlpanel th, #controlpanel td, #controlpanel table, #controlpanel tr, #controldpanel tbody{
+    background: var(--if-bg-base) !important;
+}
+#controlpanel input, #controlpanel select{
+    background: var(--if-bg-base) !important;
+}
+td[style*="win-fff.gif"] {
+    background: transparent !important;
+}
+td[style*="win-fff.gif"] center {
+    text-align: left !important;
+}
+div#controlpanel{
+    border: none !important;
+    padding: 0px !important;
+    width: 100vw !important;
+    font-family: var(--if-font-mono) !important;
+}
+div#controlpanel div.content{
+    float: left !important;
+    width: 80vw !important;
+}
+div#controlpanel div.content p{
+    justify-content: right;
+    display: flex;
+}
+div.content ul, div.content li, div.content li a{
+    background: var(--if-bg-base) !important;
+}
+div#controlpanel-menu ul li a{
+    text-decoration: none !important;
+}
+div#controlpanel div.content div.tabs-content{
+    border: none !important;
+}
+div#controlpanel div.content h2{
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+    font-size: var(--fs-md) !important;
+    font-family: var(--if-font-athiti) !important;;
+    color: var(--if-text-main) !important;
+    text-shadow: 2px 2px 2px color-mix(in srgb, var(--if-color-900) 60%, transparent) !important;
+    letter-spacing: 2.5px !important;
+    border-top: 2px solid var(--if-color-primary) !important;
+    padding: 20px 0px !important;
+    border-bottom: 2px solid var(--if-color-primary) !important;
+    border-right: none !important;
+    border-left: none !important;
+    text-align: center;
+    text-decoration: none !important;
+}
+
+/* Button density tokens — definitions only; button selectors adopt them in round two. */
+:is(body.pf-density-compact, :root[data-density="compact"]) {
+  --if-button-padding-y: 7px;
+  --if-button-padding-x: 21px;
+}
+:is(body.pf-density-cozy, :root[data-density="cozy"]) {
+  --if-button-padding-y: 6px;
+  --if-button-padding-x: 18px;
+}
+div#controlpanel div.content h2{
+    margin-top: 5rem !important;
+}
+
+div#controlpanel div.content h1{
+    float: left !important;
+    margin: 10px 0 !important;
+    text-transform: uppercase !important;
+    font-weight: normal !important;
+    font-size: var(--fs-md) !important;
+    text-align: center;
+    text-decoration: none !important;
+    font-family: var(--if-font-mono) !important;
+    color: var(--if-color-primary) !important;
+    text-shadow: 2px 2px 2px color-mix(in srgb, var(--if-color-900) 60%, transparent) !important;
+    letter-spacing: 5px !important;
+}
+div#controlpanel div.content p > a{
+    float: right !important;
+    text-transform: uppercase !important;
+    font-weight: normal !important;
+    font-size: var(--fs-md) !important;
+    text-align: center;
+    text-decoration: none !important;
+    font-family: var(--if-font-mono) !important;
+    color: var(--if-color-primary) !important;
+    text-shadow: 2px 2px 2px color-mix(in srgb, var(--if-color-900) 60%, transparent) !important;
+    letter-spacing: 5px !important;
+}
+div#controlpanel-menu{
+    width: 15vw !important;
+    font-size: var(--fs-md);
+}
+div#controlpanel div.content table.favorites-list tbody tr td div p {
+  background: var(--if-gradient-fade) !important;
+}
+h1#title{
+    display: none !important;
+}
+/* Upload Page */
+.jumbotron.mt-5.pt-4.pb-4 {
+  background: var(--if-bg-base) !important;
+  font-family: var(--if-font-mono);
+  box-shadow: 1px 1px 3px 0px var(--if-color-primary);
+}
+#main-page-container input, #main-page-container span{
+    color: var(--if-color-primary) !important;
+    background: var(--if-bg-base) !important;
+    line-height: 24px !important;
+}
+.bg-light {
+  background: var(--if-bg-base) !important;
+}
+
+body, html, table, tbody, tr, td, th, section, center, input, select, textarea, a, font, b, button {
+    color: var(--if-text-main) !important;
+    font-family: var(--if-font-main) !important;
+}
+a, button, [role="button"], [onclick], summary, select, label {
+    cursor: pointer !important;
+}
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background-color: var(--if-bg-base) !important;
+    color-scheme: dark !important;
+}
+/* div { background: var(--if-bg-base) !important; } */
+h2, .browse_videos_text h1{
+    margin: 0px 0px 1.75rem 0px !important;
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+    font-family: var(--if-font-athiti) !important;
+    font-size: var(--fs-2xl) !important;
+    color: var(--if-text-main) !important;
+    text-shadow: 2px 2px 2px color-mix(in srgb, var(--if-color-900) 60%, transparent) !important;
+    letter-spacing: 2.5px !important;
+    border-top: 2px solid var(--if-color-primary) !important;
+    padding: 36px 0px !important;
+    border-bottom: 2px solid var(--if-color-primary) !important;
+    border-right: none !important;
+    border-left: none !important;
+    text-align: center;
+}
+#cnt_description td {
+    background: transparent !important;
+    border: none !important;
+}
+span { background-color: transparent !important; }
+/* Keep your element hidden */
+.tnaBarBlueWrap, #top_announce, div.changeCat br, .uonline, h1 > font[face="verdana"][color="white"] b, td[style="background: #3366cc no-repeat left top;"] > br, #main .expp-container table tbody tr td[align="center"] table[width="750"] > tbody > tr td[nowrap],
+table[width="100%"] td[bgcolor="#FFFFFF"] center:has(td[width="115"]),
+div[style*="background: #cccccc"][style*="height: 1px"], div[style*="background:#cccccc"], center center:last-child > center:nth-child(3),
+td.outer[style="padding-top: 20px; padding-bottom: 20px"] > table.mainouter > tbody > tr > td[valign="top"] > #main > center > div:first-child:not([class*="pf-"]),
+td.outer[style="padding-top: 20px; padding-bottom: 20px"] > table.mainouter > tbody > tr > td[valign="top"] > #main > center br, #postswrapper br,
+#main:has(div.browse_videos_text) .clear, .pf-club-details-container table table tr[bgcolor="#FFFFFF"] > td[align="right"] {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+/* =========================================================
+   #1 Global R1 — Header & Navigation (shared 90% of pages)
+   URL: https://www.imagefap.com/
+   ========================================================= */
+
+/* A. Full Width & Flexbox Override for the Main Container */
+table.no-popunder,
+table.no-popunder[width="1000"],
+table.no-popunder[width="995"] {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    padding: 0px !important;
+    box-sizing: border-box !important;
+    border: none !important;
+    background: var(--if-bg-base) !important;
+    background-color: var(--if-bg-base) !important;
+    position: sticky !important;
+    top: -102px !important;
+    z-index: 500 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+}
+table.no-popunder table, table.no-popunder tbody, table.no-popunder tr, table.no-popunder td {
+    border: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+}
+table.no-popunder > tbody {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 15px !important;
+    background-color: transparent !important;
+}
+
+/* B. Top Row: Logo, Search, User Dashboard — viewport-centered search (absolute) */
+table.no-popunder > tbody > tr:first-child {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 65px !important;
+    background: transparent !important;
+    gap: 15px 25px !important;
+    padding: 0 20px !important;
+    box-sizing: border-box !important;
+}
+table.no-popunder > tbody > tr:first-child > td {
+    display: flex !important;
+    align-items: center !important;
+    background: transparent !important;
+    border: none !important;
+    min-width: 0 !important;
+}
+table.no-popunder > tbody > tr:first-child > td:first-child {
+    justify-content: flex-start !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+}
+table.no-popunder > tbody > tr:first-child > td:nth-child(2) {
+    position: absolute !important;
+    left: 56% !important;
+    transform: translateX(-50%) !important;
+    justify-content: center !important;
+    flex: none !important;
+    width: auto !important;
+    min-width: 220px !important;
+    max-width: 560px !important;
+    z-index: 2 !important;
+    pointer-events: auto !important;
+}
+table.no-popunder > tbody > tr:first-child > td:last-child {
+    justify-content: flex-end !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    width: auto !important;
+}
+
+/* Fix nested search form table */
+table.no-popunder form {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+table.no-popunder form > table {
+    width: auto !important;
+    margin: 0 !important;
+}
+table.no-popunder form > table > tbody > tr {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
+table.no-popunder form > table > tbody > tr > td {
+    display: flex !important;
+    align-items: center !important;
+    width: auto !important;
+    white-space: nowrap !important;
+}
+table.no-popunder form > table > tbody > tr > td:nth-child(2) {
+    display: none !important; /* Hide I <3 DATA */
+}
+
+/* Welcome User Text & Logout Chip */
+table.no-popunder form td:has(> a[href*="logout.php"]) {
+    color: var(--if-text-main) !important;
+    font-size: var(--fs-sm) !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.3px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+    background: var(--if-bg-base) !important;
+    padding: 5px 10px !important;
+    border-radius: var(--ife-r-sm) !important;
+    border: none !important;
+    box-sizing: border-box !important;
+}
+table.no-popunder form a[href*="logout.php"] {
+    color: var(--if-color-primary) !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    margin-left: 2px !important;
+    transition: color 0.15s var(--ife-ease), text-shadow 0.15s var(--ife-ease) !important;
+}
+table.no-popunder form a[href*="logout.php"]:hover {
+    color: var(--if-text-main) !important;
+    text-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 70%, transparent) !important;
+}
+
+/* C. Search Bar Modernization
+   The native .no-popunder header search is restyled in place by
+   enhanceNoPopunderSearch() (see .pf-gallery-hud-term/.pf-gallery-hud-input/
+   .pf-gallery-hud-sweep/.pf-gallery-hud-clear/.pf-gallery-hud-arrow below). */
+
+/* D. User Dashboard Icons Micro-Animations & Dark-Glass Tiles */
+table.no-popunder td[rowspan="1"] > table > tbody > tr {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+}
+table.no-popunder td[rowspan="1"] td {
+    background: transparent !important;
+    border: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    position: relative !important;
+}
+table.no-popunder td[rowspan="1"] td > a,
+table.no-popunder td[rowspan="1"] .msgHover > a,
+table.no-popunder td[rowspan="1"] .relHover > a {
+    font-size: 0 !important;
+    color: transparent !important;
+    line-height: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+}
+table.no-popunder td[rowspan="1"] td > br,
+table.no-popunder td[rowspan="1"] .msgHover > br,
+table.no-popunder td[rowspan="1"] .relHover > br {
+    display: none !important;
+}
+table.no-popunder td[rowspan="1"] img,
+table.no-popunder td[rowspan="1"] .pf-svg-tile {
+    background: var(--if-bg-surface) !important;
+    padding: 6px !important;
+    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
+    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 22%, transparent) !important;
+    border-radius: var(--ife-r-sm) !important;
+    transition: transform 0.2s var(--ife-ease), border-color 0.2s var(--ife-ease), box-shadow 0.2s var(--ife-ease), background 0.2s var(--ife-ease) !important;
+    width: 26px !important;
+    height: 26px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    object-fit: cover !important;
+    margin-bottom: 0 !important;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
+    box-sizing: content-box !important;
+    cursor: pointer !important;
+}
+table.no-popunder td[rowspan="1"] td:hover img,
+table.no-popunder td[rowspan="1"] td:hover .pf-svg-tile {
+    transform: translateY(-2px) !important;
+    border-color: var(--if-color-primary) !important;
+    background: var(--if-bg-base) !important;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 40%, transparent), 0 0 10px color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
+}
+
+table.no-popunder .itemCounter {
+    background: var(--if-color-primary) !important;
+    color: var(--if-bg-base) !important;
+    font-size: var(--fs-sm) !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    border-radius: var(--ife-r-sm) !important;
+    padding: 2px 5px !important;
+    position: absolute !important;
+    top: -4px !important;
+    right: -4px !important;
+    z-index: 10 !important;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 60%, transparent) !important;
+}
+
+/* Custom Header SVGs & Modern Glow */
+.pf-header-svg {
+    width: 20px !important;
+    height: 20px !important;
+    color: var(--if-text-main) !important;
+    transition: color 0.2s var(--ife-ease), filter 0.2s var(--ife-ease), transform 0.2s var(--ife-ease) !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+table.no-popunder td[rowspan="1"] td:hover .pf-header-svg,
+table.no-popunder td[rowspan="1"] td:hover .pf-svg-tile {
+    color: var(--if-color-primary) !important;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--if-color-primary) 60%, transparent)) !important;
+}
+
+/* Logged out state: Hide "You are not signed in" & render Square Icon Tiles */
+table.no-popunder td[rowspan="1"] tr:has(td[colspan="2"]) {
+    display: none !important;
+}
+
+table.no-popunder td[rowspan="1"] tr:has(a[href*="login.php"]),
+table.no-popunder td[rowspan="1"] tr:has(a[href*="signup.php"]) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+}
+
+table.no-popunder td[rowspan="1"] td:has(> a[href*="login.php"]),
+table.no-popunder td[rowspan="1"] td:has(> a[href*="signup.php"]) {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+table.no-popunder td[rowspan="1"] td > a[href*="login.php"],
+table.no-popunder td[rowspan="1"] td > a[href*="signup.php"] {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    background: var(--if-bg-surface) !important;
+    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
+    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 22%, transparent) !important;
+    border-radius: var(--ife-r-sm) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 28px !important;
+    padding: 5px 12px !important;
+    color: var(--if-text-main) !important;
+    text-decoration: none !important;
+    transition: transform 0.2s var(--ife-ease), border-color 0.2s var(--ife-ease), box-shadow 0.2s var(--ife-ease), background 0.2s var(--ife-ease) !important;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+}
+
+table.no-popunder td[rowspan="1"] td > a[href*="login.php"]:hover,
+table.no-popunder td[rowspan="1"] td > a[href*="signup.php"]:hover {
+    transform: translateY(-2px) !important;
+    border-color: var(--if-color-primary) !important;
+    background: var(--if-bg-base) !important;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 40%, transparent), 0 0 10px color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
+}
+
+table.no-popunder td[rowspan="1"] td > a[href*="login.php"]:hover .pf-header-svg,
+table.no-popunder td[rowspan="1"] td > a[href*="signup.php"]:hover .pf-header-svg {
+    color: var(--if-color-primary) !important;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--if-color-primary) 60%, transparent)) !important;
+}
+
+table.no-popunder td[rowspan="1"] td:has(> a[href*="login.php"]),
+table.no-popunder td[rowspan="1"] td:has(> a[href*="signup.php"]) {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+table.no-popunder td[rowspan="1"] td > a[href*="login.php"] .pf-header-svg,
+table.no-popunder td[rowspan="1"] td > a[href*="signup.php"] .pf-header-svg {
+    width: 18px !important;
+    height: 18px !important;
+    flex-shrink: 0 !important;
+}
+
+.pf-login-label, .pf-register-label {
+    display: inline-block !important;
+    font-size: var(--fs-sm, 12px) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    color: var(--if-text-main) !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+/* ── Restructured Top Bar: 3-Box Layout (logged-in only, via data-pf-top-restructured) ── */
+table.no-popunder[data-pf-top-restructured="1"] > tbody > tr:first-child {
+    gap: 18px 24px !important;
+    /* grid removed for absolute center */
+}
+table.no-popunder[data-pf-top-restructured="1"] > tbody > tr:first-child > td:nth-child(2) {
+    position: absolute !important;
+    left: 56% !important;
+    transform: translateX(-50%) !important;
+    max-width: 560px !important;
+    justify-content: center !important;
+}
+table.no-popunder[data-pf-top-restructured="1"] > tbody > tr:first-child > td:nth-child(2) form {
+    width: 100% !important;
+    max-width: 480px !important;
+}
+table.no-popunder[data-pf-top-restructured="1"] > tbody > tr:first-child > td:last-child {
+    margin-left: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 0 !important;
+}
+.pf-user-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 8px !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 8px 12px !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s var(--ife-ease), box-shadow 0.2s var(--ife-ease) !important;
+}
+.pf-welcome-wrap {
+    color: var(--if-text-main) !important;
+    font-size: var(--fs-lg) !important;
+    font-weight: 100 !important;
+    letter-spacing: 0.3px !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin-bottom: 2px;
+}
+.pf-welcome-wrap a[href*="logout.php"] {
+    color: var(--if-color-primary) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+.pf-welcome-wrap a[href*="logout.php"]:hover {
+    color: var(--if-text-main) !important;
+    text-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 70%, transparent) !important;
+}
+.pf-user-stack table {
+    margin: 0 !important;
+    width: auto !important;
+}
+.pf-user-stack table:has(td[title="Messages"]){
+    width: 100% !important;
+}
+.pf-user-stack table > tbody > tr {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
+.pf-user-stack table > tbody > tr > td {
+    flex: 0 0 auto !important;
+}
+
+
+
+/* Alerts & Messages Popover Dropdowns */
+.relHover, .msgHover {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.relCont, .msgCont, #alerts_box, #alert_box, .alerts_box, .alert_box {
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    margin-top: 4px !important;
+    background-color: #1e222b !important;
+    background: color-mix(in srgb, var(--if-bg-surface) 88%, transparent) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
+    border-radius: var(--ife-r-sm) !important;
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--if-color-900) 70%, transparent), 0 0 15px color-mix(in srgb, var(--if-color-primary) 25%, transparent) !important;
+    color: var(--if-text-main) !important;
+    padding: 12px 16px !important;
+    min-width: 250px !important;
+    min-height: 60px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    z-index: 99999 !important;
+    font-size: var(--fs-base) !important;
+    line-height: 1.4 !important;
+}
+
+/* Messages and Alerts stay directly beneath their triggers without ambient glow. */
+.msgCont {
+    margin-top: 0 !important;
+    box-shadow: none !important;
+}
+.relCont {
+    margin-top: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Invisible hover bridge to eliminate cursor gap */
+.relCont::before, .msgCont::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -10px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 10px !important;
+    background: transparent !important;
+}
+
+.relCont *, .msgCont *, #alerts_box *, .alerts_box * {
+    color: var(--if-text-main) !important;
+    background: transparent !important;
+    font-size: var(--fs-sm) !important;
+    line-height: 1.4 !important;
+}
+
+.relCont a, .msgCont a, #alerts_box a {
+    color: var(--if-text-main) !important;
+    text-decoration: none !important;
+    font-size: var(--fs-sm) !important;
+    line-height: 1.4 !important;
+    display: block !important;
+    padding: 4px 0 !important;
+    transition: color 0.15s var(--ife-ease), text-shadow 0.15s var(--ife-ease) !important;
+}
+
+.relCont a:hover, .msgCont a:hover, #alerts_box a:hover {
+    color: var(--if-color-primary) !important;
+    text-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 60%, transparent) !important;
+}
+
+.relCont hr, .msgCont hr, #alerts_box hr {
+    border: none !important;
+    border-top: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
+    margin: 8px 0 !important;
+}
+
+/* E. Bottom Row: Navigation Links */
+table.no-popunder > tbody > tr:last-child {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    margin-top: 0px !important;
+    background: transparent !important;
+}
+table.no-popunder > tbody > tr:last-child > td {
+    background: transparent !important;
+}
+table.no-popunder td.mnusep2 {
+    display: none !important;
+}
+table.no-popunder > tbody > tr:last-child td > table > tbody > tr {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+table.no-popunder td.mnu0 {
+    background: transparent !important;
+    border: none !important;
+    padding: 5px 10px !important;
+    width: auto !important;
+}
+
+/* Header & Navigation Links Text Decoration Reset */
+table.no-popunder a,
+table.no-popunder a:hover,
+table.no-popunder a:focus,
+table.no-popunder a:visited,
+.pf-logo-container,
+.pf-logo-container * {
+    text-decoration: none !important;
+}
+
+/* Navigation Links & Active Highlighting */
+table.no-popunder td.mnu0 a b {
+    font-size: var(--fs-xl) !important;
+    font-weight: 300 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    transition: color 0.2s var(--ife-ease), text-shadow 0.2s var(--ife-ease) !important;
+}
+table.no-popunder td.mnu0 a:is(.pf-active-nav, .active, :has(u)),
+table.no-popunder td.mnu0 a:is(.pf-active-nav, .active, :has(u)) b,
+table.no-popunder td.mnu0 a u {
+    color: var(--if-color-primary) !important;
+    text-shadow: none !important;
+    font-weight: 400 !important;
+    text-decoration: none !important;
+}
+table.no-popunder td.mnu0 a:is(:hover, :focus),
+table.no-popunder td.mnu0 a:is(:hover, :focus) b,
+table.no-popunder td.mnu0 a:is(:hover, :focus) u {
+    color: var(--if-color-primary) !important;
+    text-shadow: 0 0 1px color-mix(in srgb, var(--if-color-primary) 60%, transparent) !important;
+}
+
+/* F. The New "Two-Tone Pro" Logo Concept */
+table.no-popunder td:first-child img:not(.pf-logo-container img) {
+    display: none !important;
+}
+.pf-logo-container {
+    display: inline-flex !important;
+    align-items: center !important;
+    letter-spacing: -0.5px;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    line-height: 1 !important;
+}
+.pf-logo-container img {
+    height: calc(var(--fs-hero-fap) * 1.05) !important;
+    max-height: 60px !important;
+    margin-right: clamp(6px, 1vw, 14px) !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    align-self: center !important;
+    vertical-align: middle !important;
+}
+.pf-logo-image,
+.pf-logo-fap {
+    font-size: var(--fs-hero-fap) !important;
+    color: var(--if-color-primary) !important;
+    font-family: var(--if-font-poiret-one) !important;
+}
+.pf-logo-image {
+    font-weight: 300 !important;
+}
+.pf-logo-fap {
+}
+.pf-logo-pro {
+    font-weight: 200 !important;
+    font-size: var(--fs-hero-pro) !important;
+    color: var(--if-color-primary) !important;
+    margin-left: 6px !important;
+    position: relative;
+    bottom: clamp(3px, 0.5vw, 8px);
+}
+

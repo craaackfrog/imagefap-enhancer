@@ -1,5 +1,13 @@
-/* Maps the upstream variables and selectors to the design tokens. No raw colors, radii or easings here. */
+/* Maps the variables that upstream styles read to the design tokens. Pages not rewritten yet get their look from here. */
 :root {
+  --if-bg-base: var(--ife-bg-0);
+  --if-bg-surface: var(--ife-bg-2);
+  --if-text-main: var(--ife-text-1);
+  --if-color-primary: var(--ife-accent);
+  --if-color-secondary: var(--ife-accent);
+  --if-color-900: var(--ife-on-accent);
+  --if-color-100: var(--ife-text-0);
+
   --if-font-main: var(--ife-font);
   --if-font-mono: var(--ife-font);
   --if-font-raleway: var(--ife-font);
@@ -19,10 +27,7 @@
   --if-button-radius: var(--ife-r-pill);
   --if-button-hover-lift: 0px;
   --if-button-transition: var(--ife-t-hover) var(--ife-ease);
-}
 
-/* Colors apply only while the Dark Glass theme is selected. */
-:is(html, body).pf-theme-glass, .pf-theme-glass #pf-push-sidebar {
   --if-button-primary-text: var(--ife-on-accent);
   --if-button-primary-active-bg: var(--ife-accent-sel);
   --if-button-primary-active-text: var(--ife-text-0);
@@ -41,13 +46,4 @@
   --if-button-dropdown-bg: var(--ife-bg-2);
   --if-button-dropdown-top-border: var(--ife-line-3);
   --if-button-dropdown-active-top-border: var(--ife-accent);
-}
-
-.pf-swatch-glass { background: var(--ife-accent) !important; box-shadow: none !important; }
-
-body.pf-theme-glass .pf-loader-themed {
-  border: 3px solid var(--ife-veil-3);
-  border-top-color: var(--ife-accent);
-  border-radius: 50%;
-  animation: pf-loader-spin 1s linear infinite;
 }

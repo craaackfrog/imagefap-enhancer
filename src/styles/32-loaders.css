@@ -1,0 +1,33 @@
+/* ===== Loading: a 34px accent spinner, and a flat line at the top for background work ===== */
+.pf-loader-themed {
+  width: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  border: 3px solid var(--ife-veil-3);
+  border-top-color: var(--ife-accent);
+  border-radius: 50%;
+  animation: pf-loader-spin 1s linear infinite;
+}
+@keyframes pf-loader-spin { to { transform: rotate(360deg); } }
+
+.pf-loader-skeleton {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: var(--ife-z-top);
+  background: var(--ife-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ife-t-hover);
+}
+.pf-loader-skeleton.visible { opacity: 1; }
+
+.pf-loader-bar-inline {
+  width: 100%;
+  max-width: 200px;
+  height: 6px;
+  margin: 10px auto;
+  border-radius: var(--ife-r-pill);
+  background: var(--ife-veil-3);
+}
+
