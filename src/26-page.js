@@ -200,11 +200,17 @@ function createSection(title, options) {
   heading.textContent = title;
   head.appendChild(heading);
   var count = Number((options?.count || '').replace(/,/g, ''));
-  [count && count.toLocaleString('en'), options?.note && options.note.charAt(0).toUpperCase() + options.note.slice(1).toLowerCase()].filter(Boolean).forEach(function (text) {
-    var small = document.createElement('small');
-    small.textContent = text;
-    head.appendChild(small);
-  });
+  var small = document.createElement('small');
+  small.textContent = count ? count.toLocaleString('en') : '';
+  head.appendChild(small);
+  if (options?.note && !/^everyone/i.test(options.note)) {
+    var lock = document.createElement('span');
+    lock.className = 'ife-lock';
+    lock.tabIndex = 0;
+    lock.setAttribute('role', 'img');
+    setIfeButton(lock, options.note.charAt(0).toUpperCase() + options.note.slice(1).toLowerCase(), 'lock');
+    head.appendChild(lock);
+  }
   var end = document.createElement('div');
   end.className = 'ife-head-end';
   if (options?.url) {

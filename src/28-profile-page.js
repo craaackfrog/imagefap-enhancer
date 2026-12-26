@@ -103,8 +103,10 @@ function createPersonTile(person, note) {
 }
 
 // Fans and followed people are not in the page: ImageFap loads them as a list of HTML pieces.
-function loadProfilePeople(section, action, name) {
+// That list can be shorter than the count. `box.url` is the page with everyone.
+function loadProfilePeople(section, action, name, box, onCount) {
   section.hidden = true;
+  var known = Number(box.count.replace(/,/g, ''));
   fetch('/ajax_profile.php?action=' + action + '&user=' + encodeURIComponent(name)).then(function (response) {
     return response.json();
   }).then(function (data) {
@@ -113,12 +115,38 @@ function loadProfilePeople(section, action, name) {
     base.href = location.origin;
     parsed.head.appendChild(base);
     var people = readProfilePeople(parsed);
+    if (!box.url || known <= people.length) return people;
+    return fetchPage(box.url).then(function (doc) {
+      var all = readProfilePeople(doc.querySelector('center.expp-container, .expp-container'));
+      return all.length > people.length ? all : people;
+    }).catch(function () { return people; });
+  }).then(function (people) {
     if (!people.length) return;
+    var count = known || people.length;
+    section.querySelector('header small').textContent = count.toLocaleString('en');
+    onCount?.(count);
     addShelf(section, people.map(function (person) { return createPersonTile(person); }));
     section.hidden = false;
   }).catch(function () {
     console.warn('[Imagefap Enhancer] Could not load ' + action);
   });
+}
+
+// The profile shows only the newest favorites, or none. The folders fill the rest of the row.
+function addFavoriteFolders(section, url) {
+  var shelf = section.querySelector('.ife-shelf');
+  section.hidden = !shelf.children.length;
+  if (!url) return;
+  fetchPage(url).then(function (doc) {
+    shelf.append(...readFolderCards(doc).map(function (card) {
+      var tile = createFolderTile(card);
+      tile.querySelector('.ife-caption').replaceWith(createTileCaption(card.title, 'Folder'));
+      return tile;
+    }));
+    section.hidden = !shelf.children.length;
+    // The arrows depend on the number of tiles.
+    shelf.dispatchEvent(new Event('scroll'));
+  }).catch(function () { /* The newest favorites are still there. */ });
 }
 
 // ImageFap builds its comment editor in #edit-overlay after a click on "edit". It is moved into the comment.
@@ -214,15 +242,20 @@ function createCollapsedText(text) {
   return box;
 }
 
+function isOwnProfile(root) {
+  return Boolean(root.querySelector('a[href*="myprofile.php?tab=account"]'));
+}
+
 // What the sidebar shows about a person. `doc` is their profile page.
 function readProfileCard(doc) {
   var root = doc.querySelector('table.expp-container:has(.blk_profile)');
   if (!root) throw new Error('No profile');
   var cell = Array.from(root.querySelectorAll('td.blk_profile')).find(function (node) { return node.querySelector(':scope > b, :scope > strong'); });
   var facts = readProfileFacts(cell);
-  var number = function (value) { return /^\d+$/.test(value || '') ? Number(value).toLocaleString('en') : ''; };
+  var number = function (value) { return Number(value) ? Number(value).toLocaleString('en') : ''; };
   var certified = root.querySelector('img[src*="real_tstv"], img[title*="certified" i]');
   var about = facts['about me'] || '';
+  var isOwn = isOwnProfile(root);
   var counts = {};
   [['Galleries', 'blk_galleries'], ['Favorites', 'blk_favorites'], ['Clubs', 'blk_clubs']].forEach(function (item) { counts[item[0]] = readProfileBox(root, item[1]).count; });
   counts.Comments = readProfileBox(root, 'blk_comments', function (node) { return /^\s*comments/i.test(node.textContent); }).count;
@@ -234,9 +267,10 @@ function readProfileCard(doc) {
     about: /write your ['"]?about me/i.test(about) ? '' : about,
     facts: [
       ['Online', facts['last online'] && facts['last online'].charAt(0).toUpperCase() + facts['last online'].slice(1).toLowerCase()],
-      ['Gender', facts.gender], ['Orientation', facts['sexual orientation']], ['Born', facts.birth],
-      ['From', facts.location?.replace(/\s+/g, ' ')], ['Joined', facts['signed up']],
-      ['Views', number(facts['profile views'])], ['Uploads', number(facts['images uploaded'])], ['Seen', number(facts['images viewed'])],
+      // The owner knows these.
+      ['Gender', !isOwn && facts.gender], ['Orientation', !isOwn && facts['sexual orientation']], ['Born', !isOwn && facts.birth],
+      ['From', facts.location?.replace(/\s+/g, ' ')], ['Joined', facts['signed up']?.replace(/ and \d+ days?/, '')],
+      ['Views', number(facts['profile views'])], ['Uploads', number(facts['images uploaded'])], ['Seen', !isOwn && number(facts['images viewed'])],
       ['Status', certified && (certified.title || 'Certified')],
     ],
     counts: counts,
@@ -317,36 +351,107 @@ function addProfileSide(side, name, current, actions, isMenuOnly) {
   }
 }
 
+// The main action is a button. The others are behind "More", and becoming a fan stays outside.
 function readProfileActions(root) {
+  var isOwn = isOwnProfile(root);
   var used = new Set();
-  var actions = Array.from(root.querySelectorAll('.blk_contact a[href]')).map(function (link) {
+  var main = null;
+  var fan = null;
+  var rows = [];
+  var addRow = function (label, url) {
+    var row = document.createElement('a');
+    row.className = 'ife-menu-row';
+    row.href = url;
+    row.textContent = label;
+    rows.push(row);
+  };
+  Array.from(root.querySelectorAll('.blk_contact a[href]')).forEach(function (link) {
     var label = link.textContent.replace(/\s+/g, ' ').trim();
-    if (!label || used.has(label)) return null;
+    if (!label || used.has(label) || link.closest('#userblockwidget')) return;
     used.add(label);
     var isMessage = /message/i.test(label);
-    var action = createActionChip(isMessage ? 'Message' : label.charAt(0).toUpperCase() + label.slice(1).toLowerCase(), link.href);
-    if (isMessage) action.className = 'ife-btn pill';
-    return action;
-  }).filter(Boolean);
-  // The block link keeps ImageFap's own node, because its script handles the click.
-  var block = root.querySelector('#userblockwidget');
-  if (block?.querySelector('a')) {
-    block.querySelector('a').className = 'ife-chip';
-    actions.push(block);
-  }
+    if (isMessage && isOwn) return;
+    var isMain = isMessage && !main;
+    if (!isMain && !/\bfan\b/i.test(label)) return addRow(label.charAt(0).toUpperCase() + label.slice(1).toLowerCase(), link.href);
+    var button = document.createElement('a');
+    button.className = 'ife-btn pill';
+    button.href = link.href;
+    button.textContent = isMain ? 'Message' : label;
+    if (isMain) main = button;
+    else {
+      button.classList.add('quiet');
+      fan = button;
+    }
+  });
   [
-    ['Verify your account', 'a[href*="verify_account.php"]'],
     ['Edit profile', 'a[href*="myprofile.php?tab=account"]'],
     ['Edit interests', 'a[href*="myprofile.php?tab=interests"]'],
     ['Write a blog post', 'a[href*="blogedit.php"]'],
+    ['Verify your account', 'a[href*="verify_account.php"]'],
   ].forEach(function (item) {
     var link = root.querySelector(item[1]);
     if (!link) return;
-    var action = createActionChip(item[0], link.href);
-    if (item[0] === 'Edit profile') action.className = 'ife-btn pill';
-    actions.push(action);
+    if (item[0] !== 'Edit profile') return addRow(item[0], link.href);
+    main = document.createElement('a');
+    main.className = 'ife-btn pill';
+    main.href = link.href;
+    main.textContent = item[0];
   });
-  return actions;
+  // The block link keeps ImageFap's own node, because its script handles the click.
+  var block = root.querySelector('#userblockwidget');
+  if (block?.querySelector('a')) {
+    block.querySelector('a').className = 'ife-menu-row';
+    rows.push(block);
+  }
+  return [main, rows.length && createMoreMenu(rows), fan].filter(Boolean);
+}
+
+function createMoreMenu(rows) {
+  var box = document.createElement('div');
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'ife-icon-btn';
+  setIfeButton(button, 'More actions', 'more');
+  var menu = document.createElement('div');
+  menu.className = 'ife-menu ife-more-menu';
+  menu.popover = 'auto';
+  menu.append(...rows);
+  button.popoverTargetElement = menu;
+  menu.addEventListener('toggle', function (event) {
+    if (event.newState !== 'open') return;
+    var place = button.getBoundingClientRect();
+    menu.style.left = Math.max(12, Math.min(window.innerWidth - menu.offsetWidth - 12, place.left)) + 'px';
+    menu.style.top = Math.max(12, Math.min(window.innerHeight - menu.offsetHeight - 12, place.bottom + 8)) + 'px';
+  });
+  box.append(button, menu);
+  return box;
+}
+
+// ImageFap's form, on one line. Its prompt is typed into the field, so it becomes a placeholder.
+function createStatusForm(form) {
+  var field = form.querySelector('textarea[name="shout"]');
+  var submit = form.querySelector('input[type="submit"]');
+  field.value = '';
+  field.rows = 1;
+  field.required = true;
+  field.placeholder = 'Say something to your fans';
+  field.setAttribute('aria-label', 'Status update');
+  field.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+    event.preventDefault();
+    form.requestSubmit(submit);
+  });
+  // The visible name is not the value that ImageFap receives.
+  var button = document.createElement('button');
+  button.className = 'ife-btn pill';
+  button.name = submit.name;
+  button.value = submit.value;
+  button.textContent = 'Post';
+  form.className = 'ife-status-form';
+  submit.replaceWith(button);
+  submit = button;
+  form.querySelectorAll('br').forEach(function (node) { node.remove(); });
+  return form;
 }
 
 function cleanUserProfileDOM() {
@@ -356,10 +461,13 @@ function cleanUserProfileDOM() {
   var frame = createPage('profile');
   addProfileSide(frame.side, name, 'Profile', readProfileActions(root));
 
+  var status = root.querySelector('form:has(textarea[name="shout"])');
+  if (status) frame.main.appendChild(createStatusForm(status));
+
   var addComments = function (title, pattern, field) {
     var box = readProfileBox(root, 'blk_comments', function (node) { return pattern.test(node.textContent); });
     var comments = Array.from(box.body?.querySelectorAll('tr') || [], createProfileComment).filter(Boolean);
-    var form = Array.from(root.querySelectorAll('form')).find(function (node) { return node.querySelector(field); });
+    var form = field && Array.from(root.querySelectorAll('form')).find(function (node) { return node.querySelector(field); });
     if (!comments.length && !form) return;
     var section = createSection(title, box);
     if (form) {
@@ -372,26 +480,35 @@ function cleanUserProfileDOM() {
     section.appendChild(cards);
     frame.main.appendChild(section);
   };
-  addComments('Status updates', /status update/i, 'textarea[name="shout"]');
+  addComments('Status updates', /status update/i);
 
   [['Galleries', 'blk_galleries'], ['Favorites', 'blk_favorites']].forEach(function (item) {
     var box = readProfileBox(root, item[1]);
     var galleries = readProfileGalleries(box);
-    // A box can have a count but no rows. The link is still useful then.
-    if (!galleries.length && (!box.url || !Number(box.count.replace(/,/g, '')))) return;
+    var isFavorites = item[0] === 'Favorites';
+    // A box can have a count but no rows. The sidebar still links to the page.
+    if (!galleries.length && (!isFavorites || !Number(box.count.replace(/,/g, '')))) return;
     var section = createSection(item[0], box);
-    if (galleries.length) addShelf(section, galleries.map(createGalleryTile));
+    addShelf(section, galleries.map(createGalleryTile));
+    if (isFavorites) addFavoriteFolders(section, box.url);
     frame.main.appendChild(section);
   });
 
-  var fans = createSection('Fans', readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.subscriber_extra_block'); }));
+  var fanBox = readProfileBox(root, 'blk_fanbase', function (node) { return node.matches('.subscriber_extra_block'); });
+  var fans = createSection('Fans', fanBox);
   frame.main.appendChild(fans);
-  loadProfilePeople(fans, 'subscribers', name);
+  loadProfilePeople(fans, 'subscribers', name, fanBox);
   var box = readFollowingBox(root);
   if (box.head) {
     var following = createSection('Following', box);
     frame.main.appendChild(following);
-    loadProfilePeople(following, 'fanlist', name);
+    loadProfilePeople(following, 'fanlist', name, box, function (count) {
+      var row = Array.from(frame.side.querySelectorAll('.ife-side-row')).find(function (node) { return node.querySelector('span').textContent === 'Following'; });
+      if (!row || row.querySelector('small')) return;
+      var note = document.createElement('small');
+      note.textContent = count.toLocaleString('en');
+      row.appendChild(note);
+    });
   }
   [['Clubs', 'blk_clubs'], ['Relations', 'blk_relations']].forEach(function (item) {
     var group = readProfileBox(root, item[1]);

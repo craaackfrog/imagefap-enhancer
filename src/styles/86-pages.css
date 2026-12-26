@@ -114,6 +114,17 @@ body { margin: 0 !important; }
 .ife-side-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .ife-side-actions > :is(.ife-btn, #favorites_container) { flex: 1 1 auto; }
 .ife-side-actions .ife-btn { white-space: nowrap; }
+.ife-side-actions > .ife-btn.quiet { flex-basis: 100%; }
+.ife-btn.quiet { border: 1px solid var(--ife-line-3); background: transparent !important; color: var(--ife-text-1) !important; }
+.ife-more-menu { position: fixed; inset: auto; min-width: 200px; margin: 0; padding: 6px; }
+.ife-more-menu .ife-menu-row { box-sizing: border-box; text-decoration: none; }
+.ife-lock { display: grid; color: var(--ife-text-4); }
+.ife-lock > svg { width: 14px; height: 14px; }
+.ife-status-form { display: flex; align-items: flex-start; gap: 8px; margin: 0; }
+.ife-status-form > textarea { flex: 1; min-width: 0; height: 44px; min-height: 44px; max-height: 160px; padding: 11px 20px; box-sizing: border-box; border: 1px solid var(--ife-line-3); border-radius: 22px; background: var(--ife-bg-input) !important; color: var(--ife-text-0) !important; font: 400 14px/20px var(--ife-font); resize: none; field-sizing: content; }
+.ife-status-form > textarea:focus { border-color: var(--ife-accent); outline: none; }
+.ife-status-form > .ife-btn { height: 44px; }
+.ife-status-form + .ife-block { margin-top: 20px !important; }
 .ife-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .ife-side-card > .ife-chips { margin-top: 14px; }
 
