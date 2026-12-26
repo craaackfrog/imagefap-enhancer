@@ -25,7 +25,7 @@ A favorites folder of single photos opens in the viewer as one album. Press **V*
 
 ## Command palette
 
-Press **Shift+Space** on any page to go to a section, search or change a setting. Every setting is under **Settings**, and the search finds each one by name. On touch screens, use the round button in the corner. **Debug blur** in the palette blurs every image and video, so you can share a screenshot.
+Press **Shift+Space** on any page to go to a section, search or change a setting. Every setting is under **Settings**, and the search finds each one by name. **Queue and history** shows what is downloading, waiting and done, and its search finds a gallery by name. On touch screens, use the round button in the corner. **Debug blur** in the palette blurs every image and video, so you can share a screenshot.
 
 ## Development
 

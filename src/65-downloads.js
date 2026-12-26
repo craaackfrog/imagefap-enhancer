@@ -133,8 +133,7 @@ document.addEventListener(
     if (target.closest('#pf-btn-dl-cancel')) {
       e.preventDefault();
       e.stopPropagation();
-      downloadPauseRequested = false;
-      activeBatchDownload?.abort();
+      cancelActiveDownload();
       return;
     }
     if (target.closest('#pf-btn-dl-pause')) {
@@ -182,39 +181,86 @@ document.addEventListener(
     var next = target.closest('#pf-dl-queue-list [data-download-next]');
     if (next) {
       var nextId = Number(next.dataset.downloadNext);
-      var position = pendingDownloadBatches.findIndex(function (batch) { return batch.id === nextId; });
-      var firstWaiting = pendingDownloadBatches[0]?.paused ? 1 : 0;
-      if (position <= firstWaiting) return;
-      var promoted = pendingDownloadBatches.splice(position, 1)[0];
-      pendingDownloadBatches.splice(firstWaiting, 0, promoted);
-      saveDownloadRecovery();
-      updateGridDownloadBar();
+      downloadNext(pendingDownloadBatches.find(function (batch) { return batch.id === nextId; }));
       document.querySelector('#pf-dl-queue-list [data-download-id="' + nextId + '"]')?.focus();
-      showToast('Up next: ' + promoted.title, { variant: 'download-queued', duration: 2400 });
       return;
     }
     var remove = target.closest('#pf-dl-queue-list [data-download-id]');
     if (remove) {
       var index = pendingDownloadBatches.findIndex(function (batch) { return batch.id === Number(remove.dataset.downloadId); });
       if (index < 0) return;
-      var inDialog = Boolean(remove.closest('#pf-download-dialog'));
-      var removed = pendingDownloadBatches.splice(index, 1)[0];
-      if (removed.paused) {
-        var saved = countSavedDownloads(removed);
-        var summary = 'Download canceled · ' + saved.toLocaleString() + ' saved';
-        rememberDownloadBatch(removed, summary, saved);
-        showToast(summary, { variant: 'download-canceled', duration: 2800 });
-      }
-      if (!pendingDownloadBatches.length) downloadQueueNeedsResume = false;
-      saveDownloadRecovery();
-      updateGridDownloadBar();
+      removeQueuedDownload(pendingDownloadBatches[index]);
       var remaining = document.querySelectorAll('#pf-dl-queue-list [data-download-id]');
       (remaining[Math.min(index, remaining.length - 1)] ||
-        document.getElementById(downloadHistoryOpen || inDialog ? 'pf-btn-dl-close-history' : 'pf-btn-dl-queue'))?.focus();
+        document.getElementById(downloadHistoryOpen ? 'pf-btn-dl-close-history' : 'pf-btn-dl-queue'))?.focus();
     }
   },
   true,
 );
+
+function cancelActiveDownload() {
+  downloadPauseRequested = false;
+  activeBatchDownload?.abort();
+}
+
+// A paused download keeps its place at the front of the queue.
+function getFirstWaitingIndex() {
+  return pendingDownloadBatches[0]?.paused ? 1 : 0;
+}
+
+function canDownloadNext(batch) {
+  return pendingDownloadBatches.indexOf(batch) > getFirstWaitingIndex();
+}
+
+function downloadNext(batch) {
+  if (!canDownloadNext(batch)) return;
+  pendingDownloadBatches.splice(pendingDownloadBatches.indexOf(batch), 1);
+  pendingDownloadBatches.splice(getFirstWaitingIndex(), 0, batch);
+  saveDownloadRecovery();
+  updateGridDownloadBar();
+  showToast('Up next: ' + batch.title, { variant: 'download-queued', duration: 2400 });
+}
+
+function removeQueuedDownload(batch) {
+  var index = pendingDownloadBatches.indexOf(batch);
+  if (index < 0) return;
+  pendingDownloadBatches.splice(index, 1);
+  if (batch.paused) {
+    var saved = countSavedDownloads(batch);
+    var summary = 'Download canceled · ' + saved.toLocaleString() + ' saved';
+    rememberDownloadBatch(batch, summary, saved);
+    showToast(summary, { variant: 'download-canceled', duration: 2800 });
+  }
+  if (!pendingDownloadBatches.length) downloadQueueNeedsResume = false;
+  saveDownloadRecovery();
+  updateGridDownloadBar();
+}
+
+function describeQueuedDownload(batch) {
+  var total = batch.context?.totalVerified ? batch.context.expectedCount : batch.count;
+  var count = total ? total.toLocaleString() + (total === 1 ? ' photo' : ' photos') : 'Photo count pending';
+  var status = batch.paused ? 'Paused · ' + countSavedDownloads(batch).toLocaleString() + ' saved' :
+    (pendingDownloadBatches.indexOf(batch) === getFirstWaitingIndex() ? 'Up next' : 'Waiting');
+  return status + ' · ' + count + ' · ' + batch.destination;
+}
+
+function hasRepeat(record) {
+  return Boolean(record.gallery && (record.allOriginals || record.targets?.some(function (target) { return target.photoId; })));
+}
+
+function isRepeatQueued(record) {
+  return Boolean(record.key && (activeDownloadBatch?.key === record.key ||
+    pendingDownloadBatches.some(function (entry) { return entry.key === record.key; })));
+}
+
+function hasRetry(record) {
+  return Boolean(record.gallery && record.failures.some(function (failure) { return failure.photoId; }));
+}
+
+function isRetryQueued(record) {
+  return activeDownloadBatch?.retryOf === record.historyKey ||
+    pendingDownloadBatches.some(function (entry) { return entry.retryOf === record.historyKey; });
+}
 
 function handleSelect10() {
   var totalItems = getGridTotalItems();
@@ -302,10 +348,9 @@ function updateGridDownloadBar() {
 
   var count = selectedGridIndices.size;
   var downloading = Boolean(activeBatchDownload);
-  var inDialog = Boolean(bar.closest('#pf-download-dialog[open]'));
-  var reviewing = (inDialog || downloadHistoryOpen) && !downloading;
+  var reviewing = downloadHistoryOpen && !downloading;
   var hasSelection = isGridOpen && count > 0;
-  var visible = inDialog || (downloading || reviewing ? !downloadPanelMinimized : hasSelection);
+  var visible = downloading || reviewing ? !downloadPanelMinimized : hasSelection;
   bar.classList.toggle('active', visible);
   bar.classList.toggle('downloading', downloading);
   bar.classList.toggle('reviewing', reviewing);
@@ -317,7 +362,7 @@ function updateGridDownloadBar() {
   document.getElementById('pf-btn-dl-resume').hidden = !reviewing || !downloadQueueNeedsResume || !pendingDownloadBatches.length;
   var close = document.getElementById('pf-btn-dl-close-history');
   close.hidden = !reviewing && !downloading;
-  close.textContent = downloading && !inDialog ? 'Minimize' : 'Close';
+  close.textContent = downloading ? 'Minimize' : 'Close';
   var title = document.getElementById('pf-dl-title');
   if (title) {
     title.textContent = activeDownloadBatch?.title || (reviewing ? 'Queue & History' : 'Batch download');
@@ -332,17 +377,17 @@ function updateGridDownloadBar() {
   var destination = document.getElementById('pf-dl-queue-destination');
   destination.hidden = !activeDownloadBatch;
   destination.textContent = activeDownloadBatch?.destination || '';
-  if (visible) renderDownloadQueue(inDialog);
+  if (visible) renderDownloadQueue();
   updateToolsDownloadStatus();
   updateLightboxGalleryTotal();
 }
 
-function renderDownloadQueue(inDialog) {
+function renderDownloadQueue() {
   var toggle = document.getElementById('pf-btn-dl-queue');
   var details = document.getElementById('pf-dl-queue-details');
   if (!toggle || !details) return;
   var waiting = pendingDownloadBatches.length;
-  var expanded = inDialog || downloadHistoryOpen || (downloadQueueExpanded && Boolean(activeDownloadBatch));
+  var expanded = downloadHistoryOpen || (downloadQueueExpanded && Boolean(activeDownloadBatch));
   toggle.textContent = waiting ? 'Queue (' + waiting.toLocaleString() + ')' : 'Queue';
   toggle.setAttribute('aria-expanded', String(expanded));
   details.hidden = !expanded;
@@ -350,16 +395,11 @@ function renderDownloadQueue(inDialog) {
 
   var list = document.getElementById('pf-dl-queue-list');
   var focusedId = list.contains(document.activeElement) ? document.activeElement.dataset.downloadId : '';
-  var firstWaiting = pendingDownloadBatches[0]?.paused ? 1 : 0;
-  list.replaceChildren(...pendingDownloadBatches.map(function (batch, index) {
-    var total = batch.context?.totalVerified ? batch.context.expectedCount : batch.count;
-    var count = total ? total.toLocaleString() + (total === 1 ? ' photo' : ' photos') : 'Photo count pending';
-    var status = batch.paused ? 'Paused · ' + countSavedDownloads(batch).toLocaleString() + ' saved' :
-      (index === firstWaiting ? 'Up next' : 'Waiting');
-    var item = makeDownloadQueueRow(batch.title, status + ' · ' + count + ' · ' + batch.destination);
+  list.replaceChildren(...pendingDownloadBatches.map(function (batch) {
+    var item = makeDownloadQueueRow(batch.title, describeQueuedDownload(batch));
     var actions = document.createElement('div');
     actions.className = 'pf-dl-queue-row-actions';
-    if (index > firstWaiting) {
+    if (canDownloadNext(batch)) {
       var next = document.createElement('button');
       next.type = 'button';
       next.textContent = 'Download next';
@@ -377,8 +417,7 @@ function renderDownloadQueue(inDialog) {
     return item;
   }));
   if (focusedId) {
-    var fallback = inDialog ? document.getElementById('pf-btn-dl-close-history') : toggle;
-    (list.querySelector('[data-download-id="' + focusedId + '"]') || fallback)?.focus();
+    (list.querySelector('[data-download-id="' + focusedId + '"]') || toggle)?.focus();
   }
   document.getElementById('pf-dl-queue-empty').hidden = waiting > 0;
   renderDownloadHistory();
@@ -432,12 +471,11 @@ function makeDownloadHistoryRow(batch, expanded) {
   var actions = document.createElement('div');
   actions.className = 'pf-dl-queue-row-actions';
   row.appendChild(actions);
-  if (batch.gallery && (batch.allOriginals || batch.targets?.some(function (target) { return target.photoId; }))) {
+  if (hasRepeat(batch)) {
     var repeat = makeDownloadReviewButton('Download again');
     repeat.setAttribute('aria-label', 'Download again: ' + batch.title);
     repeat.dataset.repeatDownload = batch.historyKey;
-    repeat.disabled = Boolean(batch.key && (activeDownloadBatch?.key === batch.key ||
-      pendingDownloadBatches.some(function (entry) { return entry.key === batch.key; })));
+    repeat.disabled = isRepeatQueued(batch);
     actions.appendChild(repeat);
   }
   if (!batch.failures?.length) return row;
@@ -467,14 +505,13 @@ function makeDownloadHistoryRow(batch, expanded) {
   details.append(summary, list);
   content.appendChild(details);
 
-  if (batch.gallery && batch.failures.some(function (failure) { return failure.photoId; })) {
+  if (hasRetry(batch)) {
     var button = document.createElement('button');
     button.type = 'button';
     button.textContent = 'Retry failed';
     button.setAttribute('aria-label', 'Retry failed photos in ' + batch.title);
     button.dataset.retryDownload = batch.historyKey;
-    button.disabled = activeDownloadBatch?.retryOf === batch.historyKey ||
-      pendingDownloadBatches.some(function (entry) { return entry.retryOf === batch.historyKey; });
+    button.disabled = isRetryQueued(batch);
     actions.prepend(button);
   }
   return row;
@@ -574,7 +611,7 @@ function renderDownloadHistory() {
   var more = document.getElementById('pf-btn-dl-show-more-history');
   var empty = document.getElementById('pf-dl-history-empty');
   var count = downloadBatchHistory.length;
-  section.hidden = !section.closest('#pf-download-dialog') && !downloadHistoryOpen && !count;
+  section.hidden = !downloadHistoryOpen && !count;
   clear.disabled = !count;
   search.hidden = !count;
 
@@ -597,14 +634,6 @@ function renderDownloadHistory() {
 }
 
 function closeDownloadHistory() {
-  var dialog = document.getElementById('pf-download-dialog');
-  if (dialog?.open) {
-    var bar = document.getElementById('pf-grid-download-bar');
-    dialog.close();
-    dialog.before(bar);
-    updateGridDownloadBar();
-    return;
-  }
   downloadHistoryOpen = false;
   downloadPanelMinimized = true;
   updateGridDownloadBar();
@@ -1341,8 +1370,6 @@ async function startNextDownloadBatch(keepCancelFocus = false) {
       startNextDownloadBatch(restoreFocus);
     } else if (downloadQueueNeedsResume && pauseFocus) {
       document.getElementById('pf-btn-dl-resume')?.focus();
-    } else if (pauseFocus && cancelButton?.closest('#pf-download-dialog[open]')) {
-      document.getElementById('pf-btn-dl-close-history')?.focus();
     } else if (restoreFocus && isGridOpen) {
       document.getElementById('pf-btn-select-all')?.focus();
     } else if (restoreFocus && isLightboxOpen) {

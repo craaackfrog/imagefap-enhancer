@@ -44,7 +44,6 @@ const batchDownloadMarkup = `
     </div>
   </div>
 </section>
-<dialog id="pf-download-dialog" aria-label="Queue &amp; History"></dialog>
 `;
 
 const body_inject = `

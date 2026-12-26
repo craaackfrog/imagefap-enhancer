@@ -389,7 +389,7 @@ function toAbsoluteUrl(url) {
       applySiteTheme, applyDensity, applyGutterGap, applyProfileWallpaperMaskPreference,
       // Base64 fallbacks are local, so this never requests an external fallback asset.
       initPFGulabooImageFallbacks,
-      dispatchPageCleaners, buildHeader, initGalleryListeners, setupMenuCommands, buildGridModalDOM, setupDownloadDialog, setupPalette,
+      dispatchPageCleaners, buildHeader, initGalleryListeners, setupMenuCommands, buildGridModalDOM, setupPalette,
       setupGridDownloadEvents, restoreDownloadRecovery, watchDownloadHistory, initDOMDeduplicator, updateGalleryColspan,
       cleanGalleryTitles, rearrangeGalleryLayout,
     ].forEach(function (step) {

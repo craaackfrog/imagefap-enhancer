@@ -1,0 +1,94 @@
+// ===================== [PALETTE: QUEUE AND HISTORY] =====================
+// The download queue and history as a page of the palette. Each download opens a page with its actions.
+
+function getQueueDownloadRow(batch) {
+  var isActive = batch === activeDownloadBatch;
+  var sub = isActive ? (downloadPauseRequested ? 'Pausing…' : downloadStatusLabel) : describeQueuedDownload(batch);
+  var eta = isActive ? document.getElementById('pf-dl-eta')?.textContent : '';
+  return {
+    id: 'queue-' + batch.id, icon: batch.paused ? 'pause' : 'save', title: batch.title, sub: sub, words: batch.destination, view: 'download',
+    detail: (isActive ? [batch.transferStatus, eta, batch.destination] : [sub]).filter(Boolean).join(' · '),
+  };
+}
+
+function getHistoryDownloadRow(record) {
+  var date = Number.isFinite(record.completedAt) ? new Date(record.completedAt) : null;
+  return {
+    id: 'history-' + record.historyKey, icon: record.failures.length ? 'info' : 'check', title: record.title, words: record.destination, view: 'download',
+    sub: [record.summary, date?.toLocaleDateString(undefined, { dateStyle: 'medium' })].filter(Boolean).join(' · '),
+    detail: [record.summary, date?.toLocaleString(), record.destination].filter(Boolean).join(' · '),
+  };
+}
+
+function readDownloadGroups() {
+  var groups = [];
+  if (activeDownloadBatch) groups.push(['Downloading', [getQueueDownloadRow(activeDownloadBatch)]]);
+  var waiting = pendingDownloadBatches.map(getQueueDownloadRow);
+  if (downloadQueueNeedsResume && !activeDownloadBatch && waiting.length) waiting.unshift(getResumeRow());
+  groups.push(['Waiting', waiting.length ? waiting : [{ id: 'no-queue', icon: 'save', title: 'No galleries waiting', isEmpty: true }]]);
+
+  var isArmed = PALETTE.armed === 'clear-history';
+  groups.push(['Download history', downloadBatchHistory.length ? [{
+    id: 'clear-history', icon: 'x', title: isArmed ? 'Clear all history?' : 'Clear history', sub: isArmed ? 'Press again to confirm' : 'The files stay',
+    detail: 'Forgets every finished download. The files on your computer stay.', words: 'delete downloads', isDanger: true,
+    action: isArmed ? 'Yes, clear' : 'Clear', run: function () { confirmPaletteItem('clear-history', clearDownloadHistory); },
+  }].concat(downloadBatchHistory.map(getHistoryDownloadRow)) : [{ id: 'no-history', icon: 'check', title: 'No gallery downloads yet', isEmpty: true }]]);
+  return groups;
+}
+
+function getResumeRow() {
+  return { id: 'resume', icon: 'play', title: 'Resume downloads', sub: 'The queue is paused', action: 'Resume', run: resumeDownloadQueue };
+}
+
+// The page of one download, or null when it is no longer there.
+function readDownloadActions(id) {
+  var batch = [activeDownloadBatch].concat(pendingDownloadBatches).find(function (entry) { return entry && 'queue-' + entry.id === id; });
+  var record = batch ? null : downloadBatchHistory.find(function (entry) { return 'history-' + entry.historyKey === id; });
+  var download = batch || record;
+  if (!download) return null;
+
+  var rows = [];
+  var add = function (icon, title, run, detail) {
+    rows.push({ id: title, icon: icon, title: title, sub: download.title, detail: detail, action: title, run: run });
+  };
+  if (batch && batch === activeDownloadBatch) {
+    if (!downloadPauseRequested) add('pause', 'Pause', requestDownloadPause, 'Stops after the current file. The rest of the queue waits too.');
+    if (downloadPanelMinimized) {
+      add('rows', 'Show progress', function () { closePalette(); downloadPanelMinimized = false; updateGridDownloadBar(); }, 'Brings back the progress panel in the corner.');
+    }
+    add('x', 'Cancel', cancelActiveDownload, 'Stops this gallery. Photos already saved stay.');
+  } else if (batch) {
+    if (batch.paused && downloadQueueNeedsResume) add('play', 'Resume', resumeDownloadQueue);
+    if (canDownloadNext(batch)) add('save', 'Download next', function () { downloadNext(batch); }, 'Moves this gallery to the front of the queue.');
+    add('x', batch.paused ? 'Cancel' : 'Remove', function () { removeQueuedDownload(batch); }, batch.paused ? 'Stops this gallery. Photos already saved stay.' : 'Takes this gallery out of the queue.');
+  } else {
+    var enqueue = function (start) { return function () { start(record.historyKey); leavePaletteView(); }; };
+    if (hasRetry(record) && !isRetryQueued(record)) add('reset', 'Retry failed', enqueue(retryFailedDownload), 'Downloads only the photos that failed.');
+    if (hasRepeat(record) && !isRepeatQueued(record)) add('save', 'Download again', enqueue(repeatGalleryDownload), 'Downloads every photo again, also the ones already saved.');
+  }
+  var galId = download.gallery?.galId;
+  if (/^[1-9]\d*$/.test(galId)) add('images', 'Open gallery', function () { openInNewTab('https://www.imagefap.com/gallery/' + galId); }, 'Opens in a new tab.');
+
+  var groups = [['Download', rows]];
+  if (record?.failures.length) {
+    groups.push(['Failed photos', record.failures.map(function (failure) {
+      var row = { id: 'photo-' + failure.key, icon: 'info', title: 'Photo ' + (failure.index + 1).toLocaleString(), sub: failure.reason };
+      if (!/^\d+$/.test(failure.photoId)) return row;
+      return Object.assign(row, { action: 'Open photo', run: function () { openInNewTab(getNativeGalleryPhotoUrl({ photoId: failure.photoId, galId: galId })); } });
+    })]);
+  }
+  return groups;
+}
+
+function openInNewTab(url) {
+  window.open(url, '_blank', 'noopener');
+}
+
+// Follows the queue while its pages are open. The selection stays on its row when rows come and go.
+function refreshPaletteDownloads() {
+  if (!PALETTE.open || PALETTE.pressed || !['downloads', 'download'].includes(PALETTE.view)) return;
+  var selected = PALETTE.items[PALETTE.index]?.id;
+  renderPalette();
+  var index = PALETTE.items.findIndex(function (item) { return item.id === selected; });
+  if (index >= 0 && index !== PALETTE.index) movePalette(index, true);
+}

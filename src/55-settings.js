@@ -1,4 +1,4 @@
-// ===================== [MENU COMMANDS & DOWNLOAD DIALOG] =====================
+// ===================== [MENU COMMANDS & DOWNLOAD STATUS] =====================
 
 function setupMenuCommands() {
   if (typeof GM_registerMenuCommand === 'undefined') return;
@@ -21,26 +21,7 @@ function updateToolsDownloadStatus() {
   else if (batch) label = 'Preparing download…';
 
   downloadStatusLabel = label;
-}
-
-function openDownloadDialog() {
-  var dialog = document.getElementById('pf-download-dialog');
-  var bar = document.getElementById('pf-grid-download-bar');
-  if (!dialog || !bar || dialog.open) return;
-
-  restorePersistentDownloadHistory();
-  resetDownloadHistorySearch();
-  dialog.showModal();
-  dialog.appendChild(bar);
-  updateGridDownloadBar();
-  document.getElementById('pf-btn-dl-close-history')?.focus();
-}
-
-function setupDownloadDialog() {
-  document.getElementById('pf-download-dialog')?.addEventListener('cancel', function (e) {
-    e.preventDefault();
-    closeDownloadHistory();
-  });
+  refreshPaletteDownloads();
 }
 
 function requestDownloadPause() {

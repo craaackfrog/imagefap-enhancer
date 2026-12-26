@@ -64,28 +64,6 @@
     display: block;
     animation: pfDownloadAppear 0.2s ease-out;
 }
-#pf-download-dialog {
-    width: min(640px, calc(100% - 32px));
-    max-width: none;
-    max-height: none;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    overflow: visible;
-    pointer-events: auto;
-}
-#pf-download-dialog::backdrop {
-    background: #10121a99;
-    backdrop-filter: blur(3px);
-}
-#pf-download-dialog #pf-grid-download-bar {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    max-height: calc(100dvh - 32px);
-    overscroll-behavior: contain;
-}
-#pf-download-dialog .pf-btn-dl-queue { display: none !important; }
 #pf-grid-download-bar::before {
     content: '';
     position: absolute;
@@ -216,10 +194,6 @@
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-}
-#pf-download-dialog .pf-dl-queue-details {
-    max-height: none;
-    overflow: visible;
 }
 
 .pf-dl-review input { margin: 0; accent-color: var(--if-color-primary); }

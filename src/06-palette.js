@@ -2,7 +2,7 @@
 // ===================== [COMMAND PALETTE] =====================
 // Shift+Space. The home of every setting and shortcut: changes apply and save at once.
 
-const PALETTE = { open: false, view: null, items: [], index: 0, armed: false, dragging: false, returnTo: {}, returnFocus: null };
+const PALETTE = { open: false, view: null, items: [], index: 0, armed: '', dragging: false, pressed: false, target: '', returnTo: {}, returnFocus: null };
 var pfDebugBlur = GM_getValue('pfDebugBlur', false) === true;
 var pfDebugBlurPx = Number(GM_getValue('pfDebugBlurPx', 16)) || 16;
 var downloadStatusLabel = '';
@@ -48,7 +48,7 @@ function resetPreferences() {
 // A row has one control: `on` (switch), `min` (slider), `options` (segment), `colors` (swatches) or `view` (opens a page).
 // Those with a value also have `set`. Any other row has `run`, and `leaves` closes the palette first.
 
-const PALETTE_VIEWS = { settings: { title: 'Settings' }, font: { title: 'Font', parent: 'settings' }, logo: { title: 'Logo font', parent: 'settings' } };
+const PALETTE_VIEWS = { settings: { title: 'Settings' }, font: { title: 'Font', parent: 'settings' }, logo: { title: 'Logo font', parent: 'settings' }, downloads: { title: 'Queue and history' }, download: { title: 'Download', parent: 'downloads' } };
 
 function readRootGroups() {
   var signedIn = Boolean(document.querySelector(HEADER_TABLE + ' a[href*="logout.php"]'));
@@ -58,7 +58,7 @@ function readRootGroups() {
   return [
     ['Commands', [
       { id: 'settings', icon: 'settings', title: 'Settings', sub: 'Appearance, viewer, downloads', detail: 'Every setting, by section. You can also type its name from here.', words: 'preferences options', view: 'settings' },
-      { id: 'queue', icon: 'save', title: 'Download queue', sub: downloadStatusLabel || 'Queue and history', words: 'downloads history', leaves: true, action: 'Open', run: openDownloadDialog },
+      { id: 'queue', icon: 'save', title: 'Queue and history', sub: downloadStatusLabel || 'Gallery downloads', detail: 'What is downloading, what waits and what is done. You can also type the name of a gallery from here.', words: 'waiting', view: 'downloads' },
       getDebugBlurRow(),
       Object.assign(getInfoRow(), { title: 'Info' }),
     ]],
@@ -160,8 +160,9 @@ function readSettingsGroups() {
         set: function (v) { pfDebugBlurPx = v; GM_setValue('pfDebugBlurPx', v); applyDebugBlur(); },
       },
       {
-        id: 'reset', icon: 'reset', title: PALETTE.armed ? 'Reset all settings?' : 'Reset settings', sub: PALETTE.armed ? 'Press again to confirm' : 'Back to the defaults', detail: 'Puts every setting back to its default. Fonts you added stay.', words: 'defaults',
-        isDanger: true, action: PALETTE.armed ? 'Yes, reset' : 'Reset', run: confirmReset,
+        id: 'reset', icon: 'reset', title: PALETTE.armed === 'reset' ? 'Reset all settings?' : 'Reset settings', sub: PALETTE.armed === 'reset' ? 'Press again to confirm' : 'Back to the defaults', detail: 'Puts every setting back to its default. Fonts you added stay.', words: 'defaults',
+        isDanger: true, action: PALETTE.armed === 'reset' ? 'Yes, reset' : 'Reset',
+        run: function () { confirmPaletteItem('reset', function () { resetPreferences(); showToast('Settings are back to the defaults.'); }); },
       },
     ]],
     ['Info', [getInfoRow()]],
@@ -188,11 +189,11 @@ function readFontGroups(view) {
   ];
 }
 
-function confirmReset() {
-  PALETTE.armed = !PALETTE.armed;
-  if (PALETTE.armed) return;
-  resetPreferences();
-  showToast('Settings are back to the defaults.');
+// The first press asks, the second one runs. Moving to another row takes the question back.
+function confirmPaletteItem(id, run) {
+  var isConfirmed = PALETTE.armed === id;
+  PALETTE.armed = isConfirmed ? '' : id;
+  if (isConfirmed) run();
 }
 
 function readPaletteGroups() {
@@ -204,7 +205,12 @@ function readPaletteGroups() {
   if (!words.length) {
     var parent = PALETTE_VIEWS[PALETTE_VIEWS[PALETTE.view].parent];
     var back = { id: 'back', icon: 'back', title: 'Back', sub: parent ? parent.title : 'Commands', action: 'Back', run: leavePaletteView };
-    return [['', [back]]].concat(PALETTE.view === 'settings' ? readSettingsGroups() : readFontGroups(PALETTE.view));
+    var page = PALETTE.view === 'settings' ? readSettingsGroups() : PALETTE.view === 'downloads' ? readDownloadGroups()
+      : PALETTE.view === 'download' ? readDownloadActions(PALETTE.target) : readFontGroups(PALETTE.view);
+    if (page) return [['', [back]]].concat(page);
+    PALETTE.view = 'downloads';
+    PALETTE.index = 1;
+    return readPaletteGroups();
   }
 
   // A search covers the settings from anywhere. A row that is also a command shows once.
@@ -218,7 +224,16 @@ function readPaletteGroups() {
       var text = [group[0], item.title, item.sub, item.words].concat(names).join(' ').toLowerCase();
       return words.every(function (word) { return text.includes(word); });
     })];
-  }).filter(function (group) { return group[1].length; });
+  });
+  // Outside their page, downloads match by name and folder only, so "photos" does not list the whole history.
+  var isInDownloads = PALETTE.view === 'downloads' || PALETTE.view === 'download';
+  var downloads = readDownloadGroups().map(function (group) {
+    return [group[0], group[1].filter(function (item) {
+      var text = [item.title, item.words, isInDownloads ? item.sub : ''].join(' ').toLowerCase();
+      return !item.isEmpty && words.every(function (word) { return text.includes(word); });
+    })];
+  });
+  groups = (isInDownloads ? downloads.concat(groups) : groups.concat(downloads)).filter(function (group) { return group[1].length; });
   if (!commandsOnly) {
     groups.push(['Search', [{ id: 'search', icon: 'search', title: 'Search ImageFap for "' + query + '"', sub: 'Galleries', leaves: true, action: 'Search', run: function () { searchImageFap(query); } }]]);
   }
@@ -314,7 +329,7 @@ function buildPalette() {
   root.querySelector('.ife-pal-back').addEventListener('click', stepOutOfPalette);
   root.querySelector('#ife-pal-input').addEventListener('input', function () {
     PALETTE.index = 0;
-    PALETTE.armed = false;
+    PALETTE.armed = '';
     root.classList.remove('drill');
     list.scrollTop = 0;
     renderPalette();
@@ -351,13 +366,19 @@ function buildPalette() {
     focusPaletteInput();
   });
 
+  // The queue does not redraw under a pressed pointer, or the click would be lost.
+  root.addEventListener('pointerdown', function () { PALETTE.pressed = true; });
+  root.addEventListener('click', function () { setTimeout(refreshPaletteDownloads); });
   list.addEventListener('pointerdown', function (e) {
     if (!e.target.matches('.ife-range')) return;
     movePalette(Number(e.target.closest('.ife-row').dataset.index), true);
     PALETTE.dragging = true;
   });
   ['pointerup', 'pointercancel'].forEach(function (type) {
-    window.addEventListener(type, function () { PALETTE.dragging = false; }, true);
+    window.addEventListener(type, function () {
+      PALETTE.dragging = false;
+      PALETTE.pressed = false;
+    }, true);
   });
   list.addEventListener('input', function (e) {
     var index = Number(e.target.closest('.ife-row').dataset.index);
@@ -406,7 +427,7 @@ function renderPalette() {
     return (group[0] ? '<div class="ife-section">' + group[0] + '</div>' : '') + group[1].map(function (item) {
       if (item.hasOwnFont) loadFont(item.font);
       var title = item.hasOwnFont ? ' own-font" style="--row-font: ' + escapeIfeHtml(item.font.stack) + '; font-weight: ' + (item.font.weight || 600) : '';
-      return '<div class="ife-row' + (item.isDanger && PALETTE.armed ? ' armed' : '') + '" role="option" id="ife-row-' + i + '" data-index="' + (i++) + '">' +
+      return '<div class="ife-row' + (PALETTE.armed === item.id ? ' armed' : '') + '" role="option" id="ife-row-' + i + '" data-index="' + (i++) + '">' +
         '<span class="ife-row-ico">' + ifeIcon(item.icon) + '</span>' +
         '<span class="ife-row-txt"><span class="ife-row-title' + title + '">' + escapeIfeHtml(item.title) + '</span>' + (item.sub ? '<span class="ife-row-sub">' + escapeIfeHtml(item.sub) + '</span>' : '') + '</span>' +
         '<span class="ife-row-end">' + renderPaletteControl(item) + '</span></div>';
@@ -419,8 +440,8 @@ function renderPalette() {
 function movePalette(index, keepScroll) {
   var root = document.getElementById('ife-palette');
   PALETTE.index = index;
-  if (PALETTE.armed && PALETTE.items[index]?.id !== 'reset') {
-    PALETTE.armed = false;
+  if (PALETTE.armed && PALETTE.items[index]?.id !== PALETTE.armed) {
+    PALETTE.armed = '';
     renderPalette();
     return;
   }
@@ -463,7 +484,7 @@ function renderPaletteDetail() {
     var text = item.detail || item.sub;
     detail.innerHTML = '<div class="ife-pal-title">' + escapeIfeHtml(item.title) + '</div>' + (text ? '<p>' + escapeIfeHtml(text) + '</p>' : '') +
       (item.font ? renderFontPreview(item.font, PALETTE.view === 'logo' || item.id === 'logo') : item.preview ? PALETTE_PREVIEWS[item.preview]() : '') +
-      (item.action ? '<div class="ife-pal-controls"><button type="button" class="ife-btn' + (item.isDanger && PALETTE.armed ? ' danger' : '') + '" tabindex="-1" data-run>' + item.action + '</button></div>' : '');
+      (item.action ? '<div class="ife-pal-controls"><button type="button" class="ife-btn' + (PALETTE.armed === item.id ? ' danger' : '') + '" tabindex="-1" data-run>' + item.action + '</button></div>' : '');
   }
 }
 
@@ -492,7 +513,10 @@ function nudgePaletteItem(item, by, wraps) {
 
 function runPaletteItem(item) {
   if (!item || item.min !== undefined) return;
-  if (item.view) return openPaletteView(item.view);
+  if (item.view) {
+    if (item.view === 'download') PALETTE.target = item.id;
+    return openPaletteView(item.view);
+  }
   if (item.isInfo || item.isForm) {
     // On a phone the detail pane takes the place of the list.
     document.getElementById('ife-palette').classList.add('drill');
@@ -502,8 +526,11 @@ function runPaletteItem(item) {
   if (isAdjustable(item)) return nudgePaletteItem(item, 1, true);
   if (item.leaves) closePalette();
   if (item.on !== undefined) item.set(!item.on);
-  else item.run();
-  if (PALETTE.open) renderPalette();
+  else item.run?.();
+  if (PALETTE.open) {
+    renderPalette();
+    focusPaletteInput();
+  }
 }
 
 function openPaletteView(view) {
@@ -547,6 +574,7 @@ function focusPaletteInput() {
 function openPalette() {
   if (PALETTE.open || document.querySelector('dialog[open]')) return;
   buildPalette();
+  restorePersistentDownloadHistory();
   PALETTE.open = true;
   PALETTE.returnFocus = document.activeElement;
   renderPalette();
@@ -559,7 +587,7 @@ function closePalette() {
   var root = document.getElementById('ife-palette');
   var input = root.querySelector('#ife-pal-input');
   PALETTE.open = false;
-  PALETTE.armed = false;
+  PALETTE.armed = '';
   if (input.value) PALETTE.index = 0;
   input.value = '';
   root.classList.remove('drill');
