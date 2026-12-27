@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.19.0
+// @version      0.19.1
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -49,111 +49,293 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 
+// enhancer-ui 0.2.1 sha256:845f1ab676029d6219efb6b652935138492bdf236380d53613ef2f0809218783 Generated file: edit the enhancer-ui repo instead.
+const DS = (() => {
+const VERSION = '0.2.1';
+const CSS = `
+:root {
+  /* User settings. Set them from JS: root.style.setProperty('--ds-accent', value) */
+  --ds-accent: #f97316;              /* presets: #f97316 #ff24af #22d3ee #a78bfa */
+  --ds-on-accent: #111;
+  --ds-font: system-ui, sans-serif;  /* always keep the fallbacks */
+  --ds-mo: 1;                        /* motion multiplier: 100 / speed percent (200% speed = .5) */
+  --ds-blur: 12px;
+
+  /* Accent surfaces: always derived, never typed by hand */
+  --ds-accent-soft: color-mix(in srgb, var(--ds-accent) 14%, transparent);  /* current page, drop target */
+  --ds-accent-sel: color-mix(in srgb, var(--ds-accent) 22%, transparent);   /* selected row, switch on, chip on */
+  --ds-accent-line: color-mix(in srgb, var(--ds-accent) 60%, transparent);  /* border of anything "on" */
+
+  /* Neutrals */
+  --ds-bg-input: #0f0f14;
+  --ds-bg-0: #0f0f0f;
+  --ds-bg-1: #161616;
+  --ds-bg-2: #1a1a1a;
+  --ds-bg-3: #262626;
+  --ds-bg-media: #0a0a0c;
+  --ds-bg-dialog: #17171d;
+  --ds-line-1: #2a2a2a;
+  --ds-line-2: #333;
+  --ds-line-3: #3a3a3a;
+  --ds-line-glass: rgba(255, 255, 255, .10);
+  --ds-line-glass-strong: rgba(255, 255, 255, .14);
+  --ds-text-0: #fff;
+  --ds-text-1: #ddd;
+  --ds-text-2: #bbb;
+  --ds-text-3: #9a9aa6;
+  --ds-text-4: #888;
+  --ds-text-5: #666;
+
+  /* White veils: fills that sit on glass or on the page */
+  --ds-veil-1: rgba(255, 255, 255, .04);  /* card, tile */
+  --ds-veil-2: rgba(255, 255, 255, .08);  /* hover, quiet pill */
+  --ds-veil-3: rgba(255, 255, 255, .12);  /* bar track */
+
+  /* Glass surfaces */
+  --ds-glass-panel: rgba(18, 18, 18, .97);  /* command palette */
+  --ds-glass-menu: rgba(18, 18, 22, .96);   /* dropdowns */
+  --ds-glass-card: rgba(18, 18, 22, .78);   /* detail card, sidebar */
+  --ds-glass-bar: rgba(24, 24, 28, .78);    /* sticky search bar */
+  --ds-glass-btn: rgba(16, 16, 19, .85);    /* round buttons over media */
+  --ds-glass-tip: rgba(20, 20, 26, .97);    /* tooltip */
+
+  /* Semantic */
+  --ds-pink: #f472b6;                       /* favorites only */
+  --ds-pink-tint: rgba(236, 72, 153, .20);
+  --ds-gold: #facc15;                       /* the "+1" next to a star */
+  --ds-error-bg: #7f1d1d;
+  --ds-error-line: #ef4444;
+  --ds-error-icon: #fecaca;
+  --ds-error-text: #fca5a5;                 /* inline error text */
+
+  /* Category colors: only for content types, only through --tc (see .ds-tag) */
+  --ds-cat-1: #ffdf80;
+  --ds-cat-2: #ff99c7;
+  --ds-cat-3: #d258ff;
+  --ds-cat-4: #4aff26;
+  --ds-cat-5: #ff9000;
+  --ds-cat-6: #ff3b3b;
+
+  /* Radius */
+  --ds-r-pill: 999px;
+  --ds-r-card: 20px;    /* floating detail card, dropdown under the search bar */
+  --ds-r-sheet: 18px;   /* bottom sheets, top corners only */
+  --ds-r-box: 16px;     /* media stage, menus, sidebar, page cards, dialog */
+  --ds-r-panel: 14px;   /* command palette, inner cards */
+  --ds-r-lg: 12px;      /* thumbnails, toasts, text fields */
+  --ds-r-md: 10px;      /* menu items, tooltips, bar rows */
+  --ds-r-sm: 8px;       /* buttons, icon boxes, sidebar rows */
+  --ds-r-key: 6px;      /* keyboard keys */
+
+  /* Elevation */
+  --ds-shadow-panel: 0 24px 64px rgba(0, 0, 0, .8);
+  --ds-shadow-media: 0 0 0 1px rgba(255, 255, 255, .14), 0 32px 80px rgba(0, 0, 0, .65);
+  --ds-shadow-card: 0 8px 24px rgba(0, 0, 0, .5), 0 24px 60px rgba(0, 0, 0, .5);
+  --ds-shadow-bar: 0 12px 40px rgba(0, 0, 0, .5);
+  --ds-shadow-tip: 0 8px 24px rgba(0, 0, 0, .5);
+
+  /* Motion: one easing, five durations */
+  --ds-ease: cubic-bezier(.16, 1, .3, 1);
+  --ds-t-tap: calc(120ms * var(--ds-mo));
+  --ds-t-hover: calc(180ms * var(--ds-mo));
+  --ds-t-enter: calc(300ms * var(--ds-mo));
+  --ds-t-move: calc(450ms * var(--ds-mo));
+  --ds-t-celebrate: calc(700ms * var(--ds-mo));
+
+  /* Density */
+  --ds-row-h: 56px;
+  --ds-head-h: 26px;
+  --ds-btn-h: 34px;
+  --ds-tile-w: 190px;
+  --ds-card-w: min(400px, 92vw);
+  --ds-card-gap: 16px;
+
+  /* Layers */
+  --ds-z-top: 2147483647;
+}
+/* .ds-root goes on the outermost element of each piece of UI. */
+.ds-root, .ds-root * { font-family: var(--ds-font) !important; box-sizing: border-box; }
+.ds-root :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
+
+/* Reduced motion: the system preference, or .ds-reduce-motion on the html element. */
+@media (prefers-reduced-motion: reduce) {
+  .ds-root, .ds-root * { transition: none !important; animation: none !important; }
+}
+.ds-reduce-motion .ds-root, .ds-reduce-motion .ds-root * { transition: none !important; animation: none !important; }
+/* Key cap, and the footer of a panel: groups of keys, each followed by what they do. */
+.ds-kbd {
+  display: inline-grid; place-items: center; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--ds-r-key);
+  background: var(--ds-bg-3); border: 1px solid var(--ds-line-2); border-bottom-width: 2px; color: var(--ds-text-1); font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1;
+}
+.ds-panel-foot {
+  flex: none; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px;
+  border-top: 1px solid var(--ds-line-1); font-size: 12px; color: var(--ds-text-4);
+}
+.ds-hints { display: inline-flex; align-items: center; gap: 14px; }
+.ds-hint { display: inline-flex; align-items: center; gap: 6px; }
+/* Tooltip: one shared element. [popover] beats the browser's own popover styles. */
+.ds-tip, .ds-tip[popover] {
+  position: fixed; inset: auto; z-index: var(--ds-z-top); box-sizing: border-box; width: max-content; max-width: 240px; height: auto; margin: 0; padding: 7px 11px;
+  border-radius: var(--ds-r-md); background: var(--ds-glass-tip); border: 1px solid var(--ds-line-glass); box-shadow: var(--ds-shadow-tip);
+  color: var(--ds-text-0); font-size: 12.5px; font-weight: 500; line-height: 1.35; text-align: center; overflow-wrap: anywhere;
+  pointer-events: none; visibility: hidden; opacity: 0; transition: opacity var(--ds-t-hover);
+}
+.ds-tip.show { visibility: visible; opacity: 1; }
+`;
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+// Fills a .ds-panel-foot. Each side is a list of [keys, label], such as [['Esc'], 'Close'].
+function footer(node, left, right) {
+  const side = (hints) => {
+    const group = el('span', 'ds-hints');
+    hints.forEach(([keys, label]) => {
+      const hint = el('span', 'ds-hint');
+      keys.forEach((k) => hint.appendChild(el('kbd', 'ds-kbd', k)));
+      hint.append(label);
+      group.appendChild(hint);
+    });
+    return group;
+  };
+  node.replaceChildren(side(left), side(right));
+}
+const TIP = { node: null, text: null, host: null, timer: 0 };
+
+function hideTip() {
+  clearTimeout(TIP.timer);
+  TIP.host = null;
+  if (!TIP.node) return;
+  TIP.node.classList.remove('show');
+  if (TIP.node.hidePopover) { try { TIP.node.hidePopover(); } catch (e) { /* already closed */ } }
+}
+
+function showTip(host, attr) {
+  const text = host.getAttribute(attr);
+  if (!text || !host.isConnected) return;
+  if (!TIP.node) {
+    TIP.node = el('div', 'ds-tip ds-root');
+    TIP.node.setAttribute('popover', 'manual');
+    TIP.node.setAttribute('aria-hidden', 'true'); // the control has its own label
+    TIP.text = TIP.node.appendChild(document.createTextNode(''));
+  }
+  const n = TIP.node;
+  if (!n.isConnected) document.body.appendChild(n);
+  TIP.text.data = text; // Realbooru watches the page for added nodes; new text in the same node is not one
+  // The top layer keeps it above everything, also when a video is full screen.
+  if (n.showPopover) { try { n.showPopover(); } catch (e) { /* older browser: the z-index has to do */ } }
+  const r = host.getBoundingClientRect(), width = document.documentElement.clientWidth;
+  const above = r.top - n.offsetHeight - 8;
+  n.style.left = Math.max(8, Math.min(r.left + r.width / 2 - n.offsetWidth / 2, width - n.offsetWidth - 8)) + 'px';
+  n.style.top = (above >= 8 ? above : r.bottom + 8) + 'px';
+  n.classList.add('show');
+}
+
+// Shows the text of the attribute after 400ms of mouse hover or keyboard focus. Call it once; not for touch layouts.
+function bindTips(attr) {
+  const aim = (target) => {
+    const host = target && target.closest ? target.closest('[' + attr + ']') : null;
+    if (host === TIP.host) return;
+    hideTip();
+    if (!host) return;
+    TIP.host = host;
+    TIP.timer = setTimeout(() => showTip(host, attr), 400);
+  };
+  document.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') aim(e.target); }, true);
+  document.documentElement.addEventListener('pointerleave', hideTip);
+  document.addEventListener('focusin', (e) => { if (e.target.matches && e.target.matches('[' + attr + ']:focus-visible')) aim(e.target); }, true);
+  document.addEventListener('focusout', hideTip, true);
+  // Not 'scroll': a page that scrolls by itself under a still pointer would swallow the tooltip.
+  ['pointerdown', 'keydown', 'wheel'].forEach((t) => window.addEventListener(t, hideTip, { capture: true, passive: true }));
+}
+return { VERSION, CSS, el, footer, bindTips, hideTip };
+})();
+
 const head_inject = `
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="content-language" content="en">
 <style id="pf-godmode-styles">
-/* Every visual value lives here, copied from docs/design-system/ds-tokens.css. */
+${DS.CSS}
+/* Old names for the shared --ds-* tokens. The values live in src/02-enhancer-ui.js; new CSS uses the --ds-* names. */
 :root {
-  /* User settings. Set them from JS: root.style.setProperty('--ife-accent', value) */
-  --ife-accent: #f97316;              /* presets: #f97316 #ff24af #22d3ee #a78bfa */
-  --ife-on-accent: #111;
-  --ife-font: system-ui, sans-serif;  /* always keep the fallbacks */
-  --ife-mo: 1;                        /* motion multiplier: 100 / speed percent (200% speed = .5) */
-  --ife-blur: 12px;
-
-  /* Accent surfaces: always derived, never typed by hand */
-  --ife-accent-soft: color-mix(in srgb, var(--ife-accent) 14%, transparent);  /* current page, drop target */
-  --ife-accent-sel: color-mix(in srgb, var(--ife-accent) 22%, transparent);   /* selected row, switch on, chip on */
-  --ife-accent-line: color-mix(in srgb, var(--ife-accent) 60%, transparent);  /* border of anything "on" */
-
-  /* Neutrals */
-  --ife-bg-input: #0f0f14;
-  --ife-bg-0: #0f0f0f;
-  --ife-bg-1: #161616;
-  --ife-bg-2: #1a1a1a;
-  --ife-bg-3: #262626;
-  --ife-bg-media: #0a0a0c;
-  --ife-bg-dialog: #17171d;
-  --ife-line-1: #2a2a2a;
-  --ife-line-2: #333;
-  --ife-line-3: #3a3a3a;
-  --ife-line-glass: rgba(255, 255, 255, .10);
-  --ife-line-glass-strong: rgba(255, 255, 255, .14);
-  --ife-text-0: #fff;
-  --ife-text-1: #ddd;
-  --ife-text-2: #bbb;
-  --ife-text-3: #9a9aa6;
-  --ife-text-4: #888;
-  --ife-text-5: #666;
-
-  /* White veils: fills that sit on glass or on the page */
-  --ife-veil-1: rgba(255, 255, 255, .04);  /* card, tile */
-  --ife-veil-2: rgba(255, 255, 255, .08);  /* hover, quiet pill */
-  --ife-veil-3: rgba(255, 255, 255, .12);  /* bar track */
-
-  /* Glass surfaces */
-  --ife-glass-panel: rgba(18, 18, 18, .97);  /* command palette */
-  --ife-glass-menu: rgba(18, 18, 22, .96);   /* dropdowns */
-  --ife-glass-card: rgba(18, 18, 22, .78);   /* detail card, sidebar */
-  --ife-glass-bar: rgba(24, 24, 28, .78);    /* sticky search bar */
-  --ife-glass-btn: rgba(16, 16, 19, .85);    /* round buttons over media */
-  --ife-glass-tip: rgba(20, 20, 26, .97);    /* tooltip */
-
-  /* Semantic */
-  --ife-pink: #f472b6;                       /* favorites only */
-  --ife-pink-tint: rgba(236, 72, 153, .20);
-  --ife-gold: #facc15;                       /* the "+1" next to a star */
-  --ife-error-bg: #7f1d1d;
-  --ife-error-line: #ef4444;
-  --ife-error-icon: #fecaca;
-  --ife-error-text: #fca5a5;                 /* inline error text */
-
-  /* Category colors: only for content types, only through --tc (see the .ds-tag recipe) */
-  --ife-cat-1: #ffdf80;
-  --ife-cat-2: #ff99c7;
-  --ife-cat-3: #d258ff;
-  --ife-cat-4: #4aff26;
-  --ife-cat-5: #ff9000;
-  --ife-cat-6: #ff3b3b;
-
-  /* Radius */
-  --ife-r-pill: 999px;
-  --ife-r-card: 20px;    /* floating detail card, dropdown under the search bar */
-  --ife-r-sheet: 18px;   /* bottom sheets, top corners only */
-  --ife-r-box: 16px;     /* media stage, menus, sidebar, page cards, dialog */
-  --ife-r-panel: 14px;   /* command palette, inner cards */
-  --ife-r-lg: 12px;      /* thumbnails, toasts, text fields */
-  --ife-r-md: 10px;      /* menu items, tooltips, bar rows */
-  --ife-r-sm: 8px;       /* buttons, icon boxes, sidebar rows */
-  --ife-r-key: 6px;      /* keyboard keys */
-
-  /* Elevation */
-  --ife-shadow-panel: 0 24px 64px rgba(0, 0, 0, .8);
-  --ife-shadow-media: 0 0 0 1px rgba(255, 255, 255, .14), 0 32px 80px rgba(0, 0, 0, .65);
-  --ife-shadow-card: 0 8px 24px rgba(0, 0, 0, .5), 0 24px 60px rgba(0, 0, 0, .5);
-  --ife-shadow-bar: 0 12px 40px rgba(0, 0, 0, .5);
-  --ife-shadow-tip: 0 8px 24px rgba(0, 0, 0, .5);
-
-  /* Motion: one easing, five durations */
-  --ife-ease: cubic-bezier(.16, 1, .3, 1);
-  --ife-t-tap: calc(120ms * var(--ife-mo));
-  --ife-t-hover: calc(180ms * var(--ife-mo));
-  --ife-t-enter: calc(300ms * var(--ife-mo));
-  --ife-t-move: calc(450ms * var(--ife-mo));
-  --ife-t-celebrate: calc(700ms * var(--ife-mo));
-
-  /* Density */
-  --ife-row-h: 56px;
-  --ife-head-h: 26px;
-  --ife-btn-h: 34px;
-  --ife-tile-w: 190px;
-  --ife-card-w: min(400px, 92vw);
-  --ife-card-gap: 16px;
-
-  /* Layers */
-  --ife-z-top: 2147483647;
+  --ife-accent: var(--ds-accent);
+  --ife-on-accent: var(--ds-on-accent);
+  --ife-font: var(--ds-font);
+  --ife-mo: var(--ds-mo);
+  --ife-blur: var(--ds-blur);
+  --ife-accent-soft: var(--ds-accent-soft);
+  --ife-accent-sel: var(--ds-accent-sel);
+  --ife-accent-line: var(--ds-accent-line);
+  --ife-bg-input: var(--ds-bg-input);
+  --ife-bg-0: var(--ds-bg-0);
+  --ife-bg-1: var(--ds-bg-1);
+  --ife-bg-2: var(--ds-bg-2);
+  --ife-bg-3: var(--ds-bg-3);
+  --ife-bg-media: var(--ds-bg-media);
+  --ife-bg-dialog: var(--ds-bg-dialog);
+  --ife-line-1: var(--ds-line-1);
+  --ife-line-2: var(--ds-line-2);
+  --ife-line-3: var(--ds-line-3);
+  --ife-line-glass: var(--ds-line-glass);
+  --ife-line-glass-strong: var(--ds-line-glass-strong);
+  --ife-text-0: var(--ds-text-0);
+  --ife-text-1: var(--ds-text-1);
+  --ife-text-2: var(--ds-text-2);
+  --ife-text-3: var(--ds-text-3);
+  --ife-text-4: var(--ds-text-4);
+  --ife-text-5: var(--ds-text-5);
+  --ife-veil-1: var(--ds-veil-1);
+  --ife-veil-2: var(--ds-veil-2);
+  --ife-veil-3: var(--ds-veil-3);
+  --ife-glass-panel: var(--ds-glass-panel);
+  --ife-glass-menu: var(--ds-glass-menu);
+  --ife-glass-card: var(--ds-glass-card);
+  --ife-glass-bar: var(--ds-glass-bar);
+  --ife-glass-btn: var(--ds-glass-btn);
+  --ife-glass-tip: var(--ds-glass-tip);
+  --ife-pink: var(--ds-pink);
+  --ife-pink-tint: var(--ds-pink-tint);
+  --ife-gold: var(--ds-gold);
+  --ife-error-bg: var(--ds-error-bg);
+  --ife-error-line: var(--ds-error-line);
+  --ife-error-icon: var(--ds-error-icon);
+  --ife-error-text: var(--ds-error-text);
+  --ife-cat-1: var(--ds-cat-1);
+  --ife-cat-2: var(--ds-cat-2);
+  --ife-cat-3: var(--ds-cat-3);
+  --ife-cat-4: var(--ds-cat-4);
+  --ife-cat-5: var(--ds-cat-5);
+  --ife-cat-6: var(--ds-cat-6);
+  --ife-r-pill: var(--ds-r-pill);
+  --ife-r-card: var(--ds-r-card);
+  --ife-r-sheet: var(--ds-r-sheet);
+  --ife-r-box: var(--ds-r-box);
+  --ife-r-panel: var(--ds-r-panel);
+  --ife-r-lg: var(--ds-r-lg);
+  --ife-r-md: var(--ds-r-md);
+  --ife-r-sm: var(--ds-r-sm);
+  --ife-r-key: var(--ds-r-key);
+  --ife-shadow-panel: var(--ds-shadow-panel);
+  --ife-shadow-media: var(--ds-shadow-media);
+  --ife-shadow-card: var(--ds-shadow-card);
+  --ife-shadow-bar: var(--ds-shadow-bar);
+  --ife-shadow-tip: var(--ds-shadow-tip);
+  --ife-ease: var(--ds-ease);
+  --ife-t-tap: var(--ds-t-tap);
+  --ife-t-hover: var(--ds-t-hover);
+  --ife-t-enter: var(--ds-t-enter);
+  --ife-t-move: var(--ds-t-move);
+  --ife-t-celebrate: var(--ds-t-celebrate);
+  --ife-row-h: var(--ds-row-h);
+  --ife-head-h: var(--ds-head-h);
+  --ife-btn-h: var(--ds-btn-h);
+  --ife-tile-w: var(--ds-tile-w);
+  --ife-card-w: var(--ds-card-w);
+  --ife-card-gap: var(--ds-card-gap);
+  --ife-z-top: var(--ds-z-top);
 }
 
 /* =========================================================
@@ -7200,23 +7382,6 @@ img.pf-gulaboo-fallback {
 .ife-chip[aria-pressed="true"] { color: var(--ife-text-0) !important; border-color: var(--ife-accent-line); background: var(--ife-accent-sel) !important; }
 .ife-chip > i { width: 10px; height: 10px; border-radius: 50%; }
 
-.ife-kbd {
-  display: inline-grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  box-sizing: border-box;
-  border: 1px solid var(--ife-line-2);
-  border-bottom-width: 2px;
-  border-radius: var(--ife-r-key);
-  background: var(--ife-bg-3);
-  color: var(--ife-text-1);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-}
-
 .ife-switch {
   position: relative;
   flex: none;
@@ -7342,20 +7507,6 @@ img.pf-gulaboo-fallback {
   transition: background var(--ife-t-hover);
 }
 .ife-menu-row:hover { background: var(--ife-veil-2) !important; }
-
-.ife-tip {
-  position: fixed;
-  z-index: var(--ife-z-top);
-  max-width: 240px;
-  padding: 7px 11px;
-  border: 1px solid var(--ife-line-glass);
-  border-radius: var(--ife-r-md);
-  background: var(--ife-glass-tip);
-  box-shadow: var(--ife-shadow-tip);
-  color: var(--ife-text-0);
-  font: 500 12.5px/1.35 var(--ife-font);
-  pointer-events: none;
-}
 
 :is(.ife-icon-btn, .ife-btn, .ife-chip, .ife-seg > button, .ife-menu-row):focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
 
@@ -7510,9 +7661,6 @@ img.pf-gulaboo-fallback {
 .ife-font-form > p { min-height: 16px; margin: 0; color: var(--ife-error-text); }
 .ife-font-form > button { justify-self: start; }
 
-.ife-pal-foot { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--ife-line-1); color: var(--ife-text-4); font-size: 12px; }
-.ife-pal-foot .ife-kbd:not(:first-child) { margin-left: 6px; }
-
 /* ---------- Controls inside a row ---------- */
 .ife-row-end { flex: none; display: flex; align-items: center; gap: 10px; color: var(--ife-text-4); }
 .ife-row .ife-seg > button { min-width: 0; }
@@ -7578,7 +7726,7 @@ img.pf-gulaboo-fallback {
   .ife-pal-close { display: inline-flex; width: 44px; height: 44px; }
   .ife-pal-body { display: block; flex: 1; }
   .ife-pal-list { height: 100%; border-right: 0; }
-  .ife-pal-detail, .ife-pal-foot { display: none; }
+  .ife-pal-detail, .ds-panel-foot { display: none; }
   .ife-row { gap: 10px; }
   .ife-row .ife-range { width: 96px; }
   .drill :is(.ife-pal-list, .ife-pal-chip) { display: none; }
@@ -7804,7 +7952,7 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-search input { flex: 1; width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; box-shadow: none; background: transparent !important; color: var(--ife-text-0) !important; font: 400 17px/1 var(--ife-font) !important; }
 .ife-search input::placeholder { color: var(--ife-text-4); }
 .ife-search .ife-btn { height: 44px; padding: 0 24px; box-shadow: 0 0 24px color-mix(in srgb, var(--ife-accent) 35%, transparent); font-size: 14px; }
-.ife-search .ife-kbd { margin-right: 10px; }
+.ife-search .ds-kbd { margin-right: 10px; }
 
 /* =========================================================
    PAGE FRAME
@@ -8188,7 +8336,7 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 }
 </style>
 `;
-const IFE_VERSION = '0.19.0';
+const IFE_VERSION = '0.19.1';
 
 // ===================== [SHARED UI] =====================
 
@@ -8265,47 +8413,6 @@ function setIfeButton(button, label, icon) {
   button.setAttribute('aria-label', label);
   button.dataset.ifeTip = label;
   if (icon) button.innerHTML = ifeIcon(icon);
-}
-
-// One shared tooltip, for the mouse and for keyboard focus. Hosts carry data-ife-tip.
-function setupIfeTips() {
-  var tip = document.createElement('div');
-  tip.className = 'ife-tip';
-  tip.hidden = true;
-  document.documentElement.appendChild(tip);
-  var host = null;
-  var timer = null;
-
-  function hide() {
-    clearTimeout(timer);
-    host = null;
-    tip.hidden = true;
-  }
-  function show() {
-    if (!host?.isConnected) return hide();
-    tip.textContent = host.dataset.ifeTip;
-    tip.hidden = false;
-    var box = host.getBoundingClientRect();
-    var top = box.top - tip.offsetHeight - 8;
-    tip.style.top = (top < 8 ? box.bottom + 8 : top) + 'px';
-    tip.style.left = Math.max(8, Math.min(box.left + (box.width - tip.offsetWidth) / 2, document.documentElement.clientWidth - tip.offsetWidth - 8)) + 'px';
-  }
-  function aim(target) {
-    var next = target.closest?.('[data-ife-tip]') || null;
-    if (next === host) return;
-    hide();
-    if (!next) return;
-    host = next;
-    timer = setTimeout(show, 400);
-  }
-
-  document.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') aim(e.target); }, true);
-  document.documentElement.addEventListener('pointerleave', hide);
-  document.addEventListener('focusin', function (e) { if (e.target.matches('[data-ife-tip]:focus-visible')) aim(e.target); }, true);
-  document.addEventListener('focusout', hide, true);
-  ['pointerdown', 'keydown', 'wheel'].forEach(function (type) {
-    window.addEventListener(type, hide, { capture: true, passive: true });
-  });
 }
 
 // ===================== [COMMAND PALETTE] =====================
@@ -8601,7 +8708,7 @@ function renderPaletteInfo() {
 }
 
 function renderIfeKey(name) {
-  return '<kbd class="ife-kbd">' + name + '</kbd>';
+  return '<kbd class="ds-kbd">' + name + '</kbd>';
 }
 
 function escapeIfeHtml(text) {
@@ -8627,7 +8734,7 @@ function buildPalette() {
         <div class="ife-pal-list" id="ife-pal-list" role="listbox" aria-label="Results"></div>
         <div class="ife-pal-detail"></div>
       </div>
-      <div class="ife-pal-foot"><span></span><span>${renderIfeKey('Esc')} <span class="ife-pal-esc"></span></span></div>
+      <div class="ds-panel-foot"></div>
     </div>`;
   document.documentElement.appendChild(root);
   var list = root.querySelector('.ife-pal-list');
@@ -8728,7 +8835,6 @@ function renderPalette() {
   PALETTE.index = Math.min(PALETTE.index, Math.max(0, PALETTE.items.length - 1));
   chip.hidden = isSearching || !PALETTE.view;
   chip.textContent = PALETTE.view ? PALETTE_VIEWS[PALETTE.view].title : '';
-  root.querySelector('.ife-pal-esc').textContent = isSearching ? 'Clear' : PALETTE.view ? 'Back' : 'Close';
 
   var i = 0;
   var scroll = list.scrollTop;
@@ -8771,14 +8877,15 @@ function renderPaletteDetail() {
   var root = document.getElementById('ife-palette');
   var detail = root.querySelector('.ife-pal-detail');
   var item = PALETTE.items[PALETTE.index];
+  var isSearching = Boolean(root.querySelector('#ife-pal-input').value);
   var keys = [];
   if (item) {
     var enter = item.on !== undefined ? 'Toggle' : item.options || item.colors ? 'Next' : item.view || item.isForm ? 'Open' : item.action;
-    keys.push(renderIfeKey('&uarr;') + ' ' + renderIfeKey('&darr;') + ' Move');
-    if (isAdjustable(item) && !root.querySelector('#ife-pal-input').value) keys.push(renderIfeKey('&larr;') + ' ' + renderIfeKey('&rarr;') + ' Change');
-    if (enter) keys.push(renderIfeKey('Enter') + ' ' + enter);
+    keys.push([['\u2191', '\u2193'], 'Move']);
+    if (isAdjustable(item) && !isSearching) keys.push([['\u2190', '\u2192'], 'Change']);
+    if (enter) keys.push([['Enter'], enter]);
   }
-  root.querySelector('.ife-pal-foot > span').innerHTML = keys.join(' ');
+  DS.footer(root.querySelector('.ds-panel-foot'), keys, [[['Esc'], isSearching ? 'Clear' : PALETTE.view ? 'Back' : 'Close']]);
 
   if (!item) {
     detail.innerHTML = '';
@@ -8906,7 +9013,7 @@ function closePalette() {
 }
 
 function setupPalette() {
-  setupIfeTips();
+  DS.bindTips('data-ife-tip');
 
   // On window, in the capture phase, so an open palette keeps every key from the page below it.
   window.addEventListener('keydown', function (e) {
@@ -11049,7 +11156,7 @@ function createSearchBar(search) {
   form.className = 'ife-search';
   form.setAttribute('role', 'search');
   form.innerHTML = ifeIcon('search', 20) + '<input type="search" name="search" autocomplete="off">' +
-    (search.onInput ? '<kbd class="ife-kbd">/</kbd>' : '<button type="submit" class="ife-btn pill">Search</button>');
+    (search.onInput ? '<kbd class="ds-kbd">/</kbd>' : '<button type="submit" class="ife-btn pill">Search</button>');
   var input = form.querySelector('input');
   input.placeholder = search.placeholder;
   input.setAttribute('aria-label', search.placeholder);
@@ -16034,7 +16141,7 @@ function buildHeader() {
     <button type="button" class="ife-icon-btn" id="ife-menu-button" aria-label="Menu" aria-expanded="false" aria-controls="ife-menu">${ifeIcon('menu')}</button>
     <a class="ife-logo" href="https://www.imagefap.com/">Image<b>Fap</b></a>
     <div class="ife-header-tools">
-      <button type="button" class="ife-keys" id="ife-header-palette" aria-label="Commands and settings">${ifeIcon('search', 15)}<kbd class="ife-kbd">Shift</kbd><kbd class="ife-kbd">Space</kbd></button>
+      <button type="button" class="ife-keys" id="ife-header-palette" aria-label="Commands and settings">${ifeIcon('search', 15)}<kbd class="ds-kbd">Shift</kbd><kbd class="ds-kbd">Space</kbd></button>
     </div>
     <nav class="ife-menu" id="ife-menu" aria-label="Site" hidden></nav>`;
 
@@ -20023,7 +20130,7 @@ function buildNativeLightboxDOM() {
   if (document.getElementById('pf-lightbox-modal')) return;
 
   var hint = function (id, key, label) {
-    return `<button type="button" class="ife-view-hint" id="${id}"><kbd class="ife-kbd">${key}</kbd><span>${label}</span></button>`;
+    return `<button type="button" class="ife-view-hint" id="${id}"><kbd class="ds-kbd">${key}</kbd><span>${label}</span></button>`;
   };
   var modal = document.createElement('div');
   modal.id = 'pf-lightbox-modal';
@@ -20072,9 +20179,9 @@ function buildNativeLightboxDOM() {
         <section id="ife-view-slideshow"><h3>Slideshow</h3></section>
         <section id="ife-view-strip"><h3>Filmstrip</h3></section>
         <section class="ife-view-keys"><h3>More keys</h3><dl class="ife-facts">
-          <dt>Previous and next</dt><dd><kbd class="ife-kbd">←</kbd> <kbd class="ife-kbd">→</kbd></dd>
-          <dt>Zoom</dt><dd><kbd class="ife-kbd">+</kbd> <kbd class="ife-kbd">-</kbd> <kbd class="ife-kbd">0</kbd></dd>
-          <dt>Original size</dt><dd><kbd class="ife-kbd">A</kbd></dd>
+          <dt>Previous and next</dt><dd><kbd class="ds-kbd">←</kbd> <kbd class="ds-kbd">→</kbd></dd>
+          <dt>Zoom</dt><dd><kbd class="ds-kbd">+</kbd> <kbd class="ds-kbd">-</kbd> <kbd class="ds-kbd">0</kbd></dd>
+          <dt>Original size</dt><dd><kbd class="ds-kbd">A</kbd></dd>
         </dl></section>
       </div>
     </aside>

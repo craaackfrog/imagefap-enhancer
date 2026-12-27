@@ -38,13 +38,17 @@ require('./mock').run(async (open, ok) => {
   await page.keyboard.press('Escape');
   ok(!(await page.isVisible('#ife-menu')), 'Esc closes the menu');
 
+  const tip = () => page.evaluate(() => { const n = document.querySelector('.ds-tip.show'); return n && getComputedStyle(n).visibility === 'visible' ? n.textContent : ''; });
   await page.keyboard.press('Shift+Space');
   await page.waitForTimeout(450);
   ok(await page.css('#ife-palette', 'visibility') === 'visible', 'Shift+Space opens the palette');
+  const foot = () => page.$eval('.ds-panel-foot', (n) => n.innerText.replace(/\s+/g, ' ').trim());
+  ok(/^↑ ↓ Move .*Esc Close$/.test(await foot()), 'the footer names the keys: ' + await foot());
   await page.shot('palette');
   await page.keyboard.type('blur');
   await page.waitForTimeout(150);
   await page.shot('palette-search');
+  ok((await foot()).endsWith('Enter Toggle Esc Clear'), 'the footer follows the row and the search: ' + await foot());
   await page.keyboard.press('Enter');
   ok(await page.css('.ife-shot.on img', 'filter') === 'blur(16px)', 'debug blur covers images: ' + await page.css('.ife-shot.on img', 'filter'));
   await page.keyboard.press('Escape');
@@ -109,6 +113,14 @@ require('./mock').run(async (open, ok) => {
   await page.reload();
   ok(await page.css('.ife-shot.on img', 'filter') === 'blur(16px)', 'debug blur survives a reload');
   await view(page);
+  await page.waitForTimeout(400);
+  await page.hover('#pf-tb-info');
+  await page.waitForTimeout(700);
+  ok(await tip() === 'Photo info', 'the mouse shows a tooltip: ' + await tip());
+  await page.keyboard.press('Shift');
+  await page.waitForTimeout(100);
+  ok(await tip() === '', 'a key press hides it');
+  await page.mouse.move(700, 450);
   await page.waitForTimeout(900);
   ok(await page.css('#pf-lightbox-img', 'filter') === 'blur(48px)', 'debug blur covers the viewer');
   await page.shot('viewer-blurred');

@@ -9,7 +9,7 @@ function createSearchBar(search) {
   form.className = 'ife-search';
   form.setAttribute('role', 'search');
   form.innerHTML = ifeIcon('search', 20) + '<input type="search" name="search" autocomplete="off">' +
-    (search.onInput ? '<kbd class="ife-kbd">/</kbd>' : '<button type="submit" class="ife-btn pill">Search</button>');
+    (search.onInput ? '<kbd class="ds-kbd">/</kbd>' : '<button type="submit" class="ife-btn pill">Search</button>');
   var input = form.querySelector('input');
   input.placeholder = search.placeholder;
   input.setAttribute('aria-label', search.placeholder);

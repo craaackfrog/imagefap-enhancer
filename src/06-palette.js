@@ -292,7 +292,7 @@ function renderPaletteInfo() {
 }
 
 function renderIfeKey(name) {
-  return '<kbd class="ife-kbd">' + name + '</kbd>';
+  return '<kbd class="ds-kbd">' + name + '</kbd>';
 }
 
 function escapeIfeHtml(text) {
@@ -318,7 +318,7 @@ function buildPalette() {
         <div class="ife-pal-list" id="ife-pal-list" role="listbox" aria-label="Results"></div>
         <div class="ife-pal-detail"></div>
       </div>
-      <div class="ife-pal-foot"><span></span><span>${renderIfeKey('Esc')} <span class="ife-pal-esc"></span></span></div>
+      <div class="ds-panel-foot"></div>
     </div>`;
   document.documentElement.appendChild(root);
   var list = root.querySelector('.ife-pal-list');
@@ -419,7 +419,6 @@ function renderPalette() {
   PALETTE.index = Math.min(PALETTE.index, Math.max(0, PALETTE.items.length - 1));
   chip.hidden = isSearching || !PALETTE.view;
   chip.textContent = PALETTE.view ? PALETTE_VIEWS[PALETTE.view].title : '';
-  root.querySelector('.ife-pal-esc').textContent = isSearching ? 'Clear' : PALETTE.view ? 'Back' : 'Close';
 
   var i = 0;
   var scroll = list.scrollTop;
@@ -462,14 +461,15 @@ function renderPaletteDetail() {
   var root = document.getElementById('ife-palette');
   var detail = root.querySelector('.ife-pal-detail');
   var item = PALETTE.items[PALETTE.index];
+  var isSearching = Boolean(root.querySelector('#ife-pal-input').value);
   var keys = [];
   if (item) {
     var enter = item.on !== undefined ? 'Toggle' : item.options || item.colors ? 'Next' : item.view || item.isForm ? 'Open' : item.action;
-    keys.push(renderIfeKey('&uarr;') + ' ' + renderIfeKey('&darr;') + ' Move');
-    if (isAdjustable(item) && !root.querySelector('#ife-pal-input').value) keys.push(renderIfeKey('&larr;') + ' ' + renderIfeKey('&rarr;') + ' Change');
-    if (enter) keys.push(renderIfeKey('Enter') + ' ' + enter);
+    keys.push([['\u2191', '\u2193'], 'Move']);
+    if (isAdjustable(item) && !isSearching) keys.push([['\u2190', '\u2192'], 'Change']);
+    if (enter) keys.push([['Enter'], enter]);
   }
-  root.querySelector('.ife-pal-foot > span').innerHTML = keys.join(' ');
+  DS.footer(root.querySelector('.ds-panel-foot'), keys, [[['Esc'], isSearching ? 'Clear' : PALETTE.view ? 'Back' : 'Close']]);
 
   if (!item) {
     detail.innerHTML = '';
@@ -597,7 +597,7 @@ function closePalette() {
 }
 
 function setupPalette() {
-  setupIfeTips();
+  DS.bindTips('data-ife-tip');
 
   // On window, in the capture phase, so an open palette keeps every key from the page below it.
   window.addEventListener('keydown', function (e) {

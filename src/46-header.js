@@ -131,7 +131,7 @@ function buildHeader() {
     <button type="button" class="ife-icon-btn" id="ife-menu-button" aria-label="Menu" aria-expanded="false" aria-controls="ife-menu">${ifeIcon('menu')}</button>
     <a class="ife-logo" href="https://www.imagefap.com/">Image<b>Fap</b></a>
     <div class="ife-header-tools">
-      <button type="button" class="ife-keys" id="ife-header-palette" aria-label="Commands and settings">${ifeIcon('search', 15)}<kbd class="ife-kbd">Shift</kbd><kbd class="ife-kbd">Space</kbd></button>
+      <button type="button" class="ife-keys" id="ife-header-palette" aria-label="Commands and settings">${ifeIcon('search', 15)}<kbd class="ds-kbd">Shift</kbd><kbd class="ds-kbd">Space</kbd></button>
     </div>
     <nav class="ife-menu" id="ife-menu" aria-label="Site" hidden></nav>`;
 

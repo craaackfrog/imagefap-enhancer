@@ -112,9 +112,6 @@
 .ife-font-form > p { min-height: 16px; margin: 0; color: var(--ife-error-text); }
 .ife-font-form > button { justify-self: start; }
 
-.ife-pal-foot { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--ife-line-1); color: var(--ife-text-4); font-size: 12px; }
-.ife-pal-foot .ife-kbd:not(:first-child) { margin-left: 6px; }
-
 /* ---------- Controls inside a row ---------- */
 .ife-row-end { flex: none; display: flex; align-items: center; gap: 10px; color: var(--ife-text-4); }
 .ife-row .ife-seg > button { min-width: 0; }
@@ -180,7 +177,7 @@
   .ife-pal-close { display: inline-flex; width: 44px; height: 44px; }
   .ife-pal-body { display: block; flex: 1; }
   .ife-pal-list { height: 100%; border-right: 0; }
-  .ife-pal-detail, .ife-pal-foot { display: none; }
+  .ife-pal-detail, .ds-panel-foot { display: none; }
   .ife-row { gap: 10px; }
   .ife-row .ife-range { width: 96px; }
   .drill :is(.ife-pal-list, .ife-pal-chip) { display: none; }

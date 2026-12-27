@@ -52,7 +52,7 @@ function buildNativeLightboxDOM() {
   if (document.getElementById('pf-lightbox-modal')) return;
 
   var hint = function (id, key, label) {
-    return `<button type="button" class="ife-view-hint" id="${id}"><kbd class="ife-kbd">${key}</kbd><span>${label}</span></button>`;
+    return `<button type="button" class="ife-view-hint" id="${id}"><kbd class="ds-kbd">${key}</kbd><span>${label}</span></button>`;
   };
   var modal = document.createElement('div');
   modal.id = 'pf-lightbox-modal';
@@ -101,9 +101,9 @@ function buildNativeLightboxDOM() {
         <section id="ife-view-slideshow"><h3>Slideshow</h3></section>
         <section id="ife-view-strip"><h3>Filmstrip</h3></section>
         <section class="ife-view-keys"><h3>More keys</h3><dl class="ife-facts">
-          <dt>Previous and next</dt><dd><kbd class="ife-kbd">←</kbd> <kbd class="ife-kbd">→</kbd></dd>
-          <dt>Zoom</dt><dd><kbd class="ife-kbd">+</kbd> <kbd class="ife-kbd">-</kbd> <kbd class="ife-kbd">0</kbd></dd>
-          <dt>Original size</dt><dd><kbd class="ife-kbd">A</kbd></dd>
+          <dt>Previous and next</dt><dd><kbd class="ds-kbd">←</kbd> <kbd class="ds-kbd">→</kbd></dd>
+          <dt>Zoom</dt><dd><kbd class="ds-kbd">+</kbd> <kbd class="ds-kbd">-</kbd> <kbd class="ds-kbd">0</kbd></dd>
+          <dt>Original size</dt><dd><kbd class="ds-kbd">A</kbd></dd>
         </dl></section>
       </div>
     </aside>

@@ -149,7 +149,7 @@ async function open(browser, options) {
 
 // Runs a test in a browser and sets the exit code.
 async function run(test) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
   let fail = 0;
   const ok = (c, m) => { if (!c) fail++; console.log((c ? 'PASS ' : 'FAIL ') + m); };
   try { await test((options) => open(browser, options), ok); } catch (e) { ok(false, e.message.split('\n')[0] + (e.stack.match(/\S+\.test\.js:\d+/) || '')); }

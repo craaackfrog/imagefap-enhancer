@@ -71,7 +71,7 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-search input { flex: 1; width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; box-shadow: none; background: transparent !important; color: var(--ife-text-0) !important; font: 400 17px/1 var(--ife-font) !important; }
 .ife-search input::placeholder { color: var(--ife-text-4); }
 .ife-search .ife-btn { height: 44px; padding: 0 24px; box-shadow: 0 0 24px color-mix(in srgb, var(--ife-accent) 35%, transparent); font-size: 14px; }
-.ife-search .ife-kbd { margin-right: 10px; }
+.ife-search .ds-kbd { margin-right: 10px; }
 
 /* =========================================================
    PAGE FRAME
