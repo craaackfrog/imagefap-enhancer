@@ -56,7 +56,7 @@ function applyFonts() {
   loadFont(font);
   loadFont(logo);
   var style = document.documentElement.style;
-  style.setProperty('--ife-font', font.stack);
+  style.setProperty('--ds-font', font.stack);
   style.setProperty('--ife-logo-font', logo.stack);
   style.setProperty('--ife-logo-weight', logo.weight);
 }

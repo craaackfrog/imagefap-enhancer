@@ -76,6 +76,10 @@ require('./mock').run(async (open, ok) => {
   ok(await saved('pfMaskProfileWallpaper') === true, 'a switch is changed in its row');
   await page.click('.ife-row .ife-swatch[aria-label="Cyan"]');
   ok(await saved('pfSiteTheme') === 'cyan', 'the accent color is picked in its row');
+  const token = (name) => page.evaluate((prop) => { const n = document.createElement('i'); n.style.color = `var(${prop})`; document.body.append(n); const color = getComputedStyle(n).color; n.remove(); return color; }, name);
+  const tints = [await token('--ds-accent'), await token('--ds-accent-sel'), await token('--ife-accent-line')];
+  ok(tints[0] === 'rgb(34, 211, 238)' && tints.slice(1).every((color) => /0\.13\d* 0\.82\d* 0\.93\d*/.test(color)), 'the accent color reaches its tints: ' + tints.join(', '));
+  await page.shot('palette-accent');
   ok(await page.$$eval('.ife-row-txt > span', (all) => all.every((n) => n.scrollWidth <= n.clientWidth)), 'no setting is cut off');
   ok((await search('left'))[0] === 'Position', 'the search finds a setting by its option');
   ok((await search('debug')).filter((title) => title === 'Debug blur').length === 1, 'the search shows a row once');
@@ -95,6 +99,8 @@ require('./mock').run(async (open, ok) => {
   ok(await chip() === 'Font', 'a font name leads to the fonts');
   await page.click('.ife-row:has-text("Georgia")');
   ok(/^Georgia/.test(await page.css('.ife-search input', 'font-family')), 'the font option changes the page');
+  const sharedFont = await page.evaluate(() => { const n = document.createElement('i'); n.className = 'ds-root'; document.body.append(n); const font = getComputedStyle(n).fontFamily; n.remove(); return font; });
+  ok(/^Georgia/.test(sharedFont), 'the font option reaches the shared UI: ' + sharedFont);
   await page.shot('palette-font');
   ok(await page.evaluate(() => addCustomFont('Bad', 'http://x')) !== '', 'a custom font needs an https address');
   await page.click('.ife-row:has-text("Add custom font")');

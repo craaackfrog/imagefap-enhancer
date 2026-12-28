@@ -9088,7 +9088,7 @@ function applyFonts() {
   loadFont(font);
   loadFont(logo);
   var style = document.documentElement.style;
-  style.setProperty('--ife-font', font.stack);
+  style.setProperty('--ds-font', font.stack);
   style.setProperty('--ife-logo-font', logo.stack);
   style.setProperty('--ife-logo-weight', logo.weight);
 }
@@ -14986,7 +14986,7 @@ function buildSvgIconUri(hex, kind) {
 function applySiteTheme() {
   if (!PF_THEMES[pfSiteTheme]) pfSiteTheme = 'orange';
   var color = PF_THEMES[pfSiteTheme].color;
-  document.documentElement.style.setProperty('--ife-accent', color);
+  document.documentElement.style.setProperty('--ds-accent', color);
 
   // Data URIs cannot read CSS variables, so the video player icons are written per accent.
   var style = document.getElementById('pf-theme-styles');
