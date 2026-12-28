@@ -26,12 +26,13 @@ function resetPreferences() {
   pfGutterGap = 8;
   triggerMode = 'thumb_only';
   pfDownloadSubfolder = false;
+  pfDownloadZip = true;
   pfMaskProfileWallpaper = false;
   pfDebugBlur = false;
   pfDebugBlurPx = 16;
   pfFont = 'system-ui';
   pfLogoFont = 'interface';
-  ['pfFont', 'pfLogoFont', 'pfSiteTheme', 'pfDensity', 'pfGutterGap', 'triggerMode', 'pfDownloadSubfolder', 'pfMaskProfileWallpaper', 'pfDebugBlur', 'pfDebugBlurPx'].forEach(function (key) {
+  ['pfFont', 'pfLogoFont', 'pfSiteTheme', 'pfDensity', 'pfGutterGap', 'triggerMode', 'pfDownloadSubfolder', 'pfDownloadZip', 'pfMaskProfileWallpaper', 'pfDebugBlur', 'pfDebugBlurPx'].forEach(function (key) {
     GM_deleteValue(key);
   });
   applySiteTheme();
@@ -147,7 +148,12 @@ function readSettingsGroups() {
     ]],
     ['Downloads', [
       {
-        id: 'folder', icon: 'folder', title: 'Folder per gallery', sub: pfDownloadSubfolder ? 'Downloads / Gallery name' : 'Straight to Downloads', detail: 'Puts each gallery in a folder with its name. Off, every photo goes straight to Downloads.', words: 'save location directory',
+        id: 'zip', icon: 'save', title: 'One zip per gallery', sub: pfDownloadZip ? 'Saved when every photo is in' : 'Each photo on its own', detail: 'Collects the photos and saves one zip at the end. Off, each photo is its own download.', words: 'archive compress',
+        on: pfDownloadZip,
+        set: function (v) { pfDownloadZip = v; GM_setValue('pfDownloadZip', v); },
+      },
+      {
+        id: 'folder', icon: 'folder', title: 'Folder per gallery', sub: pfDownloadSubfolder ? 'Downloads / Gallery name' : 'Straight to Downloads', detail: 'Puts each gallery in a folder with its name, or its zip in a folder with the name of the uploader. Off, everything goes straight to Downloads.', words: 'save location directory',
         on: Boolean(pfDownloadSubfolder),
         set: function (v) { pfDownloadSubfolder = v; GM_setValue('pfDownloadSubfolder', v); },
       },
@@ -580,6 +586,13 @@ function openPalette() {
   renderPalette();
   document.documentElement.classList.add('ife-pal-open');
   focusPaletteInput();
+}
+
+function openDownloadQueue() {
+  PALETTE.view = 'downloads';
+  PALETTE.index = 1;
+  PALETTE.returnTo.downloads = 'queue';
+  openPalette();
 }
 
 function closePalette() {

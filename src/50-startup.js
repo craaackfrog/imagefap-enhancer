@@ -402,10 +402,6 @@ function toAbsoluteUrl(url) {
   }
 
   function watchDownloadHistory() {
-    document.getElementById('pf-dl-history-search')?.addEventListener('input', function () {
-      shownDownloadHistoryCount = downloadHistoryPageSize;
-      renderDownloadHistory();
-    });
     window.addEventListener('focus', function () {
       if (activeBatchDownload) return;
       restorePersistentDownloadHistory();
@@ -713,7 +709,6 @@ function toAbsoluteUrl(url) {
       if (!galThumb && !link) return;
 
       var a = link || (galThumb ? galThumb.closest('a') : null);
-      if (a?.closest('#pf-dl-history-list')) return;
       var href = a ? a.getAttribute('href') || '' : '';
       var galleryCard = target.closest && target.closest('.ife-gallery');
       // Creator avatars also use image URLs. Keep their native profile links.

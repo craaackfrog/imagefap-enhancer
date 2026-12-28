@@ -141,59 +141,14 @@ document.addEventListener(
       return;
     }
     if (target.closest('#pf-btn-dl-queue')) {
-      downloadQueueExpanded = !downloadQueueExpanded;
-      updateGridDownloadBar();
+      openDownloadQueue();
       return;
     }
-    if (target.closest('#pf-btn-dl-close-history')) {
-      closeDownloadHistory();
+    if (target.closest('#pf-btn-dl-minimize')) {
+      minimizeDownloadPanel();
       return;
     }
-    if (target.closest('#pf-btn-dl-clear-history')) {
-      clearDownloadHistory();
-      return;
-    }
-    if (target.closest('#pf-btn-dl-show-more-history')) {
-      var nextRow = shownDownloadHistoryCount;
-      shownDownloadHistoryCount += downloadHistoryPageSize;
-      renderDownloadHistory();
-      var revealed = document.getElementById('pf-dl-history-list')?.children[nextRow];
-      if (revealed) {
-        revealed.tabIndex = -1;
-        revealed.focus();
-      }
-      return;
-    }
-    if (target.closest('#pf-btn-dl-resume')) {
-      resumeDownloadQueue();
-      return;
-    }
-    var repeat = target.closest('#pf-dl-history-list [data-repeat-download]');
-    if (repeat) {
-      repeatGalleryDownload(repeat.dataset.repeatDownload);
-      return;
-    }
-    var retry = target.closest('#pf-dl-history-list [data-retry-download]');
-    if (retry) {
-      retryFailedDownload(retry.dataset.retryDownload);
-      return;
-    }
-    var next = target.closest('#pf-dl-queue-list [data-download-next]');
-    if (next) {
-      var nextId = Number(next.dataset.downloadNext);
-      downloadNext(pendingDownloadBatches.find(function (batch) { return batch.id === nextId; }));
-      document.querySelector('#pf-dl-queue-list [data-download-id="' + nextId + '"]')?.focus();
-      return;
-    }
-    var remove = target.closest('#pf-dl-queue-list [data-download-id]');
-    if (remove) {
-      var index = pendingDownloadBatches.findIndex(function (batch) { return batch.id === Number(remove.dataset.downloadId); });
-      if (index < 0) return;
-      removeQueuedDownload(pendingDownloadBatches[index]);
-      var remaining = document.querySelectorAll('#pf-dl-queue-list [data-download-id]');
-      (remaining[Math.min(index, remaining.length - 1)] ||
-        document.getElementById(downloadHistoryOpen ? 'pf-btn-dl-close-history' : 'pf-btn-dl-queue'))?.focus();
-    }
+    if (target.closest('#pf-btn-dl-resume')) resumeDownloadQueue();
   },
   true,
 );
@@ -227,8 +182,9 @@ function removeQueuedDownload(batch) {
   pendingDownloadBatches.splice(index, 1);
   if (batch.paused) {
     var saved = countSavedDownloads(batch);
-    var summary = 'Download canceled · ' + saved.toLocaleString() + ' saved';
-    rememberDownloadBatch(batch, summary, saved);
+    var summary = describeCanceledDownload(batch, saved);
+    rememberDownloadBatch(batch, summary, batch.zip ? 0 : saved);
+    dropZipFiles(batch);
     showToast(summary, { variant: 'download-canceled', duration: 2800 });
   }
   if (!pendingDownloadBatches.length) downloadQueueNeedsResume = false;
@@ -236,12 +192,16 @@ function removeQueuedDownload(batch) {
   updateGridDownloadBar();
 }
 
+function describeCanceledDownload(batch, saved) {
+  return 'Download canceled' + (batch.zip ? '' : ' · ' + saved.toLocaleString() + ' saved');
+}
+
 function describeQueuedDownload(batch) {
   var total = batch.context?.totalVerified ? batch.context.expectedCount : batch.count;
   var count = total ? total.toLocaleString() + (total === 1 ? ' photo' : ' photos') : 'Photo count pending';
-  var status = batch.paused ? 'Paused · ' + countSavedDownloads(batch).toLocaleString() + ' saved' :
+  var status = batch.paused ? 'Paused · ' + countSavedDownloads(batch).toLocaleString() + (batch.zip ? ' ready' : ' saved') :
     (pendingDownloadBatches.indexOf(batch) === getFirstWaitingIndex() ? 'Up next' : 'Waiting');
-  return status + ' · ' + count + ' · ' + batch.destination;
+  return status + ' · ' + count + ' · ' + getDownloadPlace(batch);
 }
 
 function hasRepeat(record) {
@@ -342,85 +302,34 @@ function updateGridCardSelectionUI() {
   });
 }
 
+// The panel shows a running download, a paused queue or the photos picked in the grid.
 function updateGridDownloadBar() {
   var bar = document.getElementById('pf-grid-download-bar');
   if (!bar) return;
 
   var count = selectedGridIndices.size;
+  var waiting = pendingDownloadBatches.length;
   var downloading = Boolean(activeBatchDownload);
-  var reviewing = downloadHistoryOpen && !downloading;
-  var hasSelection = isGridOpen && count > 0;
-  var visible = downloading || reviewing ? !downloadPanelMinimized : hasSelection;
-  bar.classList.toggle('active', visible);
+  var paused = !downloading && downloadQueueNeedsResume && waiting > 0;
+  var find = function (id) { return document.getElementById(id); };
+  bar.classList.toggle('active', downloading || paused ? !downloadPanelMinimized : isGridOpen && count > 0);
   bar.classList.toggle('downloading', downloading);
-  bar.classList.toggle('reviewing', reviewing);
-  var pause = document.getElementById('pf-btn-dl-pause');
-  pause.hidden = !downloading;
-  pause.disabled = downloadPauseRequested;
-  pause.textContent = downloadPauseRequested ? 'Pausing…' : 'Pause';
-  pause.setAttribute('aria-label', downloadPauseRequested ? 'Pause requested' : 'Pause after this file');
-  document.getElementById('pf-btn-dl-resume').hidden = !reviewing || !downloadQueueNeedsResume || !pendingDownloadBatches.length;
-  var close = document.getElementById('pf-btn-dl-close-history');
-  close.hidden = !reviewing && !downloading;
-  close.textContent = downloading ? 'Minimize' : 'Close';
-  var title = document.getElementById('pf-dl-title');
-  if (title) {
-    title.textContent = activeDownloadBatch?.title || (reviewing ? 'Queue & History' : 'Batch download');
-    title.title = title.textContent;
+  find('pf-btn-dl-start').hidden = find('pf-btn-dl-clear').hidden = downloading || paused;
+  find('pf-btn-dl-pause').hidden = find('pf-btn-dl-cancel').hidden = !downloading;
+  find('pf-btn-dl-minimize').hidden = !downloading && !paused;
+  find('pf-btn-dl-resume').hidden = !paused;
+  find('pf-btn-dl-pause').disabled = downloadPauseRequested;
+  find('pf-btn-dl-pause').textContent = downloadPauseRequested ? 'Pausing…' : 'Pause';
+  find('pf-btn-dl-queue').hidden = !waiting;
+  find('pf-btn-dl-queue').textContent = 'Queue ' + waiting.toLocaleString();
+  find('pf-dl-title').textContent = activeDownloadBatch?.title || (paused ? 'Downloads paused'
+    : count.toLocaleString() + (count === 1 ? ' photo selected' : ' photos selected'));
+  if (!downloading) {
+    find('pf-dl-status-text').textContent = paused ? waiting.toLocaleString() + (waiting === 1 ? ' gallery waiting' : ' galleries waiting') : '';
+    ['pf-dl-count-text', 'pf-dl-eta', 'pf-dl-status-percent'].forEach(function (id) { find(id).textContent = ''; });
   }
-  var countText = document.getElementById('pf-dl-count-text');
-  if (countText && !downloading) {
-    countText.textContent = reviewing
-      ? (downloadQueueNeedsResume ? 'Queue paused · Resume to continue' : 'Gallery download history')
-      : count.toLocaleString() + (count === 1 ? ' photo selected' : ' photos selected');
-  }
-  var destination = document.getElementById('pf-dl-queue-destination');
-  destination.hidden = !activeDownloadBatch;
-  destination.textContent = activeDownloadBatch?.destination || '';
-  if (visible) renderDownloadQueue();
   updateToolsDownloadStatus();
   updateLightboxGalleryTotal();
-}
-
-function renderDownloadQueue() {
-  var toggle = document.getElementById('pf-btn-dl-queue');
-  var details = document.getElementById('pf-dl-queue-details');
-  if (!toggle || !details) return;
-  var waiting = pendingDownloadBatches.length;
-  var expanded = downloadHistoryOpen || (downloadQueueExpanded && Boolean(activeDownloadBatch));
-  toggle.textContent = waiting ? 'Queue (' + waiting.toLocaleString() + ')' : 'Queue';
-  toggle.setAttribute('aria-expanded', String(expanded));
-  details.hidden = !expanded;
-  if (!expanded) return;
-
-  var list = document.getElementById('pf-dl-queue-list');
-  var focusedId = list.contains(document.activeElement) ? document.activeElement.dataset.downloadId : '';
-  list.replaceChildren(...pendingDownloadBatches.map(function (batch) {
-    var item = makeDownloadQueueRow(batch.title, describeQueuedDownload(batch));
-    var actions = document.createElement('div');
-    actions.className = 'pf-dl-queue-row-actions';
-    if (canDownloadNext(batch)) {
-      var next = document.createElement('button');
-      next.type = 'button';
-      next.textContent = 'Download next';
-      next.setAttribute('aria-label', 'Download ' + batch.title + ' next');
-      next.dataset.downloadNext = batch.id;
-      actions.appendChild(next);
-    }
-    var remove = document.createElement('button');
-    remove.type = 'button';
-    remove.textContent = batch.paused ? 'Cancel' : 'Remove';
-    remove.setAttribute('aria-label', batch.paused ? 'Cancel paused ' + batch.title : 'Remove ' + batch.title + ' from the queue');
-    remove.dataset.downloadId = batch.id;
-    actions.appendChild(remove);
-    item.appendChild(actions);
-    return item;
-  }));
-  if (focusedId) {
-    (list.querySelector('[data-download-id="' + focusedId + '"]') || toggle)?.focus();
-  }
-  document.getElementById('pf-dl-queue-empty').hidden = waiting > 0;
-  renderDownloadHistory();
 }
 
 function makeDownloadQueueRow(title, description) {
@@ -433,88 +342,6 @@ function makeDownloadQueueRow(title, description) {
   content.append(name, detail);
   item.appendChild(content);
   return item;
-}
-
-function makeDownloadHistoryRow(batch, expanded) {
-  var row = makeDownloadQueueRow(batch.title, batch.summary);
-  var content = row.firstElementChild;
-  content.className = 'pf-dl-history-copy';
-  var name = content.firstElementChild;
-  var galId = batch.gallery?.galId;
-  if (/^[1-9]\d*$/.test(galId)) {
-    var galleryLink = document.createElement('a');
-    galleryLink.className = 'pf-dl-history-title-link';
-    galleryLink.href = 'https://www.imagefap.com/gallery/' + galId;
-    galleryLink.target = '_blank';
-    galleryLink.rel = 'noopener noreferrer';
-    galleryLink.textContent = batch.title;
-    name.replaceChildren(galleryLink);
-  }
-
-  var meta = document.createElement('div');
-  meta.className = 'pf-dl-history-meta';
-  meta.appendChild(content.lastElementChild);
-  if (Number.isFinite(batch.completedAt)) {
-    var time = document.createElement('time');
-    var date = new Date(batch.completedAt);
-    time.dateTime = date.toISOString();
-    time.textContent = date.toLocaleDateString(undefined, { dateStyle: 'medium' });
-    time.title = date.toLocaleString();
-    meta.appendChild(time);
-  }
-  if (batch.destination) {
-    var destination = document.createElement('span');
-    destination.textContent = batch.destination;
-    meta.appendChild(destination);
-  }
-  content.appendChild(meta);
-  var actions = document.createElement('div');
-  actions.className = 'pf-dl-queue-row-actions';
-  row.appendChild(actions);
-  if (hasRepeat(batch)) {
-    var repeat = makeDownloadReviewButton('Download again');
-    repeat.setAttribute('aria-label', 'Download again: ' + batch.title);
-    repeat.dataset.repeatDownload = batch.historyKey;
-    repeat.disabled = isRepeatQueued(batch);
-    actions.appendChild(repeat);
-  }
-  if (!batch.failures?.length) return row;
-
-  var details = document.createElement('details');
-  details.className = 'pf-dl-summary-details';
-  details.dataset.historyId = batch.historyKey;
-  details.open = expanded;
-  var summary = document.createElement('summary');
-  summary.textContent = batch.failures.length.toLocaleString() + (batch.failures.length === 1 ? ' failed photo' : ' failed photos');
-  var list = document.createElement('ul');
-  list.className = 'pf-dl-failed-photos';
-  batch.failures.forEach(function (failure) {
-    var entry = document.createElement('li');
-    var label = 'Photo ' + (failure.index + 1).toLocaleString();
-    if (/^\d+$/.test(failure.photoId)) {
-      var link = document.createElement('a');
-      link.href = getNativeGalleryPhotoUrl({ photoId: failure.photoId, galId: batch.gallery?.galId });
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = label;
-      entry.appendChild(link);
-    } else entry.append(label);
-    entry.append(' · ' + failure.reason);
-    list.appendChild(entry);
-  });
-  details.append(summary, list);
-  content.appendChild(details);
-
-  if (hasRetry(batch)) {
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = 'Retry failed';
-    button.setAttribute('aria-label', 'Retry failed photos in ' + batch.title);
-    button.dataset.retryDownload = batch.historyKey;
-    button.disabled = isRetryQueued(batch);
-    actions.prepend(button);
-  }
-  return row;
 }
 
 function hasPersistentDownloadHistory() {
@@ -590,51 +417,12 @@ function clearDownloadHistory() {
     return;
   }
   downloadBatchHistory = [];
-  resetDownloadHistorySearch();
   saveDownloadRecovery();
   updateGridDownloadBar();
-  document.getElementById('pf-btn-dl-close-history')?.focus();
   showToast('Download history cleared.');
 }
 
-function resetDownloadHistorySearch() {
-  var search = document.getElementById('pf-dl-history-search');
-  if (search) search.value = '';
-  shownDownloadHistoryCount = downloadHistoryPageSize;
-}
-
-function renderDownloadHistory() {
-  var section = document.getElementById('pf-dl-queue-results');
-  var results = document.getElementById('pf-dl-history-list');
-  var search = document.getElementById('pf-dl-history-search');
-  var clear = document.getElementById('pf-btn-dl-clear-history');
-  var more = document.getElementById('pf-btn-dl-show-more-history');
-  var empty = document.getElementById('pf-dl-history-empty');
-  var count = downloadBatchHistory.length;
-  section.hidden = !downloadHistoryOpen && !count;
-  clear.disabled = !count;
-  search.hidden = !count;
-
-  var query = search.value.trim().toLocaleLowerCase();
-  var matched = query ? downloadBatchHistory.filter(function (batch) {
-    return [batch.title, batch.destination, batch.summary].some(function (value) {
-      return value?.toLocaleLowerCase().includes(query);
-    });
-  }) : downloadBatchHistory;
-  empty.hidden = matched.length > 0;
-  empty.textContent = query ? 'No matching downloads.' : 'No gallery downloads yet.';
-  more.hidden = matched.length <= shownDownloadHistoryCount;
-
-  var openResults = new Set(Array.from(results.querySelectorAll('details[open]'), function (details) {
-    return details.dataset.historyId;
-  }));
-  results.replaceChildren(...matched.slice(0, shownDownloadHistoryCount).map(function (batch) {
-    return makeDownloadHistoryRow(batch, openResults.has(batch.historyKey));
-  }));
-}
-
-function closeDownloadHistory() {
-  downloadHistoryOpen = false;
+function minimizeDownloadPanel() {
   downloadPanelMinimized = true;
   updateGridDownloadBar();
 }
@@ -750,6 +538,7 @@ function saveDownloadRecovery() {
       count: batch.count, allOriginals: batch.allOriginals, gallery: batch.gallery,
       targets: batch.targets, results: Array.from(batch.results.values()), retryOf: batch.retryOf,
       paused: Boolean(batch.paused || batch === activeDownloadBatch), allowDuplicates: Boolean(batch.allowDuplicates),
+      zip: Boolean(batch.zip), zipCache: batch.zipCache,
     };
   });
   try {
@@ -801,7 +590,7 @@ function restoreDownloadRecovery() {
     nextDownloadBatchId = Math.max(0, ...pendingDownloadBatches.map(function (batch) { return batch.id; }),
       ...previousHistory.map(function (batch) { return batch.id; }));
     downloadQueueNeedsResume = pendingDownloadBatches.length > 0;
-    downloadHistoryOpen = downloadQueueNeedsResume;
+    sweepZipCaches();
   } catch (error) {
     console.warn('ImageFap could not restore the download queue:', error);
   }
@@ -827,7 +616,7 @@ function makeDownloadReviewButton(label, primary = false) {
   var button = document.createElement('button');
   button.type = 'button';
   button.textContent = label;
-  if (primary) button.className = 'pf-dl-review-primary';
+  button.className = primary ? 'ife-btn' : 'ife-chip';
   return button;
 }
 
@@ -923,6 +712,8 @@ async function reviewCatalogDownloads(entries, onQueued) {
   var downloadAgain = document.createElement('input');
   downloadAgain.type = 'checkbox';
   override.append(downloadAgain, ' Download again, including previously saved originals');
+  // A zip always holds the whole gallery.
+  override.hidden = pfDownloadZip;
   var confirm = makeDownloadReviewButton('Add to queue', true);
   confirm.disabled = true;
   actions.appendChild(confirm);
@@ -947,8 +738,9 @@ async function reviewCatalogDownloads(entries, onQueued) {
       var batch = await prepareCatalogDownload(entry, folderMode, signal);
       if (signal.aborted) return;
       ready.push({ batch: batch, entry: entry });
+      batch.zip = shouldZip(batch);
       rows[i].textContent = batch.count.toLocaleString() + (batch.count === 1 ? ' photo' : ' photos') +
-        ' · ' + batch.destination;
+        ' · ' + getDownloadPlace(batch);
     } catch (error) {
       if (signal.aborted) return;
       rows[i].textContent = error.message;
@@ -1061,7 +853,10 @@ function enqueueDownloadBatches(batches) {
     });
     return;
   }
-  added.forEach(function (batch) { pendingDownloadBatches.push(batch); });
+  added.forEach(function (batch) {
+    batch.zip ??= shouldZip(batch);
+    pendingDownloadBatches.push(batch);
+  });
   saveDownloadRecovery();
   if (activeBatchDownload || downloadQueueNeedsResume || batches.length > 1) {
     var message = batches.length === 1 ? 'Queued: ' + added[0].title : added.length.toLocaleString() +
@@ -1091,7 +886,7 @@ function retryFailedDownload(historyKey) {
     title: history.title, album: history.album, folderMode: history.folderMode,
     destination: history.destination, count: targets.length, allOriginals: history.allOriginals,
     gallery: history.gallery, context: createRecoveryDownloadContext(history.gallery),
-    jobs: null, targets: targets, results: new Map(), retryOf: historyKey, allowDuplicates: history.allowDuplicates,
+    jobs: null, targets: targets, results: new Map(), retryOf: historyKey, allowDuplicates: history.allowDuplicates || history.zip,
   });
 }
 
@@ -1129,7 +924,7 @@ function rememberDownloadBatch(batch, summary, saved, skipped) {
     id: batch.id, key: batch.key, title: batch.title, summary: summary, saved: saved,
     historyKey: crypto.randomUUID(), completedAt: Date.now(),
     album: batch.album, folderMode: batch.folderMode, destination: batch.destination,
-    allOriginals: batch.allOriginals, gallery: batch.gallery, allowDuplicates: Boolean(batch.allowDuplicates),
+    allOriginals: batch.allOriginals, gallery: batch.gallery, allowDuplicates: Boolean(batch.allowDuplicates), zip: Boolean(batch.zip),
     count: batch.targets?.length || batch.count, targets: batch.allOriginals ? null : batch.targets, skipped: skipped,
     failures: results.filter(function (result) { return result.state === 'failed'; }),
     savedPhotos: results.filter(function (result) { return result.state === 'saved' || result.state === 'submitted'; }),
@@ -1158,7 +953,8 @@ async function recordDownloadResult(batch, job, result) {
     reason: result.success || result.duplicate ? '' : (result.reason || job.reason),
   };
   batch.results.set(record.key, record);
-  if (batch.retryOf) await updateHistoryAfterRetry(batch.retryOf, record);
+  // Photos for a zip count in the history once the zip is saved.
+  if (batch.retryOf && !batch.zip) await updateHistoryAfterRetry(batch.retryOf, record);
   saveDownloadRecovery();
 }
 
@@ -1208,6 +1004,7 @@ async function startNextDownloadBatch(keepCancelFocus = false) {
   var initialCompleted = completed;
   var transferStartedAt = 0;
   var failure = '';
+  var zipFailed = false;
   var countText = document.getElementById('pf-dl-count-text');
   var track = document.getElementById('pf-dl-progress-track');
   var fill = document.getElementById('pf-dl-progress-fill');
@@ -1220,7 +1017,6 @@ async function startNextDownloadBatch(keepCancelFocus = false) {
   activeDownloadBatch = batch;
   activeBatchDownload = new AbortController();
   downloadPauseRequested = false;
-  downloadHistoryOpen = false;
   var signal = activeBatchDownload.signal;
   saveDownloadRecovery();
 
@@ -1236,10 +1032,10 @@ async function startNextDownloadBatch(keepCancelFocus = false) {
     var percent = total ? Math.floor((completed / total) * 100) : 0;
     if (track) track.setAttribute('aria-valuenow', String(percent));
     if (fill) fill.style.width = percent + '%';
-    if (statusPercent) statusPercent.textContent = percent + '%';
+    if (statusPercent) statusPercent.textContent = total ? percent + '%' : '';
     if (countText) {
-      countText.textContent = downloaded.toLocaleString() + ' saved · ' + (completed - downloaded - skipped).toLocaleString() +
-        ' failed' + (skipped ? ' · ' + skipped.toLocaleString() + ' already saved' : '');
+      var failed = completed - downloaded - skipped;
+      countText.textContent = [failed && failed.toLocaleString() + ' failed', skipped && skipped.toLocaleString() + ' already saved'].filter(Boolean).join(' · ');
     }
     if (eta) {
       var samples = completed - initialCompleted;
@@ -1266,8 +1062,14 @@ async function startNextDownloadBatch(keepCancelFocus = false) {
   if (!downloadPanelMinimized && (startedFromButton || keepCancelFocus)) cancelButton?.focus();
 
   try {
+    if (batch.zip) {
+      await restoreZipFiles(batch);
+      completed = initialCompleted = batch.results.size;
+      downloaded = countSavedDownloads(batch);
+      if (signal.aborted) return;
+    }
     if (!batch.jobs) {
-      setStatus('Loading the complete gallery…');
+      setStatus('Loading the gallery…');
       if (batch.targets) {
         var recovered = await recoverQueuedPhotoJobs(batch, signal, showPreparation);
         if (signal.aborted) return;
@@ -1299,12 +1101,16 @@ async function startNextDownloadBatch(keepCancelFocus = false) {
       var result;
       batch.fileInProgress = true;
       try {
-        result = await downloadPhotoOnce(job.target.photoId, batch.destination, batch.allowDuplicates, signal, function () {
+        var reportRetry = function (seconds) {
+          setStatus('Retrying photo ' + (job.target.index + 1).toLocaleString() + (seconds ? ' in ' + seconds + 's' : '…'));
+        };
+        if (batch.zip) {
+          result = job.src ? await downloadSingleFileWithRetry(job.src, job.filename, 2, job.thumb, signal, reportRetry, function (url, name, abort, reportFailure) {
+            return collectZipFile(batch, job.target.key, url, abort, reportFailure);
+          }) : { success: false, reason: job.reason };
+        } else result = await downloadPhotoOnce(job.target.photoId, batch.destination, batch.allowDuplicates, signal, function () {
           if (!job.src) return { success: false, reason: job.reason };
-          return downloadSingleFileWithRetry(job.src, job.filename, 2, job.thumb, signal, function (seconds) {
-            setStatus('Retrying photo ' + (job.target.index + 1).toLocaleString() +
-              (seconds ? ' in ' + seconds + 's' : '…'));
-          });
+          return downloadSingleFileWithRetry(job.src, job.filename, 2, job.thumb, signal, reportRetry);
         });
       } catch (error) {
         if (!signal.aborted) console.warn('ImageFap download failed:', error);
@@ -1322,6 +1128,24 @@ async function startNextDownloadBatch(keepCancelFocus = false) {
       if (signal.aborted || downloadPauseRequested) break;
       if (i + 1 < batch.jobs.length && !result.duplicate) await delay(200, signal);
     }
+
+    if (batch.zip && downloaded && completed === total && !signal.aborted) {
+      setStatus('Saving the zip…');
+      // A pause waits for the zip, like it waits for a file.
+      batch.fileInProgress = true;
+      try {
+        await saveGalleryZip(batch);
+      } catch (error) {
+        console.warn('ImageFap could not save the zip:', error);
+        zipFailed = true;
+        throw new Error('Could not save the zip. Resume to try again.');
+      } finally {
+        batch.fileInProgress = false;
+      }
+    }
+    if (batch.zip && batch.retryOf && completed === total && !signal.aborted) {
+      for (var record of batch.results.values()) await updateHistoryAfterRetry(batch.retryOf, record);
+    }
   } catch (error) {
     failure = error?.message || 'Could not prepare the gallery download.';
   } finally {
@@ -1334,10 +1158,10 @@ async function startNextDownloadBatch(keepCancelFocus = false) {
     var summary;
     var variant;
     if (paused) {
-      summary = 'Download paused · ' + downloaded.toLocaleString() + ' saved';
+      summary = 'Download paused · ' + downloaded.toLocaleString() + (batch.zip ? ' ready' : ' saved');
       variant = 'download-paused';
     } else if (signal.aborted && !wasPauseRequested) {
-      summary = 'Download canceled · ' + downloaded.toLocaleString() + ' saved';
+      summary = describeCanceledDownload(batch, downloaded);
       variant = 'download-canceled';
     } else if (failure) {
       summary = failure;
@@ -1347,21 +1171,20 @@ async function startNextDownloadBatch(keepCancelFocus = false) {
       variant = failed ? 'download-warning' : 'download-complete';
     }
 
-    var keepPending = failure && batch.launchId === -1 && !batch.jobs && !signal.aborted;
+    var keepPending = zipFailed || (failure && batch.launchId === -1 && !batch.jobs && !signal.aborted);
     if (paused || keepPending) {
       batch.paused = true;
       pendingDownloadBatches.unshift(batch);
     } else {
-      rememberDownloadBatch(batch, summary, downloaded, skipped);
+      rememberDownloadBatch(batch, summary, batch.zip && signal.aborted ? 0 : downloaded, skipped);
+      dropZipFiles(batch);
     }
     if (keepPending || (wasPauseRequested && pendingDownloadBatches.length)) {
       downloadQueueNeedsResume = true;
-      downloadHistoryOpen = true;
     }
     activeBatchDownload = null;
     activeDownloadBatch = null;
     saveDownloadRecovery();
-    if (!pendingDownloadBatches.length) downloadQueueExpanded = false;
     if (!paused && !batch.allOriginals && batch.launchId === galleryLaunchId) clearGridSelection();
     else updateGridDownloadBar();
     showToast(summary, { variant: variant, duration: variant === 'download-warning' ? 4000 : 2800 });
@@ -1442,7 +1265,7 @@ function indexSavedOriginal(key) {
 }
 
 function indexPreviousOriginals(batch, results) {
-  if (!batch.allOriginals) return;
+  if (!batch.allOriginals || batch.zip) return;
   for (var result of results) {
     if (result.state !== 'saved') continue;
     var key = getSavedOriginalKey(result.photoId, batch.destination);
@@ -1515,18 +1338,8 @@ async function downloadSingleAttempt(url, filename, signal, reportFailure, repor
   }
 }
 
-async function downloadViaBlob(url, filename, signal, reportFailure, reportSubmission) {
-  if (signal?.aborted) return false;
-  var folderDownload = filename.includes('/');
-  if (folderDownload && typeof GM_download !== 'function') return false;
-  if (typeof GM_xmlhttpRequest !== 'function') {
-    if (folderDownload) return false;
-    fallbackAnchorDownload(url, filename);
-    reportSubmission?.();
-    return true;
-  }
-
-  var blob = await runDownloadRequest(signal, function (finish) {
+function fetchImageBlob(url, signal, reportFailure) {
+  return runDownloadRequest(signal, function (finish) {
     return GM_xmlhttpRequest({
       method: 'GET',
       url: url,
@@ -1542,28 +1355,43 @@ async function downloadViaBlob(url, filename, signal, reportFailure, reportSubmi
       ontimeout: function () { reportFailure?.('The image server timed out.'); finish(false); },
     });
   });
+}
+
+async function downloadViaBlob(url, filename, signal, reportFailure, reportSubmission) {
+  if (signal?.aborted) return false;
+  var folderDownload = filename.includes('/');
+  if (folderDownload && typeof GM_download !== 'function') return false;
+  if (typeof GM_xmlhttpRequest !== 'function') {
+    if (folderDownload) return false;
+    fallbackAnchorDownload(url, filename);
+    reportSubmission?.();
+    return true;
+  }
+
+  var blob = await fetchImageBlob(url, signal, reportFailure);
   if (!blob || signal?.aborted) return false;
   // The browser's anchor download attribute flattens directory separators.
   if (folderDownload) return downloadWithManager(blob, filename, signal, reportFailure);
 
-  var blobUrl = URL.createObjectURL(blob);
-  try {
-    fallbackAnchorDownload(blobUrl, filename);
-    reportSubmission?.();
-    return true;
-  } finally {
-    setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 1000);
-  }
+  downloadBlob(blob, filename);
+  reportSubmission?.();
+  return true;
 }
 
-async function downloadSingleFileWithRetry(url, filename, maxRetries, fallbackThumbUrl, signal, reportRetry) {
+function downloadBlob(blob, filename) {
+  var blobUrl = URL.createObjectURL(blob);
+  fallbackAnchorDownload(blobUrl, filename);
+  setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 60000);
+}
+
+async function downloadSingleFileWithRetry(url, filename, maxRetries, fallbackThumbUrl, signal, reportRetry, attempt = downloadSingleAttempt) {
   var attempts = 0;
   var reason = '';
   var submitted = false;
   maxRetries = maxRetries || 2;
   while (attempts <= maxRetries && !signal?.aborted) {
     var targetUrl = (attempts === maxRetries && fallbackThumbUrl) ? fallbackThumbUrl : url;
-    var ok = await downloadSingleAttempt(targetUrl, filename, signal,
+    var ok = await attempt(targetUrl, filename, signal,
       function (message) { reason = message; }, function () { submitted = true; });
     if (ok) {
       return { success: true, retryCount: attempts, submitted: submitted, original: isFullSizeDownload(targetUrl) };
@@ -1581,12 +1409,11 @@ async function downloadSingleFileWithRetry(url, filename, maxRetries, fallbackTh
   return { success: false, retryCount: attempts - 1, reason: reason || 'Could not save the photo after retrying.' };
 }
 
+// The link stays out of the page, so the site's own click handlers do not see the click.
 function fallbackAnchorDownload(url, filename) {
   var a = document.createElement('a');
   a.href = url;
   a.download = filename;
-  document.body.appendChild(a);
   a.click();
-  document.body.removeChild(a);
 }
 

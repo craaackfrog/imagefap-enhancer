@@ -4,21 +4,9 @@ function initGalleryListeners() {
     function (e) {
       var activeEl = document.activeElement;
       if (activeEl?.closest('.pf-dl-review[open]')) return;
-      if (e.key === 'Escape' && downloadHistoryOpen && activeEl?.closest('#pf-grid-download-bar')) {
+      if (e.key === 'Escape' && (activeBatchDownload || downloadQueueNeedsResume) && activeEl?.closest('#pf-grid-download-bar')) {
         e.preventDefault();
-        closeDownloadHistory();
-        return;
-      }
-      if (e.key === 'Escape' && downloadQueueExpanded && activeEl?.closest('#pf-grid-download-bar')) {
-        e.preventDefault();
-        downloadQueueExpanded = false;
-        updateGridDownloadBar();
-        document.getElementById('pf-btn-dl-queue')?.focus();
-        return;
-      }
-      if (e.key === 'Escape' && activeBatchDownload && activeEl?.closest('#pf-grid-download-bar')) {
-        e.preventDefault();
-        closeDownloadHistory();
+        minimizeDownloadPanel();
         return;
       }
       if (!isLightboxOpen && !isGridOpen) return;

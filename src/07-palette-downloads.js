@@ -6,17 +6,17 @@ function getQueueDownloadRow(batch) {
   var sub = isActive ? (downloadPauseRequested ? 'Pausing…' : downloadStatusLabel) : describeQueuedDownload(batch);
   var eta = isActive ? document.getElementById('pf-dl-eta')?.textContent : '';
   return {
-    id: 'queue-' + batch.id, icon: batch.paused ? 'pause' : 'save', title: batch.title, sub: sub, words: batch.destination, view: 'download',
-    detail: (isActive ? [batch.transferStatus, eta, batch.destination] : [sub]).filter(Boolean).join(' · '),
+    id: 'queue-' + batch.id, icon: batch.paused ? 'pause' : 'save', title: batch.title, sub: sub, words: getDownloadPlace(batch), view: 'download',
+    detail: (isActive ? [batch.transferStatus, eta, getDownloadPlace(batch)] : [sub]).filter(Boolean).join(' · '),
   };
 }
 
 function getHistoryDownloadRow(record) {
   var date = Number.isFinite(record.completedAt) ? new Date(record.completedAt) : null;
   return {
-    id: 'history-' + record.historyKey, icon: record.failures.length ? 'info' : 'check', title: record.title, words: record.destination, view: 'download',
+    id: 'history-' + record.historyKey, icon: record.failures.length ? 'info' : 'check', title: record.title, words: getDownloadPlace(record), view: 'download',
     sub: [record.summary, date?.toLocaleDateString(undefined, { dateStyle: 'medium' })].filter(Boolean).join(' · '),
-    detail: [record.summary, date?.toLocaleString(), record.destination].filter(Boolean).join(' · '),
+    detail: [record.summary, date?.toLocaleString(), getDownloadPlace(record)].filter(Boolean).join(' · '),
   };
 }
 
@@ -26,6 +26,7 @@ function readDownloadGroups() {
   var waiting = pendingDownloadBatches.map(getQueueDownloadRow);
   if (downloadQueueNeedsResume && !activeDownloadBatch && waiting.length) waiting.unshift(getResumeRow());
   groups.push(['Waiting', waiting.length ? waiting : [{ id: 'no-queue', icon: 'save', title: 'No galleries waiting', isEmpty: true }]]);
+  if (!activeDownloadBatch && !waiting.length) groups.push(['How to download', getDownloadHelpRows()]);
 
   var isArmed = PALETTE.armed === 'clear-history';
   groups.push(['Download history', downloadBatchHistory.length ? [{
@@ -34,6 +35,16 @@ function readDownloadGroups() {
     action: isArmed ? 'Yes, clear' : 'Clear', run: function () { confirmPaletteItem('clear-history', clearDownloadHistory); },
   }].concat(downloadBatchHistory.map(getHistoryDownloadRow)) : [{ id: 'no-history', icon: 'check', title: 'No gallery downloads yet', isEmpty: true }]]);
   return groups;
+}
+
+// This page only follows downloads, so an empty queue says where they start.
+function getDownloadHelpRows() {
+  return [
+    { id: 'help-one', icon: 'images', title: 'One gallery', sub: 'Open a photo, then Save all', isEmpty: true,
+      detail: 'Open any photo of the gallery and click Save all in the viewer. The gallery shows up here, where you can pause or cancel it.' },
+    { id: 'help-many', icon: 'folder', title: 'Several galleries', sub: 'Select, on a Galleries page or in a favorites folder', isEmpty: true,
+      detail: 'On the Galleries page of a member, or in a folder of favorite galleries, click Select, pick the galleries and click Download. They wait here and download one at a time.' },
+  ];
 }
 
 function getResumeRow() {
@@ -51,16 +62,17 @@ function readDownloadActions(id) {
   var add = function (icon, title, run, detail) {
     rows.push({ id: title, icon: icon, title: title, sub: download.title, detail: detail, action: title, run: run });
   };
+  var cancelDetail = download.zip ? 'Stops this gallery. No zip is saved.' : 'Stops this gallery. Photos already saved stay.';
   if (batch && batch === activeDownloadBatch) {
     if (!downloadPauseRequested) add('pause', 'Pause', requestDownloadPause, 'Stops after the current file. The rest of the queue waits too.');
     if (downloadPanelMinimized) {
       add('rows', 'Show progress', function () { closePalette(); downloadPanelMinimized = false; updateGridDownloadBar(); }, 'Brings back the progress panel in the corner.');
     }
-    add('x', 'Cancel', cancelActiveDownload, 'Stops this gallery. Photos already saved stay.');
+    add('x', 'Cancel', cancelActiveDownload, cancelDetail);
   } else if (batch) {
     if (batch.paused && downloadQueueNeedsResume) add('play', 'Resume', resumeDownloadQueue);
     if (canDownloadNext(batch)) add('save', 'Download next', function () { downloadNext(batch); }, 'Moves this gallery to the front of the queue.');
-    add('x', batch.paused ? 'Cancel' : 'Remove', function () { removeQueuedDownload(batch); }, batch.paused ? 'Stops this gallery. Photos already saved stay.' : 'Takes this gallery out of the queue.');
+    add('x', batch.paused ? 'Cancel' : 'Remove', function () { removeQueuedDownload(batch); }, batch.paused ? cancelDetail : 'Takes this gallery out of the queue.');
   } else {
     var enqueue = function (start) { return function () { start(record.historyKey); leavePaletteView(); }; };
     if (hasRetry(record) && !isRetryQueued(record)) add('reset', 'Retry failed', enqueue(retryFailedDownload), 'Downloads only the photos that failed.');

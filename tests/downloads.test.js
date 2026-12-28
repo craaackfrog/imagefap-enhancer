@@ -1,4 +1,5 @@
 // The download queue and history inside the palette. Run: npm test
+const { execFileSync } = require('child_process');
 require('./mock').run(async (open, ok) => {
   const page = await open({ viewport: { width: 1400, height: 900 } });
   const chip = () => page.evaluate(() => { const n = document.querySelector('.ife-pal-chip'); return n.hidden ? '' : n.textContent; });
@@ -10,6 +11,9 @@ require('./mock').run(async (open, ok) => {
   await row('Queue and history');
   ok(await chip() === 'Queue and history', 'the queue and history are a page of the palette');
   ok(await has('No galleries waiting') && await has('No gallery downloads yet') && !await has('Clear history'), 'the empty page says so');
+  ok(await has('One gallery') && await has('Several galleries'), 'an empty queue says how to start a download');
+  await row('One gallery');
+  ok(await chip() === 'Queue and history' && (await page.textContent('.ife-pal-detail')).includes('click Save all'), 'the help explains where the button is');
   await row('No galleries waiting');
   ok(!page.errors.length, 'an empty row does nothing');
   await page.waitForTimeout(300);
@@ -29,6 +33,7 @@ require('./mock').run(async (open, ok) => {
     updateGridDownloadBar();
   });
   ok(await has('Film scans') && await has('City <b>lights</b>') && await has('Night trains'), 'the page follows the queue while it is open');
+  ok(!await has('One gallery'), 'the help leaves when the queue has something');
   await page.shot('palette-downloads');
 
   await row('Winter coast');
@@ -68,7 +73,7 @@ require('./mock').run(async (open, ok) => {
   await page.evaluate(() => {
     const target = { key: 'p1', photoId: '1', index: 0, filename: '1.jpg' };
     enqueueDownloadBatch({ id: 90, key: 'k90', title: 'Long run', destination: 'ImageFab/Long run', count: 1, gallery: { galId: '4090' }, results: new Map(), targets: [target], jobs: [{ target, src: 'https://www.imagefap.com/images/full/1.jpg', filename: '1.jpg' }], allowDuplicates: true });
-    closeDownloadHistory();
+    minimizeDownloadPanel();
   });
   await page.keyboard.press('Shift+Space');
   await row('Queue and history');
@@ -78,5 +83,96 @@ require('./mock').run(async (open, ok) => {
   await row('Cancel');
   await page.waitForTimeout(400);
   ok(await chip() === 'Queue and history' && await has('Long run') && await has('Clear history'), 'a canceled download moves to the history by itself');
+
+  // A download whose files arrive one by one, so it can be paused in the middle.
+  await page.evaluate(() => {
+    pfDownloadZip = false;
+    window.saved = [];
+    GM_download = (o) => { window.arrive = () => { window.saved.push(o.name); o.onload(); }; };
+    const targets = [1, 2, 3].map((n) => ({ key: 'q' + n, photoId: '', index: n - 1, filename: n + '.jpg' }));
+    enqueueDownloadBatch({ id: 91, key: 'k91', title: 'Slow boat', destination: 'ImageFab/Slow boat', count: 3, gallery: { photoId: '1', galId: '4091' }, results: new Map(), targets, jobs: targets.map((target) => ({ target, src: 'https://www.imagefap.com/images/full/1.jpg', filename: target.filename })), allowDuplicates: true });
+  });
+  const arrive = async (n) => { await page.waitForFunction(() => window.arrive); await page.evaluate(() => { const next = window.arrive; window.arrive = null; next(); }); await page.waitForFunction((n) => window.saved.length === n, n); };
+  await arrive(1);
+  await page.waitForFunction(() => window.arrive);
+  await row('Slow boat');
+  await row('Pause');
+  await arrive(2);
+  await page.waitForFunction(() => !activeDownloadBatch);
+  ok(await page.evaluate(() => pendingDownloadBatches[0].paused && pendingDownloadBatches[0].results.size === 2 && !window.arrive), 'a pause lets the current file finish and starts no other');
+  await page.keyboard.press('Escape');
+  await row('Resume downloads');
+  await arrive(3);
+  await page.waitForFunction(() => !activeDownloadBatch);
+  ok(await page.evaluate(() => window.saved.join() + downloadBatchHistory[0].summary) === '1.jpg,2.jpg,3.jpg3 files downloaded', 'the resumed download goes on where it stopped');
+
+  // One zip per gallery. The image server answers one photo at a time, and one photo is missing.
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  const serve = () => page.evaluate(() => {
+    pfDownloadZip = true;
+    window.asked = [];
+    GM_xmlhttpRequest = (o) => {
+      const id = o.url.match(/(\d+)\.jpg/)[1];
+      window.asked.push(id);
+      const answer = () => o.onload(id === '3' && !window.isFixed ? { status: 404 } : { status: 200, response: new Blob(['photo ' + id], { type: 'image/jpeg' }) });
+      if (window.asked.length === window.holdAt) window.arrive = answer; else setTimeout(answer, 5);
+      return { abort() {} };
+    };
+    // The real lookup reads the site; here every photo has a known address.
+    recoverQueuedPhotoJobs = async (batch) => batch.targets.filter((t) => !batch.results.has(t.key)).map((target) => ({ target, src: 'https://www.imagefap.com/images/full/' + target.photoId + '.jpg', filename: target.filename }));
+  });
+  const read = async (download) => JSON.parse(execFileSync('python3', ['-c', 'import json,sys,zipfile\nz=zipfile.ZipFile(sys.argv[1])\nassert z.testzip() is None\nprint(json.dumps({n:z.read(n).decode() for n in z.namelist()}))', await download.path()], { encoding: 'utf8' }));
+  await serve();
+  await page.evaluate(() => {
+    window.holdAt = 2;
+    const targets = [1, 2, 3, 4].map((n) => ({ key: 'z' + n, photoId: String(n), index: n - 1, filename: 'Caf\u00e9 ' + n + '.jpg' }));
+    downloadPanelMinimized = false;
+    enqueueDownloadBatches([
+      { id: 92, key: 'k92', title: 'Film: scans', destination: 'Browser Downloads', count: 4, gallery: { photoId: '1', galId: '4092' }, results: new Map(), targets, jobs: null },
+      { id: 93, key: 'k93', title: 'Next one', destination: 'Browser Downloads', count: 2, gallery: { photoId: '1', galId: '4093' }, results: new Map(), targets: targets.slice(0, 2), jobs: null },
+    ]);
+  });
+  await page.waitForFunction(() => window.arrive);
+  await page.waitForTimeout(400);
+  await page.shot('download-panel');
+  ok(await page.textContent('#pf-dl-title') === 'Film: scans' && await page.textContent('#pf-dl-status-text') === 'Downloading 2 of 4' && await page.textContent('#pf-btn-dl-queue') === 'Queue 1', 'the panel shows the gallery, its progress and the queue');
+  await page.click('#pf-btn-dl-pause');
+  await page.evaluate(() => window.arrive());
+  await page.waitForFunction(() => !activeDownloadBatch);
+  await page.waitForTimeout(400);
+  await page.shot('download-panel-paused');
+  ok(await page.isVisible('#pf-btn-dl-resume') && !await page.isVisible('#pf-btn-dl-pause'), 'a paused panel offers to resume');
+  await page.click('#pf-btn-dl-queue');
+  ok(await chip() === 'Queue and history' && await has('Film: scans'), 'the queue button opens the palette on its page');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+
+  await page.reload();
+  await page.waitForTimeout(500);
+  await serve();
+  let coming = page.waitForEvent('download', { timeout: 15000 });
+  const second = coming.then(() => page.waitForEvent('download', { timeout: 15000 }));
+  await page.click('#pf-btn-dl-resume');
+  const zip = await coming;
+  ok(zip.suggestedFilename() === 'Film scans.zip', 'the zip has the name of the gallery: ' + zip.suggestedFilename());
+  ok(JSON.stringify(await read(zip)) === JSON.stringify({ 'Caf\u00e9 1.jpg': 'photo 1', 'Caf\u00e9 2.jpg': 'photo 2', 'Caf\u00e9 4.jpg': 'photo 4' }), 'the zip holds every photo that came');
+  ok(!await page.evaluate(() => window.asked.slice(0, 4).some((id) => id === '1' || id === '2')), 'a refresh keeps the photos that came before it');
+  ok((await second).suggestedFilename() === 'Next one.zip', 'the next gallery gets its own zip');
+  await page.waitForFunction(() => !activeDownloadBatch);
+  ok(await page.evaluate(async () => (await caches.keys()).length) === 0, 'nothing is left in the cache');
+  coming = page.waitForEvent('download', { timeout: 15000 });
+  await page.evaluate(() => {
+    window.isFixed = true;
+    // Two missing photos make a zip; a single one is saved as it is.
+    const record = downloadBatchHistory.find((entry) => entry.id === 92);
+    record.failures.push({ ...record.failures[0], key: 'z5', photoId: '5', filename: '5.jpg' });
+    writeDownloadHistoryRecord(record);
+    retryFailedDownload(record.historyKey);
+  });
+  const retried = await coming;
+  ok(retried.suggestedFilename() === 'Film scans - retry.zip' && Object.keys(await read(retried)).length === 2, 'the missing photos come in a zip of their own');
+  await page.waitForFunction(() => !activeDownloadBatch);
+  ok(await page.evaluate(() => downloadBatchHistory.find((entry) => entry.id === 92).failures.length) === 0, 'the history forgets the failures once the zip is saved');
   ok(!page.errors.length, 'no page errors: ' + page.errors.join(' | '));
 });

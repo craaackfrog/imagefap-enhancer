@@ -17,7 +17,7 @@ function updateToolsDownloadStatus() {
   var saved = progress?.saved ?? (paused ? countSavedDownloads(batch) : 0);
   var label = '';
   if (paused) label = 'Downloads paused';
-  else if (progress?.total) label = saved.toLocaleString() + ' of ' + total.toLocaleString() + ' saved';
+  else if (progress?.total) label = saved.toLocaleString() + ' of ' + total.toLocaleString() + ' photos';
   else if (batch) label = 'Preparing download…';
 
   downloadStatusLabel = label;
@@ -34,7 +34,6 @@ function requestDownloadPause() {
 function resumeDownloadQueue() {
   if (activeBatchDownload || !downloadQueueNeedsResume || !pendingDownloadBatches.length) return;
   downloadQueueNeedsResume = false;
-  downloadHistoryOpen = false;
   downloadPanelMinimized = false;
   startNextDownloadBatch(true);
 }
