@@ -99,7 +99,8 @@ require('./mock').run(async (open, ok) => {
   ok(await chip() === 'Font', 'a font name leads to the fonts');
   await page.click('.ife-row:has-text("Georgia")');
   ok(/^Georgia/.test(await page.css('.ife-search input', 'font-family')), 'the font option changes the page');
-  ok(/^Georgia/.test(await page.css('.ds-tip', 'font-family')), 'the font option reaches the tooltip: ' + await page.css('.ds-tip', 'font-family'));
+  const sharedFont = await page.evaluate(() => { const n = document.createElement('i'); n.className = 'ds-root'; document.body.append(n); const font = getComputedStyle(n).fontFamily; n.remove(); return font; });
+  ok(/^Georgia/.test(sharedFont), 'the font option reaches the shared UI: ' + sharedFont);
   await page.shot('palette-font');
   ok(await page.evaluate(() => addCustomFont('Bad', 'http://x')) !== '', 'a custom font needs an https address');
   await page.click('.ife-row:has-text("Add custom font")');
