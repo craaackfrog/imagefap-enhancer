@@ -25,7 +25,7 @@ function buildSvgIconUri(hex, kind) {
 function applySiteTheme() {
   if (!PF_THEMES[pfSiteTheme]) pfSiteTheme = 'orange';
   var color = PF_THEMES[pfSiteTheme].color;
-  document.documentElement.style.setProperty('--ife-accent', color);
+  document.documentElement.style.setProperty('--ds-accent', color);
 
   // Data URIs cannot read CSS variables, so the video player icons are written per accent.
   var style = document.getElementById('pf-theme-styles');

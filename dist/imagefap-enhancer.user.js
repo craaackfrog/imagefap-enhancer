@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.19.1
+// @version      0.19.2
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -8336,7 +8336,7 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 }
 </style>
 `;
-const IFE_VERSION = '0.19.1';
+const IFE_VERSION = '0.19.2';
 
 // ===================== [SHARED UI] =====================
 
@@ -9317,7 +9317,7 @@ function applyFonts() {
   loadFont(font);
   loadFont(logo);
   var style = document.documentElement.style;
-  style.setProperty('--ife-font', font.stack);
+  style.setProperty('--ds-font', font.stack);
   style.setProperty('--ife-logo-font', logo.stack);
   style.setProperty('--ife-logo-weight', logo.weight);
 }
@@ -15213,7 +15213,7 @@ function buildSvgIconUri(hex, kind) {
 function applySiteTheme() {
   if (!PF_THEMES[pfSiteTheme]) pfSiteTheme = 'orange';
   var color = PF_THEMES[pfSiteTheme].color;
-  document.documentElement.style.setProperty('--ife-accent', color);
+  document.documentElement.style.setProperty('--ds-accent', color);
 
   // Data URIs cannot read CSS variables, so the video player icons are written per accent.
   var style = document.getElementById('pf-theme-styles');
