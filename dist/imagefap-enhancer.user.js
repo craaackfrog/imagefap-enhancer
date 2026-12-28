@@ -6181,7 +6181,7 @@ body.pf-blog-directory-active .pf-blog-read-btn:focus-visible {
   from { opacity: 0; transform: translateY(8px); }
 }
 
-/* Review of the galleries picked for download */
+/* Asks before a photo is saved again */
 .pf-dl-review {
   box-sizing: border-box;
   width: min(560px, calc(100% - 28px));
@@ -6197,16 +6197,8 @@ body.pf-blog-directory-active .pf-blog-read-btn:focus-visible {
 }
 .pf-dl-review[open] { display: grid; gap: 14px; animation: pfDownloadAppear var(--ds-t-enter) var(--ds-ease); }
 .pf-dl-review::backdrop { background: rgba(0, 0, 0, .6); backdrop-filter: blur(12px); }
-.pf-dl-review [hidden] { display: none; }
 .pf-dl-review h2 { margin: 0; color: var(--ds-text-0); font-size: 18px; font-weight: 700; }
 .pf-dl-review p { margin: 0; color: var(--ds-text-3); }
-.pf-dl-review-list { display: grid; gap: 6px; max-height: min(43dvh, 310px); margin: 0; padding: 0; overflow: auto; list-style: none; }
-.pf-dl-review-list li { padding: 10px 12px; border-radius: var(--ds-r-md); background: var(--ds-veil-1); overflow-wrap: anywhere; }
-.pf-dl-review-list li[data-unavailable] small { color: var(--ds-error-text); }
-.pf-dl-review-list strong { color: var(--ds-text-0); font-weight: 600; }
-.pf-dl-review-list small { display: block; margin-top: 2px; color: var(--ds-text-3); font-size: 12px; }
-.pf-dl-review label { display: flex; align-items: center; gap: 8px; text-align: start; }
-.pf-dl-review input { margin: 0; accent-color: var(--ds-accent); }
 .pf-dl-review footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
 .pf-dl-review button:disabled { opacity: .5; cursor: default; }
 
@@ -7836,7 +7828,9 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-hero h1 span { display: block; color: #8a8a94; }
 .ife-hero + .ife-search { max-width: none; margin: 24px 0 16px; }
 .ife-page-head .ife-btn:disabled { opacity: .5; cursor: default; }
-/* While you pick galleries, the whole tile is the checkbox. */
+/* While you pick galleries, the buttons follow the scroll and the whole tile is the checkbox. */
+.ife-page-head.selecting { position: sticky; top: 138px; z-index: 3; margin-top: -10px; padding: 10px 0; background: var(--ds-bg-0); }
+.ife-page-head.selecting::before { content: ''; position: absolute; inset: auto 0 100%; height: 78px; background: var(--ds-bg-0); }
 .ife-pick { position: absolute; inset: 0; z-index: 2; display: block; border-radius: inherit; background: rgba(16, 16, 19, .35); cursor: pointer; }
 .ife-pick:hover { background: transparent; }
 .ife-pick input { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; margin: 0; accent-color: var(--ife-accent); }
@@ -7941,6 +7935,8 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
   .ife-side-actions .ife-btn, .ife-more .ife-btn { height: 44px; }
   .ife-chip { height: 36px; }
   .ife-page-head { flex-wrap: wrap; }
+  .ife-page-head.selecting { top: 112px; }
+  .ife-page-head.selecting > :not(.ife-head-end) { display: none; }
   .ife-page-head .ife-head-end:has(.ife-chip) { flex-wrap: wrap; width: 100%; margin: 0; }
   .ife-page-head .ife-chip { height: 44px; padding: 0 16px; }
   .ife-grid { gap: 4px; }
@@ -8144,7 +8140,7 @@ function resetPreferences() {
 // A row has one control: `on` (switch), `min` (slider), `options` (segment), `colors` (swatches) or `view` (opens a page).
 // Those with a value also have `set`. Any other row has `run`, and `leaves` closes the palette first.
 
-const PALETTE_VIEWS = { settings: { title: 'Settings' }, font: { title: 'Font', parent: 'settings' }, logo: { title: 'Logo font', parent: 'settings' }, downloads: { title: 'Queue and history' }, download: { title: 'Download', parent: 'downloads' } };
+const PALETTE_VIEWS = { settings: { title: 'Settings' }, font: { title: 'Font', parent: 'settings' }, logo: { title: 'Logo font', parent: 'settings' }, downloads: { title: 'Queue and history' }, download: { title: 'Download', parent: 'downloads' }, review: { title: 'Review' } };
 
 function readRootGroups() {
   var signedIn = Boolean(document.querySelector(HEADER_TABLE + ' a[href*="logout.php"]'));
@@ -8306,7 +8302,8 @@ function readPaletteGroups() {
   if (!words.length) {
     var parent = PALETTE_VIEWS[PALETTE_VIEWS[PALETTE.view].parent];
     var back = { id: 'back', icon: 'back', title: 'Back', sub: parent ? parent.title : 'Commands', action: 'Back', run: leavePaletteView };
-    var page = PALETTE.view === 'settings' ? readSettingsGroups() : PALETTE.view === 'downloads' ? readDownloadGroups()
+    if (PALETTE.view === 'review') back = { id: 'back', icon: 'x', title: 'Cancel', sub: 'The galleries stay picked', action: 'Cancel', run: closePalette };
+    var page = PALETTE.view === 'review' ? readReviewGroups() : PALETTE.view === 'settings' ? readSettingsGroups() : PALETTE.view === 'downloads' ? readDownloadGroups()
       : PALETTE.view === 'download' ? readDownloadActions(PALETTE.target) : readFontGroups(PALETTE.view);
     if (page) return [['', [back]]].concat(page);
     PALETTE.view = 'downloads';
@@ -8570,7 +8567,7 @@ function renderPaletteDetail() {
     if (isAdjustable(item) && !isSearching) keys.push([['\u2190', '\u2192'], 'Change']);
     if (enter) keys.push([['Enter'], enter]);
   }
-  DS.footer(root.querySelector('.ds-panel-foot'), keys, [[['Esc'], isSearching ? 'Clear' : PALETTE.view ? 'Back' : 'Close']]);
+  DS.footer(root.querySelector('.ds-panel-foot'), keys, [[['Esc'], isSearching ? 'Clear' : PALETTE.view === 'review' ? 'Cancel' : PALETTE.view ? 'Back' : 'Close']]);
 
   if (!item) {
     detail.innerHTML = '';
@@ -8660,7 +8657,7 @@ function stepOutOfPalette() {
     input.value = '';
     PALETTE.index = 0;
     renderPalette();
-  } else if (PALETTE.view) {
+  } else if (PALETTE.view && PALETTE.view !== 'review') {
     leavePaletteView();
   } else {
     closePalette();
@@ -8692,6 +8689,7 @@ function openDownloadQueue() {
 
 function closePalette() {
   if (!PALETTE.open) return;
+  endDownloadReview();
   var root = document.getElementById('ife-palette');
   var input = root.querySelector('#ife-pal-input');
   PALETTE.open = false;
@@ -8850,11 +8848,103 @@ function openInNewTab(url) {
 
 // Follows the queue while its pages are open. The selection stays on its row when rows come and go.
 function refreshPaletteDownloads() {
-  if (!PALETTE.open || PALETTE.pressed || !['downloads', 'download'].includes(PALETTE.view)) return;
+  if (!PALETTE.open || PALETTE.pressed || !['downloads', 'download', 'review'].includes(PALETTE.view)) return;
   var selected = PALETTE.items[PALETTE.index]?.id;
   renderPalette();
   var index = PALETTE.items.findIndex(function (item) { return item.id === selected; });
   if (index >= 0 && index !== PALETTE.index) movePalette(index, true);
+}
+
+// ---------- Review ----------
+// The galleries picked on a page, checked one by one before they join the queue.
+
+var downloadReview = null;
+
+async function reviewCatalogDownloads(entries, onQueued) {
+  if (!entries.length) return;
+  downloadReview?.controller.abort();
+  var review = { entries: entries, controller: new AbortController(), isDone: false, again: false, onQueued: onQueued };
+  downloadReview = review;
+  PALETTE.view = 'review';
+  PALETTE.index = 1;
+  openPalette();
+
+  var signal = review.controller.signal;
+  for (var entry of entries.slice()) {
+    if (!review.entries.includes(entry)) continue;
+    try {
+      if (entry !== entries[0]) await delay(PAGE_REQUEST_DELAY_MS, signal);
+      if (signal.aborted) return;
+      var batch = await prepareCatalogDownload(entry, Boolean(pfDownloadSubfolder), signal);
+      if (signal.aborted) return;
+      batch.zip = shouldZip(batch);
+      entry.batch = batch;
+    } catch (error) {
+      if (signal.aborted) return;
+      entry.problem = error.message;
+    }
+    refreshPaletteDownloads();
+  }
+  review.isDone = true;
+  refreshPaletteDownloads();
+}
+
+function endDownloadReview() {
+  downloadReview?.controller.abort();
+  downloadReview = null;
+  if (PALETTE.view === 'review') PALETTE.view = null;
+}
+
+function readReviewGroups() {
+  var review = downloadReview;
+  if (!review) return null;
+  var ready = review.entries.filter(function (entry) { return entry.batch; });
+  var checked = ready.length + review.entries.filter(function (entry) { return entry.problem; }).length;
+  var name = ready.length.toLocaleString() + (ready.length === 1 ? ' gallery' : ' galleries');
+  var photos = ready.reduce(function (sum, entry) { return sum + entry.batch.count; }, 0);
+  var first = !review.isDone
+    ? { id: 'queue-review', icon: 'save', title: 'Checking the galleries…', sub: checked.toLocaleString() + ' of ' + review.entries.length.toLocaleString() }
+    : !ready.length ? { id: 'queue-review', icon: 'info', title: 'Nothing to download', sub: 'None of these galleries can be read' }
+      : { id: 'queue-review', icon: 'save', title: 'Download ' + name, sub: formatPhotoCount(photos), action: 'Download', run: queueDownloadReview };
+  var rows = [first];
+  // A zip always holds the whole gallery.
+  if (!pfDownloadZip) {
+    rows.push({
+      id: 'review-again', icon: 'reset', title: 'Include saved photos', sub: review.again ? 'Downloads them again' : 'Skips what you already have',
+      on: review.again, set: function (v) { review.again = v; },
+    });
+  }
+  return [['', rows], ['Galleries', review.entries.map(function (entry) {
+    return {
+      id: 'review-' + entry.galId, icon: entry.problem ? 'info' : entry.batch ? 'check' : 'images', title: entry.album.title,
+      sub: entry.problem || (entry.batch ? formatPhotoCount(entry.batch.count) + ' · ' + getDownloadPlace(entry.batch) : 'Checking…'),
+      action: 'Remove', run: function () {
+        entry.input.checked = false;
+        entry.input.dispatchEvent(new Event('change', { bubbles: true }));
+        review.entries = review.entries.filter(function (other) { return other !== entry; });
+        if (!review.entries.length) closePalette();
+      },
+    };
+  })]];
+}
+
+function formatPhotoCount(count) {
+  return count.toLocaleString() + (count === 1 ? ' photo' : ' photos');
+}
+
+function queueDownloadReview() {
+  var review = downloadReview;
+  var ready = review.entries.filter(function (entry) { return entry.batch; });
+  PALETTE.view = 'downloads';
+  PALETTE.index = 1;
+  PALETTE.returnTo.downloads = 'queue';
+  downloadReview = null;
+  enqueueDownloadBatches(ready.map(function (entry) {
+    entry.batch.allowDuplicates = review.again;
+    entry.input.checked = false;
+    return entry.batch;
+  }));
+  review.onQueued();
 }
 
 // The download panel in the corner. The queue itself and the history are a page of the palette.
@@ -13303,15 +13393,17 @@ function buildSearchPage() {
   addSideRows(frame.side, 'Sort by', readSearchSorts());
   addSideRows(frame.side, 'Categories', facets);
 
-  addPageHead(frame.main, readSearchTitle());
+  var head = addPageHead(frame.main, readSearchTitle());
   if (tiles.length) {
     var grid = createGrid(tiles);
+    var addToSelection = setupGallerySelection(head.querySelector('.ife-head-end'), grid);
     frame.main.appendChild(grid);
     addMorePages(frame.main, grid, {
       nextUrl: findNextSearchPage(pages),
       read: function (doc) {
         return { tiles: readSearchGalleries(doc).map(createGalleryTile), nextUrl: findNextPage(readSearchPages(doc)) };
       },
+      onAdd: function (added) { addToSelection?.(added); },
     });
   } else {
     frame.main.appendChild(createEmptyText('No galleries found. Change the filters or search for something else.'));
@@ -17305,18 +17397,6 @@ function updateGridDownloadBar() {
   updateLightboxGalleryTotal();
 }
 
-function makeDownloadQueueRow(title, description) {
-  var item = document.createElement('li');
-  var content = document.createElement('div');
-  var name = document.createElement('strong');
-  var detail = document.createElement('small');
-  name.textContent = title;
-  detail.textContent = description;
-  content.append(name, detail);
-  item.appendChild(content);
-  return item;
-}
-
 function hasPersistentDownloadHistory() {
   return typeof GM_listValues === 'function' && typeof GM_deleteValue === 'function';
 }
@@ -17644,6 +17724,7 @@ function setupGallerySelection(row, grid) {
   var toggle = createActionChip('Select', function () {
     isSelecting = !isSelecting;
     toggle.setAttribute('aria-pressed', String(isSelecting));
+    row.closest('.ife-page-head').classList.toggle('selecting', isSelecting);
     review.hidden = !isSelecting;
     entries.forEach(function (entry) {
       entry.pick.hidden = !isSelecting;
@@ -17656,74 +17737,14 @@ function setupGallerySelection(row, grid) {
   review.addEventListener('click', function () {
     reviewCatalogDownloads(getSelected().map(function (entry) {
       return { galId: entry.galId, album: readCatalogDownloadAlbum(entry.tile), input: entry.input };
-    }), update);
+    }), function () {
+      // What was queued is no longer picked, so an empty choice ends the selection.
+      if (getSelected().length) update();
+      else toggle.click();
+    });
   });
   row.append(toggle, review);
   return function (tiles) { tiles.forEach(add); };
-}
-
-async function reviewCatalogDownloads(entries, onQueued) {
-  if (!entries.length || document.querySelector('.pf-dl-review[open]')) return;
-  var { dialog, actions } = makeDownloadReview('Review gallery downloads');
-  var controller = new AbortController();
-  var signal = controller.signal;
-  dialog.addEventListener('close', function () { controller.abort(); }, { once: true });
-
-  var status = document.createElement('p');
-  status.setAttribute('role', 'status');
-  status.textContent = 'Checking gallery counts and destinations…';
-  var list = document.createElement('ul');
-  list.className = 'pf-dl-review-list';
-  var folderMode = Boolean(pfDownloadSubfolder);
-  var rows = entries.map(function (entry) {
-    var row = makeDownloadQueueRow(entry.album.title, 'Checking photo count…');
-    list.appendChild(row);
-    return row.querySelector('small');
-  });
-
-  var override = document.createElement('label');
-  var downloadAgain = document.createElement('input');
-  downloadAgain.type = 'checkbox';
-  override.append(downloadAgain, ' Download again, including previously saved originals');
-  // A zip always holds the whole gallery.
-  override.hidden = pfDownloadZip;
-  var confirm = makeDownloadReviewButton('Add to queue', true);
-  confirm.disabled = true;
-  actions.appendChild(confirm);
-  actions.before(status, list, override);
-  var ready = [];
-  confirm.addEventListener('click', function () {
-    enqueueDownloadBatches(ready.map(function ({ batch, entry }) {
-      batch.allowDuplicates = downloadAgain.checked;
-      entry.input.checked = false;
-      return batch;
-    }));
-    dialog.close();
-    onQueued();
-  });
-  document.body.appendChild(dialog);
-  dialog.showModal();
-
-  for (var i = 0; i < entries.length && !signal.aborted; i++) {
-    var entry = entries[i];
-    try {
-      if (i) await delay(PAGE_REQUEST_DELAY_MS, signal);
-      var batch = await prepareCatalogDownload(entry, folderMode, signal);
-      if (signal.aborted) return;
-      ready.push({ batch: batch, entry: entry });
-      batch.zip = shouldZip(batch);
-      rows[i].textContent = batch.count.toLocaleString() + (batch.count === 1 ? ' photo' : ' photos') +
-        ' · ' + getDownloadPlace(batch);
-    } catch (error) {
-      if (signal.aborted) return;
-      rows[i].textContent = error.message;
-      rows[i].closest('li').dataset.unavailable = 'true';
-    }
-  }
-  if (signal.aborted) return;
-  status.textContent = ready.length.toLocaleString() + ' of ' + entries.length.toLocaleString() + ' ready to queue';
-  confirm.textContent = 'Queue ' + ready.length.toLocaleString() + (ready.length === 1 ? ' gallery' : ' galleries');
-  confirm.disabled = ready.length === 0;
 }
 
 async function prepareCatalogDownload(entry, folderMode, signal) {

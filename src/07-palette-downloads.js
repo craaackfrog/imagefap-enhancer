@@ -98,9 +98,101 @@ function openInNewTab(url) {
 
 // Follows the queue while its pages are open. The selection stays on its row when rows come and go.
 function refreshPaletteDownloads() {
-  if (!PALETTE.open || PALETTE.pressed || !['downloads', 'download'].includes(PALETTE.view)) return;
+  if (!PALETTE.open || PALETTE.pressed || !['downloads', 'download', 'review'].includes(PALETTE.view)) return;
   var selected = PALETTE.items[PALETTE.index]?.id;
   renderPalette();
   var index = PALETTE.items.findIndex(function (item) { return item.id === selected; });
   if (index >= 0 && index !== PALETTE.index) movePalette(index, true);
+}
+
+// ---------- Review ----------
+// The galleries picked on a page, checked one by one before they join the queue.
+
+var downloadReview = null;
+
+async function reviewCatalogDownloads(entries, onQueued) {
+  if (!entries.length) return;
+  downloadReview?.controller.abort();
+  var review = { entries: entries, controller: new AbortController(), isDone: false, again: false, onQueued: onQueued };
+  downloadReview = review;
+  PALETTE.view = 'review';
+  PALETTE.index = 1;
+  openPalette();
+
+  var signal = review.controller.signal;
+  for (var entry of entries.slice()) {
+    if (!review.entries.includes(entry)) continue;
+    try {
+      if (entry !== entries[0]) await delay(PAGE_REQUEST_DELAY_MS, signal);
+      if (signal.aborted) return;
+      var batch = await prepareCatalogDownload(entry, Boolean(pfDownloadSubfolder), signal);
+      if (signal.aborted) return;
+      batch.zip = shouldZip(batch);
+      entry.batch = batch;
+    } catch (error) {
+      if (signal.aborted) return;
+      entry.problem = error.message;
+    }
+    refreshPaletteDownloads();
+  }
+  review.isDone = true;
+  refreshPaletteDownloads();
+}
+
+function endDownloadReview() {
+  downloadReview?.controller.abort();
+  downloadReview = null;
+  if (PALETTE.view === 'review') PALETTE.view = null;
+}
+
+function readReviewGroups() {
+  var review = downloadReview;
+  if (!review) return null;
+  var ready = review.entries.filter(function (entry) { return entry.batch; });
+  var checked = ready.length + review.entries.filter(function (entry) { return entry.problem; }).length;
+  var name = ready.length.toLocaleString() + (ready.length === 1 ? ' gallery' : ' galleries');
+  var photos = ready.reduce(function (sum, entry) { return sum + entry.batch.count; }, 0);
+  var first = !review.isDone
+    ? { id: 'queue-review', icon: 'save', title: 'Checking the galleries…', sub: checked.toLocaleString() + ' of ' + review.entries.length.toLocaleString() }
+    : !ready.length ? { id: 'queue-review', icon: 'info', title: 'Nothing to download', sub: 'None of these galleries can be read' }
+      : { id: 'queue-review', icon: 'save', title: 'Download ' + name, sub: formatPhotoCount(photos), action: 'Download', run: queueDownloadReview };
+  var rows = [first];
+  // A zip always holds the whole gallery.
+  if (!pfDownloadZip) {
+    rows.push({
+      id: 'review-again', icon: 'reset', title: 'Include saved photos', sub: review.again ? 'Downloads them again' : 'Skips what you already have',
+      on: review.again, set: function (v) { review.again = v; },
+    });
+  }
+  return [['', rows], ['Galleries', review.entries.map(function (entry) {
+    return {
+      id: 'review-' + entry.galId, icon: entry.problem ? 'info' : entry.batch ? 'check' : 'images', title: entry.album.title,
+      sub: entry.problem || (entry.batch ? formatPhotoCount(entry.batch.count) + ' · ' + getDownloadPlace(entry.batch) : 'Checking…'),
+      action: 'Remove', run: function () {
+        entry.input.checked = false;
+        entry.input.dispatchEvent(new Event('change', { bubbles: true }));
+        review.entries = review.entries.filter(function (other) { return other !== entry; });
+        if (!review.entries.length) closePalette();
+      },
+    };
+  })]];
+}
+
+function formatPhotoCount(count) {
+  return count.toLocaleString() + (count === 1 ? ' photo' : ' photos');
+}
+
+function queueDownloadReview() {
+  var review = downloadReview;
+  var ready = review.entries.filter(function (entry) { return entry.batch; });
+  PALETTE.view = 'downloads';
+  PALETTE.index = 1;
+  PALETTE.returnTo.downloads = 'queue';
+  downloadReview = null;
+  enqueueDownloadBatches(ready.map(function (entry) {
+    entry.batch.allowDuplicates = review.again;
+    entry.input.checked = false;
+    return entry.batch;
+  }));
+  review.onQueued();
 }

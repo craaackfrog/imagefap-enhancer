@@ -49,7 +49,7 @@ function resetPreferences() {
 // A row has one control: `on` (switch), `min` (slider), `options` (segment), `colors` (swatches) or `view` (opens a page).
 // Those with a value also have `set`. Any other row has `run`, and `leaves` closes the palette first.
 
-const PALETTE_VIEWS = { settings: { title: 'Settings' }, font: { title: 'Font', parent: 'settings' }, logo: { title: 'Logo font', parent: 'settings' }, downloads: { title: 'Queue and history' }, download: { title: 'Download', parent: 'downloads' } };
+const PALETTE_VIEWS = { settings: { title: 'Settings' }, font: { title: 'Font', parent: 'settings' }, logo: { title: 'Logo font', parent: 'settings' }, downloads: { title: 'Queue and history' }, download: { title: 'Download', parent: 'downloads' }, review: { title: 'Review' } };
 
 function readRootGroups() {
   var signedIn = Boolean(document.querySelector(HEADER_TABLE + ' a[href*="logout.php"]'));
@@ -211,7 +211,8 @@ function readPaletteGroups() {
   if (!words.length) {
     var parent = PALETTE_VIEWS[PALETTE_VIEWS[PALETTE.view].parent];
     var back = { id: 'back', icon: 'back', title: 'Back', sub: parent ? parent.title : 'Commands', action: 'Back', run: leavePaletteView };
-    var page = PALETTE.view === 'settings' ? readSettingsGroups() : PALETTE.view === 'downloads' ? readDownloadGroups()
+    if (PALETTE.view === 'review') back = { id: 'back', icon: 'x', title: 'Cancel', sub: 'The galleries stay picked', action: 'Cancel', run: closePalette };
+    var page = PALETTE.view === 'review' ? readReviewGroups() : PALETTE.view === 'settings' ? readSettingsGroups() : PALETTE.view === 'downloads' ? readDownloadGroups()
       : PALETTE.view === 'download' ? readDownloadActions(PALETTE.target) : readFontGroups(PALETTE.view);
     if (page) return [['', [back]]].concat(page);
     PALETTE.view = 'downloads';
@@ -475,7 +476,7 @@ function renderPaletteDetail() {
     if (isAdjustable(item) && !isSearching) keys.push([['\u2190', '\u2192'], 'Change']);
     if (enter) keys.push([['Enter'], enter]);
   }
-  DS.footer(root.querySelector('.ds-panel-foot'), keys, [[['Esc'], isSearching ? 'Clear' : PALETTE.view ? 'Back' : 'Close']]);
+  DS.footer(root.querySelector('.ds-panel-foot'), keys, [[['Esc'], isSearching ? 'Clear' : PALETTE.view === 'review' ? 'Cancel' : PALETTE.view ? 'Back' : 'Close']]);
 
   if (!item) {
     detail.innerHTML = '';
@@ -565,7 +566,7 @@ function stepOutOfPalette() {
     input.value = '';
     PALETTE.index = 0;
     renderPalette();
-  } else if (PALETTE.view) {
+  } else if (PALETTE.view && PALETTE.view !== 'review') {
     leavePaletteView();
   } else {
     closePalette();
@@ -597,6 +598,7 @@ function openDownloadQueue() {
 
 function closePalette() {
   if (!PALETTE.open) return;
+  endDownloadReview();
   var root = document.getElementById('ife-palette');
   var input = root.querySelector('#ife-pal-input');
   PALETTE.open = false;

@@ -30,6 +30,48 @@ require('./mock').run(async (open, ok) => {
   await page.waitForURL('**/gallery.php?search=boats');
   ok(true, 'the search bar searches with Enter and with its button');
 
+  // Picking galleries for download.
+  const picks = await open({ url: '/gallery.php?search=film', viewport: { width: 1400, height: 900 } });
+  await picks.waitForFunction(() => document.querySelectorAll('.ife-gallery').length === 100);
+  await picks.click('.ife-head-end > .ife-chip');
+  await picks.click('.ife-gallery >> nth=1');
+  await picks.click('.ife-gallery >> nth=2');
+  await picks.click('.ife-gallery >> nth=50');
+  ok(await picks.isVisible('.ife-head-end > .ife-btn') && await picks.evaluate(() => { const n = document.querySelector('.ife-head-end > .ife-btn'), b = n.getBoundingClientRect(); return n.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)); }), 'the download button follows the scroll');
+  await picks.waitForTimeout(300);
+  await picks.shot('search-pick');
+  await picks.evaluate(() => {
+    window.queued = [];
+    enqueueDownloadBatches = (list) => window.queued.push(...list);
+    // The third gallery cannot be read.
+    prepareCatalogDownload = async (entry) => {
+      if (entry.galId === '3050') throw new Error('Could not find photos for this gallery.');
+      return { title: entry.album.title, count: 40, destination: 'Browser Downloads', results: new Map() };
+    };
+  });
+  await picks.click('.ife-head-end > .ife-btn');
+  const rows = () => picks.$$eval('.ife-row', (list) => list.map((n) => n.innerText.replace(/\n/g, ' | ')));
+  ok((await rows())[1].startsWith('Checking the galleries'), 'the review checks each gallery first');
+  await picks.waitForFunction(() => document.querySelector('.ife-row:nth-of-type(3)')?.innerText.startsWith('Download 2'), null, { timeout: 8000 }).catch(() => {});
+  await picks.waitForTimeout(300);
+  await picks.shot('palette-review');
+  const listed = await rows();
+  ok(listed[1] === 'Download 2 galleries | 80 photos' && listed[4].includes('Could not find photos'), 'then says what can be downloaded: ' + listed.join(' / '));
+  await picks.click('.ife-row >> nth=3');
+  ok((await rows())[1] === 'Download 1 gallery | 40 photos', 'a gallery can be taken out');
+  await picks.click('.ife-row >> nth=1');
+  ok(await picks.evaluate(() => window.queued.length) === 1 && await picks.textContent('.ife-pal-chip') === 'Queue and history', 'the rest joins the queue, and the palette shows it');
+  await picks.keyboard.press('Escape');
+  await picks.keyboard.press('Escape');
+  ok(await picks.textContent('.ife-head-end > .ife-btn') === 'Download 1 gallery', 'only the gallery that failed stays picked');
+  ok(!picks.errors.length, 'no errors while picking: ' + picks.errors.join(' | '));
+
+  const small = await open({ url: '/gallery.php?search=film', viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await small.click('.ife-head-end > .ife-chip');
+  await small.click('.ife-gallery >> nth=11');
+  ok(await small.evaluate(() => { const n = document.querySelector('.ife-head-end > .ife-btn'), b = n.getBoundingClientRect(); return n.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)); }), 'the button follows the scroll on a phone');
+  await small.shot('search-pick-phone');
+
   // Endless scroll.
   const list = await open({ url: '/gallery.php?search=film', viewport: { width: 1400, height: 900 } });
   const ids = () => list.$$eval('.ife-gallery', (n) => n.map((t) => Number(t.dataset.galleryId)));

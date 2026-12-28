@@ -277,7 +277,9 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-hero h1 span { display: block; color: #8a8a94; }
 .ife-hero + .ife-search { max-width: none; margin: 24px 0 16px; }
 .ife-page-head .ife-btn:disabled { opacity: .5; cursor: default; }
-/* While you pick galleries, the whole tile is the checkbox. */
+/* While you pick galleries, the buttons follow the scroll and the whole tile is the checkbox. */
+.ife-page-head.selecting { position: sticky; top: 138px; z-index: 3; margin-top: -10px; padding: 10px 0; background: var(--ds-bg-0); }
+.ife-page-head.selecting::before { content: ''; position: absolute; inset: auto 0 100%; height: 78px; background: var(--ds-bg-0); }
 .ife-pick { position: absolute; inset: 0; z-index: 2; display: block; border-radius: inherit; background: rgba(16, 16, 19, .35); cursor: pointer; }
 .ife-pick:hover { background: transparent; }
 .ife-pick input { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; margin: 0; accent-color: var(--ife-accent); }
@@ -382,6 +384,8 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
   .ife-side-actions .ife-btn, .ife-more .ife-btn { height: 44px; }
   .ife-chip { height: 36px; }
   .ife-page-head { flex-wrap: wrap; }
+  .ife-page-head.selecting { top: 112px; }
+  .ife-page-head.selecting > :not(.ife-head-end) { display: none; }
   .ife-page-head .ife-head-end:has(.ife-chip) { flex-wrap: wrap; width: 100%; margin: 0; }
   .ife-page-head .ife-chip { height: 44px; padding: 0 16px; }
   .ife-grid { gap: 4px; }

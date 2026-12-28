@@ -32,7 +32,9 @@ require('./mock').run(async (open, ok) => {
   ok(!(await galleries.isVisible('.ife-more')), 'the folder ends after its last page');
   await galleries.shot('folder-pick');
   await galleries.click('.ife-head-end > .ife-btn');
-  ok(await galleries.isVisible('.pf-dl-review[open]'), 'the download review opens');
+  ok(await galleries.textContent('.ife-pal-chip') === 'Review' && await galleries.$$eval('.ife-row', (n) => n.length) === 5, 'the download review opens in the palette');
+  await galleries.keyboard.press('Escape');
+  ok(!await galleries.evaluate(() => PALETTE.open || downloadReview) && await texts(galleries, '.ife-head-end > .ife-btn') === 'Download 3 galleries', 'leaving the review keeps the galleries picked');
   ok(await galleries.evaluate(() => JSON.stringify(readCatalogDownloadAlbum(document.querySelector('.ife-gallery'))).includes('"owner":"user_1","fromFavorites":true')), 'downloads go under the profile name');
 
   const photos = await open({ viewport: desktop, url: url + '&folderid=12' });

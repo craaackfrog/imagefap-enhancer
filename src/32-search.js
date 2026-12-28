@@ -107,15 +107,17 @@ function buildSearchPage() {
   addSideRows(frame.side, 'Sort by', readSearchSorts());
   addSideRows(frame.side, 'Categories', facets);
 
-  addPageHead(frame.main, readSearchTitle());
+  var head = addPageHead(frame.main, readSearchTitle());
   if (tiles.length) {
     var grid = createGrid(tiles);
+    var addToSelection = setupGallerySelection(head.querySelector('.ife-head-end'), grid);
     frame.main.appendChild(grid);
     addMorePages(frame.main, grid, {
       nextUrl: findNextSearchPage(pages),
       read: function (doc) {
         return { tiles: readSearchGalleries(doc).map(createGalleryTile), nextUrl: findNextPage(readSearchPages(doc)) };
       },
+      onAdd: function (added) { addToSelection?.(added); },
     });
   } else {
     frame.main.appendChild(createEmptyText('No galleries found. Change the filters or search for something else.'));

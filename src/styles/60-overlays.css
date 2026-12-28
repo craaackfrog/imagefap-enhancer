@@ -84,7 +84,7 @@
   from { opacity: 0; transform: translateY(8px); }
 }
 
-/* Review of the galleries picked for download */
+/* Asks before a photo is saved again */
 .pf-dl-review {
   box-sizing: border-box;
   width: min(560px, calc(100% - 28px));
@@ -100,16 +100,8 @@
 }
 .pf-dl-review[open] { display: grid; gap: 14px; animation: pfDownloadAppear var(--ds-t-enter) var(--ds-ease); }
 .pf-dl-review::backdrop { background: rgba(0, 0, 0, .6); backdrop-filter: blur(12px); }
-.pf-dl-review [hidden] { display: none; }
 .pf-dl-review h2 { margin: 0; color: var(--ds-text-0); font-size: 18px; font-weight: 700; }
 .pf-dl-review p { margin: 0; color: var(--ds-text-3); }
-.pf-dl-review-list { display: grid; gap: 6px; max-height: min(43dvh, 310px); margin: 0; padding: 0; overflow: auto; list-style: none; }
-.pf-dl-review-list li { padding: 10px 12px; border-radius: var(--ds-r-md); background: var(--ds-veil-1); overflow-wrap: anywhere; }
-.pf-dl-review-list li[data-unavailable] small { color: var(--ds-error-text); }
-.pf-dl-review-list strong { color: var(--ds-text-0); font-weight: 600; }
-.pf-dl-review-list small { display: block; margin-top: 2px; color: var(--ds-text-3); font-size: 12px; }
-.pf-dl-review label { display: flex; align-items: center; gap: 8px; text-align: start; }
-.pf-dl-review input { margin: 0; accent-color: var(--ds-accent); }
 .pf-dl-review footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
 .pf-dl-review button:disabled { opacity: .5; cursor: default; }
 

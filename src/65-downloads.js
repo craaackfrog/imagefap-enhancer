@@ -332,18 +332,6 @@ function updateGridDownloadBar() {
   updateLightboxGalleryTotal();
 }
 
-function makeDownloadQueueRow(title, description) {
-  var item = document.createElement('li');
-  var content = document.createElement('div');
-  var name = document.createElement('strong');
-  var detail = document.createElement('small');
-  name.textContent = title;
-  detail.textContent = description;
-  content.append(name, detail);
-  item.appendChild(content);
-  return item;
-}
-
 function hasPersistentDownloadHistory() {
   return typeof GM_listValues === 'function' && typeof GM_deleteValue === 'function';
 }
@@ -671,6 +659,7 @@ function setupGallerySelection(row, grid) {
   var toggle = createActionChip('Select', function () {
     isSelecting = !isSelecting;
     toggle.setAttribute('aria-pressed', String(isSelecting));
+    row.closest('.ife-page-head').classList.toggle('selecting', isSelecting);
     review.hidden = !isSelecting;
     entries.forEach(function (entry) {
       entry.pick.hidden = !isSelecting;
@@ -683,74 +672,14 @@ function setupGallerySelection(row, grid) {
   review.addEventListener('click', function () {
     reviewCatalogDownloads(getSelected().map(function (entry) {
       return { galId: entry.galId, album: readCatalogDownloadAlbum(entry.tile), input: entry.input };
-    }), update);
+    }), function () {
+      // What was queued is no longer picked, so an empty choice ends the selection.
+      if (getSelected().length) update();
+      else toggle.click();
+    });
   });
   row.append(toggle, review);
   return function (tiles) { tiles.forEach(add); };
-}
-
-async function reviewCatalogDownloads(entries, onQueued) {
-  if (!entries.length || document.querySelector('.pf-dl-review[open]')) return;
-  var { dialog, actions } = makeDownloadReview('Review gallery downloads');
-  var controller = new AbortController();
-  var signal = controller.signal;
-  dialog.addEventListener('close', function () { controller.abort(); }, { once: true });
-
-  var status = document.createElement('p');
-  status.setAttribute('role', 'status');
-  status.textContent = 'Checking gallery counts and destinations…';
-  var list = document.createElement('ul');
-  list.className = 'pf-dl-review-list';
-  var folderMode = Boolean(pfDownloadSubfolder);
-  var rows = entries.map(function (entry) {
-    var row = makeDownloadQueueRow(entry.album.title, 'Checking photo count…');
-    list.appendChild(row);
-    return row.querySelector('small');
-  });
-
-  var override = document.createElement('label');
-  var downloadAgain = document.createElement('input');
-  downloadAgain.type = 'checkbox';
-  override.append(downloadAgain, ' Download again, including previously saved originals');
-  // A zip always holds the whole gallery.
-  override.hidden = pfDownloadZip;
-  var confirm = makeDownloadReviewButton('Add to queue', true);
-  confirm.disabled = true;
-  actions.appendChild(confirm);
-  actions.before(status, list, override);
-  var ready = [];
-  confirm.addEventListener('click', function () {
-    enqueueDownloadBatches(ready.map(function ({ batch, entry }) {
-      batch.allowDuplicates = downloadAgain.checked;
-      entry.input.checked = false;
-      return batch;
-    }));
-    dialog.close();
-    onQueued();
-  });
-  document.body.appendChild(dialog);
-  dialog.showModal();
-
-  for (var i = 0; i < entries.length && !signal.aborted; i++) {
-    var entry = entries[i];
-    try {
-      if (i) await delay(PAGE_REQUEST_DELAY_MS, signal);
-      var batch = await prepareCatalogDownload(entry, folderMode, signal);
-      if (signal.aborted) return;
-      ready.push({ batch: batch, entry: entry });
-      batch.zip = shouldZip(batch);
-      rows[i].textContent = batch.count.toLocaleString() + (batch.count === 1 ? ' photo' : ' photos') +
-        ' · ' + getDownloadPlace(batch);
-    } catch (error) {
-      if (signal.aborted) return;
-      rows[i].textContent = error.message;
-      rows[i].closest('li').dataset.unavailable = 'true';
-    }
-  }
-  if (signal.aborted) return;
-  status.textContent = ready.length.toLocaleString() + ' of ' + entries.length.toLocaleString() + ' ready to queue';
-  confirm.textContent = 'Queue ' + ready.length.toLocaleString() + (ready.length === 1 ? ' gallery' : ' galleries');
-  confirm.disabled = ready.length === 0;
 }
 
 async function prepareCatalogDownload(entry, folderMode, signal) {
