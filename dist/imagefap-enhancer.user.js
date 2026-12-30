@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.20.0
+// @version      0.20.1
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -2311,198 +2311,9 @@ div:has(> script[src*="a.magsrv.com/ad-provider.js"]) ins {
 
 /* Favorites Slot and Popover */
 
-.pf-gallery-toolbar #favorites_container {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
-    min-height: 38px !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-    position: relative !important;
-}
-
 /* Standalone Button State */
-.pf-gallery-toolbar #favorites_container > a:only-child {
-    width: 100% !important;
-    max-width: none !important;
-    height: 38px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    gap: 0 !important;
-    padding: 0 16px !important;
-    background: var(--if-color-primary) !important;
-    border: 1px solid var(--if-color-primary) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-bg-base) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    text-decoration: none !important;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    box-sizing: border-box !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    cursor: pointer !important;
-}
-
 /* Floating Popover Dropdown Form State */
-.pf-gallery-toolbar #favorites_container table {
-    position: absolute !important;
-    top: calc(100% + 8px) !important;
-    left: 0 !important;
-    min-width: 320px !important;
-    max-width: 380px !important;
-    background: var(--if-bg-base) !important;
-    backdrop-filter: blur(20px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 22%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    box-shadow: 0 12px 32px color-mix(in srgb, var(--if-color-900) 65%, transparent), 0 0 14px color-mix(in srgb, var(--if-color-primary) 20%, transparent) !important;
-    padding: 16px !important;
-    z-index: 1000 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 12px !important;
-    box-sizing: border-box !important;
-    text-align: left !important;
-}
-
-.pf-gallery-toolbar #favorites_container tbody,
-.pf-gallery-toolbar #favorites_container tr,
-.pf-gallery-toolbar #favorites_container td {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-    width: 100% !important;
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-}
-.pf-gallery-toolbar #favorites_container select,
-.pf-gallery-toolbar #favorites_container #user_favorite_maps {
-    width: 100% !important;
-    height: 38px !important;
-    padding: 0 12px !important;
-    background: var(--if-bg-surface) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    outline: none !important;
-    cursor: pointer !important;
-    box-sizing: border-box !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-.pf-gallery-toolbar #favorites_container select:focus {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-}
-.pf-gallery-toolbar #favorites_container select option {
-    background: var(--if-bg-base) !important;
-    color: var(--if-text-main) !important;
-}
-.pf-gallery-toolbar #favorites_container #new_favorite_container {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 6px !important;
-    width: 100% !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-xs) !important;
-    font-weight: 600 !important;
-}
-.pf-gallery-toolbar #favorites_container #new_folder_name {
-    width: 100% !important;
-    height: 38px !important;
-    padding: 0 12px !important;
-    background: var(--if-bg-surface) !important;
-    color: var(--if-text-main) !important;
-    border: 1px solid color-mix(in srgb, var(--if-text-main) 12%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-sm) !important;
-    outline: none !important;
-    box-sizing: border-box !important;
-    transition: all 0.15s var(--ife-ease) !important;
-}
-.pf-gallery-toolbar #favorites_container #new_folder_name:focus {
-    border-color: var(--if-color-primary) !important;
-    box-shadow: 0 0 8px color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-}
-.pf-gallery-toolbar #favorites_container input[type="button"],
-.pf-gallery-toolbar #favorites_container input[value="add"] {
-    width: 100% !important;
-    height: 38px !important;
-    padding: 0 18px !important;
-    background: var(--if-color-primary) !important;
-    color: var(--if-bg-base) !important;
-    border: 1px solid var(--if-color-primary) !important;
-    border-radius: var(--ife-r-sm) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    cursor: pointer !important;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--if-color-primary) 35%, transparent) !important;
-    transition: all 0.15s var(--ife-ease) !important;
-    box-sizing: border-box !important;
-}
-.pf-gallery-toolbar #favorites_container input[type="button"]:hover,
-.pf-gallery-toolbar #favorites_container input[value="add"]:hover {
-    background: var(--if-bg-base) !important;
-    color: var(--if-text-main) !important;
-    border-color: color-mix(in srgb, var(--if-color-primary) 50%, transparent) !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--if-color-900) 40%, transparent) !important;
-}
-
 /* Success Confirmation State */
-.pf-gallery-toolbar #favorites_container:not(:has(table)):not(:has(> a:only-child)) {
-    height: 38px !important;
-    padding: 0 16px !important;
-    background: var(--if-bg-surface) !important;
-    border: 1px solid color-mix(in srgb, var(--if-color-primary) 40%, transparent) !important;
-    border-radius: var(--ife-r-sm) !important;
-    color: var(--if-text-main) !important;
-    font-size: var(--fs-sm) !important;
-    font-weight: 600 !important;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--if-color-900) 30%, transparent) !important;
-    box-sizing: border-box !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    white-space: nowrap !important;
-}
-.pf-gallery-toolbar #favorites_container:not(:has(table)):not(:has(> a:only-child)) a {
-    display: inline !important;
-    height: auto !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    color: var(--if-color-primary) !important;
-    text-decoration: underline !important;
-    font-weight: 700 !important;
-    width: auto !important;
-}
-.pf-gallery-toolbar #favorites_container:not(:has(table)):not(:has(> a:only-child)) a:hover {
-    color: var(--if-text-main) !important;
-    transform: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-}
-
 #cnt_description td > font > span {
   display: none !important;
 }
@@ -7667,9 +7478,9 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-facts dt { color: var(--ife-text-4); }
 .ife-facts dd { color: var(--ife-text-1); text-align: right; font-variant-numeric: tabular-nums; }
 .ife-side-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.ife-side-actions > :is(.ife-btn, #favorites_container) { flex: 1 1 auto; }
+.ife-side-actions > .ife-btn { flex: 1 1 auto; }
 .ife-side-actions .ife-btn { white-space: nowrap; }
-.ife-side-actions > .ife-btn.quiet { flex-basis: 100%; }
+.ife-side-actions > .ife-btn.quiet:not(:has(+ .ife-icon-btn)) { flex-basis: 100%; }
 .ife-btn.quiet { border: 1px solid var(--ife-line-3); background: transparent !important; color: var(--ife-text-1) !important; }
 .ife-more-menu { position: fixed; inset: auto; min-width: 200px; margin: 0; padding: 6px; }
 .ife-more-menu .ife-menu-row { box-sizing: border-box; text-decoration: none; }
@@ -7786,8 +7597,9 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-post header > .ife-tile > .ife-caption { display: none; }
 .ife-page .ife-post-text { margin: 8px 0 0 58px; color: var(--ife-text-1); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
 #ife-favorite-menu { position: fixed; inset: auto; width: 280px; max-height: min(420px, calc(100vh - 24px)); margin: 0; padding: 8px; overflow-y: auto; font-family: var(--ife-font); }
-#ife-favorite-menu > form { display: flex; gap: 8px; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--ife-line-glass); }
-#ife-favorite-menu > form > input { flex: 1; min-width: 0; }
+#ife-favorite-menu > form { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--ife-line-glass); }
+#ife-favorite-menu > form > :is(input, .ife-btn) { height: 36px; margin: 0; }
+#ife-favorite-menu > form > input { flex: 1; min-width: 0; padding-block: 0; }
 .ife-blog-text { max-width: 760px; margin-bottom: 32px; color: var(--ife-text-1); font: 400 16px/1.6 var(--ife-font); overflow-wrap: anywhere; }
 .ife-blog-text * { font: inherit !important; color: inherit !important; }
 .ife-post-photos .ife-caption { display: none; }
@@ -7799,15 +7611,8 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 /* =========================================================
    GALLERY, PROFILE AND FOLDERS
    ========================================================= */
-#favorites_container { position: relative; color: var(--ife-text-3); font: 400 13px/1.4 var(--ife-font); }
-#favorites_container > .ife-btn { width: 100%; box-sizing: border-box; }
-#favorites_container > table { width: 100%; border: 0; }
-#favorites_container :is(table, tbody, tr, td) { display: block; padding: 0; border: 0; text-align: left; }
-#favorites_container td[style*="none"] { display: none; }
-#favorites_container > table :is(td, font, b) { background: transparent !important; color: var(--ife-text-1) !important; }
-:is(#favorites_container :is(select, input[type="text"]), .ife-editor :is(input, textarea)) { width: 100%; box-sizing: border-box; margin: 4px 0; padding: 9px 12px; border: 1px solid var(--ife-line-3); border-radius: var(--ife-r-lg); outline: 0; background: var(--ife-bg-input) !important; color: var(--ife-text-1) !important; font: 400 14px/1.4 var(--ife-font); }
-:is(#favorites_container :is(select, input[type="text"]), .ife-editor :is(input, textarea)):focus { border-color: var(--ife-accent); }
-:is(#favorites_container, .ife-editor) :is(input[type="button"], input[type="submit"]) { width: auto; height: 36px; margin-top: 8px; padding: 0 18px; border: 0; border-radius: var(--ife-r-pill); background: var(--ife-accent) !important; color: var(--ife-on-accent) !important; font: 600 13px/1 var(--ife-font); cursor: pointer; }
+.ife-editor :is(input, textarea) { width: 100%; box-sizing: border-box; margin: 4px 0; padding: 9px 12px; border: 1px solid var(--ife-line-3); border-radius: var(--ife-r-lg); outline: 0; background: var(--ife-bg-input) !important; color: var(--ife-text-1) !important; font: 400 14px/1.4 var(--ife-font); }
+.ife-editor :is(input, textarea):focus { border-color: var(--ife-accent); }
 .ife-editor { max-width: 560px; margin: 0 0 16px; color: var(--ife-text-3); font: 400 13px/1.4 var(--ife-font); }
 .ife-editor > div { display: flex; align-items: center; gap: 12px; }
 .ife-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
@@ -8010,7 +7815,7 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 }
 </style>
 `;
-const IFE_VERSION = '0.20.0';
+const IFE_VERSION = '0.20.1';
 
 // ===================== [SHARED UI] =====================
 
@@ -11502,10 +11307,7 @@ function addGalleryCard(side, info, photoCount) {
   var actions = document.createElement('div');
   actions.className = 'ife-side-actions';
   var favorites = document.getElementById('favorites_container');
-  if (favorites) {
-    setupGalleryFavorites(favorites);
-    actions.appendChild(favorites);
-  }
+  if (favorites) actions.appendChild(createSaveGalleryButton(info.id, favorites));
   var grid = document.createElement('button');
   grid.type = 'button';
   grid.id = 'ife-gallery-grid';
@@ -11524,36 +11326,18 @@ function addGalleryCard(side, info, photoCount) {
   }
 }
 
-// ImageFap swaps this node's content: a link, then a folder form, then "Gallery added to your favorites".
-// Its own nodes stay in place, because its script finds them by id.
-function setupGalleryFavorites(container) {
-  container.removeAttribute('style');
-  var opener = null;
-  function refresh() {
-    var link = container.querySelector(':scope > a');
-    var form = container.querySelector(':scope > table');
-    if (form) {
-      form.querySelector('input[type="text"]')?.setAttribute('placeholder', 'New folder');
-      return;
-    }
-    if (!link) return;
-    opener = link;
-    var label = /added to/i.test(container.textContent) ? 'In your favorites' : 'Add to favorites';
-    if (link.textContent === label) return;
-    if (/login\.php/.test(link.getAttribute('href'))) link.dataset.ifeTip = 'Log in to save galleries';
-    link.className = 'ife-btn pill';
-    link.textContent = label;
-    container.replaceChildren(link);
+// Opens the same folder list as every heart. ImageFap's own form stays hidden: after it saves, it leaves a broken link in the place of its button.
+function createSaveGalleryButton(id, native) {
+  var button = document.createElement('button');
+  button.type = 'button';
+  function show(isSaved) {
+    button.className = 'ife-btn pill' + (isSaved ? ' quiet' : '');
+    button.textContent = isSaved ? 'In your favorites' : 'Add to favorites';
   }
-  // ImageFap has no way to close the folder form. A click outside or Esc puts the button back.
-  function close(event) {
-    var isOutside = event.type === 'keydown' ? event.key === 'Escape' : !container.contains(event.target);
-    if (isOutside && opener && container.querySelector(':scope > table')) container.replaceChildren(opener);
-  }
-  document.addEventListener('click', close);
-  document.addEventListener('keydown', close);
-  new MutationObserver(refresh).observe(container, { childList: true });
-  refresh();
+  show(/added to/i.test(native.textContent));
+  if (native.querySelector('a[href*="login.php"]')) button.dataset.ifeTip = 'Log in to save galleries';
+  button.addEventListener('click', function () { openFavoriteMenu(button, 'gallery', id, function () { show(true); }); });
+  return button;
 }
 
 function isNativelyShown(node) {

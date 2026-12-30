@@ -127,10 +127,7 @@ function addGalleryCard(side, info, photoCount) {
   var actions = document.createElement('div');
   actions.className = 'ife-side-actions';
   var favorites = document.getElementById('favorites_container');
-  if (favorites) {
-    setupGalleryFavorites(favorites);
-    actions.appendChild(favorites);
-  }
+  if (favorites) actions.appendChild(createSaveGalleryButton(info.id, favorites));
   var grid = document.createElement('button');
   grid.type = 'button';
   grid.id = 'ife-gallery-grid';
@@ -149,36 +146,18 @@ function addGalleryCard(side, info, photoCount) {
   }
 }
 
-// ImageFap swaps this node's content: a link, then a folder form, then "Gallery added to your favorites".
-// Its own nodes stay in place, because its script finds them by id.
-function setupGalleryFavorites(container) {
-  container.removeAttribute('style');
-  var opener = null;
-  function refresh() {
-    var link = container.querySelector(':scope > a');
-    var form = container.querySelector(':scope > table');
-    if (form) {
-      form.querySelector('input[type="text"]')?.setAttribute('placeholder', 'New folder');
-      return;
-    }
-    if (!link) return;
-    opener = link;
-    var label = /added to/i.test(container.textContent) ? 'In your favorites' : 'Add to favorites';
-    if (link.textContent === label) return;
-    if (/login\.php/.test(link.getAttribute('href'))) link.dataset.ifeTip = 'Log in to save galleries';
-    link.className = 'ife-btn pill';
-    link.textContent = label;
-    container.replaceChildren(link);
+// Opens the same folder list as every heart. ImageFap's own form stays hidden: after it saves, it leaves a broken link in the place of its button.
+function createSaveGalleryButton(id, native) {
+  var button = document.createElement('button');
+  button.type = 'button';
+  function show(isSaved) {
+    button.className = 'ife-btn pill' + (isSaved ? ' quiet' : '');
+    button.textContent = isSaved ? 'In your favorites' : 'Add to favorites';
   }
-  // ImageFap has no way to close the folder form. A click outside or Esc puts the button back.
-  function close(event) {
-    var isOutside = event.type === 'keydown' ? event.key === 'Escape' : !container.contains(event.target);
-    if (isOutside && opener && container.querySelector(':scope > table')) container.replaceChildren(opener);
-  }
-  document.addEventListener('click', close);
-  document.addEventListener('keydown', close);
-  new MutationObserver(refresh).observe(container, { childList: true });
-  refresh();
+  show(/added to/i.test(native.textContent));
+  if (native.querySelector('a[href*="login.php"]')) button.dataset.ifeTip = 'Log in to save galleries';
+  button.addEventListener('click', function () { openFavoriteMenu(button, 'gallery', id, function () { show(true); }); });
+  return button;
 }
 
 function isNativelyShown(node) {

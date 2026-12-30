@@ -40,11 +40,22 @@ require('./mock').run(async (open, ok) => {
   await own.click('.ife-editor:not([hidden]) .ife-btn');
   await own.waitForFunction(() => document.querySelector('.ife-editor:not([hidden]) [role="status"]').textContent === 'Saved');
   ok(await own.evaluate(() => window.saved) === 'Scanned at home', "the description goes through ImageFap's form");
-  await own.evaluate(() => { document.getElementById('favorites_container').innerHTML = '<table><tr><td><select id="user_favorite_maps"><option>Folder</option></select><input type="button" value="Add"></td></tr></table>'; });
-  await own.waitForSelector('#favorites_container > table');
-  ok(await own.isVisible('#user_favorite_maps'), 'the folder form opens');
+  const save = '.ife-side-actions > .ife-btn', label = () => own.textContent(save);
+  await own.evaluate(() => {
+    const send = window.fetch;
+    window.fetch = (url) => { if (!String(url).includes('gallery_add_favorites')) return send(url); window.sent = url; return Promise.resolve(new Response('<select id="user_favorite_maps"><option value="0">New</option><option value="8">Portraits</option></select>')); };
+  });
+  ok(await label() === 'Add to favorites', 'the save button');
+  await own.click(save);
+  await own.waitForSelector('#ife-favorite-menu');
+  ok(await own.evaluate(() => { const [a, b] = [...document.querySelectorAll('#ife-favorite-menu > form > *')].map((n) => n.getBoundingClientRect()); return a.top === b.top && a.bottom === b.bottom; }), 'the folder name and Create line up');
   await own.shot('gallery-own');
-  await own.keyboard.press('Escape');
-  ok(await own.isVisible('#favorites_container > .ife-btn'), 'Esc closes the folder form');
+  await own.click('#ife-favorite-menu .ife-menu-row');
+  await own.waitForFunction((s) => document.querySelector(s).textContent === 'In your favorites', save);
+  ok(/gid=4000&type=gallery&folder=8$/.test(await own.evaluate(() => window.sent)) && !(await own.$('#ife-favorite-menu')), 'a folder saves the gallery');
+  ok(await own.evaluate((s) => Math.abs(document.querySelector(s).getBoundingClientRect().top - document.getElementById('ife-gallery-grid').getBoundingClientRect().top) < 2, save), 'the saved button stays beside the grid button');
+  await own.click(save);
+  await own.waitForSelector('#ife-favorite-menu');
+  ok(own.url().includes('/pictures/'), 'after saving, the button still opens the folders');
   ok(own.errors.length === 0, 'no errors for the owner ' + own.errors.join(' | '));
 });

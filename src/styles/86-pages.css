@@ -116,9 +116,9 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-facts dt { color: var(--ife-text-4); }
 .ife-facts dd { color: var(--ife-text-1); text-align: right; font-variant-numeric: tabular-nums; }
 .ife-side-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.ife-side-actions > :is(.ife-btn, #favorites_container) { flex: 1 1 auto; }
+.ife-side-actions > .ife-btn { flex: 1 1 auto; }
 .ife-side-actions .ife-btn { white-space: nowrap; }
-.ife-side-actions > .ife-btn.quiet { flex-basis: 100%; }
+.ife-side-actions > .ife-btn.quiet:not(:has(+ .ife-icon-btn)) { flex-basis: 100%; }
 .ife-btn.quiet { border: 1px solid var(--ife-line-3); background: transparent !important; color: var(--ife-text-1) !important; }
 .ife-more-menu { position: fixed; inset: auto; min-width: 200px; margin: 0; padding: 6px; }
 .ife-more-menu .ife-menu-row { box-sizing: border-box; text-decoration: none; }
@@ -235,8 +235,9 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 .ife-post header > .ife-tile > .ife-caption { display: none; }
 .ife-page .ife-post-text { margin: 8px 0 0 58px; color: var(--ife-text-1); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
 #ife-favorite-menu { position: fixed; inset: auto; width: 280px; max-height: min(420px, calc(100vh - 24px)); margin: 0; padding: 8px; overflow-y: auto; font-family: var(--ife-font); }
-#ife-favorite-menu > form { display: flex; gap: 8px; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--ife-line-glass); }
-#ife-favorite-menu > form > input { flex: 1; min-width: 0; }
+#ife-favorite-menu > form { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--ife-line-glass); }
+#ife-favorite-menu > form > :is(input, .ife-btn) { height: 36px; margin: 0; }
+#ife-favorite-menu > form > input { flex: 1; min-width: 0; padding-block: 0; }
 .ife-blog-text { max-width: 760px; margin-bottom: 32px; color: var(--ife-text-1); font: 400 16px/1.6 var(--ife-font); overflow-wrap: anywhere; }
 .ife-blog-text * { font: inherit !important; color: inherit !important; }
 .ife-post-photos .ife-caption { display: none; }
@@ -248,15 +249,8 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 /* =========================================================
    GALLERY, PROFILE AND FOLDERS
    ========================================================= */
-#favorites_container { position: relative; color: var(--ife-text-3); font: 400 13px/1.4 var(--ife-font); }
-#favorites_container > .ife-btn { width: 100%; box-sizing: border-box; }
-#favorites_container > table { width: 100%; border: 0; }
-#favorites_container :is(table, tbody, tr, td) { display: block; padding: 0; border: 0; text-align: left; }
-#favorites_container td[style*="none"] { display: none; }
-#favorites_container > table :is(td, font, b) { background: transparent !important; color: var(--ife-text-1) !important; }
-:is(#favorites_container :is(select, input[type="text"]), .ife-editor :is(input, textarea)) { width: 100%; box-sizing: border-box; margin: 4px 0; padding: 9px 12px; border: 1px solid var(--ife-line-3); border-radius: var(--ife-r-lg); outline: 0; background: var(--ife-bg-input) !important; color: var(--ife-text-1) !important; font: 400 14px/1.4 var(--ife-font); }
-:is(#favorites_container :is(select, input[type="text"]), .ife-editor :is(input, textarea)):focus { border-color: var(--ife-accent); }
-:is(#favorites_container, .ife-editor) :is(input[type="button"], input[type="submit"]) { width: auto; height: 36px; margin-top: 8px; padding: 0 18px; border: 0; border-radius: var(--ife-r-pill); background: var(--ife-accent) !important; color: var(--ife-on-accent) !important; font: 600 13px/1 var(--ife-font); cursor: pointer; }
+.ife-editor :is(input, textarea) { width: 100%; box-sizing: border-box; margin: 4px 0; padding: 9px 12px; border: 1px solid var(--ife-line-3); border-radius: var(--ife-r-lg); outline: 0; background: var(--ife-bg-input) !important; color: var(--ife-text-1) !important; font: 400 14px/1.4 var(--ife-font); }
+.ife-editor :is(input, textarea):focus { border-color: var(--ife-accent); }
 .ife-editor { max-width: 560px; margin: 0 0 16px; color: var(--ife-text-3); font: 400 13px/1.4 var(--ife-font); }
 .ife-editor > div { display: flex; align-items: center; gap: 12px; }
 .ife-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
