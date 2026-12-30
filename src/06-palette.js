@@ -207,8 +207,8 @@ function readPaletteGroups() {
   var commandsOnly = raw.startsWith('>');
   var query = raw.replace(/^>/, '').trim();
   var words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  if (!words.length && !PALETTE.view) return commandsOnly ? readRootGroups().slice(0, 1) : readRootGroups();
-  if (!words.length) {
+  if (!words.length && !commandsOnly && !PALETTE.view) return readRootGroups();
+  if (!words.length && !commandsOnly) {
     var parent = PALETTE_VIEWS[PALETTE_VIEWS[PALETTE.view].parent];
     var back = { id: 'back', icon: 'back', title: 'Back', sub: parent ? parent.title : 'Commands', action: 'Back', run: leavePaletteView };
     if (PALETTE.view === 'review') back = { id: 'back', icon: 'x', title: 'Cancel', sub: 'The galleries stay picked', action: 'Cancel', run: closePalette };
@@ -220,12 +220,16 @@ function readPaletteGroups() {
     return readPaletteGroups();
   }
 
-  // A search covers the settings from anywhere. A row that is also a command shows once.
+  // ">" lists every command and setting, from any page, and a search covers them too. A row that is both shows once.
   var settings = readSettingsGroups();
   var ids = settings.flatMap(function (group) { return group[1].map(function (item) { return item.id; }); });
   var root = readRootGroups();
   root[0][1] = root[0][1].filter(function (item) { return !ids.includes(item.id); });
-  var groups = settings.concat(root).map(function (group) {
+  // The commands come first, so "settings" leads to the page and not to "Reset settings".
+  if (commandsOnly) root.pop();
+  var groups = root.slice(0, 1).concat(settings, root.slice(1));
+  if (!words.length) return groups;
+  groups = groups.map(function (group) {
     return [group[0], group[1].filter(function (item) {
       var names = (item.options || item.colors || []).map(function (option) { return option[1]; });
       var text = [group[0], item.title, item.sub, item.words].concat(names).join(' ').toLowerCase();
@@ -473,7 +477,7 @@ function renderPaletteDetail() {
   if (item) {
     var enter = item.on !== undefined ? 'Toggle' : item.options || item.colors ? 'Next' : item.view || item.isForm ? 'Open' : item.action;
     keys.push([['\u2191', '\u2193'], 'Move']);
-    if (isAdjustable(item) && !isSearching) keys.push([['\u2190', '\u2192'], 'Change']);
+    if (isAdjustable(item) && !hasPaletteQuery()) keys.push([['\u2190', '\u2192'], 'Change']);
     if (enter) keys.push([['Enter'], enter]);
   }
   DS.footer(root.querySelector('.ds-panel-foot'), keys, [[['Esc'], isSearching ? 'Clear' : PALETTE.view === 'review' ? 'Cancel' : PALETTE.view ? 'Back' : 'Close']]);
@@ -496,6 +500,11 @@ function renderPaletteDetail() {
 }
 
 // ---------- Actions ----------
+
+// ">" alone picks a mode. The arrow keys still change the selected setting there.
+function hasPaletteQuery() {
+  return !/^>?\s*$/.test(document.getElementById('ife-pal-input').value);
+}
 
 function isAdjustable(item) {
   return Boolean(item.min !== undefined || item.options || item.colors);
@@ -628,7 +637,6 @@ function setupPalette() {
     e.stopImmediatePropagation();
     var count = PALETTE.items.length;
     var item = PALETTE.items[PALETTE.index];
-    var isTyping = Boolean(document.getElementById('ife-pal-input').value);
     if (e.target.closest?.('.ife-font-form')) {
       if (e.key !== 'Escape') return;
       e.preventDefault();
@@ -643,10 +651,10 @@ function setupPalette() {
     } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && count) {
       e.preventDefault();
       movePalette((PALETTE.index + (e.key === 'ArrowDown' ? 1 : -1) + count) % count);
-    } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !isTyping && item && isAdjustable(item)) {
+    } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !hasPaletteQuery() && item && isAdjustable(item)) {
       e.preventDefault();
       nudgePaletteItem(item, e.key === 'ArrowRight' ? 1 : -1);
-    } else if (e.key === 'Backspace' && !isTyping && PALETTE.view) {
+    } else if (e.key === 'Backspace' && !document.getElementById('ife-pal-input').value && PALETTE.view) {
       e.preventDefault();
       leavePaletteView();
     } else if (e.key === 'Enter') {

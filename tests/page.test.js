@@ -82,6 +82,21 @@ require('./mock').run(async (open, ok) => {
   await page.shot('palette-accent');
   ok(await page.$$eval('.ife-row-txt > span', (all) => all.every((n) => n.scrollWidth <= n.clientWidth)), 'no setting is cut off');
   ok((await search('left'))[0] === 'Position', 'the search finds a setting by its option');
+  const everySetting = await page.evaluate(() => readSettingsGroups().flatMap((group) => group[1].map((item) => item.title)));
+  const listed = await search('>');
+  ok(everySetting.length > 12 && everySetting.every((title) => listed.filter((row) => row === title).length === 1), '> lists every setting once: ' + listed.length + ' rows');
+  ok(!listed.includes('Home'), '> leaves out the links');
+  await page.shot('palette-commands');
+  await page.hover('.ife-row:has-text("Grid gap")');
+  await page.keyboard.press('ArrowLeft');
+  ok(await saved('pfGutterGap') === 20, 'the arrow keys change a setting in the > mode');
+  await page.keyboard.press('ArrowRight');
+  const missed = await page.evaluate(() => readSettingsGroups().flatMap((group) => group[1]).filter((item) => {
+    document.getElementById('ife-pal-input').value = '>' + item.title;
+    return !readPaletteGroups().some((group) => group[1].some((other) => other.id === item.id));
+  }).map((item) => item.title));
+  ok(!missed.length, '> finds every setting by its name' + (missed.length ? ', but not ' + missed : ''));
+  ok((await search('>settings'))[0] === 'Settings', 'the Settings page comes before "Reset settings"');
   ok((await search('debug')).filter((title) => title === 'Debug blur').length === 1, 'the search shows a row once');
   await search('version');
   ok((await page.textContent('.ife-pal-detail')).includes('Version ' + await page.evaluate(() => IFE_VERSION)), 'Info shows the version');
