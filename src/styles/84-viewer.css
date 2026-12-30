@@ -110,9 +110,9 @@
 .ife-view-option { display: grid; gap: 8px; }
 .ife-view-option > span { color: var(--ife-text-3); font-size: 12px; }
 .ife-view-range { display: flex; align-items: center; gap: 12px; }
-.ife-view-range > .ife-range { flex: 1; }
-.ife-view-option .ife-seg { height: 36px; }
-.ife-view-option .ife-seg > button { min-width: 0; height: 100%; padding: 0 4px; }
+.ife-view-range > .ds-range { flex: 1; }
+.ife-view-option .ds-seg { height: 36px; }
+.ife-view-option .ds-seg > button { min-width: 0; height: 100%; padding: 0 4px; }
 
 /* ---------- Controls leave. The photo does not move. ---------- */
 #pf-lightbox-modal.hide-hud { cursor: none; }
@@ -140,7 +140,7 @@
   .ife-view-step, .ife-view-step.touch { display: grid; width: 44px; height: 44px; margin: 0; }
   #pf-lightbox-glider { right: 0; left: 0; padding: 4px 12px; }
   #ife-view-card { top: auto; right: 0; bottom: 0; left: 0; width: 100%; max-height: 78vh; border-radius: var(--ife-r-sheet) var(--ife-r-sheet) 0 0; background: var(--ife-glass-menu); transform: translateY(110%); }
-  .ife-view-option .ife-seg { height: 44px; }
+  .ife-view-option .ds-seg { height: 44px; }
   .ife-view-saves .ife-btn { height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { #pf-lightbox-modal, #pf-lightbox-modal * { transition-duration: 0s !important; animation-duration: 0s !important; } }

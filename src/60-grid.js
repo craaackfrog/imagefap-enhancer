@@ -13,7 +13,7 @@ function buildGridModalDOM() {
   modal.innerHTML = `
     <header>
       <div><h2 id="pf-grid-title">Gallery</h2><p id="pf-grid-progress" role="status"></p></div>
-      <div class="ife-seg" role="group" aria-label="Thumbnail size" style="--n:${GRID_SIZES.length}"><i></i>${GRID_SIZES.map(function (size) {
+      <div class="ds-seg ds-root" role="group" aria-label="Thumbnail size" style="--n:${GRID_SIZES.length}"><i></i>${GRID_SIZES.map(function (size) {
         return `<button type="button" data-grid-size="${size[0]}">${size[1]}</button>`;
       }).join('')}</div>
       <button type="button" class="ife-chip" id="pf-btn-select-10">Select 10</button>
@@ -25,7 +25,7 @@ function buildGridModalDOM() {
   document.body.appendChild(modal);
 
   document.getElementById('pf-grid-close').addEventListener('click', closeGridModal);
-  modal.querySelector('.ife-seg').addEventListener('click', function (event) {
+  modal.querySelector('.ds-seg').addEventListener('click', function (event) {
     var button = event.target.closest('button');
     if (button) setGridSize(button.dataset.gridSize);
   });

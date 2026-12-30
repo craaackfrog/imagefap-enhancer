@@ -6,6 +6,7 @@ const PALETTE = { open: false, view: null, items: [], index: 0, armed: '', dragg
 var pfDebugBlur = GM_getValue('pfDebugBlur', false) === true;
 var pfDebugBlurPx = Number(GM_getValue('pfDebugBlurPx', 16)) || 16;
 var downloadStatusLabel = '';
+const PHONE_LAYOUT = window.matchMedia('(max-width: 760px)');
 
 function applyDebugBlur() {
   document.documentElement.classList.toggle('ife-debug-blur', pfDebugBlur);
@@ -261,30 +262,30 @@ function getPreviewPicture(i) {
 const PALETTE_PREVIEWS = {
   page: function () {
     var width = { comfortable: 130, compact: 100, cozy: 76 }[pfDensity] || 130;
-    return '<div class="ife-pv ife-pv-page" style="--pv-tile: ' + width + 'px">' + Array.from({ length: 8 }, function (_, i) {
-      return '<div class="ife-pv-tile' + (i === 1 ? ' on' : '') + '"><i ' + getPreviewPicture(i) + '></i><span>Gallery ' + (i + 1) + '</span></div>';
+    return '<div class="ds-preview tiles" style="--pv-tile: ' + width + 'px; --pv-gap: ' + pfGutterGap + 'px">' + Array.from({ length: 8 }, function (_, i) {
+      return '<div class="ds-preview-tile' + (i === 1 ? ' on' : '') + '"><i ' + getPreviewPicture(i) + '></i><span>Gallery ' + (i + 1) + '</span></div>';
     }).join('') + '</div>';
   },
   profile: function () {
-    return '<div class="ife-pv ife-pv-profile">' + (pfMaskProfileWallpaper ? '' : '<i class="wall" ' + getPreviewPicture(3) + '></i>') + '<i class="avatar" ' + getPreviewPicture(6) + '></i><span>Member name</span></div>';
+    return '<div class="ds-preview ife-pv-profile">' + (pfMaskProfileWallpaper ? '' : '<i class="wall" ' + getPreviewPicture(3) + '></i>') + '<i class="avatar" ' + getPreviewPicture(6) + '></i><span>Member name</span></div>';
   },
   slideshow: function () {
-    return '<div class="ife-pv ife-pv-viewer"><i class="photo" ' + getPreviewPicture(4) + '></i><i class="timer" style="--pv-wait: ' + pfSlideshowSpeed + 's"></i></div>';
+    return '<div class="ds-preview stage"><i class="photo" ' + getPreviewPicture(4) + '></i><i class="timer" style="--pv-wait: ' + pfSlideshowSpeed + 's"></i></div>';
   },
   filmstrip: function () {
     var isSlider = pfLightboxFilmstripView === 'scrubber';
     var size = { compact: 34, regular: 44, large: 56 }[pfLightboxFilmstripSize];
     var inside = isSlider ? '<i></i>' : [2, 3, 4, 5, 6].map(function (i) { return '<i' + (i === 4 ? ' class="on"' : '') + ' ' + getPreviewPicture(i) + '></i>'; }).join('');
     var strip = '<div class="strip' + (isSlider ? ' slider' : '') + (pfLightboxFilmstripVisibility === 'auto' ? ' fades' : '') + '" data-at="' + pfLightboxFilmstripPosition + '" style="--pv-thumb: ' + size + 'px">' + inside + '</div>';
-    return '<div class="ife-pv ife-pv-viewer"><i class="photo" ' + getPreviewPicture(4) + '></i>' + (pfLightboxFilmstripVisibility === 'hide' ? '' : strip) + '</div>';
+    return '<div class="ds-preview stage"><i class="photo" ' + getPreviewPicture(4) + '></i>' + (pfLightboxFilmstripVisibility === 'hide' ? '' : strip) + '</div>';
   },
 };
 
 function renderFontPreview(font, isLogo) {
   loadFont(font);
-  return '<div class="ife-pv ife-pv-font" style="--row-font: ' + escapeIfeHtml(font.stack) + '">' + (isLogo
+  return '<div class="ds-preview font" style="--sample: ' + escapeIfeHtml(font.stack) + '">' + (isLogo
     ? '<div class="logo" style="font-weight: ' + font.weight + '">Image<span>Fap</span></div>'
-    : '<div class="sample">Galleries 0123</div><p>The quick brown fox jumps over the lazy dog.</p>') + '</div>';
+    : '<b>Galleries 0123</b><p>The quick brown fox jumps over the lazy dog.</p>') + '</div>';
 }
 
 const PALETTE_SHORTCUTS = [
@@ -293,17 +294,14 @@ const PALETTE_SHORTCUTS = [
   [['+', '-', '0'], 'Zoom in, out, reset'], [['Esc'], 'Back or close'],
 ];
 
-function renderPaletteInfo() {
-  return '<span class="ife-pal-info-icon">' + ifeIcon('info', 30) + '</span><div class="ife-pal-title">Imagefap Enhancer</div><p class="ife-pal-version">Version ' + IFE_VERSION + '</p>' +
-    '<p>An opinionated and, arguably, rather bloated userscript to enhance ImageFap\'s gooning experience.</p><p>Proudly vibecoded by crackfrog, Grok and Claude.</p>' +
-    '<p>Based on ImageFap GOD Mode 4.0.0 by Shawn Parker, MIT license.</p>' +
-    '<div class="ife-eyebrow">Shortcuts</div><dl class="ife-pal-keys">' + PALETTE_SHORTCUTS.map(function (shortcut) {
-      return '<dt>' + shortcut[0].map(renderIfeKey).join('') + '</dt><dd>' + shortcut[1] + '</dd>';
-    }).join('') + '</dl>';
-}
-
-function renderIfeKey(name) {
-  return '<kbd class="ds-kbd">' + name + '</kbd>';
+function renderPaletteInfo(detail) {
+  DS.info(detail, {
+    icon: document.createRange().createContextualFragment(ifeIcon('info', 30)), name: 'Imagefap Enhancer', version: IFE_VERSION, shortcuts: PALETTE_SHORTCUTS,
+    lines: [
+      'An opinionated and, arguably, rather bloated userscript to enhance ImageFap\'s gooning experience.', 'Proudly vibecoded by crackfrog, Grok and Claude.',
+      'Based on ImageFap GOD Mode 4.0.0 by Shawn Parker, MIT license.',
+    ],
+  });
 }
 
 function escapeIfeHtml(text) {
@@ -316,24 +314,25 @@ function buildPalette() {
   if (document.getElementById('ife-palette')) return;
   var root = document.createElement('div');
   root.id = 'ife-palette';
+  root.className = 'ds-backdrop ds-root';
   root.innerHTML = `
-    <div class="ife-pal" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="ife-pal-head">
+    <div class="ds-panel" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="ds-panel-head">
         <button type="button" class="ife-icon-btn ife-pal-back" aria-label="Back">${ifeIcon('back')}</button>
         ${ifeIcon('command', 18)}
         <input type="text" id="ife-pal-input" placeholder="Search, or type &gt; to pick a mode" aria-label="Search or run a command" aria-controls="ife-pal-list" autocomplete="off" spellcheck="false">
-        <span class="ife-pal-chip" hidden></span>
+        <span class="ds-panel-chip" hidden></span>
         <button type="button" class="ife-icon-btn ife-pal-close" aria-label="Close">${ifeIcon('x')}</button>
       </div>
-      <div class="ife-pal-body">
-        <div class="ife-pal-list" id="ife-pal-list" role="listbox" aria-label="Results"></div>
-        <div class="ife-pal-detail"></div>
+      <div class="ds-panel-body">
+        <div class="ds-list" id="ife-pal-list" role="listbox" aria-label="Results"></div>
+        <div class="ds-detail"></div>
       </div>
       <div class="ds-panel-foot"></div>
     </div>`;
   document.documentElement.appendChild(root);
-  var list = root.querySelector('.ife-pal-list');
-  var detail = root.querySelector('.ife-pal-detail');
+  var list = root.querySelector('.ds-list');
+  var detail = root.querySelector('.ds-detail');
 
   root.addEventListener('mousedown', function (e) { if (e.target === root) closePalette(); });
   root.querySelector('.ife-pal-close').addEventListener('click', closePalette);
@@ -341,13 +340,13 @@ function buildPalette() {
   root.querySelector('#ife-pal-input').addEventListener('input', function () {
     PALETTE.index = 0;
     PALETTE.armed = '';
-    root.classList.remove('drill');
+    setPalettePane(false);
     list.scrollTop = 0;
     renderPalette();
   });
 
   list.addEventListener('click', function (e) {
-    var row = e.target.closest('.ife-row');
+    var row = e.target.closest('.ds-row');
     if (!row) return;
     if (Number(row.dataset.index) !== PALETTE.index) movePalette(Number(row.dataset.index), true);
     var item = PALETTE.items[PALETTE.index];
@@ -372,7 +371,7 @@ function buildPalette() {
       e.target.querySelector('[role="alert"]').textContent = problem;
       return;
     }
-    root.classList.remove('drill');
+    setPalettePane(false);
     renderPalette();
     focusPaletteInput();
   });
@@ -381,8 +380,8 @@ function buildPalette() {
   root.addEventListener('pointerdown', function () { PALETTE.pressed = true; });
   root.addEventListener('click', function () { setTimeout(refreshPaletteDownloads); });
   list.addEventListener('pointerdown', function (e) {
-    if (!e.target.matches('.ife-range')) return;
-    movePalette(Number(e.target.closest('.ife-row').dataset.index), true);
+    if (!e.target.matches('.ds-range')) return;
+    movePalette(Number(e.target.closest('.ds-row').dataset.index), true);
     PALETTE.dragging = true;
   });
   ['pointerup', 'pointercancel'].forEach(function (type) {
@@ -392,29 +391,28 @@ function buildPalette() {
     }, true);
   });
   list.addEventListener('input', function (e) {
-    var index = Number(e.target.closest('.ife-row').dataset.index);
+    var index = Number(e.target.closest('.ds-row').dataset.index);
     if (index !== PALETTE.index) movePalette(index, true);
     setPaletteRange(PALETTE.items[index], Number(e.target.value));
   });
   // The first pointermove after a render comes from the list moving under a still pointer.
   list.addEventListener('pointermove', function (e) {
     if (PALETTE.dragging || e.pointerType !== 'mouse' || !e.movementX && !e.movementY) return;
-    var row = e.target.closest('.ife-row');
+    var row = e.target.closest('.ds-row');
     if (row && Number(row.dataset.index) !== PALETTE.index) movePalette(Number(row.dataset.index), true);
   });
 }
 
 function renderPaletteControl(item) {
-  if (item.on !== undefined) return '<span class="ife-switch" role="switch" aria-label="' + item.title + '" aria-checked="' + item.on + '"><i></i></span>';
-  if (item.min !== undefined) return renderIfeRange(item.title, item, item.value);
+  if (item.on !== undefined) return '<span class="ds-switch" role="switch" aria-label="' + item.title + '" aria-checked="' + item.on + '"><i></i></span>';
   if (item.options) {
-    return '<span class="ife-seg" role="group" aria-label="' + item.title + '" style="--n:' + item.options.length + '"><i></i>' + item.options.map(function (option, i) {
+    return '<span class="ds-seg" role="group" aria-label="' + item.title + '" style="--n:' + item.options.length + '"><i></i>' + item.options.map(function (option, i) {
       return '<button type="button" tabindex="-1" data-option="' + i + '" aria-pressed="' + (option[0] === item.value) + '">' + option[1] + '</button>';
     }).join('') + '</span>';
   }
   if (item.colors) {
     return item.colors.map(function (color, i) {
-      return '<button type="button" class="ife-swatch" tabindex="-1" data-option="' + i + '" aria-pressed="' + (color[0] === item.value) + '" aria-label="' + color[1] + '" data-ife-tip="' + color[1] + '" style="--swatch: ' + color[2] + '"></button>';
+      return '<button type="button" class="ds-swatch" tabindex="-1" data-option="' + i + '" aria-pressed="' + (color[0] === item.value) + '" aria-label="' + color[1] + '" data-ife-tip="' + color[1] + '" style="--swatch: ' + color[2] + '"></button>';
     }).join('');
   }
   return item.view || item.isInfo || item.isForm ? ifeIcon('right', 14) : '';
@@ -422,8 +420,8 @@ function renderPaletteControl(item) {
 
 function renderPalette() {
   var root = document.getElementById('ife-palette');
-  var list = root.querySelector('.ife-pal-list');
-  var chip = root.querySelector('.ife-pal-chip');
+  var list = root.querySelector('.ds-list');
+  var chip = root.querySelector('.ds-panel-chip');
   var isSearching = Boolean(root.querySelector('#ife-pal-input').value);
   var groups = readPaletteGroups();
   PALETTE.items = groups.flatMap(function (group) { return group[1]; });
@@ -433,16 +431,23 @@ function renderPalette() {
 
   var i = 0;
   var scroll = list.scrollTop;
-  list.innerHTML = '<div class="ife-pal-hl"></div>' + groups.map(function (group) {
-    return (group[0] ? '<div class="ife-section">' + group[0] + '</div>' : '') + group[1].map(function (item) {
+  // The same highlight stays in the list, so it slides from the row where it was.
+  var highlight = list.querySelector('.ds-hl') || document.createElement('div');
+  highlight.className = 'ds-hl';
+  list.innerHTML = groups.map(function (group) {
+    return (group[0] ? '<div class="ds-section">' + group[0] + '</div>' : '') + group[1].map(function (item) {
       if (item.hasOwnFont) loadFont(item.font);
       var title = item.hasOwnFont ? ' own-font" style="--row-font: ' + escapeIfeHtml(item.font.stack) + '; font-weight: ' + (item.font.weight || 600) : '';
-      return '<div class="ife-row' + (PALETTE.armed === item.id ? ' armed' : '') + '" role="option" id="ife-row-' + i + '" data-index="' + (i++) + '">' +
-        '<span class="ife-row-ico">' + ifeIcon(item.icon) + '</span>' +
-        '<span class="ife-row-txt"><span class="ife-row-title' + title + '">' + escapeIfeHtml(item.title) + '</span>' + (item.sub ? '<span class="ife-row-sub">' + escapeIfeHtml(item.sub) + '</span>' : '') + '</span>' +
-        '<span class="ife-row-end">' + renderPaletteControl(item) + '</span></div>';
+      return '<div class="ds-row' + (PALETTE.armed === item.id ? ' armed' : '') + '" role="option" id="ife-row-' + i + '" data-index="' + (i++) + '">' +
+        '<span class="ds-row-ico">' + ifeIcon(item.icon) + '</span>' +
+        '<span class="ds-row-txt"><span class="ds-row-title' + title + '">' + escapeIfeHtml(item.title) + '</span>' + (item.sub ? '<span class="ds-row-sub">' + escapeIfeHtml(item.sub) + '</span>' : '') + '</span>' +
+        '<span class="ds-row-end">' + renderPaletteControl(item) + '</span></div>';
     }).join('');
   }).join('') + (PALETTE.items.length ? '' : '<div class="ife-pal-empty">Nothing by that name.</div>');
+  list.prepend(highlight);
+  PALETTE.items.forEach(function (item, index) {
+    if (item.min !== undefined) list.querySelector('#ife-row-' + index + ' .ds-row-end').append(DS.range(item.title, item, item.value));
+  });
   list.scrollTop = scroll;
   movePalette(PALETTE.index, true);
 }
@@ -455,12 +460,12 @@ function movePalette(index, keepScroll) {
     renderPalette();
     return;
   }
-  root.querySelectorAll('.ife-row').forEach(function (row, i) {
+  root.querySelectorAll('.ds-row').forEach(function (row, i) {
     row.classList.toggle('sel', i === index);
     row.setAttribute('aria-selected', String(i === index));
   });
-  var selected = root.querySelector('.ife-row.sel');
-  var highlight = root.querySelector('.ife-pal-hl');
+  var selected = root.querySelector('.ds-row.sel');
+  var highlight = root.querySelector('.ds-hl');
   root.querySelector('#ife-pal-input').setAttribute('aria-activedescendant', selected?.id || '');
   highlight.hidden = !selected;
   if (selected) highlight.style.transform = 'translateY(' + selected.offsetTop + 'px)';
@@ -470,7 +475,7 @@ function movePalette(index, keepScroll) {
 
 function renderPaletteDetail() {
   var root = document.getElementById('ife-palette');
-  var detail = root.querySelector('.ife-pal-detail');
+  var detail = root.querySelector('.ds-detail');
   var item = PALETTE.items[PALETTE.index];
   var isSearching = Boolean(root.querySelector('#ife-pal-input').value);
   var keys = [];
@@ -485,17 +490,17 @@ function renderPaletteDetail() {
   if (!item) {
     detail.innerHTML = '';
   } else if (item.isInfo) {
-    detail.innerHTML = renderPaletteInfo();
+    renderPaletteInfo(detail);
   } else if (item.isForm) {
-    detail.innerHTML = '<div class="ife-pal-title">Add custom font</div><p>The name must match the font family in the stylesheet.</p><div class="ife-pal-controls">' +
+    detail.innerHTML = '<div class="ds-detail-title">Add custom font</div><p>The name must match the font family in the stylesheet.</p><div class="ds-detail-actions">' +
       '<form class="ife-font-form"><label>Name<input name="name" type="text" maxlength="40" autocomplete="off" spellcheck="false"></label>' +
       '<label>Stylesheet address<input name="url" type="url" placeholder="https://" autocomplete="off" spellcheck="false"></label>' +
       '<p role="alert"></p><button type="submit" class="ife-btn">Add font</button></form></div>';
   } else {
     var text = item.detail || item.sub;
-    detail.innerHTML = '<div class="ife-pal-title">' + escapeIfeHtml(item.title) + '</div>' + (text ? '<p>' + escapeIfeHtml(text) + '</p>' : '') +
+    detail.innerHTML = '<div class="ds-detail-title">' + escapeIfeHtml(item.title) + '</div>' + (text ? '<p>' + escapeIfeHtml(text) + '</p>' : '') +
       (item.font ? renderFontPreview(item.font, PALETTE.view === 'logo' || item.id === 'logo') : item.preview ? PALETTE_PREVIEWS[item.preview]() : '') +
-      (item.action ? '<div class="ife-pal-controls"><button type="button" class="ife-btn' + (PALETTE.armed === item.id ? ' danger' : '') + '" tabindex="-1" data-run>' + item.action + '</button></div>' : '');
+      (item.action ? '<div class="ds-detail-actions"><button type="button" class="ife-btn' + (PALETTE.armed === item.id ? ' danger' : '') + '" tabindex="-1" data-run>' + item.action + '</button></div>' : '');
   }
 }
 
@@ -514,7 +519,7 @@ function isAdjustable(item) {
 function setPaletteRange(item, value) {
   item.value = Math.max(item.min, Math.min(item.max, value));
   item.set(item.value);
-  updateIfeRange(document.querySelector('#ife-row-' + PALETTE.index + ' .ife-range'), item.value);
+  DS.setRange(document.querySelector('#ife-row-' + PALETTE.index + ' .ds-range'), item.value);
   renderPaletteDetail();
 }
 
@@ -535,7 +540,7 @@ function runPaletteItem(item) {
   }
   if (item.isInfo || item.isForm) {
     // On a phone the detail pane takes the place of the list.
-    document.getElementById('ife-palette').classList.add('drill');
+    setPalettePane(true);
     document.querySelector('#ife-palette .ife-font-form input')?.focus();
     return;
   }
@@ -554,7 +559,7 @@ function openPaletteView(view) {
   PALETTE.view = view;
   PALETTE.index = 1;
   document.getElementById('ife-pal-input').value = '';
-  document.querySelector('.ife-pal-list').scrollTop = 0;
+  document.querySelector('.ds-list').scrollTop = 0;
   renderPalette();
 }
 
@@ -569,8 +574,8 @@ function leavePaletteView() {
 function stepOutOfPalette() {
   var root = document.getElementById('ife-palette');
   var input = root.querySelector('#ife-pal-input');
-  if (root.classList.contains('drill') && window.matchMedia('(max-width: 760px)').matches) {
-    root.classList.remove('drill');
+  if (PHONE_LAYOUT.matches && root.querySelector('.ds-panel').classList.contains('drill')) {
+    setPalettePane(false);
   } else if (input.value) {
     input.value = '';
     PALETTE.index = 0;
@@ -580,6 +585,11 @@ function stepOutOfPalette() {
   } else {
     closePalette();
   }
+}
+
+// A phone shows one pane at a time: the list, or the right side.
+function setPalettePane(isDetail) {
+  document.querySelector('#ife-palette .ds-panel').classList.toggle('drill', isDetail);
 }
 
 function focusPaletteInput() {
@@ -595,6 +605,7 @@ function openPalette() {
   PALETTE.returnFocus = document.activeElement;
   renderPalette();
   document.documentElement.classList.add('ife-pal-open');
+  document.getElementById('ife-palette').classList.add('open');
   focusPaletteInput();
 }
 
@@ -614,7 +625,8 @@ function closePalette() {
   PALETTE.armed = '';
   if (input.value) PALETTE.index = 0;
   input.value = '';
-  root.classList.remove('drill');
+  root.classList.remove('open');
+  setPalettePane(false);
   document.documentElement.classList.remove('ife-pal-open');
   if (root.contains(document.activeElement)) document.activeElement.blur();
   if (PALETTE.returnFocus?.isConnected) PALETTE.returnFocus.focus({ preventScroll: true });
@@ -622,6 +634,9 @@ function closePalette() {
 
 function setupPalette() {
   DS.bindTips('data-ife-tip');
+  var applyPhoneLayout = function () { document.documentElement.classList.toggle('ds-mobile', PHONE_LAYOUT.matches); };
+  PHONE_LAYOUT.addEventListener('change', applyPhoneLayout);
+  applyPhoneLayout();
 
   // On window, in the capture phase, so an open palette keeps every key from the page below it.
   window.addEventListener('keydown', function (e) {
@@ -640,7 +655,7 @@ function setupPalette() {
     if (e.target.closest?.('.ife-font-form')) {
       if (e.key !== 'Escape') return;
       e.preventDefault();
-      document.getElementById('ife-palette').classList.remove('drill');
+      setPalettePane(false);
       focusPaletteInput();
     } else if (toggle) {
       e.preventDefault();

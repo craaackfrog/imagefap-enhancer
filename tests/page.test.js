@@ -57,14 +57,14 @@ require('./mock').run(async (open, ok) => {
   ok(await page.css('#ife-palette', 'visibility') === 'hidden', 'Esc clears the search, then closes the palette');
 
   const saved = (key) => page.evaluate((name) => GM_getValue(name), key);
-  const chip = () => page.evaluate(() => { const n = document.querySelector('.ife-pal-chip'); return n.hidden ? '' : n.textContent; });
-  const search = async (text) => { await page.fill('#ife-pal-input', text); return page.$$eval('.ife-row-title', (rows) => rows.map((n) => n.textContent)); };
+  const chip = () => page.evaluate(() => { const n = document.querySelector('.ds-panel-chip'); return n.hidden ? '' : n.textContent; });
+  const search = async (text) => { await page.fill('#ife-pal-input', text); return page.$$eval('.ds-row-title', (rows) => rows.map((n) => n.textContent)); };
   await page.keyboard.press('Shift+Space');
-  await page.click('.ife-row:has-text("Settings")');
+  await page.click('.ds-row:has-text("Settings")');
   ok(await chip() === 'Settings', 'the settings are a page of the palette');
   await page.waitForTimeout(300);
   await page.shot('palette-settings');
-  const gap = await page.locator('.ife-range[aria-label="Grid gap"]').boundingBox();
+  const gap = await page.locator('.ds-range[aria-label="Grid gap"]').boundingBox();
   await page.mouse.move(gap.x + 20, gap.y + 2);
   await page.mouse.down();
   await page.mouse.move(gap.x + gap.width, gap.y + 30, { steps: 5 });
@@ -72,22 +72,25 @@ require('./mock').run(async (open, ok) => {
   ok(await saved('pfGutterGap') === 24, 'a slider is dragged in its row: ' + await saved('pfGutterGap'));
   await page.keyboard.press('ArrowLeft');
   ok(await saved('pfGutterGap') === 22, 'the arrow keys move the selected slider: ' + await saved('pfGutterGap'));
-  await page.click('.ife-row:has-text("Hide profile wallpapers") .ife-switch');
+  await page.click('.ds-row:has-text("Hide profile wallpapers") .ds-switch');
   ok(await saved('pfMaskProfileWallpaper') === true, 'a switch is changed in its row');
-  await page.click('.ife-row .ife-swatch[aria-label="Cyan"]');
+  await page.click('.ds-row .ds-swatch[aria-label="Cyan"]');
   ok(await saved('pfSiteTheme') === 'cyan', 'the accent color is picked in its row');
   const token = (name) => page.evaluate((prop) => { const n = document.createElement('i'); n.style.color = `var(${prop})`; document.body.append(n); const color = getComputedStyle(n).color; n.remove(); return color; }, name);
   const tints = [await token('--ds-accent'), await token('--ds-accent-sel'), await token('--ife-accent-line')];
   ok(tints[0] === 'rgb(34, 211, 238)' && tints.slice(1).every((color) => /0\.13\d* 0\.82\d* 0\.93\d*/.test(color)), 'the accent color reaches its tints: ' + tints.join(', '));
+  await page.waitForTimeout(300);
+  const jump = await page.evaluate(() => { renderPalette(); return Math.abs(document.querySelector('.ds-hl').getBoundingClientRect().top - document.querySelector('.ds-row.sel').getBoundingClientRect().top); });
+  ok(jump < 1, 'the highlight stays on its row when the list is drawn again');
   await page.shot('palette-accent');
-  ok(await page.$$eval('.ife-row-txt > span', (all) => all.every((n) => n.scrollWidth <= n.clientWidth)), 'no setting is cut off');
+  ok(await page.$$eval('.ds-row-txt > span', (all) => all.every((n) => n.scrollWidth <= n.clientWidth)), 'no setting is cut off');
   ok((await search('left'))[0] === 'Position', 'the search finds a setting by its option');
   const everySetting = await page.evaluate(() => readSettingsGroups().flatMap((group) => group[1].map((item) => item.title)));
   const listed = await search('>');
   ok(everySetting.length > 12 && everySetting.every((title) => listed.filter((row) => row === title).length === 1), '> lists every setting once: ' + listed.length + ' rows');
   ok(!listed.includes('Home'), '> leaves out the links');
   await page.shot('palette-commands');
-  await page.hover('.ife-row:has-text("Grid gap")');
+  await page.hover('.ds-row:has-text("Grid gap")');
   await page.keyboard.press('ArrowLeft');
   ok(await saved('pfGutterGap') === 20, 'the arrow keys change a setting in the > mode');
   await page.keyboard.press('ArrowRight');
@@ -99,7 +102,7 @@ require('./mock').run(async (open, ok) => {
   ok((await search('>settings'))[0] === 'Settings', 'the Settings page comes before "Reset settings"');
   ok((await search('debug')).filter((title) => title === 'Debug blur').length === 1, 'the search shows a row once');
   await search('version');
-  ok((await page.textContent('.ife-pal-detail')).includes('Version ' + await page.evaluate(() => IFE_VERSION)), 'Info shows the version');
+  ok((await page.textContent('.ds-detail')).includes('Version ' + await page.evaluate(() => IFE_VERSION)), 'Info shows the version');
   await page.shot('palette-info');
   await search('reset');
   await page.keyboard.press('Enter');
@@ -112,13 +115,13 @@ require('./mock').run(async (open, ok) => {
   await search('georgia');
   await page.keyboard.press('Enter');
   ok(await chip() === 'Font', 'a font name leads to the fonts');
-  await page.click('.ife-row:has-text("Georgia")');
+  await page.click('.ds-row:has-text("Georgia")');
   ok(/^Georgia/.test(await page.css('.ife-search input', 'font-family')), 'the font option changes the page');
   const sharedFont = await page.evaluate(() => { const n = document.createElement('i'); n.className = 'ds-root'; document.body.append(n); const font = getComputedStyle(n).fontFamily; n.remove(); return font; });
   ok(/^Georgia/.test(sharedFont), 'the font option reaches the shared UI: ' + sharedFont);
   await page.shot('palette-font');
   ok(await page.evaluate(() => addCustomFont('Bad', 'http://x')) !== '', 'a custom font needs an https address');
-  await page.click('.ife-row:has-text("Add custom font")');
+  await page.click('.ds-row:has-text("Add custom font")');
   await page.fill('.ife-font-form [name="name"]', 'Lexend');
   await page.fill('.ife-font-form [name="url"]', 'https://www.imagefap.com/lexend.css');
   await page.keyboard.press('Enter');
@@ -279,11 +282,11 @@ require('./mock').run(async (open, ok) => {
   await phone.evaluate(() => openPalette());
   await phone.waitForTimeout(450);
   await phone.shot('phone-palette');
-  await phone.tap('.ife-row:has-text("Info")');
-  ok(await phone.isVisible('.ife-pal-keys') && !(await phone.isVisible('.ife-pal-list')), 'Info opens in place of the list on a phone');
+  await phone.tap('.ds-row:has-text("Info")');
+  ok(await phone.isVisible('.ds-info-keys') && !(await phone.isVisible('.ds-list')), 'Info opens in place of the list on a phone');
   await phone.shot('phone-palette-info');
   await phone.tap('.ife-pal-back');
-  ok(await phone.isVisible('.ife-pal-list'), 'the back button returns to the list');
+  ok(await phone.isVisible('.ds-list'), 'the back button returns to the list');
   ok(!phone.errors.length, 'no errors on a phone' + (phone.errors.length ? ': ' + phone.errors.join(' | ') : ''));
 
 

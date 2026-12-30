@@ -128,7 +128,8 @@
    ========================================================= */
 
 /* Global Form Controls & DataTable Overrides */
-input, #gal_tags td, #gal_tags textarea, #dataTable_wrapper li a, #dataTable_wrapper select {
+/* The shared UI brings its own colors: these rules skip it. :where() keeps their weight. */
+input:not(:where(.ds-root *)), #gal_tags td, #gal_tags textarea, #dataTable_wrapper li a, #dataTable_wrapper select {
   background: var(--if-bg-base) !important;
 }
 table.dataTable thead tr th {
@@ -283,7 +284,7 @@ h1#title{
   background: var(--if-bg-base) !important;
 }
 
-body, html, table, tbody, tr, td, th, section, center, input, select, textarea, a, font, b, button {
+body, html, table, tbody, tr, td, th, section, center, input:not(:where(.ds-root *)), select, textarea, a, font, b:not(:where(.ds-root *)), button:not(:where(.ds-root *)) {
     color: var(--if-text-main) !important;
     font-family: var(--if-font-main) !important;
 }
@@ -310,7 +311,7 @@ h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1 {
     background: transparent !important;
     border: none !important;
 }
-span { background-color: transparent !important; }
+span:not(:where(.ds-root *)) { background-color: transparent !important; }
 /* Keep your element hidden */
 .tnaBarBlueWrap, #top_announce, div.changeCat br, .uonline, h1 > font[face="verdana"][color="white"] b, td[style="background: #3366cc no-repeat left top;"] > br, #main .expp-container table tbody tr td[align="center"] table[width="750"] > tbody > tr td[nowrap],
 table[width="100%"] td[bgcolor="#FFFFFF"] center:has(td[width="115"]),

@@ -25,7 +25,7 @@
   #pf-grid-modal > header > div:first-child { flex-basis: calc(100% - 60px); }
   #pf-grid-close { order: -1; }
   #pf-grid-modal > header > div:first-child { order: -2; }
-  #pf-grid-modal .ife-seg { display: none; }
+  #pf-grid-modal .ds-seg { display: none; }
   #pf-grid-modal .ife-chip, #pf-grid-close { height: 44px; }
   #pf-grid-close { width: 44px; }
   #pf-grid-masonry { grid-template-columns: 1fr 1fr; gap: 4px; padding: 0 4px 90px; }

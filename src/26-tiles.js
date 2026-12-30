@@ -147,7 +147,7 @@ function createGalleryTile(gallery) {
 
 function createSortSegment(links, label = 'Sort by') {
   var segment = document.createElement('div');
-  segment.className = 'ife-seg';
+  segment.className = 'ds-seg ds-root';
   segment.setAttribute('role', 'group');
   segment.setAttribute('aria-label', label);
   segment.style.setProperty('--n', links.length);

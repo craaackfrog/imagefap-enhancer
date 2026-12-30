@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Imagefap Enhancer
 // @namespace    http://tampermonkey.net/
-// @version      0.20.2
+// @version      0.20.3
 // @description  ImageFap GOD Mode by Shawn Parker, restyled with a dark glass theme and one accent color
 // @author       crackfrog, based on ImageFap GOD Mode by Shawn Parker
 // @license      MIT
@@ -49,9 +49,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 
-// enhancer-ui 0.2.1 sha256:845f1ab676029d6219efb6b652935138492bdf236380d53613ef2f0809218783 Generated file: edit the enhancer-ui repo instead.
+// enhancer-ui 0.3.0 sha256:ac12cd2b633998ed6399c5481fc58d7491ca0bb0330b0832c90a46e5de355efe Generated file: edit the enhancer-ui repo instead.
 const DS = (() => {
-const VERSION = '0.2.1';
+const VERSION = '0.3.0';
 const CSS = `
 :root {
   /* User settings. Set them from JS: root.style.setProperty('--ds-accent', value) */
@@ -181,6 +181,137 @@ const CSS = `
   pointer-events: none; visibility: hidden; opacity: 0; transition: opacity var(--ds-t-hover);
 }
 .ds-tip.show { visibility: visible; opacity: 1; }
+/* Switch. <span class="ds-switch" role="switch" aria-checked="true"><i></i></span> */
+.ds-switch {
+  position: relative; flex: none; width: 46px; height: 26px; padding: 0; border-radius: var(--ds-r-pill); cursor: pointer;
+  border: 1px solid var(--ds-line-3); background: var(--ds-bg-2);
+  transition: background var(--ds-t-hover), border-color var(--ds-t-hover);
+}
+.ds-switch i {
+  position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: var(--ds-r-pill); background: var(--ds-text-4);
+  transition: transform var(--ds-t-hover) var(--ds-ease), width var(--ds-t-tap) var(--ds-ease), background var(--ds-t-hover);
+}
+.ds-switch[aria-checked="true"] { border-color: var(--ds-accent-line); background: var(--ds-accent-sel); }
+.ds-switch[aria-checked="true"] i { transform: translateX(20px); background: var(--ds-accent); }
+.ds-switch:active i { width: 24px; }                                   /* the thumb squishes under the finger */
+.ds-switch[aria-checked="true"]:active i { transform: translateX(14px); }
+
+/* Segment, 2 to 4 options. <div class="ds-seg" role="group" style="--n:3"><i></i><button aria-pressed="true">..</button>..</div> */
+.ds-seg {
+  position: relative; flex: none; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  padding: 2px; border-radius: var(--ds-r-pill); background: var(--ds-bg-2); border: 1px solid var(--ds-line-3);
+}
+.ds-seg > i {
+  position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / var(--n, 3)); border-radius: var(--ds-r-pill);
+  background: var(--ds-accent-sel); border: 1px solid var(--ds-accent-line); pointer-events: none;
+  transition: transform var(--ds-t-enter) var(--ds-ease);
+}
+.ds-seg button {
+  position: relative; min-width: 38px; height: 24px; padding: 0 10px; border: 0; border-radius: var(--ds-r-pill); background: transparent;
+  color: var(--ds-text-4); font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: color var(--ds-t-hover);
+}
+.ds-seg button:is(:hover, [aria-pressed="true"], [aria-checked="true"]) { color: #fff; }
+.ds-seg:not(:has(> :is([aria-pressed="true"], [aria-checked="true"]))) > i { visibility: hidden; }
+.ds-seg:has(> :nth-child(3):is([aria-pressed="true"], [aria-checked="true"])) > i { transform: translateX(100%); }
+.ds-seg:has(> :nth-child(4):is([aria-pressed="true"], [aria-checked="true"])) > i { transform: translateX(200%); }
+.ds-seg:has(> :nth-child(5):is([aria-pressed="true"], [aria-checked="true"])) > i { transform: translateX(300%); }
+
+/* Slider with its value beside it. Built by DS.range, which also keeps --fill right. */
+.ds-range { -webkit-appearance: none; appearance: none; width: 130px; min-width: 0; height: 4px; margin: 0; padding: 0; border: 0; border-radius: 2px; background: linear-gradient(90deg, var(--ds-accent) var(--fill), var(--ds-line-3) var(--fill)); cursor: pointer; }
+.ds-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.ds-range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.ds-root .ds-range:focus-visible { outline-offset: 6px; }
+.ds-range-value { flex: none; width: 48px; color: var(--ds-text-0); font-size: 12px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Color choice. <button class="ds-swatch" aria-pressed="true" aria-label="Pink" style="--swatch: #ff24af"></button> */
+.ds-swatch { flex: none; width: 24px; height: 24px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: var(--swatch); cursor: pointer; }
+.ds-swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--swatch); }
+/* Command palette: a list on the left, the selected row on the right. docs/palette-settings.html shows it in use. */
+.ds-backdrop {
+  position: fixed; inset: 0; z-index: var(--ds-z-top); display: flex; align-items: flex-start; justify-content: center;
+  padding: clamp(24px, calc(100vh - 802px), 16vh) 0 24px;  /* short windows move the panel up first, then shrink its body */
+  background: rgba(0, 0, 0, .5); backdrop-filter: blur(var(--ds-blur)); -webkit-backdrop-filter: blur(var(--ds-blur));
+  opacity: 0; visibility: hidden; transition: opacity var(--ds-t-enter) var(--ds-ease), visibility 0s linear var(--ds-t-enter);
+}
+.ds-backdrop.open { opacity: 1; visibility: visible; transition: opacity var(--ds-t-enter) var(--ds-ease), visibility 0s; }
+.ds-panel {
+  display: flex; flex-direction: column; width: min(1186px, 94vw); max-height: 100%; overflow: hidden;
+  background: var(--ds-glass-panel); border: 1px solid var(--ds-line-2); border-radius: var(--ds-r-panel); box-shadow: var(--ds-shadow-panel);
+  color: var(--ds-text-1); transform: translateY(40px) scale(.95); transition: transform var(--ds-t-enter) var(--ds-ease);
+}
+.ds-backdrop.open .ds-panel { transform: none; }
+.ds-panel-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--ds-line-1); }
+.ds-panel-head > svg { flex: none; color: var(--ds-accent); }
+.ds-root .ds-panel-head input { flex: 1; min-width: 0; padding: 6px 0; border: 0; outline: 0; background: transparent; color: var(--ds-text-1); font-size: 17px; }
+.ds-panel-body { flex: 0 1 640px; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 430px 1fr; }
+.ds-list { position: relative; overflow-y: auto; padding: 4px 0; border-right: 1px solid var(--ds-line-1); scrollbar-width: thin; }
+.ds-detail { min-width: 0; overflow-y: auto; padding: 20px 22px; }
+.ds-section {
+  display: flex; align-items: center; height: var(--ds-head-h); padding: 0 12px;
+  font-size: 11px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; color: var(--ds-text-4);
+}
+.ds-row { position: relative; display: flex; align-items: center; gap: 12px; height: var(--ds-row-h); padding: 0 12px; color: var(--ds-text-1); cursor: pointer; }
+.ds-row.sel { background: var(--ds-accent-sel); color: #fff; }
+.ds-row-ico {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--ds-r-sm); overflow: hidden;
+  background: #1d1d1d; border: 1px solid var(--ds-line-1); color: #aaa;
+}
+.ds-row-ico.thumb { width: 64px; border-radius: 5px; }
+.ds-row-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ds-row-title, .ds-row-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-row-title { font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: #f2f2f2; }
+.ds-row-sub { font-size: 12px; line-height: 1.25; color: #8a8a8a; }
+.ds-row.sel .ds-row-title { color: #fff; }
+.ds-row.sel .ds-row-sub { color: #c4c4c4; }
+/* One highlight that slides between rows. With it in the list, the rows paint no background of their own. */
+.ds-hl { position: absolute; inset: 0 0 auto; height: var(--ds-row-h); background: var(--ds-accent-sel); pointer-events: none; transition: transform var(--ds-t-hover) var(--ds-ease); }
+.ds-list:has(> .ds-hl) .ds-row.sel { background: none; }
+/* The control of a row: a switch, a slider, a segment, swatches or a chevron. */
+.ds-row-end { flex: none; display: flex; align-items: center; gap: 10px; color: var(--ds-text-4); }
+.ds-row .ds-seg button { min-width: 0; }
+.ds-row.armed .ds-row-title { color: var(--ds-error-text); }
+/* The name of the open page, at the end of the search field. */
+.ds-panel-chip { flex: none; padding: 6px 12px; border: 1px solid var(--ds-line-3); border-radius: var(--ds-r-pill); background: var(--ds-bg-3); color: var(--ds-text-1); font-size: 12px; font-weight: 500; line-height: 14px; }
+.ds-panel-chip[hidden] { display: none; }
+
+/* ---------- Right side ---------- */
+.ds-detail-title { color: #fff; font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.ds-detail p { max-width: 560px; margin: 6px 0 0; color: var(--ds-text-3); font-size: 13px; line-height: 1.55; }
+.ds-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* Live preview: a small copy of what the setting changes, drawn with gradients. Each script fills it. */
+.ds-preview { position: relative; margin-top: 20px; overflow: hidden; border: 1px solid var(--ds-line-1); border-radius: var(--ds-r-panel); background: var(--ds-bg-0); }
+.ds-preview.stage { aspect-ratio: 16 / 9; background: var(--ds-bg-media); }
+.ds-preview.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--pv-tile, 130px), 1fr)); gap: var(--pv-gap, 8px); padding: 16px; }
+.ds-preview-tile { overflow: hidden; border-radius: var(--ds-r-lg); background: var(--ds-veil-1); }
+.ds-preview-tile.on { box-shadow: 0 0 0 2px var(--ds-accent); }
+.ds-preview-tile > i { display: block; aspect-ratio: 1; }
+.ds-preview-tile > span { display: block; padding: 8px 10px; overflow: hidden; color: var(--ds-text-1); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+/* Font sample. The font is set on the sample as --sample. */
+.ds-preview.font { padding: 22px; }
+.ds-root .ds-preview.font * { font-family: var(--sample) !important; }
+.ds-preview.font > b { display: block; color: #fff; font-size: 34px; font-weight: 700; line-height: 1.2; }
+
+/* Info, built by DS.info. */
+.ds-info-icon { display: block; margin-bottom: 12px; color: #fff; }
+.ds-detail .ds-info-version { margin-bottom: 14px; color: var(--ds-text-2); font-size: 15px; font-weight: 500; }
+.ds-info-heading { margin: 22px 0 10px; color: var(--ds-text-3); font-size: 11px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; }
+.ds-info-keys { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; align-items: center; margin: 0; color: var(--ds-text-2); font-size: 12px; }
+.ds-info-keys dt { display: flex; gap: 4px; }
+.ds-info-keys dd { margin: 0; }
+
+/* ---------- Phones: .ds-mobile on the html element ---------- */
+.ds-mobile .ds-panel-foot { display: none; }
+.ds-mobile .ds-root .ds-panel-head input { font-size: 16px; }  /* below 16px the browser zooms in on focus */
+.ds-mobile .ds-backdrop { align-items: flex-end; padding: 0; background: rgba(0, 0, 0, .55); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ds-mobile .ds-panel { width: 100%; max-width: 560px; height: min(88dvh, 820px); border-radius: var(--ds-r-sheet) var(--ds-r-sheet) 0 0; transform: translateY(40px); }
+.ds-mobile .ds-panel-body { display: block; flex: 1; }          /* one pane at a time: list, then detail with a Back button */
+.ds-mobile .ds-list { height: 100%; border-right: 0; }
+.ds-mobile .ds-detail { display: none; height: 100%; padding: 14px 16px; }
+.ds-mobile .ds-panel.drill .ds-list { display: none; }
+.ds-mobile .ds-panel.drill .ds-detail { display: block; }
+.ds-mobile .ds-row { gap: 10px; }
+.ds-mobile .ds-row .ds-range { width: 96px; }
 `;
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -250,7 +381,38 @@ function bindTips(attr) {
   // Not 'scroll': a page that scrolls by itself under a still pointer would swallow the tooltip.
   ['pointerdown', 'keydown', 'wheel'].forEach((t) => window.addEventListener(t, hideTip, { capture: true, passive: true }));
 }
-return { VERSION, CSS, el, footer, bindTips, hideTip };
+// A slider and its value: DS.range('Grid gap', { min: 4, max: 24, step: 2, unit: ' px' }, 8). Goes in a .ds-row-end.
+function range(label, { min, max, step = 1, unit = '' }, value) {
+  const input = el('input', 'ds-range'), both = document.createDocumentFragment();
+  input.type = 'range';
+  Object.assign(input, { min, max, step, tabIndex: -1 });
+  input.dataset.unit = unit;
+  input.setAttribute('aria-label', label);
+  both.append(input, el('span', 'ds-range-value'));
+  setRange(input, value);
+  return both;
+}
+
+// Moves a slider in place. Call it on every input event too: drawing the row again would end the drag.
+function setRange(input, value) {
+  input.value = value;
+  input.style.setProperty('--fill', ((input.value - input.min) / (input.max - input.min)) * 100 + '%');
+  if (input.nextElementSibling) input.nextElementSibling.textContent = input.value + input.dataset.unit;
+}
+// Fills the right side of the palette with the Info page of a script. `lines` are paragraphs, `shortcuts` is a list of [keys, label].
+function info(node, { icon, name, version, lines, shortcuts }) {
+  const list = el('dl', 'ds-info-keys');
+  shortcuts.forEach(([keys, label]) => {
+    const dt = el('dt');
+    keys.forEach((k) => dt.appendChild(el('kbd', 'ds-kbd', k)));
+    list.append(dt, el('dd', null, label));
+  });
+  const mark = el('span', 'ds-info-icon');
+  if (icon) mark.appendChild(icon);
+  node.replaceChildren(mark, el('div', 'ds-detail-title', name), el('p', 'ds-info-version', 'Version ' + version),
+    ...lines.map((line) => el('p', null, line)), el('div', 'ds-info-heading', 'Shortcuts'), list);
+}
+return { VERSION, CSS, el, footer, bindTips, hideTip, range, setRange, info };
 })();
 
 const head_inject = `
@@ -467,7 +629,8 @@ ${DS.CSS}
    ========================================================= */
 
 /* Global Form Controls & DataTable Overrides */
-input, #gal_tags td, #gal_tags textarea, #dataTable_wrapper li a, #dataTable_wrapper select {
+/* The shared UI brings its own colors: these rules skip it. :where() keeps their weight. */
+input:not(:where(.ds-root *)), #gal_tags td, #gal_tags textarea, #dataTable_wrapper li a, #dataTable_wrapper select {
   background: var(--if-bg-base) !important;
 }
 table.dataTable thead tr th {
@@ -622,7 +785,7 @@ h1#title{
   background: var(--if-bg-base) !important;
 }
 
-body, html, table, tbody, tr, td, th, section, center, input, select, textarea, a, font, b, button {
+body, html, table, tbody, tr, td, th, section, center, input:not(:where(.ds-root *)), select, textarea, a, font, b:not(:where(.ds-root *)), button:not(:where(.ds-root *)) {
     color: var(--if-text-main) !important;
     font-family: var(--if-font-main) !important;
 }
@@ -649,7 +812,7 @@ h2:not(.ife-page h2, #ife-menu h2), .browse_videos_text h1 {
     background: transparent !important;
     border: none !important;
 }
-span { background-color: transparent !important; }
+span:not(:where(.ds-root *)) { background-color: transparent !important; }
 /* Keep your element hidden */
 .tnaBarBlueWrap, #top_announce, div.changeCat br, .uonline, h1 > font[face="verdana"][color="white"] b, td[style="background: #3366cc no-repeat left top;"] > br, #main .expp-container table tbody tr td[align="center"] table[width="750"] > tbody > tr td[nowrap],
 table[width="100%"] td[bgcolor="#FFFFFF"] center:has(td[width="115"]),
@@ -5901,7 +6064,7 @@ body.pf-blog-directory-active .pf-blog-read-btn:focus-visible {
   #pf-grid-modal > header > div:first-child { flex-basis: calc(100% - 60px); }
   #pf-grid-close { order: -1; }
   #pf-grid-modal > header > div:first-child { order: -2; }
-  #pf-grid-modal .ife-seg { display: none; }
+  #pf-grid-modal .ds-seg { display: none; }
   #pf-grid-modal .ife-chip, #pf-grid-close { height: 44px; }
   #pf-grid-close { width: 44px; }
   #pf-grid-masonry { grid-template-columns: 1fr 1fr; gap: 4px; padding: 0 4px 90px; }
@@ -6794,7 +6957,7 @@ img.pf-gulaboo-fallback {
 
 /* =========================================================
    DESIGN SYSTEM COMPONENTS
-   Ported from docs/design-system/ds-tokens.css. !important only where upstream resets every button and input.
+   The parts that enhancer-ui does not have yet, ported from docs/design-system/ds-tokens.css. !important only where upstream resets every button and input.
    ========================================================= */
 .ife-icon-btn {
   position: relative;
@@ -6863,95 +7026,9 @@ img.pf-gulaboo-fallback {
 .ife-chip[aria-pressed="true"] { color: var(--ife-text-0) !important; border-color: var(--ife-accent-line); background: var(--ife-accent-sel) !important; }
 .ife-chip > i { width: 10px; height: 10px; border-radius: 50%; }
 
-.ife-switch {
-  position: relative;
-  flex: none;
-  width: 46px;
-  height: 26px;
-  box-sizing: border-box;
-  border: 1px solid var(--ife-line-3);
-  border-radius: var(--ife-r-pill);
-  background: var(--ife-bg-2);
-  transition: background var(--ife-t-hover), border-color var(--ife-t-hover);
-}
-.ife-switch > i {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 18px;
-  height: 18px;
-  border-radius: var(--ife-r-pill);
-  background: var(--ife-text-4);
-  transition: transform var(--ife-t-hover) var(--ife-ease), background var(--ife-t-hover);
-}
-:is(.ife-switch[aria-checked="true"], [aria-pressed="true"] > .ife-switch) { border-color: var(--ife-accent-line); background: var(--ife-accent-sel); }
-:is(.ife-switch[aria-checked="true"], [aria-pressed="true"] > .ife-switch) > i { transform: translateX(20px); background: var(--ife-accent); }
-
-/* Segment: --n options. The highlight follows the pressed button. */
-.ife-seg {
-  position: relative;
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  box-sizing: border-box;
-  padding: 2px;
-  border: 1px solid var(--ife-line-3);
-  border-radius: var(--ife-r-pill);
-  background: var(--ife-bg-2);
-}
-.ife-seg > i {
-  position: absolute;
-  top: 2px;
-  bottom: 2px;
-  left: 2px;
-  width: calc((100% - 4px) / var(--n));
-  box-sizing: border-box;
-  border: 1px solid var(--ife-accent-line);
-  border-radius: var(--ife-r-pill);
-  background: var(--ife-accent-sel);
-  pointer-events: none;
-  transition: transform var(--ife-t-enter) var(--ife-ease);
-}
-.ife-seg:not(:has(> [aria-pressed="true"])) > i { visibility: hidden; }
-.ife-seg:has(> :nth-child(3)[aria-pressed="true"]) > i { transform: translateX(100%); }
-.ife-seg:has(> :nth-child(4)[aria-pressed="true"]) > i { transform: translateX(200%); }
-.ife-seg:has(> :nth-child(5)[aria-pressed="true"]) > i { transform: translateX(300%); }
-.ife-seg:has(> :nth-child(6)[aria-pressed="true"]) > i { transform: translateX(400%); }
-.ife-seg:has(> :nth-child(7)[aria-pressed="true"]) > i { transform: translateX(500%); }
-.ife-seg > button {
-  position: relative;
-  min-width: 38px;
-  height: 24px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: var(--ife-r-pill);
-  background: transparent !important;
-  color: var(--ife-text-4) !important;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color var(--ife-t-hover);
-}
-.ife-seg > button:is(:hover, [aria-pressed="true"]) { color: var(--ife-text-0) !important; }
-
-/* Slider: the .ds-range recipe from enhancer-ui, with the part before the thumb filled. */
-.ife-range {
-  appearance: none;
-  width: 130px;
-  height: 4px !important;
-  min-width: 0;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 2px !important;
-  background: linear-gradient(90deg, var(--ife-accent) var(--fill), var(--ife-line-3) var(--fill)) !important;
-  cursor: pointer;
-}
-.ife-range::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ife-text-0); }
-.ife-range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ife-text-0); }
-.ife-range:focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 6px; }
-.ife-range-value { flex: none; width: 40px; color: var(--ife-text-0); font-size: 12px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+/* The shared segment holds 4 options. The sort orders of a page can have up to 6. */
+.ds-seg:has(> :nth-child(6)[aria-pressed="true"]) > i { transform: translateX(400%); }
+.ds-seg:has(> :nth-child(7)[aria-pressed="true"]) > i { transform: translateX(500%); }
 
 .ife-eyebrow {
   font-size: 11px;
@@ -6989,7 +7066,7 @@ img.pf-gulaboo-fallback {
 }
 .ife-menu-row:hover { background: var(--ife-veil-2) !important; }
 
-:is(.ife-icon-btn, .ife-btn, .ife-chip, .ife-seg > button, .ife-menu-row):focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
+:is(.ife-icon-btn, .ife-btn, .ife-chip, .ife-menu-row):focus-visible { outline: 2px solid var(--ife-accent); outline-offset: 2px; }
 
 /* Toast: one at a time, bottom right. */
 #pf-toast {
@@ -7030,110 +7107,17 @@ img.pf-gulaboo-fallback {
 }
 /* =========================================================
    COMMAND PALETTE
+   The frame, the rows and the controls come from enhancer-ui. Here is only what this script adds.
    ========================================================= */
-#ife-palette {
-  position: fixed;
-  inset: 0;
-  z-index: var(--ife-z-top);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  box-sizing: border-box;
-  padding: clamp(24px, calc(100vh - 802px), 16vh) 0 24px;
-  background: rgba(0, 0, 0, .5);
-  backdrop-filter: blur(var(--ife-blur));
-  -webkit-backdrop-filter: blur(var(--ife-blur));
-  color: var(--ife-text-1);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--ife-t-enter) var(--ife-ease), visibility 0s linear var(--ife-t-enter);
-}
-#ife-palette, #ife-palette * { font-family: var(--ife-font) !important; }
-.ife-pal-open #ife-palette { opacity: 1; visibility: visible; transition: opacity var(--ife-t-enter) var(--ife-ease), visibility 0s; }
 /* Only the top layer dims and blurs. */
 .ife-pal-open #pf-lightbox-modal { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 
-.ife-pal {
-  display: flex;
-  flex-direction: column;
-  width: min(1186px, 94vw);
-  max-height: 100%;
-  overflow: hidden;
-  border: 1px solid var(--ife-line-2);
-  border-radius: var(--ife-r-panel);
-  background: var(--ife-glass-panel);
-  box-shadow: var(--ife-shadow-panel);
-  transform: translateY(40px) scale(.95);
-  transition: transform var(--ife-t-enter) var(--ife-ease);
-}
-.ife-pal-open .ife-pal { transform: none; }
-
-.ife-pal-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--ife-line-1); }
-.ife-pal-head > svg { flex: none; color: var(--ife-accent); }
-#ife-pal-input {
-  flex: 1;
-  min-width: 0;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  box-shadow: none;
-  background: transparent !important;
-  color: var(--ife-text-1) !important;
-  font-size: 17px;
-}
-#ife-pal-input::placeholder { color: var(--ife-text-5); }
-.ife-pal-close { display: none; }
-
-.ife-pal-body { flex: 0 1 640px; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 430px 1fr; }
-.ife-pal-list { position: relative; overflow-y: auto; padding: 4px 0; border-right: 1px solid var(--ife-line-1); scrollbar-width: thin; scrollbar-color: var(--ife-line-3) transparent; }
-.ife-pal-hl {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--ife-row-h);
-  background: var(--ife-accent-sel);
-  pointer-events: none;
-}
-.ife-section {
-  display: flex;
-  align-items: center;
-  height: var(--ife-head-h);
-  padding: 0 12px;
-  color: var(--ife-text-4);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .7px;
-  text-transform: uppercase;
-}
-.ife-row { position: relative; display: flex; align-items: center; gap: 12px; height: var(--ife-row-h); padding: 0 12px; box-sizing: border-box; cursor: pointer; }
-.ife-row > svg { flex: none; color: var(--ife-text-4); }
-.ife-row-ico {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  box-sizing: border-box;
-  border: 1px solid var(--ife-line-1);
-  border-radius: var(--ife-r-sm);
-  background: var(--ife-bg-2);
-  color: var(--ife-text-2);
-}
-.ife-row-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.ife-row-txt > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ife-row-title { font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: var(--ife-text-1); }
-.ife-row-sub { font-size: 12px; line-height: 1.25; color: var(--ife-text-4); }
-.ife-row.sel .ife-row-title { color: var(--ife-text-0); }
-.ife-row.sel .ife-row-sub { color: var(--ife-text-2); }
-.ife-row.armed .ife-row-title { color: var(--ife-error-text); }
-.ife-pal-empty { padding: 32px 12px; text-align: center; color: var(--ife-text-0); font-size: 16px; font-weight: 600; }
-
-.ife-pal-detail { min-width: 0; overflow-y: auto; padding: 20px 22px; }
-.ife-pal-title { margin: 0; color: var(--ife-text-0); font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
-.ife-pal-detail p { max-width: 560px; margin: 6px 0 0; color: var(--ife-text-3); font-size: 13px; line-height: 1.55; }
-.ife-pal-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+#ife-pal-input::placeholder { color: var(--ds-text-5); }
+.ife-pal-empty { padding: 32px 12px; text-align: center; color: var(--ds-text-0); font-size: 16px; font-weight: 600; }
+#ife-palette .own-font { font-family: var(--row-font) !important; }
+#ife-palette :is(.ife-pal-back, .ife-pal-close) { display: none; width: 44px; height: 44px; }
+.ds-mobile #ife-palette :is(.ife-pal-close, .drill .ife-pal-back) { display: inline-flex; }
+.ds-mobile .drill .ds-panel-chip { display: none; }
 
 .ife-font-form { display: grid; gap: 10px; width: 100%; }
 .ife-font-form label { display: grid; gap: 4px; color: var(--ife-text-3); font-size: 12px; }
@@ -7142,47 +7126,21 @@ img.pf-gulaboo-fallback {
 .ife-font-form > p { min-height: 16px; margin: 0; color: var(--ife-error-text); }
 .ife-font-form > button { justify-self: start; }
 
-/* ---------- Controls inside a row ---------- */
-.ife-row-end { flex: none; display: flex; align-items: center; gap: 10px; color: var(--ife-text-4); }
-.ife-row .ife-seg > button { min-width: 0; }
-.ife-swatch { width: 24px; height: 24px; padding: 0; box-sizing: border-box; border: 2px solid transparent; border-radius: 50%; background: var(--swatch) !important; cursor: pointer; }
-.ife-swatch[aria-pressed="true"] { border-color: var(--ife-text-0); box-shadow: 0 0 0 2px var(--swatch); }
-#ife-palette .own-font, #ife-palette .ife-pv-font * { font-family: var(--row-font) !important; }
-
-.ife-pal-chip { flex: none; padding: 6px 12px; border: 1px solid var(--ife-line-3); border-radius: var(--ife-r-pill); background: var(--ife-bg-3) !important; color: var(--ife-text-1); font-size: 12px; font-weight: 500; line-height: 14px; }
-.ife-pal-chip[hidden], .ife-pal-back { display: none; }
-
-/* ---------- Info ---------- */
-.ife-pal-info-icon { display: block; margin-bottom: 12px; color: var(--ife-text-0); }
-.ife-pal-detail .ife-pal-version { margin-bottom: 14px; color: var(--ife-text-2); font-size: 15px; font-weight: 500; }
-.ife-pal-detail .ife-eyebrow { margin: 22px 0 10px; }
-.ife-pal-keys { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; align-items: center; margin: 0; color: var(--ife-text-2); font-size: 12px; }
-.ife-pal-keys dt { display: flex; gap: 4px; }
-.ife-pal-keys dd { margin: 0; }
-
 /* ---------- Previews ---------- */
-.ife-pv { position: relative; margin-top: 20px; overflow: hidden; border: 1px solid var(--ife-line-1); border-radius: var(--ife-r-panel); background: var(--ife-bg-0); }
-.ife-pv-page { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--pv-tile), 1fr)); gap: var(--pf-gutter-gap); padding: 16px; }
-.ife-pv-tile { overflow: hidden; border-radius: var(--ife-r-lg); background: var(--ife-veil-1); }
-.ife-pv-tile.on { box-shadow: 0 0 0 2px var(--ife-accent); }
-.ife-pv-tile > i { display: block; aspect-ratio: 1; }
-.ife-pv-tile > span { display: block; padding: 8px 10px; overflow: hidden; color: var(--ife-text-1); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-
-.ife-pv-viewer { aspect-ratio: 16 / 9; background: var(--ife-bg-media); }
-.ife-pv-viewer > .photo { position: absolute; inset: 0 30%; }
-.ife-pv-viewer > .timer { position: absolute; inset: auto 0 0; height: 4px; background: var(--ife-accent); transform-origin: left; animation: ife-pv-timer var(--pv-wait) linear infinite; }
+.ds-preview.stage > .photo { position: absolute; inset: 0 30%; }
+.ds-preview.stage > .timer { position: absolute; inset: auto 0 0; height: 4px; background: var(--ife-accent); transform-origin: left; animation: ife-pv-timer var(--pv-wait) linear infinite; }
 @keyframes ife-pv-timer { from { transform: scaleX(0); } }
-.ife-pv-viewer > .strip { position: absolute; display: flex; gap: 5px; justify-content: center; }
-.ife-pv-viewer > .strip > i { flex: none; width: calc(var(--pv-thumb) * .8); height: var(--pv-thumb); border-radius: 5px; filter: brightness(.55); }
-.ife-pv-viewer > .strip > i.on { filter: none; outline: 2px solid var(--ife-accent); }
-.ife-pv-viewer > .strip[data-at="bottom"] { inset: auto 16px 16px; }
-.ife-pv-viewer > .strip[data-at="top"] { inset: 16px 16px auto; }
-.ife-pv-viewer > .strip:is([data-at="left"], [data-at="right"]) { flex-direction: column; align-items: center; inset-block: 16px; }
-.ife-pv-viewer > .strip[data-at="left"] { left: 16px; }
-.ife-pv-viewer > .strip[data-at="right"] { right: 16px; }
-.ife-pv-viewer > .strip.slider > i { width: 60%; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--ife-accent) 40%, var(--ife-line-3) 40%); filter: none; }
-.ife-pv-viewer > .strip.slider:is([data-at="left"], [data-at="right"]) > i { width: 4px; height: 60%; background: linear-gradient(var(--ife-accent) 40%, var(--ife-line-3) 40%); }
-.ife-pv-viewer > .strip.fades { animation: ife-pv-fade 4s var(--ife-ease) infinite; }
+.ds-preview.stage > .strip { position: absolute; display: flex; gap: 5px; justify-content: center; }
+.ds-preview.stage > .strip > i { flex: none; width: calc(var(--pv-thumb) * .8); height: var(--pv-thumb); border-radius: 5px; filter: brightness(.55); }
+.ds-preview.stage > .strip > i.on { filter: none; outline: 2px solid var(--ife-accent); }
+.ds-preview.stage > .strip[data-at="bottom"] { inset: auto 16px 16px; }
+.ds-preview.stage > .strip[data-at="top"] { inset: 16px 16px auto; }
+.ds-preview.stage > .strip:is([data-at="left"], [data-at="right"]) { flex-direction: column; align-items: center; inset-block: 16px; }
+.ds-preview.stage > .strip[data-at="left"] { left: 16px; }
+.ds-preview.stage > .strip[data-at="right"] { right: 16px; }
+.ds-preview.stage > .strip.slider > i { width: 60%; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--ife-accent) 40%, var(--ife-line-3) 40%); filter: none; }
+.ds-preview.stage > .strip.slider:is([data-at="left"], [data-at="right"]) > i { width: 4px; height: 60%; background: linear-gradient(var(--ife-accent) 40%, var(--ife-line-3) 40%); }
+.ds-preview.stage > .strip.fades { animation: ife-pv-fade 4s var(--ife-ease) infinite; }
 @keyframes ife-pv-fade { 0%, 45% { opacity: 1; } 60%, 90% { opacity: 0; } 100% { opacity: 1; } }
 
 .ife-pv-profile { height: 220px; padding: 20px; box-sizing: border-box; }
@@ -7191,29 +7149,12 @@ img.pf-gulaboo-fallback {
 .ife-pv-profile > span { position: relative; display: block; margin-top: 12px; color: var(--ife-text-0); font-weight: 600; }
 
 /* Gradients have nothing to hide. Only the page preview shows the debug blur. */
-.ife-debug-blur :is(.ife-pv-viewer, .ife-pv-profile) [style*="background-image"] { filter: none !important; }
-.ife-debug-blur .ife-pv-viewer > .strip > i:not(.on) { filter: brightness(.55) !important; }
+.ife-debug-blur :is(.ds-preview.stage, .ife-pv-profile) [style*="background-image"] { filter: none !important; }
+.ife-debug-blur .ds-preview.stage > .strip > i:not(.on) { filter: brightness(.55) !important; }
 
-.ife-pv-font { padding: 22px; color: var(--ife-text-0); }
-.ife-pv-font > .sample { font-size: 34px; font-weight: 700; line-height: 1.2; }
-.ife-pal-detail .ife-pv-font > p { color: var(--ife-text-2); font-size: 14px; }
-.ife-pv-font > .logo { font-size: 44px; line-height: 1.2; letter-spacing: -.04em; }
-.ife-pv-font > .logo > span { color: var(--ife-accent); }
-@media (prefers-reduced-motion: reduce) { .ife-pv-viewer > :is(.timer, .fades) { animation: none; } }
-
-@media (max-width: 760px) {
-  #ife-palette { align-items: flex-end; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .ife-pal { width: 100%; height: min(88dvh, 820px); border-radius: var(--ife-r-sheet) var(--ife-r-sheet) 0 0; transform: translateY(40px); }
-  .ife-pal-close { display: inline-flex; width: 44px; height: 44px; }
-  .ife-pal-body { display: block; flex: 1; }
-  .ife-pal-list { height: 100%; border-right: 0; }
-  .ife-pal-detail, .ds-panel-foot { display: none; }
-  .ife-row { gap: 10px; }
-  .ife-row .ife-range { width: 96px; }
-  .drill :is(.ife-pal-list, .ife-pal-chip) { display: none; }
-  .drill .ife-pal-detail { display: block; height: 100%; box-sizing: border-box; }
-  .drill .ife-pal-back { display: inline-flex; width: 44px; height: 44px; }
-}
+.ds-preview.font > p { color: var(--ds-text-2); font-size: 14px; }
+.ds-preview.font > .logo { color: var(--ds-text-0); font-size: 44px; line-height: 1.2; letter-spacing: -.04em; }
+.ds-preview.font > .logo > span { color: var(--ds-accent); }
 /* =========================================================
    VIEWER
    The photo uses the whole window. Everything else floats over it and leaves after 2.6 s without the mouse.
@@ -7326,9 +7267,9 @@ img.pf-gulaboo-fallback {
 .ife-view-option { display: grid; gap: 8px; }
 .ife-view-option > span { color: var(--ife-text-3); font-size: 12px; }
 .ife-view-range { display: flex; align-items: center; gap: 12px; }
-.ife-view-range > .ife-range { flex: 1; }
-.ife-view-option .ife-seg { height: 36px; }
-.ife-view-option .ife-seg > button { min-width: 0; height: 100%; padding: 0 4px; }
+.ife-view-range > .ds-range { flex: 1; }
+.ife-view-option .ds-seg { height: 36px; }
+.ife-view-option .ds-seg > button { min-width: 0; height: 100%; padding: 0 4px; }
 
 /* ---------- Controls leave. The photo does not move. ---------- */
 #pf-lightbox-modal.hide-hud { cursor: none; }
@@ -7356,7 +7297,7 @@ img.pf-gulaboo-fallback {
   .ife-view-step, .ife-view-step.touch { display: grid; width: 44px; height: 44px; margin: 0; }
   #pf-lightbox-glider { right: 0; left: 0; padding: 4px 12px; }
   #ife-view-card { top: auto; right: 0; bottom: 0; left: 0; width: 100%; max-height: 78vh; border-radius: var(--ife-r-sheet) var(--ife-r-sheet) 0 0; background: var(--ife-glass-menu); transform: translateY(110%); }
-  .ife-view-option .ife-seg { height: 44px; }
+  .ife-view-option .ds-seg { height: 44px; }
   .ife-view-saves .ife-btn { height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { #pf-lightbox-modal, #pf-lightbox-modal * { transition-duration: 0s !important; animation-duration: 0s !important; } }
@@ -7815,7 +7756,7 @@ body:has(> #ife-header) { height: auto !important; padding-top: 60px !important;
 }
 </style>
 `;
-const IFE_VERSION = '0.20.2';
+const IFE_VERSION = '0.20.3';
 
 // ===================== [SHARED UI] =====================
 
@@ -7873,17 +7814,6 @@ function ifeIcon(name, size = 16) {
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IFE_ICONS[name]}</svg>`;
 }
 
-// A slider with its value beside it. `range` has min, max, step and unit.
-function renderIfeRange(label, range, value) {
-  return `<input type="range" class="ife-range" tabindex="-1" aria-label="${label}" min="${range.min}" max="${range.max}" step="${range.step}" value="${value}" data-unit="${range.unit}" style="--fill: ${(value - range.min) / (range.max - range.min) * 100}%"><span class="ife-range-value">${value}${range.unit}</span>`;
-}
-
-function updateIfeRange(input, value) {
-  input.value = value;
-  input.style.setProperty('--fill', (value - input.min) / (input.max - input.min) * 100 + '%');
-  input.nextElementSibling.textContent = value + input.dataset.unit;
-}
-
 function ifeIconButton(id, icon, label) {
   return `<button type="button" class="ife-icon-btn" id="${id}" aria-label="${label}" data-ife-tip="${label}">${ifeIcon(icon)}</button>`;
 }
@@ -7902,6 +7832,7 @@ const PALETTE = { open: false, view: null, items: [], index: 0, armed: '', dragg
 var pfDebugBlur = GM_getValue('pfDebugBlur', false) === true;
 var pfDebugBlurPx = Number(GM_getValue('pfDebugBlurPx', 16)) || 16;
 var downloadStatusLabel = '';
+const PHONE_LAYOUT = window.matchMedia('(max-width: 760px)');
 
 function applyDebugBlur() {
   document.documentElement.classList.toggle('ife-debug-blur', pfDebugBlur);
@@ -8157,30 +8088,30 @@ function getPreviewPicture(i) {
 const PALETTE_PREVIEWS = {
   page: function () {
     var width = { comfortable: 130, compact: 100, cozy: 76 }[pfDensity] || 130;
-    return '<div class="ife-pv ife-pv-page" style="--pv-tile: ' + width + 'px">' + Array.from({ length: 8 }, function (_, i) {
-      return '<div class="ife-pv-tile' + (i === 1 ? ' on' : '') + '"><i ' + getPreviewPicture(i) + '></i><span>Gallery ' + (i + 1) + '</span></div>';
+    return '<div class="ds-preview tiles" style="--pv-tile: ' + width + 'px; --pv-gap: ' + pfGutterGap + 'px">' + Array.from({ length: 8 }, function (_, i) {
+      return '<div class="ds-preview-tile' + (i === 1 ? ' on' : '') + '"><i ' + getPreviewPicture(i) + '></i><span>Gallery ' + (i + 1) + '</span></div>';
     }).join('') + '</div>';
   },
   profile: function () {
-    return '<div class="ife-pv ife-pv-profile">' + (pfMaskProfileWallpaper ? '' : '<i class="wall" ' + getPreviewPicture(3) + '></i>') + '<i class="avatar" ' + getPreviewPicture(6) + '></i><span>Member name</span></div>';
+    return '<div class="ds-preview ife-pv-profile">' + (pfMaskProfileWallpaper ? '' : '<i class="wall" ' + getPreviewPicture(3) + '></i>') + '<i class="avatar" ' + getPreviewPicture(6) + '></i><span>Member name</span></div>';
   },
   slideshow: function () {
-    return '<div class="ife-pv ife-pv-viewer"><i class="photo" ' + getPreviewPicture(4) + '></i><i class="timer" style="--pv-wait: ' + pfSlideshowSpeed + 's"></i></div>';
+    return '<div class="ds-preview stage"><i class="photo" ' + getPreviewPicture(4) + '></i><i class="timer" style="--pv-wait: ' + pfSlideshowSpeed + 's"></i></div>';
   },
   filmstrip: function () {
     var isSlider = pfLightboxFilmstripView === 'scrubber';
     var size = { compact: 34, regular: 44, large: 56 }[pfLightboxFilmstripSize];
     var inside = isSlider ? '<i></i>' : [2, 3, 4, 5, 6].map(function (i) { return '<i' + (i === 4 ? ' class="on"' : '') + ' ' + getPreviewPicture(i) + '></i>'; }).join('');
     var strip = '<div class="strip' + (isSlider ? ' slider' : '') + (pfLightboxFilmstripVisibility === 'auto' ? ' fades' : '') + '" data-at="' + pfLightboxFilmstripPosition + '" style="--pv-thumb: ' + size + 'px">' + inside + '</div>';
-    return '<div class="ife-pv ife-pv-viewer"><i class="photo" ' + getPreviewPicture(4) + '></i>' + (pfLightboxFilmstripVisibility === 'hide' ? '' : strip) + '</div>';
+    return '<div class="ds-preview stage"><i class="photo" ' + getPreviewPicture(4) + '></i>' + (pfLightboxFilmstripVisibility === 'hide' ? '' : strip) + '</div>';
   },
 };
 
 function renderFontPreview(font, isLogo) {
   loadFont(font);
-  return '<div class="ife-pv ife-pv-font" style="--row-font: ' + escapeIfeHtml(font.stack) + '">' + (isLogo
+  return '<div class="ds-preview font" style="--sample: ' + escapeIfeHtml(font.stack) + '">' + (isLogo
     ? '<div class="logo" style="font-weight: ' + font.weight + '">Image<span>Fap</span></div>'
-    : '<div class="sample">Galleries 0123</div><p>The quick brown fox jumps over the lazy dog.</p>') + '</div>';
+    : '<b>Galleries 0123</b><p>The quick brown fox jumps over the lazy dog.</p>') + '</div>';
 }
 
 const PALETTE_SHORTCUTS = [
@@ -8189,17 +8120,14 @@ const PALETTE_SHORTCUTS = [
   [['+', '-', '0'], 'Zoom in, out, reset'], [['Esc'], 'Back or close'],
 ];
 
-function renderPaletteInfo() {
-  return '<span class="ife-pal-info-icon">' + ifeIcon('info', 30) + '</span><div class="ife-pal-title">Imagefap Enhancer</div><p class="ife-pal-version">Version ' + IFE_VERSION + '</p>' +
-    '<p>An opinionated and, arguably, rather bloated userscript to enhance ImageFap\'s gooning experience.</p><p>Proudly vibecoded by crackfrog, Grok and Claude.</p>' +
-    '<p>Based on ImageFap GOD Mode 4.0.0 by Shawn Parker, MIT license.</p>' +
-    '<div class="ife-eyebrow">Shortcuts</div><dl class="ife-pal-keys">' + PALETTE_SHORTCUTS.map(function (shortcut) {
-      return '<dt>' + shortcut[0].map(renderIfeKey).join('') + '</dt><dd>' + shortcut[1] + '</dd>';
-    }).join('') + '</dl>';
-}
-
-function renderIfeKey(name) {
-  return '<kbd class="ds-kbd">' + name + '</kbd>';
+function renderPaletteInfo(detail) {
+  DS.info(detail, {
+    icon: document.createRange().createContextualFragment(ifeIcon('info', 30)), name: 'Imagefap Enhancer', version: IFE_VERSION, shortcuts: PALETTE_SHORTCUTS,
+    lines: [
+      'An opinionated and, arguably, rather bloated userscript to enhance ImageFap\'s gooning experience.', 'Proudly vibecoded by crackfrog, Grok and Claude.',
+      'Based on ImageFap GOD Mode 4.0.0 by Shawn Parker, MIT license.',
+    ],
+  });
 }
 
 function escapeIfeHtml(text) {
@@ -8212,24 +8140,25 @@ function buildPalette() {
   if (document.getElementById('ife-palette')) return;
   var root = document.createElement('div');
   root.id = 'ife-palette';
+  root.className = 'ds-backdrop ds-root';
   root.innerHTML = `
-    <div class="ife-pal" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="ife-pal-head">
+    <div class="ds-panel" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="ds-panel-head">
         <button type="button" class="ife-icon-btn ife-pal-back" aria-label="Back">${ifeIcon('back')}</button>
         ${ifeIcon('command', 18)}
         <input type="text" id="ife-pal-input" placeholder="Search, or type &gt; to pick a mode" aria-label="Search or run a command" aria-controls="ife-pal-list" autocomplete="off" spellcheck="false">
-        <span class="ife-pal-chip" hidden></span>
+        <span class="ds-panel-chip" hidden></span>
         <button type="button" class="ife-icon-btn ife-pal-close" aria-label="Close">${ifeIcon('x')}</button>
       </div>
-      <div class="ife-pal-body">
-        <div class="ife-pal-list" id="ife-pal-list" role="listbox" aria-label="Results"></div>
-        <div class="ife-pal-detail"></div>
+      <div class="ds-panel-body">
+        <div class="ds-list" id="ife-pal-list" role="listbox" aria-label="Results"></div>
+        <div class="ds-detail"></div>
       </div>
       <div class="ds-panel-foot"></div>
     </div>`;
   document.documentElement.appendChild(root);
-  var list = root.querySelector('.ife-pal-list');
-  var detail = root.querySelector('.ife-pal-detail');
+  var list = root.querySelector('.ds-list');
+  var detail = root.querySelector('.ds-detail');
 
   root.addEventListener('mousedown', function (e) { if (e.target === root) closePalette(); });
   root.querySelector('.ife-pal-close').addEventListener('click', closePalette);
@@ -8237,13 +8166,13 @@ function buildPalette() {
   root.querySelector('#ife-pal-input').addEventListener('input', function () {
     PALETTE.index = 0;
     PALETTE.armed = '';
-    root.classList.remove('drill');
+    setPalettePane(false);
     list.scrollTop = 0;
     renderPalette();
   });
 
   list.addEventListener('click', function (e) {
-    var row = e.target.closest('.ife-row');
+    var row = e.target.closest('.ds-row');
     if (!row) return;
     if (Number(row.dataset.index) !== PALETTE.index) movePalette(Number(row.dataset.index), true);
     var item = PALETTE.items[PALETTE.index];
@@ -8268,7 +8197,7 @@ function buildPalette() {
       e.target.querySelector('[role="alert"]').textContent = problem;
       return;
     }
-    root.classList.remove('drill');
+    setPalettePane(false);
     renderPalette();
     focusPaletteInput();
   });
@@ -8277,8 +8206,8 @@ function buildPalette() {
   root.addEventListener('pointerdown', function () { PALETTE.pressed = true; });
   root.addEventListener('click', function () { setTimeout(refreshPaletteDownloads); });
   list.addEventListener('pointerdown', function (e) {
-    if (!e.target.matches('.ife-range')) return;
-    movePalette(Number(e.target.closest('.ife-row').dataset.index), true);
+    if (!e.target.matches('.ds-range')) return;
+    movePalette(Number(e.target.closest('.ds-row').dataset.index), true);
     PALETTE.dragging = true;
   });
   ['pointerup', 'pointercancel'].forEach(function (type) {
@@ -8288,29 +8217,28 @@ function buildPalette() {
     }, true);
   });
   list.addEventListener('input', function (e) {
-    var index = Number(e.target.closest('.ife-row').dataset.index);
+    var index = Number(e.target.closest('.ds-row').dataset.index);
     if (index !== PALETTE.index) movePalette(index, true);
     setPaletteRange(PALETTE.items[index], Number(e.target.value));
   });
   // The first pointermove after a render comes from the list moving under a still pointer.
   list.addEventListener('pointermove', function (e) {
     if (PALETTE.dragging || e.pointerType !== 'mouse' || !e.movementX && !e.movementY) return;
-    var row = e.target.closest('.ife-row');
+    var row = e.target.closest('.ds-row');
     if (row && Number(row.dataset.index) !== PALETTE.index) movePalette(Number(row.dataset.index), true);
   });
 }
 
 function renderPaletteControl(item) {
-  if (item.on !== undefined) return '<span class="ife-switch" role="switch" aria-label="' + item.title + '" aria-checked="' + item.on + '"><i></i></span>';
-  if (item.min !== undefined) return renderIfeRange(item.title, item, item.value);
+  if (item.on !== undefined) return '<span class="ds-switch" role="switch" aria-label="' + item.title + '" aria-checked="' + item.on + '"><i></i></span>';
   if (item.options) {
-    return '<span class="ife-seg" role="group" aria-label="' + item.title + '" style="--n:' + item.options.length + '"><i></i>' + item.options.map(function (option, i) {
+    return '<span class="ds-seg" role="group" aria-label="' + item.title + '" style="--n:' + item.options.length + '"><i></i>' + item.options.map(function (option, i) {
       return '<button type="button" tabindex="-1" data-option="' + i + '" aria-pressed="' + (option[0] === item.value) + '">' + option[1] + '</button>';
     }).join('') + '</span>';
   }
   if (item.colors) {
     return item.colors.map(function (color, i) {
-      return '<button type="button" class="ife-swatch" tabindex="-1" data-option="' + i + '" aria-pressed="' + (color[0] === item.value) + '" aria-label="' + color[1] + '" data-ife-tip="' + color[1] + '" style="--swatch: ' + color[2] + '"></button>';
+      return '<button type="button" class="ds-swatch" tabindex="-1" data-option="' + i + '" aria-pressed="' + (color[0] === item.value) + '" aria-label="' + color[1] + '" data-ife-tip="' + color[1] + '" style="--swatch: ' + color[2] + '"></button>';
     }).join('');
   }
   return item.view || item.isInfo || item.isForm ? ifeIcon('right', 14) : '';
@@ -8318,8 +8246,8 @@ function renderPaletteControl(item) {
 
 function renderPalette() {
   var root = document.getElementById('ife-palette');
-  var list = root.querySelector('.ife-pal-list');
-  var chip = root.querySelector('.ife-pal-chip');
+  var list = root.querySelector('.ds-list');
+  var chip = root.querySelector('.ds-panel-chip');
   var isSearching = Boolean(root.querySelector('#ife-pal-input').value);
   var groups = readPaletteGroups();
   PALETTE.items = groups.flatMap(function (group) { return group[1]; });
@@ -8329,16 +8257,23 @@ function renderPalette() {
 
   var i = 0;
   var scroll = list.scrollTop;
-  list.innerHTML = '<div class="ife-pal-hl"></div>' + groups.map(function (group) {
-    return (group[0] ? '<div class="ife-section">' + group[0] + '</div>' : '') + group[1].map(function (item) {
+  // The same highlight stays in the list, so it slides from the row where it was.
+  var highlight = list.querySelector('.ds-hl') || document.createElement('div');
+  highlight.className = 'ds-hl';
+  list.innerHTML = groups.map(function (group) {
+    return (group[0] ? '<div class="ds-section">' + group[0] + '</div>' : '') + group[1].map(function (item) {
       if (item.hasOwnFont) loadFont(item.font);
       var title = item.hasOwnFont ? ' own-font" style="--row-font: ' + escapeIfeHtml(item.font.stack) + '; font-weight: ' + (item.font.weight || 600) : '';
-      return '<div class="ife-row' + (PALETTE.armed === item.id ? ' armed' : '') + '" role="option" id="ife-row-' + i + '" data-index="' + (i++) + '">' +
-        '<span class="ife-row-ico">' + ifeIcon(item.icon) + '</span>' +
-        '<span class="ife-row-txt"><span class="ife-row-title' + title + '">' + escapeIfeHtml(item.title) + '</span>' + (item.sub ? '<span class="ife-row-sub">' + escapeIfeHtml(item.sub) + '</span>' : '') + '</span>' +
-        '<span class="ife-row-end">' + renderPaletteControl(item) + '</span></div>';
+      return '<div class="ds-row' + (PALETTE.armed === item.id ? ' armed' : '') + '" role="option" id="ife-row-' + i + '" data-index="' + (i++) + '">' +
+        '<span class="ds-row-ico">' + ifeIcon(item.icon) + '</span>' +
+        '<span class="ds-row-txt"><span class="ds-row-title' + title + '">' + escapeIfeHtml(item.title) + '</span>' + (item.sub ? '<span class="ds-row-sub">' + escapeIfeHtml(item.sub) + '</span>' : '') + '</span>' +
+        '<span class="ds-row-end">' + renderPaletteControl(item) + '</span></div>';
     }).join('');
   }).join('') + (PALETTE.items.length ? '' : '<div class="ife-pal-empty">Nothing by that name.</div>');
+  list.prepend(highlight);
+  PALETTE.items.forEach(function (item, index) {
+    if (item.min !== undefined) list.querySelector('#ife-row-' + index + ' .ds-row-end').append(DS.range(item.title, item, item.value));
+  });
   list.scrollTop = scroll;
   movePalette(PALETTE.index, true);
 }
@@ -8351,12 +8286,12 @@ function movePalette(index, keepScroll) {
     renderPalette();
     return;
   }
-  root.querySelectorAll('.ife-row').forEach(function (row, i) {
+  root.querySelectorAll('.ds-row').forEach(function (row, i) {
     row.classList.toggle('sel', i === index);
     row.setAttribute('aria-selected', String(i === index));
   });
-  var selected = root.querySelector('.ife-row.sel');
-  var highlight = root.querySelector('.ife-pal-hl');
+  var selected = root.querySelector('.ds-row.sel');
+  var highlight = root.querySelector('.ds-hl');
   root.querySelector('#ife-pal-input').setAttribute('aria-activedescendant', selected?.id || '');
   highlight.hidden = !selected;
   if (selected) highlight.style.transform = 'translateY(' + selected.offsetTop + 'px)';
@@ -8366,7 +8301,7 @@ function movePalette(index, keepScroll) {
 
 function renderPaletteDetail() {
   var root = document.getElementById('ife-palette');
-  var detail = root.querySelector('.ife-pal-detail');
+  var detail = root.querySelector('.ds-detail');
   var item = PALETTE.items[PALETTE.index];
   var isSearching = Boolean(root.querySelector('#ife-pal-input').value);
   var keys = [];
@@ -8381,17 +8316,17 @@ function renderPaletteDetail() {
   if (!item) {
     detail.innerHTML = '';
   } else if (item.isInfo) {
-    detail.innerHTML = renderPaletteInfo();
+    renderPaletteInfo(detail);
   } else if (item.isForm) {
-    detail.innerHTML = '<div class="ife-pal-title">Add custom font</div><p>The name must match the font family in the stylesheet.</p><div class="ife-pal-controls">' +
+    detail.innerHTML = '<div class="ds-detail-title">Add custom font</div><p>The name must match the font family in the stylesheet.</p><div class="ds-detail-actions">' +
       '<form class="ife-font-form"><label>Name<input name="name" type="text" maxlength="40" autocomplete="off" spellcheck="false"></label>' +
       '<label>Stylesheet address<input name="url" type="url" placeholder="https://" autocomplete="off" spellcheck="false"></label>' +
       '<p role="alert"></p><button type="submit" class="ife-btn">Add font</button></form></div>';
   } else {
     var text = item.detail || item.sub;
-    detail.innerHTML = '<div class="ife-pal-title">' + escapeIfeHtml(item.title) + '</div>' + (text ? '<p>' + escapeIfeHtml(text) + '</p>' : '') +
+    detail.innerHTML = '<div class="ds-detail-title">' + escapeIfeHtml(item.title) + '</div>' + (text ? '<p>' + escapeIfeHtml(text) + '</p>' : '') +
       (item.font ? renderFontPreview(item.font, PALETTE.view === 'logo' || item.id === 'logo') : item.preview ? PALETTE_PREVIEWS[item.preview]() : '') +
-      (item.action ? '<div class="ife-pal-controls"><button type="button" class="ife-btn' + (PALETTE.armed === item.id ? ' danger' : '') + '" tabindex="-1" data-run>' + item.action + '</button></div>' : '');
+      (item.action ? '<div class="ds-detail-actions"><button type="button" class="ife-btn' + (PALETTE.armed === item.id ? ' danger' : '') + '" tabindex="-1" data-run>' + item.action + '</button></div>' : '');
   }
 }
 
@@ -8410,7 +8345,7 @@ function isAdjustable(item) {
 function setPaletteRange(item, value) {
   item.value = Math.max(item.min, Math.min(item.max, value));
   item.set(item.value);
-  updateIfeRange(document.querySelector('#ife-row-' + PALETTE.index + ' .ife-range'), item.value);
+  DS.setRange(document.querySelector('#ife-row-' + PALETTE.index + ' .ds-range'), item.value);
   renderPaletteDetail();
 }
 
@@ -8431,7 +8366,7 @@ function runPaletteItem(item) {
   }
   if (item.isInfo || item.isForm) {
     // On a phone the detail pane takes the place of the list.
-    document.getElementById('ife-palette').classList.add('drill');
+    setPalettePane(true);
     document.querySelector('#ife-palette .ife-font-form input')?.focus();
     return;
   }
@@ -8450,7 +8385,7 @@ function openPaletteView(view) {
   PALETTE.view = view;
   PALETTE.index = 1;
   document.getElementById('ife-pal-input').value = '';
-  document.querySelector('.ife-pal-list').scrollTop = 0;
+  document.querySelector('.ds-list').scrollTop = 0;
   renderPalette();
 }
 
@@ -8465,8 +8400,8 @@ function leavePaletteView() {
 function stepOutOfPalette() {
   var root = document.getElementById('ife-palette');
   var input = root.querySelector('#ife-pal-input');
-  if (root.classList.contains('drill') && window.matchMedia('(max-width: 760px)').matches) {
-    root.classList.remove('drill');
+  if (PHONE_LAYOUT.matches && root.querySelector('.ds-panel').classList.contains('drill')) {
+    setPalettePane(false);
   } else if (input.value) {
     input.value = '';
     PALETTE.index = 0;
@@ -8476,6 +8411,11 @@ function stepOutOfPalette() {
   } else {
     closePalette();
   }
+}
+
+// A phone shows one pane at a time: the list, or the right side.
+function setPalettePane(isDetail) {
+  document.querySelector('#ife-palette .ds-panel').classList.toggle('drill', isDetail);
 }
 
 function focusPaletteInput() {
@@ -8491,6 +8431,7 @@ function openPalette() {
   PALETTE.returnFocus = document.activeElement;
   renderPalette();
   document.documentElement.classList.add('ife-pal-open');
+  document.getElementById('ife-palette').classList.add('open');
   focusPaletteInput();
 }
 
@@ -8510,7 +8451,8 @@ function closePalette() {
   PALETTE.armed = '';
   if (input.value) PALETTE.index = 0;
   input.value = '';
-  root.classList.remove('drill');
+  root.classList.remove('open');
+  setPalettePane(false);
   document.documentElement.classList.remove('ife-pal-open');
   if (root.contains(document.activeElement)) document.activeElement.blur();
   if (PALETTE.returnFocus?.isConnected) PALETTE.returnFocus.focus({ preventScroll: true });
@@ -8518,6 +8460,9 @@ function closePalette() {
 
 function setupPalette() {
   DS.bindTips('data-ife-tip');
+  var applyPhoneLayout = function () { document.documentElement.classList.toggle('ds-mobile', PHONE_LAYOUT.matches); };
+  PHONE_LAYOUT.addEventListener('change', applyPhoneLayout);
+  applyPhoneLayout();
 
   // On window, in the capture phase, so an open palette keeps every key from the page below it.
   window.addEventListener('keydown', function (e) {
@@ -8536,7 +8481,7 @@ function setupPalette() {
     if (e.target.closest?.('.ife-font-form')) {
       if (e.key !== 'Escape') return;
       e.preventDefault();
-      document.getElementById('ife-palette').classList.remove('drill');
+      setPalettePane(false);
       focusPaletteInput();
     } else if (toggle) {
       e.preventDefault();
@@ -11156,7 +11101,7 @@ function createGalleryTile(gallery) {
 
 function createSortSegment(links, label = 'Sort by') {
   var segment = document.createElement('div');
-  segment.className = 'ife-seg';
+  segment.className = 'ds-seg ds-root';
   segment.setAttribute('role', 'group');
   segment.setAttribute('aria-label', label);
   segment.style.setProperty('--n', links.length);
@@ -16708,7 +16653,7 @@ function buildGridModalDOM() {
   modal.innerHTML = `
     <header>
       <div><h2 id="pf-grid-title">Gallery</h2><p id="pf-grid-progress" role="status"></p></div>
-      <div class="ife-seg" role="group" aria-label="Thumbnail size" style="--n:${GRID_SIZES.length}"><i></i>${GRID_SIZES.map(function (size) {
+      <div class="ds-seg ds-root" role="group" aria-label="Thumbnail size" style="--n:${GRID_SIZES.length}"><i></i>${GRID_SIZES.map(function (size) {
         return `<button type="button" data-grid-size="${size[0]}">${size[1]}</button>`;
       }).join('')}</div>
       <button type="button" class="ife-chip" id="pf-btn-select-10">Select 10</button>
@@ -16720,7 +16665,7 @@ function buildGridModalDOM() {
   document.body.appendChild(modal);
 
   document.getElementById('pf-grid-close').addEventListener('click', closeGridModal);
-  modal.querySelector('.ife-seg').addEventListener('click', function (event) {
+  modal.querySelector('.ds-seg').addEventListener('click', function (event) {
     var button = event.target.closest('button');
     if (button) setGridSize(button.dataset.gridSize);
   });
@@ -19568,7 +19513,7 @@ function createViewerOption(key, label) {
   var name = document.createElement('span');
   name.textContent = label;
   var segment = document.createElement('div');
-  segment.className = 'ife-seg';
+  segment.className = 'ds-seg ds-root';
   segment.setAttribute('role', 'group');
   segment.setAttribute('aria-label', label);
   segment.style.setProperty('--n', VIEWER_OPTIONS[key].length);
@@ -19648,8 +19593,8 @@ function buildNativeLightboxDOM() {
   document.body.appendChild(modal);
 
   var speed = document.createElement('div');
-  speed.className = 'ife-view-range';
-  speed.innerHTML = renderIfeRange('Seconds per photo', { min: 1, max: 10, step: 1, unit: ' s' }, pfSlideshowSpeed);
+  speed.className = 'ife-view-range ds-root';
+  speed.append(DS.range('Seconds per photo', { min: 1, max: 10, unit: ' s' }, pfSlideshowSpeed));
   speed.firstChild.removeAttribute('tabindex');
   speed.addEventListener('input', function (e) { setViewerSetting('pfSlideshowSpeed', Number(e.target.value)); });
   document.getElementById('ife-view-slideshow').append(speed);
@@ -19771,7 +19716,7 @@ function applyViewerSettings() {
       button.setAttribute('aria-pressed', String(button.dataset.value === String(values[row.dataset.key])));
     });
   });
-  updateIfeRange(modal.querySelector('.ife-view-range > input'), pfSlideshowSpeed);
+  DS.setRange(modal.querySelector('.ife-view-range > input'), pfSlideshowSpeed);
   showFilmstrip(modal);
 }
 

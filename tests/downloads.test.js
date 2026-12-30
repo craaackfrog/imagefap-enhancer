@@ -2,10 +2,10 @@
 const { execFileSync } = require('child_process');
 require('./mock').run(async (open, ok) => {
   const page = await open({ viewport: { width: 1400, height: 900 } });
-  const chip = () => page.evaluate(() => { const n = document.querySelector('.ife-pal-chip'); return n.hidden ? '' : n.textContent; });
-  const titles = () => page.$$eval('.ife-row-title', (rows) => rows.map((n) => n.textContent));
+  const chip = () => page.evaluate(() => { const n = document.querySelector('.ds-panel-chip'); return n.hidden ? '' : n.textContent; });
+  const titles = () => page.$$eval('.ds-row-title', (rows) => rows.map((n) => n.textContent));
   const has = async (title) => (await titles()).includes(title);
-  const row = (title) => page.click(`.ife-row:has(.ife-row-title:text-is("${title}"))`);
+  const row = (title) => page.click(`.ds-row:has(.ds-row-title:text-is("${title}"))`);
 
   await page.keyboard.press('Shift+Space');
   await row('Queue and history');
@@ -13,7 +13,7 @@ require('./mock').run(async (open, ok) => {
   ok(await has('No galleries waiting') && await has('No gallery downloads yet') && !await has('Clear history'), 'the empty page says so');
   ok(await has('One gallery') && await has('Several galleries'), 'an empty queue says how to start a download');
   await row('One gallery');
-  ok(await chip() === 'Queue and history' && (await page.textContent('.ife-pal-detail')).includes('click Save all'), 'the help explains where the button is');
+  ok(await chip() === 'Queue and history' && (await page.textContent('.ds-detail')).includes('click Save all'), 'the help explains where the button is');
   await row('No galleries waiting');
   ok(!page.errors.length, 'an empty row does nothing');
   await page.waitForTimeout(300);
@@ -47,7 +47,7 @@ require('./mock').run(async (open, ok) => {
   await row('Night trains');
   ok(await has('Retry failed') && await has('Photo 2'), 'a finished download lists its failed photos');
   await page.keyboard.press('Escape');
-  ok(await chip() === 'Queue and history' && await page.textContent('.ife-row.sel .ife-row-title') === 'Night trains', 'Esc goes back to the row');
+  ok(await chip() === 'Queue and history' && await page.textContent('.ds-row.sel .ds-row-title') === 'Night trains', 'Esc goes back to the row');
   await row('Night trains');
   await row('Retry failed');
   ok(await page.evaluate(() => pendingDownloadBatches.at(-1).retryOf === downloadBatchHistory[0].historyKey) && await chip() === 'Queue and history', 'failed photos are queued again');
@@ -77,7 +77,7 @@ require('./mock').run(async (open, ok) => {
   });
   await page.keyboard.press('Shift+Space');
   await row('Queue and history');
-  ok(await page.textContent('.ife-section') === 'Downloading' && await has('Long run'), 'the running download is on the page');
+  ok(await page.textContent('.ds-section') === 'Downloading' && await has('Long run'), 'the running download is on the page');
   await row('Long run');
   ok(await has('Pause') && await has('Show progress') && await has('Cancel'), 'a running download can be paused, shown and canceled');
   await row('Cancel');

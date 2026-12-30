@@ -55,17 +55,6 @@ function ifeIcon(name, size = 16) {
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IFE_ICONS[name]}</svg>`;
 }
 
-// A slider with its value beside it. `range` has min, max, step and unit.
-function renderIfeRange(label, range, value) {
-  return `<input type="range" class="ife-range" tabindex="-1" aria-label="${label}" min="${range.min}" max="${range.max}" step="${range.step}" value="${value}" data-unit="${range.unit}" style="--fill: ${(value - range.min) / (range.max - range.min) * 100}%"><span class="ife-range-value">${value}${range.unit}</span>`;
-}
-
-function updateIfeRange(input, value) {
-  input.value = value;
-  input.style.setProperty('--fill', (value - input.min) / (input.max - input.min) * 100 + '%');
-  input.nextElementSibling.textContent = value + input.dataset.unit;
-}
-
 function ifeIconButton(id, icon, label) {
   return `<button type="button" class="ife-icon-btn" id="${id}" aria-label="${label}" data-ife-tip="${label}">${ifeIcon(icon)}</button>`;
 }

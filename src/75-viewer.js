@@ -31,7 +31,7 @@ function createViewerOption(key, label) {
   var name = document.createElement('span');
   name.textContent = label;
   var segment = document.createElement('div');
-  segment.className = 'ife-seg';
+  segment.className = 'ds-seg ds-root';
   segment.setAttribute('role', 'group');
   segment.setAttribute('aria-label', label);
   segment.style.setProperty('--n', VIEWER_OPTIONS[key].length);
@@ -111,8 +111,8 @@ function buildNativeLightboxDOM() {
   document.body.appendChild(modal);
 
   var speed = document.createElement('div');
-  speed.className = 'ife-view-range';
-  speed.innerHTML = renderIfeRange('Seconds per photo', { min: 1, max: 10, step: 1, unit: ' s' }, pfSlideshowSpeed);
+  speed.className = 'ife-view-range ds-root';
+  speed.append(DS.range('Seconds per photo', { min: 1, max: 10, unit: ' s' }, pfSlideshowSpeed));
   speed.firstChild.removeAttribute('tabindex');
   speed.addEventListener('input', function (e) { setViewerSetting('pfSlideshowSpeed', Number(e.target.value)); });
   document.getElementById('ife-view-slideshow').append(speed);
@@ -234,7 +234,7 @@ function applyViewerSettings() {
       button.setAttribute('aria-pressed', String(button.dataset.value === String(values[row.dataset.key])));
     });
   });
-  updateIfeRange(modal.querySelector('.ife-view-range > input'), pfSlideshowSpeed);
+  DS.setRange(modal.querySelector('.ife-view-range > input'), pfSlideshowSpeed);
   showFilmstrip(modal);
 }
 
